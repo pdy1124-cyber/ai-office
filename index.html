@@ -2502,7 +2502,7 @@ function buildKpi(){
 
   return [
     { k:"guide", c:"#37e0c6", v:guideCount(), u:"대 기준 · " + (DATA.guideVer || "—"),
-      t:"지침 "+(DATA.guideVer||"")+" — 쇼츠=조회·구독 · 스레드=제휴 1순위",
+      t:"쇼츠=조회·구독 · 스레드=제휴 1순위",
       d:"네이버=무인 대비 · 07:48 대표 확정 → 정본·통합지침 반영",
       go:"지침 · 사용 툴 바로 보기" },
     { k:"preview", c:"#5aa2ff", v:String(pc), u:"편 · " + cut + "컷",
@@ -2516,7 +2516,7 @@ function buildKpi(){
     { k:"approve", c:"#ffd166", v:String(wait), u:"건 대기",
       t:"승인 후 업로드·발행 원칙",
       d:"공개·비공개·예약 모두 대표 승인 뒤 · 지금 바로 결정",
-      go:"누르면 승인 창이 바로 열립니다" }
+      go:"눌러서 바로 결정" }
   ];
 }
 function kpiJump(kind){
