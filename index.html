@@ -3096,7 +3096,7 @@ function pvBody(p){
   }
   if (p.cuts && p.cuts.length){
     h += '<details class="pv-det"><summary>컷 콘티 <span class="cnt">'+p.cuts.length+'</span><span class="arw">▸</span></summary>'+
-         '<div class="pv-scroll"><table class="pv-tbl"><thead><tr><th>컷</th><th>구간</th><th>자막</th><th>화면</th></tr></thead><tbody>';
+         '<div class="pv-scroll"><table class="pv-tbl"><thead><tr><th>컷</th><th>구간</th><th>자막/문장</th><th>화면</th></tr></thead><tbody>';
     for (var c=0;c<p.cuts.length;c++){
       var ct = p.cuts[c];
       h += '<tr><td class="n">'+esc(ct.n)+'</td><td class="s">'+esc(ct.t||ct.sec||"")+'</td><td>'+esc(ct.sub||ct.sent||"")+'</td><td class="sm">'+esc(ct.scene||"")+'</td></tr>';
