@@ -1373,7 +1373,8 @@ body.still .walker .w-fig{animation:none !important}
     <div class="prev-h">
       <div>
         <h2>🔍 제작물 미리보기 <span class="tag">올리기 전 · 대표 검수</span> <span class="tag warn" id="prevDecTag">편별 결정 0 / 28</span></h2>
-        <p>편을 누르면 대본·콘티·이미지·검수 상태가 열립니다. 하단에 메모를 적고 <b>승인 / 수정 요청 / 보류</b>를 고르면 그대로 기록·복사됩니다.</p>
+        <p>편을 누르면 대본·콘티·이미지·검수 상태가 열립니다. 하단에 메모를 적고 <b>승인 / 수정 요청 / 보류</b>를 고르면 그대로 기록·복사됩니다.
+          <button class="pchip on" id="pvHot" type="button" style="margin-left:6px">🔥 이번 검수 1순위 — 써니 골프 퍼트 완결팩 열기</button></p>
       </div>
       <div class="prev-tabs" id="prevTabs" role="tablist" aria-label="미리보기 종류">
         <button class="ptab on" type="button" role="tab" aria-selected="true" data-tab="yt">🎬 유튜브 <b id="ptabYtN">28</b></button>
@@ -2914,11 +2915,12 @@ function pickDecision(id, d){
 /* =========================================================
    10. 제작물 미리보기 — v3.8 (assets/previews/previews.js 실물 추출값)
    ========================================================= */
+/* 서열 고정: 대표 → 빡이(총괄·대장) → 쎄컨(부총괄) → 부캐 3인(찌니·쮸·써니) */
 var PV_OWNERS = [
   { key:"secon", name:"쎄컨", handle:"@ppppdy1124", tag:"부총괄 · 8편" },
-  { key:"sunny", name:"써니", handle:"@pppppdy1124", tag:"부캐 · 완결팩 1편" },
   { key:"jjini", name:"찌니", handle:"@ppdy1124", tag:"부캐 · 10편" },
-  { key:"jju",   name:"쮸",   handle:"@pppdy1124", tag:"부캐 · 9편 v2" }
+  { key:"jju",   name:"쮸",   handle:"@pppdy1124", tag:"부캐 · 9편 v2" },
+  { key:"sunny", name:"써니", handle:"@pppppdy1124", tag:"부캐 · 완결팩 1편", hot:true }
 ];
 /* 블로그 대기 — blog-backup-publisher/queue + Drive 검수대기 실제 조회(2026-11-29) */
 var BLOG_QUEUE = {
@@ -2994,7 +2996,7 @@ function renderPreview(){
       var o = PV_OWNERS[i], n = 0;
       for (var j=0;j<ps.length;j++) if (ps[j].owner === o.key) n++;
       if (!n) continue;
-      cHtml += '<button class="pchip'+(PV_FILTER===o.key?" on":"")+'" type="button" data-pvowner="'+o.key+'">'+o.name+'<b>'+n+'</b></button>';
+      cHtml += '<button class="pchip'+(PV_FILTER===o.key?" on":"")+'" type="button" data-pvowner="'+o.key+'">'+o.name+(o.hot?' 🔥':'')+'<b>'+n+'</b></button>';
     }
     chips.innerHTML = cHtml;
   }
@@ -3209,6 +3211,8 @@ function pvDecide(d){
     while (t && t !== blog && !(t.getAttribute && t.getAttribute("data-pv"))) t = t.parentNode;
     if (t && t !== blog) openPreview(t.getAttribute("data-pv"));
   });
+  var hot = document.getElementById("pvHot");
+  if (hot) hot.addEventListener("click", function(){ openPreview("sunny_golf_putt"); });
   var x = document.getElementById("pvClose");
   if (x) x.addEventListener("click", closePreview);
   var mm = document.getElementById("pvModal");
