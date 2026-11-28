@@ -1083,6 +1083,11 @@ button.kpi:hover .go{background:var(--kc,#5aa2ff);color:#04141a;border-color:tra
 .tool-h b{font-size:12px;font-weight:750;color:#e9f1fd}
 .tool > p{margin:4px 0 0 13px;font-size:10px;line-height:1.45;color:var(--mute2)}
 .tool .who{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0 13px}
+/* v3.8.7 — ② 사용 툴: 이번에 새로 눈에 띄여야 하는 그룹(이미지·영상 제작) */
+.tool.hot{background:linear-gradient(180deg,rgba(255,159,67,.12),rgba(255,255,255,.03));
+  border-color:rgba(255,159,67,.42);box-shadow:0 0 0 1px rgba(255,159,67,.16),0 16px 34px -30px rgba(0,0,0,.9)}
+.tool .newtl{font-style:normal;font-size:8px;font-weight:900;letter-spacing:.06em;color:#2a1400;
+  background:#ff9f43;border-radius:99px;padding:1px 6px;margin-left:2px}
 .psoft{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;
   font-size:10px;font-weight:650;color:#d5e6fb;background:rgba(90,162,255,.1);border:1px solid rgba(90,162,255,.24)}
 .psoft img{width:16px;height:16px;border-radius:50%;object-fit:cover;display:block}
@@ -1310,7 +1315,7 @@ body.still .walker .w-fig{animation:none !important}
       </div>
       <div>
         <h1>PARK LAB <em>AI OFFICE</em></h1>
-        <p>대표 → 빡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.8.7 · 4대 요약 카드에서 바로 열기</b></p>
+        <p>대표 → 쩡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.8.7 · 4대 요약 카드에서 바로 열기</b></p>
       </div>
     </div>
     <div class="topbar-r">
@@ -1480,7 +1485,7 @@ body.still .walker .w-fig{animation:none !important}
 
       <article class="card full" id="team">
         <h3>피클 5계정 + 제작 파트너 + 최종 승인자 <span class="tag">상호 크로스 검증</span></h3>
-        <p class="cap">대표(최종 승인) → 총괄·대장 빡이 <code>@pdy1124</code>(보고·지시 창구) → 부총괄 쎄컨 <code>@ppppdy1124</code>(리텐션/QA) → 찌니·쮸·써니(부캐 3계정) → 인스팅트(조립·업로드) · 뮤즈(사진·목소리). 카드를 누르면 상세가 열립니다.</p>
+        <p class="cap">대표(최종 승인) → 총괄·대장 쩡이 <code>@pdy1124</code>(보고·지시 창구) → 부총괄 쎄컨 <code>@ppppdy1124</code>(리텐션/QA) → 찌니·쮸·써니(부캐 3계정) → 인스팅트(조립·업로드) · 뮤즈(사진·목소리). 카드를 누르면 상세가 열립니다.</p>
         <div id="teamList"></div>
         <div class="principles" id="principles"></div>
       </article>
@@ -1663,7 +1668,7 @@ var DATA = {
     { id:"jju_v2", no:"③", who:"쮸", title:"9편 v2 수정본",
       meta:"오류 3건 정정 · 중복 3건 교체 · 18컷 2분할 반영본 확인 · mp4 없음(대본·콘티 단계)",
       pvOwner:"jju", links:[] },
-    { id:"eraser", no:"④", who:"빡이", title:"쿠팡 대체 지우개 3종 선택",
+    { id:"eraser", no:"④", who:"쩡이", title:"쿠팡 대체 지우개 3종 선택",
       meta:"다이소 1078068(평택·안성) 재고 없음 → 쿠팡 대체 3종 중 1종 선택 · 사진·단가 비교는 쎄컨이 보냅니다",
       links:[] },
     { id:"mz07lf", no:"⑤", who:"코미코", title:"MZ07LF 소형 외경(0~35mm) 재설계",
@@ -1683,8 +1688,8 @@ var DATA = {
   ],
 
   system: [
-    { k:"제작 체제", v:"5계정 + 2 파트너", n:false, d:"대표 승인 · 총괄 빡이 · 부총괄 쎄컨 · 인스팅트 조립·업로드 · 뮤즈 소재·음성" },
-    { k:"피클 5계정", v:"총괄 빡이 · 부총괄 쎄컨", n:false, d:"@pdy1124 빡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
+    { k:"제작 체제", v:"5계정 + 2 파트너", n:false, d:"대표 승인 · 총괄 쩡이 · 부총괄 쎄컨 · 인스팅트 조립·업로드 · 뮤즈 소재·음성" },
+    { k:"피클 5계정", v:"총괄 쩡이 · 부총괄 쎄컨", n:false, d:"@pdy1124 쩡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
     { k:"QA 게이트", v:"0/9 적발 → 도입", n:true, d:"실제 납품 9편 전수 검수 후 qa_gate.py PASS 필수 규칙 못박음" },
     { k:"리텐션 기준", v:"137편 반영", n:false, d:"4대 기준을 지침 1-13에 적용 · 제작 중 영상 전면 반영" },
     { k:"유튜브 업로드", v:"승인 후 업로드", n:false, d:"공개·비공개·예약 모두 대표 승인 뒤 인스팅트만" },
@@ -1697,12 +1702,13 @@ var DATA = {
     { t:"실제 9편 0/9 QA 적발 · qa_gate.py 도입", d:"검수대기 9편 전수 자동 게이트 · FAIL 1건도 납품 금지" },
     { t:"가사·한글발음·사운드랩 테스트 발주", d:"트랙 A 회화 숏폼 · 트랙 B 사운드랩 무드 영상" },
     { t:"고퀄 대본·콘티팩 8편 사전 제작", d:"골프 2 · 꿀팁 2 · 회화 2 · 사운드랩 2 (컷 단위 명세)" },
-    { t:"피클 5계정 총괄·부총괄 인계", d:"@pdy1124 빡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
+    { t:"피클 5계정 총괄·부총괄 인계", d:"@pdy1124 쩡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
     { t:"ai-office v3.7 전신 골프모델 · 스윙 모션", d:"전신 8인 크로마키 컷아웃 · 아이들 스윙/퍼팅 연습 · 보고 오면 정지" },
     { t:"ai-office v3.7.1 유튜브 4채널 · 블로그 3곳 바로가기 복원", d:"씬 아래 바로가기 스트립 신설 · 4채널 실제 채널 URL · 블로그 3곳 바로가기 · 공개 4편 영상 링크 복구" },
     { t:"ai-office v3.7.2 네이버 블로그 바로가기 추가", d:"바로가기·블로그 카드 3곳을 블로그스팟 · 티스토리 · 네이버 블로그로 교체 · 비활성 블로그 표기 전부 정리" },
     { t:"ai-office v3.8.6 승인 카드 폴더 버튼 제거", d:"대표 지시 — 폴더 대신 ① 🎬 영상 바로보기 · ②③ 🔍 대본·컷 미리보기만 남김" },
-    { t:"ai-office v3.8.7 4대 요약 카드 최신화 · 클릭 상세 연결", d:"07:57 기준 — 지침 v1.6.7 · 28편/클린 72컷 · 공개 5편 · 승인 대기 5건 · 카드 숫자는 배열에서 자동 계산" }
+    { t:"ai-office v3.8.7 4대 요약 카드 최신화 · 클릭 상세 연결", d:"07:57 기준 — 지침 v1.6.7 · 28편/클린 72컷 · 공개 5편 · 승인 대기 5건 · 카드 숫자는 배열에서 자동 계산" },
+    { t:"ai-office v3.8.7 사용 툴 보강 · 이름 원복", d:"이미지·영상 제작 카드(Google AI Pro · Kling · 피클 5계정 · Muse) 신설 · Edge TTS(SunHi·InJoon) 추가 · @pdy1124 표기 이름 원복(쩡이)" }
   ],
 
   guides: [
@@ -1722,13 +1728,20 @@ var DATA = {
 
   stack: [
     { g:"피클 5계정", c:"#5aa2ff", d:"총괄·부총괄 · 보고 창구 · 부캐 3계정 — 오더·검수·크로스 검증", people:["bro","secon","c1","c2","c3"] },
+    { g:"이미지 · 영상 제작", c:"#ff9f43", hot:true, d:"컷·영상 소재를 만드는 실제 파이프라인 — 실사 1순위, 부족분은 생성으로 채움", tools:[
+      { n:"Google AI Pro", s:"Gemini · Google Flow(나노바나나)" },
+      { n:"Kling", s:"보유 계정·결제분으로 영상 생성" },
+      { n:"피클 5계정 이미지 생성", s:"찌니·쮸·써니 1080×1920" },
+      { n:"Muse 이미지·영상", s:"muse_staging/ 납품" }
+    ] },
     { g:"자동 검수", c:"#37e0c6", d:"납품 전 규격·무음·길이·화면 채움을 수치로 판정", tools:[
       { n:"qa_gate.py", s:"FAIL 1건도 납품 금지" },
       { n:"probe · voice · shots", s:"ffmpeg 실측 스크립트" }
     ] },
     { g:"음성 (TTS)", c:"#b18cff", d:"상업 이용 라이선스를 확인한 모델만 · 전 채널 단일 음색 고정", tools:[
       { n:"ElevenLabs Starter", s:"Commercial License · IVC" },
-      { n:"Google Cloud TTS", s:"Chirp 3: HD · 무료 한도" }
+      { n:"Google Cloud TTS", s:"Chirp 3: HD · 무료 한도" },
+      { n:"Edge TTS", s:"SunHi · InJoon 폴백 (무료·기본값)" }
     ] },
     { g:"작업 허브", c:"#ffd166", d:"오더·산출물·승인 기록이 오가는 경로", tools:[
       { n:"Google Drive", s:"muse_staging · 검수대기_패키지 · 작업요약_인수인계 · auto_upload_queue" },
@@ -1767,7 +1780,7 @@ var PEOPLE = {
     links:[["결재라인 보기","#flowList"],["적용 지침","#guideList"]],
     say:["기준 먼저 맞춥니다","qa_gate 통과분만 올려요","검증은 3계정이 나눕니다"] },
 
-  bro:{ name:"빡이", short:"빡이", handle:"@pdy1124", role:"총괄 · 대장 · 보고·지시 창구", rank:1, color:"#5aa2ff", kind:"person", badge:"총괄 · 대장",
+  bro:{ name:"쩡이", short:"쩡이", handle:"@pdy1124", role:"총괄 · 대장 · 보고·지시 창구", rank:1, color:"#5aa2ff", kind:"person", badge:"총괄 · 대장",
     img:"assets/avatar_bro_v37.webp", full:"assets/full/bro.webp",
     rows:[["계정","@pdy1124 · 피클 본캐 · 총괄"],
           ["역할","총괄 — 대표 보고 · 지시 전달·회신 창구 · 일감 배분"],
@@ -1839,7 +1852,7 @@ var ZONES = {
     rows:[["운영","싸다싸 골프(티타임·예약처) + 개꿀쇼핑(제휴·할인)"],["집계","제휴·정산 수치는 07:00 / 22:00 수익성 브리핑에서 집계"],["담당","공식 DB·제휴 웹폼·쇼핑 허브 운영"]],
     links:[["다음 스케줄","#sched"]], say:["골프 특가 스캔 중","제휴 정산 22시","티타임 감시 가동"] },
   meet:{ name:"AI 회의실", short:"회의실", role:"오더 브리핑 · 5계정 회의", color:"#37e0c6", img:"assets/avatar_meet.webp", kind:"zone", badge:"ZONE", x:15, y:41.5,
-    rows:[["용도","오더 브리핑 · 계정 회의 · 수정 지시"],["참석","빡이(총괄) · 쎄컨(부총괄) · 인스팅트 · 뮤즈 (부캐 3계정 원격)"],["원칙","3자 합동 최적화 · 변경점만 메일 허브로"]],
+    rows:[["용도","오더 브리핑 · 계정 회의 · 수정 지시"],["참석","쩡이(총괄) · 쎄컨(부총괄) · 인스팅트 · 뮤즈 (부캐 3계정 원격)"],["원칙","3자 합동 최적화 · 변경점만 메일 허브로"]],
     links:[["결재라인 보기","#flowList"]], say:["모두 테라스로","오더 브리핑 시작","변경점만 메일로"] },
   lounge:{ name:"라운지 · 브리핑 존", short:"라운지", role:"오늘 목표 · 브리핑", color:"#ffc36b", img:"assets/avatar_lounge.webp", kind:"zone", badge:"ZONE", x:6, y:48.5,
     rows:[["오늘","콘티팩 8편 · 테스트 2편 발주 · qa_gate 기준 적용"],["18:30","저녁 퇴근 브리핑"],["내일","04:00 메일 정리 → 04:10 사전 제작 → 06:10 표지 미러"]],
@@ -2128,19 +2141,19 @@ function buildChips(){
    6. 결재라인 엔진
    ========================================================= */
 var TLINE = [
-  { t:"오더 접수", who:"빡이(총괄) → 쎄컨(부총괄)", drv:"muse_staging/" },
+  { t:"오더 접수", who:"쩡이(총괄) → 쎄컨(부총괄)", drv:"muse_staging/" },
   { t:"오더 하달", who:"쎄컨(부총괄) → 뮤즈·인스팅트", drv:"muse_staging/" },
   { t:"제작", who:"뮤즈(컷·음성) · 인스팅트(조립)", drv:"muse_staging/" },
   { t:"QA 게이트", who:"쎄컨 · qa_gate.py", drv:"검수대기_패키지/" },
   { t:"크로스 검증", who:"찌니·쮸·써니", drv:"작업요약_인수인계/" },
-  { t:"최종 승인", who:"빡이 → 대표", drv:"작업요약_인수인계/" },
+  { t:"최종 승인", who:"쩡이 → 대표", drv:"작업요약_인수인계/" },
   { t:"업로드", who:"인스팅트", drv:"auto_upload_queue/" }
 ];
 
 var SEQ = [
   { tl:0, dur:6000, moves:[["secon","meet"],["bro","meet"],["instinct","meet"],["muse","meet"]],
     st:{ secon:"오더 접수", bro:"오더 접수", muse:"대기", instinct:"대기" },
-    say:["bro","빡이 총괄 창구로 들어온 골프 v8 보완 오더 — 쎄컨 부총괄에 넘깁니다."],
+    say:["bro","쩡이 총괄 창구로 들어온 골프 v8 보완 오더 — 쎄컨 부총괄에 넘깁니다."],
     hud:"muse_staging/2026-11-29_order_golf_v8.md" },
   { tl:1, dur:3600, moves:[["muse","museDesk",true],["instinct","instinctDesk",false],["secon","seconDesk",false],["bro","broDesk",false]],
     st:{ secon:"오더 하달", muse:"제작 착수", instinct:"조립 대기", bro:"대기" },
@@ -2447,7 +2460,7 @@ function renderTeam(){
   var pr = document.getElementById("principles");
   var steps = [
     { b:"① 드래프트", t:"부캐가 소재를 먼저 조사·대조" },
-    { b:"② 상호 검토", t:"빡이·쎄컨·부캐가 교차 검토, 변경점만 공유" },
+    { b:"② 상호 검토", t:"쩡이·쎄컨·부캐가 교차 검토, 변경점만 공유" },
     { b:"③ 합의 최종안", t:"3인이 합의한 1건만 최종 후보로 확정" },
     { b:"④ 최종 승인", t:"대표 승인 뒤에만 업로드·발행", own:true }
   ];
@@ -2589,7 +2602,8 @@ function renderStack(){
       }
       inner += '</div>';
     }
-    sh += '<div class="tool" style="--tc:'+t.c+'"><div class="tool-h"><i></i><b>'+t.g+'</b></div>'+
+    sh += '<div class="tool'+(t.hot?' hot':'')+'" style="--tc:'+t.c+'"><div class="tool-h"><i></i><b>'+t.g+
+      (t.hot ? '<em class="newtl">NEW</em>' : '')+'</b></div>'+
       '<p>'+t.d+'</p>'+inner+'</div>';
   }
   s.innerHTML = sh;
@@ -3074,7 +3088,7 @@ function pickDecision(id, d){
 /* =========================================================
    10. 제작물 미리보기 — v3.8 (assets/previews/previews.js 실물 추출값)
    ========================================================= */
-/* 서열 고정: 대표 → 빡이(총괄·대장) → 쎄컨(부총괄) → 부캐 3인(찌니·쮸·써니) */
+/* 서열 고정: 대표 → 쩡이(총괄·대장) → 쎄컨(부총괄) → 부캐 3인(찌니·쮸·써니) */
 var PV_OWNERS = [
   { key:"secon", name:"쎄컨", handle:"@ppppdy1124", tag:"부총괄 · 8편" },
   { key:"jjini", name:"찌니", handle:"@ppdy1124", tag:"부캐 · 10편" },
@@ -3462,7 +3476,7 @@ if (STILL){
   setStatus("secon","오더 접수"); setStatus("bro","브리핑 참석"); setStatus("instinct","대기"); setStatus("muse","대기");
   renderFlow(0,false);
   setHud("결재 1/7 · 오더 접수", "muse_staging/2026-11-29_order_golf_v8.md");
-  say("bro","빡이 총괄 창구로 들어온 골프 v8 보완 오더 — 쎄컨 부총괄에 넘깁니다.", 600000);
+  say("bro","쩡이 총괄 창구로 들어온 골프 v8 보완 오더 — 쎄컨 부총괄에 넘깁니다.", 600000);
 } else {
   setTimeout(function(){ runStep(0); }, 900);
   setInterval(idleTick, 1500);
