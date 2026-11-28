@@ -109,7 +109,7 @@ def build_sunny():
         'cutN': len(cuts) or 20,
         'sentN': len(script) or 10,
         'hook': ['3m 퍼트가 자꾸 짧으면', '홀 50cm 뒤를 보세요', '3퍼트를 줄일 수 있어요'],
-        'hookSub': '출처: PGA 투어 3피트 99.4% · club14 50cm',
+        'hookSub': '출처: PGA 투어 3피트 이내 99.44% · club14 50cm',
         'summary': '3m 퍼트가 홀 앞에서 멈춰 3퍼트가 되는 것을 막는 방법은 방향이 아니라 홀 50cm 뒤를 목표로 잡는 것.',
         'status': [
             {'k': '비주얼', 'v': 'PASS · 20컷 실물', 'c': 'ok'},
@@ -128,27 +128,22 @@ def build_sunny():
         'notes': [
             '음성(시에나 v1) 미완 — TTS 6항목 값이 모르로 남아 있음(검수노트 0장).',
             'qa_gate 판정: ' + (verdict or '불합격 0/1') + ' · 사유: ' + (qa_line or '음성 0Hz'),
-            '인스팅트 검수 4건 반영판 — 99.4% 기준을 3피트(0.9m)로 정정 · 거리 라벨 지도 · 보장형 문구 완화 · 프리뷰 라벨 분리.',
+            '2차 보완 8건 반영판(06:43~06:50 Drive 갱신) — 99.44% Golf Monthly(2024-10-31) 단일 출처 · 클린 zip 10MB 이하 6분할 · club14 URL 명기 · f04 라벨-깃대 겹침 수정.',
+            '1차 인스팅트 검수 4건도 반영 — 3피트(0.9m) 기준 정정 · 거리 라벨 정리 · 보장형 문구 완화 · 프리뷰 라벨 분리.',
             'privacy: private · auto_upload_queue 미투입 · publish_at 미지정.',
         ],
         'links': [
             {'t': '무음 프리뷰 mp4 (37.4초) 열기', 'u': 'https://drive.google.com/file/d/1Xb52iOB4lzEtQYlMqU1bJKQiJGTJzJQf/view'},
+            {'t': '클린 20장 콘택트시트 열기 (601KB)', 'u': 'https://drive.google.com/file/d/1r6_Ky9984qFi-h9Z48f4cdw224gHHarN/view'},
             {'t': '완결팩 폴더 열기 (Drive)', 'u': 'https://drive.google.com/drive/folders/1cLpKVZCD6b-NcT62dz9A3-9FpjOTTJpT'},
         ],
     }
 
 # ─────────────────────────────── 찌니 10편
-JJINI_STATUS = {
-    'golf_20261129_01': ('ok', ['승격 1순위', '18컷 2분할', 'voice_spec 6항목']),
-    'golf_20261129_02': ('wait', ['9컷(3~6초) 그대로', '보완 전']),
-    'golf_20261129_03': ('wait', ['9컷(3~6초) 그대로', '보완 전']),
-    'golf_20261129_04': ('ok', ['인스팅트 4편 반영', '훅·제목 정정']),
-    'tips_20261129_01': ('wait', ['9컷(3~6초) 그대로', '보완 전']),
-    'tips_20261129_02': ('ok', ['승격 2순위', '18컷 2분할', '동파 수치 정정(2,754건)']),
-    'tips_20261129_03': ('ok', ['인스팅트 4편 반영', '미국 학회 출처 명기']),
-    'conv_20261129_01': ('ok', ['인스팅트 4편 반영', '10컷 · 유예 표현']),
-    'conv_20261129_02': ('wait', ['9컷(3~6초) 그대로', '보완 전']),
-    'conv_20261129_03': ('ok', ['소재 교체(쇼핑 환불)', '19컷 2분할']),
+JJINI_EXTRA = {
+    'golf_20261129_01': '승격 1순위',
+    'tips_20261129_02': '동파 수치 정정(2,754건)',
+    'conv_20261129_03': '소재 교체(렌터카 픽업)',
 }
 JJINI_ORDER = ['golf_20261129_01', 'golf_20261129_02', 'golf_20261129_03', 'golf_20261129_04',
                'tips_20261129_01', 'tips_20261129_02', 'tips_20261129_03',
@@ -159,7 +154,7 @@ def build_jjini():
     for i, slug in enumerate(JJINI_ORDER, 1):
         p = os.path.join(WS, 'work/v38src/jjini', slug + '.json')
         j = json.loads(rd(p))
-        st_cls, st_txt = JJINI_STATUS[slug]
+        st_extra = JJINI_EXTRA.get(slug, '')
         cuts = []
         for c in j.get('cuts', []):
             cuts.append({
@@ -182,13 +177,14 @@ def build_jjini():
             'hook': j.get('hook', []),
             'hookSub': j.get('hook_sub', ''),
             'summary': '',
-            'statusCls': st_cls,
-            'status': [{'k': '검수', 'v': ' · '.join(st_txt), 'c': st_cls},
+            'statusCls': 'ok',
+            'status': [{'k': '검수', 'v': '06:46 보완판 · %d컷 · voice_spec 14항목%s' % (len(cuts), (' · ' + st_extra) if st_extra else ''), 'c': 'ok'},
                        {'k': '이미지', 'v': '0장 (뮤즈 대기)', 'c': 'wait'},
                        {'k': '음성', 'v': '0개 (뮤즈 대기)', 'c': 'wait'}],
             'images': [],
             'script': script, 'cuts': cuts,
             'notes': ['내용은 편별 JSON 원문에서 그대로 읽었습니다 (문장 %d · 컷 %d).' % (len(script), len(cuts)),
+                      'Drive 06:46 보완판 기준 — 전 10편 18컷 이상(합 209컷) · 컷당 2.0~2.5초 · voice_spec 14항목.',
                       'images 배열 비어 있음 · 음성 파일 없음 — 대본·콘티(설계도) 단계입니다.'],
             'links': [{'t': '찌니 10편 폴더 열기 (Drive)', 'u': 'https://drive.google.com/drive/folders/1QdkBEkO3YnK-kmG3zAwQvq7W3nWMdhq_'}],
         })
@@ -325,7 +321,7 @@ def build_secon():
 def main():
     pieces = [build_sunny()] + build_jjini() + build_jju() + build_secon()
     data = {
-        'builtAt': '2026-11-29 06:2x KST',
+        'builtAt': '2026-11-29 06:58 KST',
         'owners': [
             {'key': 'sunny', 'name': '써니', 'handle': '@pppppdy1124', 'tag': '완결팩 1편',
              'folder': 'https://drive.google.com/drive/folders/1cLpKVZCD6b-NcT62dz9A3-9FpjOTTJpT'},

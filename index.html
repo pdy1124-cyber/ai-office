@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v3.8 · 제작물 미리보기 · 어제 실적 · 5계정 한도</title>
-<meta name="description" content="Park Lab AI Office v3.8 — 올리기 전 제작물(유튜브 28편·블로그 초안)을 대시보드에서 바로 미리보고 메모를 적어 승인/수정 요청/보류하는 팀 대시보드. 어제 실적·5계정 한도 바 포함">
+<title>Park Lab AI Office v3.8.5 · 제작물 미리보기 · 어제 실적</title>
+<meta name="description" content="Park Lab AI Office v3.8.5 — 올리기 전 제작물(유튜브 28편·블로그 초안)을 대시보드에서 바로 미리보고 메모를 적어 승인/수정 요청/보류하는 팀 대시보드. 어제 실적 바와 일레븐랩스 만료 리마인드 포함">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v3.8 · 제작물 미리보기">
-<meta property="og:description" content="올리기 전 제작물을 대시보드에서 미리보고 메모와 함께 승인 — 유튜브 28편 · 블로그 초안 (v3.8)">
+<meta property="og:title" content="Park Lab AI Office v3.8.5 · 제작물 미리보기">
+<meta property="og:description" content="올리기 전 제작물을 대시보드에서 미리보고 메모와 함께 승인 — 유튜브 28편 · 블로그 초안 (v3.8.5)">
 <meta property="og:image" content="assets/golf_bg_v36.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/golf_bg_v36.webp" type="image/webp">
@@ -323,31 +323,23 @@ body{
   .ql .go{display:none}
 }
 
-/* ══════ v3.8 실적·한도 바 (11-28 22시 실측 · 앱 화면 확인값) ══════ */
+/* ══════ v3.8.5 실적 바 (11-28 22시 실측) · 일레븐랩스 만료 리마인드 ══════ */
 .bars{margin-top:12px;display:grid;gap:7px}
-.revbar,.limitbar{
+.revbar{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-radius:12px;padding:8px 11px;
-  font-size:10.5px;color:var(--ink2);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  font-size:10.5px;color:var(--ink2);border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(90deg,rgba(46,35,12,.5),rgba(255,255,255,.02) 72%);
 }
-.revbar{background:linear-gradient(90deg,rgba(46,35,12,.5),rgba(255,255,255,.02) 72%)}
-.rb-l,.lb-l{font-size:9px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:5px;flex:0 0 auto;white-space:nowrap}
-.rb-l{color:#241a02;background:var(--yellow)}
-.lb-l{color:#bcd8ff;background:rgba(90,162,255,.16);border:1px solid rgba(90,162,255,.3)}
-.rb,.lb{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;white-space:nowrap;
+.rb-l{font-size:9px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:5px;flex:0 0 auto;white-space:nowrap;color:#241a02;background:var(--yellow)}
+.rb{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;white-space:nowrap;
   background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
-.rb b,.lb b{color:#f2f7ff;font-weight:750;font-variant-numeric:tabular-nums}
+.rb b{color:#f2f7ff;font-weight:750;font-variant-numeric:tabular-nums}
 .rb i{font-style:normal;font-size:9px;color:var(--mute2)}
 .rb.wait{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.26)}
 .rb.wait b{color:#ffe6b0}
-.lb.hot{color:#ffc9c9;background:rgba(255,122,122,.13);border-color:rgba(255,122,122,.3)}
-.lb.ok{color:#a8f3c9;background:rgba(74,222,128,.11);border-color:rgba(74,222,128,.26)}
-.lb.dim{color:var(--mute);background:rgba(255,255,255,.028)}
-.lb-bar{margin-left:auto;display:flex;align-items:center;gap:7px;flex:1 1 260px;min-width:230px}
-.lb-bar .bar{position:relative;flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-.lb-bar .bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#37e0c6,#5aa2ff)}
-.lb-bar .lb-t{font-size:9px;color:var(--mute);white-space:nowrap}
-.lb-bar .lb-v{font-size:9px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.lb-bar .lb-v b{color:#fff}
+.lb-note{margin:0;display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:9px;color:var(--mute);padding:0 3px}
+.lb-note b{color:var(--ink2);font-weight:750;font-variant-numeric:tabular-nums}
+.lb-note .sep{opacity:.4}
 
 /* ══════ v3.8 제작물 미리보기 ══════ */
 .prev{margin-top:12px;border-radius:var(--r2);padding:13px 15px 14px;
@@ -496,7 +488,8 @@ details.pv-det[open]>summary .arw{transform:rotate(90deg)}
   color:var(--ink2);background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.16s ease;
 }
 .modal-x:hover{background:rgba(255,255,255,.12);color:#fff}
-.modal-body{padding:14px 18px;overflow:auto;display:grid;gap:11px;overscroll-behavior:contain}
+.modal-h,.modal-f{flex:0 0 auto}
+.modal-body{padding:14px 18px;overflow:auto;display:grid;gap:11px;overscroll-behavior:contain;min-height:0;-webkit-overflow-scrolling:touch}
 .ditem{border-radius:12px;padding:12px 13px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.08);transition:.16s ease}
 .ditem.approve{border-color:rgba(74,222,128,.36);background:rgba(14,38,27,.42)}
 .ditem.revise{border-color:rgba(255,209,102,.34);background:rgba(44,34,12,.42)}
@@ -542,15 +535,22 @@ body.modal-open{overflow:hidden}
 }
 @media (max-width:560px){
   .modal{padding:0;align-items:stretch}
-  .modal-card{max-height:100%;border-radius:0;border-left:0;border-right:0}
+  .modal-card{height:100%;max-height:100vh;max-height:100dvh;border-radius:0;border-left:0;border-right:0}
   .modal-h{padding:14px 14px 10px}
-  .modal-body{padding:12px 14px}
-  .modal-f{padding:10px 14px 14px}
+  .modal-body{padding:12px 14px 18px;min-height:0}
+  .modal-f{padding:10px 14px calc(14px + env(safe-area-inset-bottom));max-height:46vh;overflow:auto}
   .modal-note{font-size:9.5px}
+  .pv-f{max-height:52vh}
 }
 @media (max-width:430px){
   .appr-rows{grid-template-columns:1fr}
   .dit-h b{font-size:12px}
+  .dit-dec{gap:5px}
+  .dit-dec .dbtn{flex:1 1 auto;text-align:center;min-width:0;padding:8px 6px}
+  .dit-state{flex:1 1 100%;margin-left:0;text-align:right}
+  .pv-f .modal-fb{width:100%}
+  .pv-f .modal-fb .dbtn{flex:1 1 auto;text-align:center;padding:8px 6px}
+  .pv-f .dit-state{flex:1 1 100%;margin-left:0;text-align:right}
 }
 
 /* ══════ 결재라인 ══════ */
@@ -939,21 +939,14 @@ body.light .dit-state{color:#78889b}
 body.light .dit-state.on{color:#0e7a44}
 body.light .modal-f{border-top-color:rgba(16,38,64,.1)}
 body.light .modal-note{color:#6b7d92}
-/* v3.8 실적·한도 바 · 미리보기 — 밝게 모드 */
-body.light .revbar,body.light .limitbar{background:#fff;border-color:rgba(16,38,64,.12)}
-body.light .revbar{background:linear-gradient(90deg,rgba(255,247,226,.9),#fff 75%)}
-body.light .rb,body.light .lb{background:rgba(16,38,64,.035);border-color:rgba(16,38,64,.1);color:#33475c}
-body.light .rb b,body.light .lb b{color:#0f1e2e}
+/* v3.8.5 실적 바 · 미리보기 — 밝게 모드 */
+body.light .revbar{background:linear-gradient(90deg,rgba(255,247,226,.9),#fff 75%);border-color:rgba(16,38,64,.12)}
+body.light .rb{background:rgba(16,38,64,.035);border-color:rgba(16,38,64,.1);color:#33475c}
+body.light .rb b{color:#0f1e2e}
 body.light .rb.wait{background:rgba(255,196,0,.16);border-color:rgba(200,150,0,.32)}
 body.light .rb.wait b{color:#6f5300}
-body.light .lb-l{color:#1d4f8c;background:rgba(90,162,255,.14);border-color:rgba(90,162,255,.3)}
-body.light .lb.hot{color:#a53434;background:rgba(255,122,122,.12);border-color:rgba(255,122,122,.32)}
-body.light .lb.ok{color:#0b6b3a;background:rgba(74,222,128,.16);border-color:rgba(19,146,86,.3)}
-body.light .lb.dim{color:#6b7d92;background:rgba(16,38,64,.03)}
-body.light .lb-bar .bar{background:rgba(16,38,64,.1)}
-body.light .lb-bar .lb-t{color:#6b7d92}
-body.light .lb-bar .lb-v{color:#33475c}
-body.light .lb-bar .lb-v b{color:#0f1e2e}
+body.light .lb-note{color:#6b7d92}
+body.light .lb-note b{color:#33475c}
 body.light .prev{background:linear-gradient(180deg,rgba(240,251,249,.95),rgba(255,255,255,.92));border-color:rgba(16,140,120,.2)}
 body.light .prev-h h2{color:#0f1e2e}
 body.light .prev-h p{color:#6b7d92}
@@ -1270,7 +1263,7 @@ body.still .walker .w-fig{animation:none !important}
       </div>
       <div>
         <h1>PARK LAB <em>AI OFFICE</em></h1>
-        <p>대표 → 빡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.8 · 제작물 미리보기 · 어제 실적 · 5계정 한도</b></p>
+        <p>대표 → 빡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.8.5 · 제작물 미리보기 · 어제 실적</b></p>
       </div>
     </div>
     <div class="topbar-r">
@@ -1338,7 +1331,7 @@ body.still .walker .w-fig{animation:none !important}
     </div>
   </section>
 
-  <section class="bars" id="bars" aria-label="11-28 실적 요약 · 5계정 한도">
+  <section class="bars" id="bars" aria-label="11-28 실적 요약 · 일레븐랩스 만료 리마인드">
     <div class="revbar">
       <span class="rb-l">11-28 실적</span>
       <span class="rb">애드센스 <b>$0.00</b></span>
@@ -1346,18 +1339,10 @@ body.still .walker .w-fig{animation:none !important}
       <span class="rb">링크프라이스·쿠팡 <b>0원</b></span>
       <span class="rb wait">유튜브 <b>11-28 집계 대기</b></span>
     </div>
-    <div class="limitbar">
-      <span class="lb-l">5계정 한도</span>
-      <span class="lb hot">빡이 한도 임박</span>
-      <span class="lb ok">찌니·쮸·써니·쎄컨 새벽 작업 가동</span>
-      <span class="lb">초기화 티켓 <b>2장</b></span>
-      <span class="lb dim">자동 조회 미지원 · 보고 기준</span>
-      <div class="lb-bar" title="일레븐랩스 Starter 잔여 — 앱 화면 확인값">
-        <span class="lb-t">일레븐랩스 Starter</span>
-        <span class="bar"><i style="width:52.3%"></i></span>
-        <span class="lb-v"><b>20,935</b> / 40,000 · 52.3% 잔여 · ~12/15</span>
-      </div>
-    </div>
+    <p class="lb-note" title="앱·API 실시간 연동값이 아닙니다 — 2026-11-29 00:35 캡처 기준">
+      <span>일레븐랩스 Starter</span><b>~12/15 만료</b><span class="sep">·</span>
+      <b>20,935 / 40,000</b><span class="sep">·</span><span>잔여 52.3% (11/29 00:35 캡처 기준)</span>
+    </p>
   </section>
 
   <section class="appr" id="appr" aria-label="최종 승인 대기 — 대표 결정">
@@ -1483,7 +1468,7 @@ body.still .walker .w-fig{animation:none !important}
   </section>
 
   <footer>
-    <p><b>v3.8 미리보기 데이터</b> — 편별 제목·길이·컷·대본·콘티는 Drive 원본(찌니 <code>2026-11-29_ppdy1124_사전제작</code> · 쮸 <code>2026-11-29_pppdy1124_사전제작</code>) JSON과 써니 완결팩 <code>패키지.md</code>·<code>qa_gate_log.txt</code>, 쎄컨 <code>고퀄_유튜브_대본_콘티팩_20261129.md</code>에서 기계 추출했습니다. 값은 지어내지 않았고, 이미지는 실제 썸네일·프레임·콘택트시트를 WebP로 줄여 <code>assets/previews/</code>에 넣었습니다.</p>
+    <p><b>v3.8 미리보기 데이터</b> — 편별 제목·길이·컷·대본·콘티는 Drive 원본(찌니 <code>2026-11-29_ppdy1124_사전제작</code> · 쮸 <code>2026-11-29_pppdy1124_사전제작</code>) JSON과 써니 완결팩 <code>패키지.md</code>·<code>qa_gate_log.txt</code>, 쎄컨 <code>고퀄_유튜브_대본_콘티팩_20261129.md</code>에서 기계 추출했습니다. 이번 판은 <b>2026-11-29 06:46·06:50 Drive 보완판</b>(찌니 전 10편 209컷 · 써니 99.44% 단일 출처·클린 6분할) 기준으로 다시 뽑았습니다. 값은 지어내지 않았고, 이미지는 실제 썸네일·프레임·콘택트시트를 WebP로 줄여 <code>assets/previews/</code>에 넣었습니다.</p>
     <p><b>v3.7.2 기준 블로그 바로가기 3곳</b> — 블로그스팟(<code>pparkdoo.blogspot.com</code>) · 티스토리(<code>pdy1124.tistory.com</code>) · 네이버 블로그(<code>blog.naver.com/pparkdoo</code>, pparkdoo님의 블로그). 운영 중인 블로그 3곳만 담았습니다.</p>
     <p><b>데이터 출처</b> — 이 화면의 발행 상태·영상 ID·작업 진행은 워크스페이스 기록과 직접 확인한 페이지에서만 가져왔습니다.
       <code>downloads/qa_audit/</code> · <code>downloads/instinct_analysis/</code> · <code>downloads/production_packs/</code> · 유튜브 watch·채널 페이지 · <code>scheduled-actions/</code> · <code>blog-backup-publisher/queue</code></p>
@@ -2722,31 +2707,48 @@ function toast(msg){
   clearTimeout(toast._tm);
   toast._tm = setTimeout(function(){ t.classList.remove("show"); }, 2800);
 }
-function copyText(txt){
-  function fallback(){
+function copyManual(txt){
+  var old = document.getElementById("copyManual"); if (old) old.parentNode.removeChild(old);
+  var box = document.createElement("div"); box.id = "copyManual";
+  box.style.cssText = "position:fixed;inset:0;z-index:120;background:rgba(4,7,12,.82);display:flex;align-items:center;justify-content:center;padding:16px";
+  var inner = document.createElement("div");
+  inner.style.cssText = "width:min(560px,100%);max-height:82vh;display:flex;flex-direction:column;gap:9px;background:#111a28;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px";
+  var h = document.createElement("b"); h.textContent = "자동 복사가 막혔습니다 — 아래 문구를 길게 눌러 전체 복사하세요";
+  h.style.cssText = "font-size:12px;color:#fff;line-height:1.5";
+  var ta = document.createElement("textarea"); ta.value = txt; ta.readOnly = true;
+  ta.style.cssText = "width:100%;height:44vh;max-height:50vh;font-family:inherit;font-size:11px;line-height:1.55;color:#eaf2ff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:9px";
+  var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "닫기"; btn.className = "btn ok";
+  btn.style.cssText = "align-self:flex-end";
+  btn.addEventListener("click", function(){ box.parentNode && box.parentNode.removeChild(box); });
+  inner.appendChild(h); inner.appendChild(ta); inner.appendChild(btn); box.appendChild(inner);
+  document.body.appendChild(box);
+  ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+}
+function copyText(txt, okMsg){
+  var msg = okMsg || "결정 기록됨 · 문구 복사됨 — 쎄컨 채팅방에 붙여넣으세요";
+  /* 모바일 WebView·삼성 인터넷은 비동기 clipboard API가 사용자 제스처를 잃으면 실패한다.
+     클릭 처리 중에 동기 execCommand 복사를 먼저 시도하고, 실패 때만 Clipboard API로 넘어간다. */
+  function syncCopy(){
     try {
       var ta = document.createElement("textarea");
       ta.value = txt; ta.setAttribute("readonly", "");
-      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
-      var ok = document.execCommand && document.execCommand("copy");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand ? document.execCommand("copy") : false; } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      return ok;
+      return !!ok;
     } catch (e) { return false; }
   }
+  if (syncCopy()){ toast(msg); return; }
   try {
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){
-        toast("결정 기록됨 · 문구 복사됨 — 쎄컨 채팅방에 붙여넣으세요");
-      }, function(){
-        toast(fallback() ? "결정 기록됨 · 문구 복사됨 — 쎄컨 채팅방에 붙여넣으세요"
-                         : "결정은 기록됐어요. 복사가 막혀 있으니 아래 문구를 직접 복사하세요: " + txt);
-      });
+      navigator.clipboard.writeText(txt).then(function(){ toast(msg); }, function(){ copyManual(txt); });
       return;
     }
   } catch (e) {}
-  toast(fallback() ? "결정 기록됨 · 문구 복사됨 — 쎄컨 채팅방에 붙여넣으세요"
-                   : "결정은 기록됐어요. 복사가 막혀 있으니 문구를 직접 복사하세요: " + txt);
+  copyManual(txt);
 }
 
 function renderDecisionStrip(){
@@ -2793,7 +2795,7 @@ function renderDecisionItems(){
         (it.pview ? '<button class="dbtn" type="button" data-pvopen="'+it.pview+'" style="font-size:10px;padding:5px 9px">🔍 이 편 미리보기</button>' : '')+
       '</div>'+
       '<textarea class="memo" data-memo="'+it.id+'" rows="1" placeholder="수정 지시나 코멘트 입력 (선택) — 예: 3초 훅 문구 수정 후 진행">'+esc(memoOf(it.id))+'</textarea>'+
-      '<div class="dit-dec">'
+      '<div class="dit-dec">'+
         '<button class="dbtn approve'+(d==="approve"?" on":"")+'" type="button" data-dec="approve" data-id="'+it.id+'">✅ 승인</button>'+
         '<button class="dbtn revise'+(d==="revise"?" on":"")+'" type="button" data-dec="revise" data-id="'+it.id+'">🔁 수정 요청</button>'+
         '<button class="dbtn hold'+(d==="hold"?" on":"")+'" type="button" data-dec="hold" data-id="'+it.id+'">⏸️ 보류</button>'+
@@ -2883,8 +2885,10 @@ function pickDecision(id, d){
   if (all) all.addEventListener("click", function(){
     var out = [];
     for (var k=0;k<DATA.decisions.length;k++){
-      var it = DATA.decisions[k];
-      out.push((DEC[it.id] ? decLine(it, DEC[it.id].d) : "[대시보드 결정] " + it.who + " " + it.title + " → 아직 결정 없음"));
+      var it = DATA.decisions[k], rec = DEC[it.id], mem = memoOf(it.id);
+      if (rec) out.push(decLine(it, rec.d, mem));
+      else if (mem) out.push("[대시보드 메모] " + it.who + " " + it.title + " | 메모: " + mem);
+      else out.push("[대시보드 결정] " + it.who + " " + it.title + " → 아직 결정 없음");
     }
     /* v3.8 — 미리보기에서 정한 편별 결정·메모도 같이 복사 */
     var ps = pvData(), pvLines = [];
@@ -2897,7 +2901,7 @@ function pickDecision(id, d){
       out.push("--- 미리보기(" + pvLines.length + "건) ---");
       out.push.apply(out, pvLines);
     }
-    copyText(out.join("\n"));
+    copyText(out.join("\n"), "결정·메모 전체가 복사됐어요 — 쎄컨 채팅방에 붙여넣으세요");
   });
   var rs = document.getElementById("apprReset");
   if (rs) rs.addEventListener("click", function(){
