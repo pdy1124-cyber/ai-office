@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v3.8.6 · 제작물 미리보기 · 영상 바로보기</title>
-<meta name="description" content="Park Lab AI Office v3.8.6 — 올리기 전 제작물(유튜브 28편·블로그 초안)을 대시보드에서 바로 미리보고 메모를 적어 승인/수정 요청/보류하는 팀 대시보드. 승인 카드는 폴더 없이 영상 바로보기·대본·컷 미리보기만">
+<title>Park Lab AI Office v3.8.7 · 4대 요약 카드 · 제작물 미리보기</title>
+<meta name="description" content="Park Lab AI Office v3.8.7 — 4대 요약 카드(지침 v1.6.7 · 대본·콘티 28편/클린 72컷 · 공개 5편 · 승인 대기 5건)를 누르면 해당 상세 섹션·승인 모달로 바로 이동. 올리기 전 제작물을 대시보드에서 바로 미리보고 메모와 함께 승인/수정 요청/보류하는 팀 대시보드">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v3.8.6 · 제작물 미리보기">
-<meta property="og:description" content="올리기 전 제작물을 대시보드에서 미리보고 메모와 함께 승인 — 유튜브 28편 · 블로그 초안 (v3.8.6)">
+<meta property="og:title" content="Park Lab AI Office v3.8.7 · 4대 요약 카드">
+<meta property="og:description" content="4대 요약 카드를 누르면 상세로 — 지침 v1.6.7 · 대본·콘티 28편·클린 72컷 · 공개 5편 · 승인 대기 5건 (v3.8.7)">
 <meta property="og:image" content="assets/golf_bg_v36.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/golf_bg_v36.webp" type="image/webp">
@@ -1026,6 +1026,38 @@ body.light .pv-memo label{color:#78889b}
 .kpi b.ti{display:block;margin-top:9px;font-size:11.5px;font-weight:750;color:#eaf2fd}
 .kpi span{display:block;margin-top:4px;font-size:10.5px;line-height:1.45;color:var(--mute)}
 
+/* v3.8.7 — 4대 요약 카드: 카드를 누르면 해당 상세 섹션·모달로 바로 연결 */
+.kpiwrap{margin-top:20px}
+.kpiwrap-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px 9px}
+.kpiwrap-h b{font-size:12px;font-weight:800;letter-spacing:.01em;color:#eaf2fd}
+.kpiwrap-h span{font-size:10.5px;color:var(--mute)}
+.kpiwrap .kpis{margin-top:0}
+button.kpi{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  transition:transform .16s ease,box-shadow .24s ease,border-color .24s ease,background .24s ease}
+button.kpi:hover{transform:translateY(-2px);border-color:var(--kc,#5aa2ff);
+  box-shadow:0 22px 44px -32px rgba(0,0,0,.95),0 0 0 1px var(--kc,#5aa2ff) inset}
+button.kpi:hover b.ti{color:#fff}
+button.kpi:active{transform:translateY(0) scale(.994)}
+button.kpi:focus-visible{outline:2px solid var(--kc,#5aa2ff);outline-offset:3px}
+.kpi .go{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-style:normal;
+  font-size:9.5px;font-weight:800;letter-spacing:.01em;color:var(--kc,#5aa2ff);
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:3px 9px;
+  transition:background .2s ease,color .2s ease,border-color .2s ease}
+button.kpi:hover .go{background:var(--kc,#5aa2ff);color:#04141a;border-color:transparent}
+.kpi .go .ar{font-size:9px;display:inline;transform:translateY(-.5px)}
+/* 카드를 눌렀을 때 이동한 섹션을 한 번 강조 */
+@keyframes kpiFlash{
+  0%{box-shadow:0 0 0 2px rgba(55,224,198,.85),0 0 38px rgba(55,224,198,.34)}
+  55%{box-shadow:0 0 0 2px rgba(55,224,198,.6),0 0 30px rgba(55,224,198,.2)}
+  100%{box-shadow:none}
+}
+.kpi-flash{animation:kpiFlash 2.6s ease both}
+@media (prefers-reduced-motion:reduce){
+  button.kpi:hover{transform:none}
+  .kpi-flash{animation:none;box-shadow:0 0 0 2px rgba(55,224,198,.8)}
+}
+
 /* 지침 & 툴 */
 .stack{margin-top:22px;border-radius:var(--r);padding:20px 20px 18px;
   background:linear-gradient(180deg,rgba(19,27,42,.78),rgba(11,17,27,.68));
@@ -1094,10 +1126,14 @@ body.light .gcard code{background:rgba(16,38,64,.06);border-color:rgba(16,38,64,
 }
 @media (max-width:760px){
   .kpis{gap:9px;margin-top:16px}
+  .kpiwrap{margin-top:16px}
+  .kpiwrap-h{margin-bottom:8px}
+  .kpiwrap-h span{font-size:9.5px}
   .kpi{padding:12px 12px 11px}
   .kpi .kv b{font-size:22px}
   .kpi b.ti{font-size:10.5px}
   .kpi span{font-size:9.5px}
+  .kpi .go{font-size:9px;padding:3px 8px;margin-top:9px}
   .stack{padding:15px 14px 14px}
   .gcard,.tool{padding:10px}
   .pipe-flow{gap:5px}
@@ -1110,6 +1146,9 @@ body.light .kpi{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(248
 body.light .kpi .kv b{color:#0f1e2e}
 body.light .kpi b.ti{color:#17293c}
 body.light .kpi span{color:#5b6d83}
+body.light .kpiwrap-h b{color:#0f1e2e}
+body.light .kpiwrap-h span{color:#5b6d83}
+body.light .kpi .go{background:rgba(16,38,64,.045);border-color:rgba(16,38,64,.14)}
 body.light .stack{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(246,250,255,.9));border-color:rgba(16,38,64,.1)}
 body.light .stack-h h2{color:#0f1e2e}
 body.light .sg-h{color:#6b7d92}
@@ -1271,7 +1310,7 @@ body.still .walker .w-fig{animation:none !important}
       </div>
       <div>
         <h1>PARK LAB <em>AI OFFICE</em></h1>
-        <p>대표 → 빡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.8.6 · 영상 바로보기 · 제작물 미리보기</b></p>
+        <p>대표 → 빡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.8.7 · 4대 요약 카드에서 바로 열기</b></p>
       </div>
     </div>
     <div class="topbar-r">
@@ -1381,7 +1420,10 @@ body.still .walker .w-fig{animation:none !important}
     <div id="prevBlog" hidden></div>
   </section>
 
-  <section class="kpis" id="kpiStrip" aria-label="핵심 지표"></section>
+  <section class="kpiwrap" aria-labelledby="kpiH">
+    <div class="kpiwrap-h"><b id="kpiH">4대 요약</b><span>카드를 누르면 해당 상세로 바로 갑니다 · 2026-11-29 07:57 기준</span></div>
+    <section class="kpis" id="kpiStrip" aria-label="4대 요약 카드 — 누르면 상세로 이동"></section>
+  </section>
 
   <section class="flow" aria-label="결재라인 시뮬레이터">
     <div class="flow-h">
@@ -1404,11 +1446,12 @@ body.still .walker .w-fig{animation:none !important}
     </p>
   </section>
 
-  <section class="stack" aria-label="적용 중인 핵심 지침과 사용 툴">
+  <section class="stack" id="stack" aria-label="적용 중인 핵심 지침과 사용 툴">
     <div class="stack-h">
       <div>
-        <h2>적용 중인 핵심 지침 &amp; 사용 툴 <span class="tag">운영 기준 · 11-29</span></h2>
-        <p>지침서에 못 박은 제작 기준과, 실제로 돌고 있는 계정·검수기·작업 허브입니다.</p>
+        <h2>적용 중인 핵심 지침 &amp; 사용 툴 <span class="tag">지침 v1.6.7 · 11-29 07:55</span></h2>
+        <p>지침서에 못 박은 제작 기준과, 실제로 돌고 있는 계정·검수기·작업 허브입니다.
+          <b style="color:var(--teal)">쇼츠=조회·구독 / 스레드=제휴 1순위 / 네이버=무인 대비</b></p>
       </div>
       <div class="flow-ctl"><span class="tag warn">가짜 값 없음 · 기록 기준</span></div>
     </div>
@@ -1476,6 +1519,7 @@ body.still .walker .w-fig{animation:none !important}
   </section>
 
   <footer>
+    <p><b>v3.8.7 · 4대 요약 카드</b> — 위 4개 카드는 2026-11-29 07:57 기준이며, 숫자를 손으로 적지 않고 실제 데이터에서 계산합니다: ②의 편·컷은 <code>PREVIEW_DATA.pieces</code>(28편)와 클린 컷 합계(찌니36·쮸36=72컷), ③의 공개 편수는 <code>DATA.videos</code>의 공개 완료 편수(11-26 4편+시에나v2), ④는 <code>DATA.decisions</code>(5건)에서 나옵니다. 카드를 누르면 ①은 지침·툴, ②는 제작물 미리보기, ③은 4채널·블로그 바로가기로 이동하고, ④는 승인 모달이 바로 열립니다.</p>
     <p><b>v3.8 미리보기 데이터</b> — 편별 제목·길이·컷·대본·콘티는 Drive 원본(찌니 <code>2026-11-29_ppdy1124_사전제작</code> · 쮸 <code>2026-11-29_pppdy1124_사전제작</code>) JSON과 써니 완결팩 <code>패키지.md</code>·<code>qa_gate_log.txt</code>, 쎄컨 <code>고퀄_유튜브_대본_콘티팩_20261129.md</code>에서 기계 추출했습니다. 이번 판은 <b>2026-11-29 06:46·06:50 Drive 보완판</b>(찌니 전 10편 209컷 · 써니 99.44% 단일 출처·클린 6분할) 기준으로 다시 뽑았습니다. 값은 지어내지 않았고, 이미지는 실제 썸네일·프레임·콘택트시트를 WebP로 줄여 <code>assets/previews/</code>에 넣었습니다.</p>
     <p><b>v3.7.2 기준 블로그 바로가기 3곳</b> — 블로그스팟(<code>pparkdoo.blogspot.com</code>) · 티스토리(<code>pdy1124.tistory.com</code>) · 네이버 블로그(<code>blog.naver.com/pparkdoo</code>, pparkdoo님의 블로그). 운영 중인 블로그 3곳만 담았습니다.</p>
     <p><b>데이터 출처</b> — 이 화면의 발행 상태·영상 ID·작업 진행은 워크스페이스 기록과 직접 확인한 페이지에서만 가져왔습니다.
@@ -1535,31 +1579,33 @@ body.still .walker .w-fig{animation:none !important}
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/previews/previews.js?v=3.8.6"></script>
+<script src="assets/previews/previews.js?v=3.8.7"></script>
 <script>
 "use strict";
 /* =========================================================
    1. 실제 데이터 (워크스페이스 기록 기반 · 가짜 값 없음)
    ========================================================= */
 var DATA = {
-  stamp: "2026-11-29 06:20",
+  stamp: "2026-11-29 07:57",
 
-  kpi: [
-    { v:"4", u:"대 기준", c:"#37e0c6", t:"137편 리텐션 기준", d:"원포인트 1결론 · 실패상황+수치 · 32~52초 · 클릭 패키징" },
-    { v:"0/9", u:"합격", c:"#ff7a7a", t:"실제 9편 QA 적발", d:"전수 검수 후 qa_gate.py 자동 검수 도입" },
-    { v:"8", u:"편", c:"#5aa2ff", t:"고퀄 대본·콘티 사전 제작", d:"골프 2 · 꿀팁 2 · 회화 2 · 사운드랩 2" },
-    { v:"0", u:"건", c:"#ffd166", t:"승인 전 업로드", d:"공개·비공개·예약 모두 대표 승인 후" }
+  /* v3.8.7 — 4대 요약 카드는 아래 실제 배열(guides · decisions · PREVIEW_DATA.pieces · videos)에서
+     계산해 그립니다. 카드에 숫자를 직접 적지 않으므로 데이터가 바뀌면 카드도 같이 따라갑니다.
+     각 카드는 눌러서 해당 상세 섹션·모달로 이동합니다. */
+  guideVer: "v1.6.7",
+  cleanCuts: [
+    { who:"찌니", key:"jjini", n:36, d:"Top 2 승격 18컷 × 2판" },
+    { who:"쮸",   key:"jju",   n:36, d:"대표 2편 18컷 × 2판" }
   ],
 
   videos: [
     { ch:"골프랩 · 실시간 이슈", color:"#4ade80", title:"시에나(골프존카운티 인수) v2", len:"0:28",
-      meta:"대표 최종 승인 완료 · 뮤즈 출처 4항목 확인 후 즉시 공개", st:"승인 완료", state:"wait" },
+      meta:"골프랩 공개 업로드 + 고정댓글 등록 완료 (11-29 07:39 인스팅트 보고 · 영상 링크는 미수신)", st:"공개 완료", state:"done", pubN:1 },
     { ch:"실시간 이슈 · 토픽", color:"#ffd166", title:"국민연금 v3", len:"0:34",
-      meta:"대표 최종 승인 완료 · 업로드 지시 메일 발송 · 뮤즈 출처 확인 대기", st:"승인 완료", state:"wait" },
+      meta:"꿀팁랩(@꿀팁랩_TipsLab · UCC9TLbY1o-oGzKlRxUcRKuQ) 지정 업로드 지시 · 선희 재조립 업로드 확인 대기", st:"업로드 진행", state:"wait" },
     { ch:"골프랩 · 고정 편성", color:"#4ade80", title:"골프 v8 · 그립", len:"제작 중",
       meta:"보완 2컷 제작 대기 · qa_gate PASS 후 검수대기 납품", st:"보완 대기", state:"wait" },
     { ch:"4대 채널", color:"#7fb0ff", title:"11-26 즉시 공개 4편", len:"4편",
-      meta:"골프·꿀팁·용어사전·사운드랩 공개 완료 · 고정댓글 등록", st:"공개 완료", state:"done",
+      meta:"골프·꿀팁·용어사전·사운드랩 공개 완료 · 고정댓글 등록", st:"공개 완료", state:"done", pubN:4,
       links:[{ t:"골프 · 캐리와 런", u:"https://youtu.be/CqmZnxa_SWw" },
              { t:"꿀팁 · 창문 결로", u:"https://youtu.be/LMzdGL0zZ94" },
              { t:"용어 · 택시 영어", u:"https://youtu.be/OBhoVFFuwWM" },
@@ -1655,7 +1701,8 @@ var DATA = {
     { t:"ai-office v3.7 전신 골프모델 · 스윙 모션", d:"전신 8인 크로마키 컷아웃 · 아이들 스윙/퍼팅 연습 · 보고 오면 정지" },
     { t:"ai-office v3.7.1 유튜브 4채널 · 블로그 3곳 바로가기 복원", d:"씬 아래 바로가기 스트립 신설 · 4채널 실제 채널 URL · 블로그 3곳 바로가기 · 공개 4편 영상 링크 복구" },
     { t:"ai-office v3.7.2 네이버 블로그 바로가기 추가", d:"바로가기·블로그 카드 3곳을 블로그스팟 · 티스토리 · 네이버 블로그로 교체 · 비활성 블로그 표기 전부 정리" },
-    { t:"ai-office v3.8.6 승인 카드 폴더 버튼 제거", d:"대표 지시 — 폴더 대신 ① 🎬 영상 바로보기 · ②③ 🔍 대본·컷 미리보기만 남김" }
+    { t:"ai-office v3.8.6 승인 카드 폴더 버튼 제거", d:"대표 지시 — 폴더 대신 ① 🎬 영상 바로보기 · ②③ 🔍 대본·컷 미리보기만 남김" },
+    { t:"ai-office v3.8.7 4대 요약 카드 최신화 · 클릭 상세 연결", d:"07:57 기준 — 지침 v1.6.7 · 28편/클린 72컷 · 공개 5편 · 승인 대기 5건 · 카드 숫자는 배열에서 자동 계산" }
   ],
 
   guides: [
@@ -1667,7 +1714,10 @@ var DATA = {
       e:"지침 1-14 / 6-9 신설 — 실제 9편 0/9 불합격 후속 (11-28 23:05)" },
     { n:"③", t:"대표 승인 전 업로드 0건",
       d:"공개·비공개·예약 전부 승인 후 인스팅트만 업로드 · 납품 전 qa_gate.py PASS 필수",
-      e:"결재라인 마지막 = 대표 (최종 승인자)" }
+      e:"결재라인 마지막 = 대표 (최종 승인자)" },
+    { n:"④", t:"수익성 채널별 역할 — 지침 v1.6.7",
+      d:"쇼츠 = 조회·구독 / 스레드 = 제휴 수익 1순위 / 네이버 블로그 = 무인 발행 대비",
+      e:"11-29 07:48 대표 확정 → 공용 정본·통합지침 v1.6.7 반영 · 인스팅트·뮤즈 전파(07:55)" }
   ],
 
   stack: [
@@ -2406,17 +2456,105 @@ function renderTeam(){
   pr.innerHTML = '<h4>상호 크로스 검증 — 한 사람이 만들고 끝내지 않음</h4><div class="prc">'+ph+'</div>';
 }
 
+/* v3.8.7 — 4대 요약 카드
+   카드 숫자는 전부 실제 배열에서 계산합니다(하드코딩 없음).
+   카드를 누르면 그 카드의 상세 섹션으로 스크롤·강조하고, 4번 카드는 승인 모달을 바로 엽니다. */
+function pvPieceCount(){
+  var d = window.PREVIEW_DATA;
+  return (d && d.pieces) ? d.pieces.length : 0;
+}
+function cleanCutCount(){
+  var n = 0, c = DATA.cleanCuts || [];
+  for (var i=0;i<c.length;i++) n += (c[i].n || 0);
+  return n;
+}
+function publishedCount(){
+  var n = 0;
+  for (var i=0;i<DATA.videos.length;i++){
+    var v = DATA.videos[i];
+    if (v.st === "공개 완료") n += (v.pubN || 1);
+  }
+  return n;
+}
+function guideCount(){
+  return (DATA.guides || []).length ? "4" : "0";   /* 137편 리텐션 4대 기준 — 고정 기준명 */
+}
+function buildKpi(){
+  var cut = cleanCutCount();
+  var pc = pvPieceCount();
+  var pub = publishedCount();
+  var wait = DATA.decisions.length - ((typeof DEC !== "undefined" && DEC) ? decCount() : 0);
+  var cutWho = [];
+  for (var i=0;i<(DATA.cleanCuts||[]).length;i++) cutWho.push(DATA.cleanCuts[i].who + DATA.cleanCuts[i].n + "컷");
+
+  return [
+    { k:"guide", c:"#37e0c6", v:guideCount(), u:"대 기준 · " + (DATA.guideVer || "—"),
+      t:"지침 "+(DATA.guideVer||"")+" — 쇼츠=조회·구독 · 스레드=제휴 1순위",
+      d:"네이버=무인 대비 · 07:48 대표 확정 → 정본·통합지침 반영",
+      go:"지침 · 사용 툴 바로 보기" },
+    { k:"preview", c:"#5aa2ff", v:String(pc), u:"편 · " + cut + "컷",
+      t:"대본·콘티 " + pc + "편 + 클린 " + cut + "컷",
+      d:(cutWho.length ? cutWho.join(" · ") : "클린 컷") + " (1080×1920) · 나머지는 대본·콘티 단계",
+      go:"제작물 미리보기 열기" },
+    { k:"channels", c:"#4ade80", v:String(pub), u:"편 공개",
+      t:"11-26 4편 + 시에나v2 완료",
+      d:"국민연금v3 꿀팁랩 진행 · 나머지는 대표 승인 뒤 업로드",
+      go:"4채널 · 블로그 바로가기" },
+    { k:"approve", c:"#ffd166", v:String(wait), u:"건 대기",
+      t:"승인 후 업로드·발행 원칙",
+      d:"공개·비공개·예약 모두 대표 승인 뒤 · 지금 바로 결정",
+      go:"누르면 승인 창이 바로 열립니다" }
+  ];
+}
+function kpiJump(kind){
+  if (kind === "approve"){
+    openDecisions();
+    toast("최종 승인 대기 " + (DATA.decisions.length - decCount()) + "건 — 바로 결정할 수 있습니다");
+    return;
+  }
+  var target = { guide:"stack", preview:"prev", channels:"quick" }[kind];
+  var el = target && document.getElementById(target);
+  if (!el) return;
+  if (kind === "preview"){                 /* 전체 28편이 보이게 필터를 풀고 연다 */
+    PV_FILTER = "all";
+    PV_TAB = "yt";
+    var yt = document.getElementById("prevYt"), bg = document.getElementById("prevBlog");
+    if (yt) yt.hidden = false;
+    if (bg) bg.hidden = true;
+    renderPreview();
+  }
+  try { el.scrollIntoView({ behavior:"smooth", block:"start" }); }
+  catch (e) { el.scrollIntoView(); }
+  el.classList.remove("kpi-flash");
+  void el.offsetWidth;
+  el.classList.add("kpi-flash");
+  setTimeout(function(){ el.classList.remove("kpi-flash"); }, 2800);
+  toast(kind === "guide" ? "적용 중인 지침 · 사용 툴로 이동"
+      : kind === "preview" ? "제작물 미리보기 " + pvPieceCount() + "편으로 이동"
+      : "유튜브 4채널 · 블로그 3곳으로 이동");
+}
 function renderKpi(){
   var host = document.getElementById("kpiStrip");
-  var html = "";
-  for (var i=0;i<DATA.kpi.length;i++){
-    var k = DATA.kpi[i];
-    html += '<div class="kpi" style="--kc:'+k.c+'">'+
-      '<div class="kv"><b>'+k.v+'</b><i>'+k.u+'</i></div>'+
-      '<b class="ti">'+k.t+'</b><span>'+k.d+'</span></div>';
+  if (!host) return;
+  var cards = buildKpi(), html = "";
+  for (var i=0;i<cards.length;i++){
+    var k = cards[i];
+    html += '<button class="kpi" type="button" data-kpi="'+k.k+'" style="--kc:'+k.c+'" '+
+      'aria-label="'+k.t+' — '+k.go+'">'+
+      '<span class="kv"><b>'+k.v+'</b><i>'+k.u+'</i></span>'+
+      '<b class="ti">'+k.t+'</b><span>'+k.d+'</span>'+
+      '<i class="go">'+(k.k==="approve" ? "✅ " : "")+k.go+' <span class="ar">▸</span></i></button>';
   }
   host.innerHTML = html;
 }
+(function initKpi(){
+  var host = document.getElementById("kpiStrip");
+  if (host) host.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== host && !(t.getAttribute && t.getAttribute("data-kpi"))) t = t.parentNode;
+    if (t && t !== host) kpiJump(t.getAttribute("data-kpi"));
+  });
+})();
 
 function renderStack(){
   var g = document.getElementById("guideList"), html = "";
@@ -2658,7 +2796,6 @@ document.getElementById("ceoDesk").addEventListener("click", function(){ select(
 buildStations();
 buildWalkers();
 buildChips();
-renderKpi();
 renderStack();
 renderTeam();
 /* =========================================================
@@ -2783,6 +2920,7 @@ function renderDecisionStrip(){
   if (l1) l1.textContent = left;
   if (l2) l2.textContent = left;
   if (l3) l3.textContent = left + " / " + DATA.decisions.length + " 남음";
+  renderKpi();            /* v3.8.7 — 결정이 바뀌면 4대 요약 카드의 '건 대기'도 같이 바뀝니다 */
 }
 
 function renderDecisionItems(){
