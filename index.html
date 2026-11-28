@@ -347,6 +347,7 @@ body{
   background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.3);color:#a8f3c9}
 .arow .dchip.revise{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.32);color:#ffe1a3}
 .arow .dchip.hold{background:rgba(255,255,255,.06);border-color:var(--line2);color:var(--mute)}
+.arow .dchip.wait{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.32);color:#ffe1a3}
 .pill.appr-pill{
   cursor:pointer;font-family:inherit;color:#ffe6b0;border-color:rgba(255,209,102,.42);background:rgba(58,44,14,.6);
   transition:.16s ease;
@@ -785,6 +786,7 @@ body.light .arow b{color:#17293c}
 body.light .arow b i{color:#2b2100}
 body.light .arow em{color:#5b6d83}
 body.light .arow .dchip{color:#0b6b3a;background:rgba(74,222,128,.18);border-color:rgba(19,146,86,.3)}
+body.light .arow .dchip.wait{color:#6f5300;background:rgba(255,196,0,.22);border-color:rgba(200,150,0,.34)}
 body.light .modal{background:rgba(12,24,40,.42)}
 body.light .modal-card{background:linear-gradient(180deg,#ffffff,#f5f9ff);border-color:rgba(16,38,64,.14)}
 body.light .modal-h{border-bottom-color:rgba(16,38,64,.1)}
@@ -2474,7 +2476,7 @@ function renderDecisionStrip(){
       '<b><i>'+it.no+'</i>'+it.title+'</b>'+
       '<em>'+it.who+' · '+it.meta+'</em>'+
       (d ? '<span class="dchip '+(DEC_CLS[d.d]||"")+'">'+DEC_LABEL[d.d]+'</span>'
-         : '<span class="dchip" style="background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.3);color:#ffe1a3">결정 대기</span>')+
+         : '<span class="dchip wait">결정 대기</span>')+
       '</button>';
   }
   host.innerHTML = html;
