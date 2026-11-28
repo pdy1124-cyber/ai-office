@@ -414,7 +414,7 @@ body{
 .pv-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
 .pv-imgs figure{margin:0;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.3)}
 .pv-imgs a{display:block}
-.pv-imgs img{display:block;width:100%;height:auto}
+.pv-imgs img{display:block;width:100%;height:156px;object-fit:cover;object-position:center top}
 .pv-imgs figcaption{font-size:8px;color:var(--mute);padding:4px 6px;line-height:1.4}
 .pv-scroll{max-height:252px;overflow:auto;border:1px solid rgba(255,255,255,.07);border-radius:9px;overscroll-behavior:contain}
 .pv-tbl{width:100%;border-collapse:collapse;font-size:9.5px}
@@ -1606,7 +1606,7 @@ var DATA = {
 
   /* 최종 승인 대기 — 2026-11-29 05:5x 기준 실제 대기 안건 (가짜 항목 없음) */
   decisions: [
-    { id:"sunny_putt", no:"①", who:"써니", title:"골프 퍼트 완결팩 (50cm 러그 퍼트)",
+    { id:"sunny_putt", no:"①", who:"써니", title:"골프 퍼트 완결팩 (50cm 러그 퍼트)", pview:"sunny_golf_putt",
       meta:"무음 프리뷰 상태 · 음성·자막 입히기 전 · 통과 시 골프랩 11-30 편으로 업로드 대기",
       pkg:"2026-11-30_golf_1130_lag_putt_50cm_완결팩",
       links:[{ t:"무음 프리뷰 영상(mp4) 보기", u:"https://drive.google.com/file/d/1Xb52iOB4lzEtQYlMqU1bJKQiJGTJzJQf/view" },
@@ -2784,7 +2784,9 @@ function renderDecisionItems(){
       '<div class="dit-h"><span class="no">'+it.no+'</span><b>'+it.title+'</b><span class="who">'+it.who+'</span></div>'+
       '<p class="dit-meta">'+it.meta+'</p>'+
       (it.pkg ? '<span class="dit-pkg">'+it.pkg+'</span>' : '')+
-      '<div class="dit-links">'+links+'</div>'+
+      '<div class="dit-links">'+links+
+        (it.pview ? '<button class="dbtn" type="button" data-pvopen="'+it.pview+'" style="font-size:10px;padding:5px 9px">🔍 이 편 미리보기</button>' : '')+
+      '</div>'+
       '<textarea class="memo" data-memo="'+it.id+'" rows="1" placeholder="수정 지시나 코멘트 입력 (선택) — 예: 3초 훅 문구 수정 후 진행">'+esc(memoOf(it.id))+'</textarea>'+
       '<div class="dit-dec">'
         '<button class="dbtn approve'+(d==="approve"?" on":"")+'" type="button" data-dec="approve" data-id="'+it.id+'">✅ 승인</button>'+
@@ -2852,8 +2854,10 @@ function pickDecision(id, d){
   if (items){
     items.addEventListener("click", function(ev){
       var t = ev.target;
-      while (t && t !== items && !(t.getAttribute && (t.getAttribute("data-dec")))) t = t.parentNode;
-      if (t && t !== items) pickDecision(t.getAttribute("data-id"), t.getAttribute("data-dec"));
+      while (t && t !== items && !(t.getAttribute && (t.getAttribute("data-dec") || t.getAttribute("data-pvopen")))) t = t.parentNode;
+      if (!t || t === items) return;
+      if (t.getAttribute("data-pvopen")){ closeDecisions(); openPreview(t.getAttribute("data-pvopen")); return; }
+      pickDecision(t.getAttribute("data-id"), t.getAttribute("data-dec"));
     });
     /* v3.8 — 메모 입력은 누를 때마다 저장(결정 전에 적어도 남는다) */
     items.addEventListener("input", function(ev){
@@ -2956,6 +2960,11 @@ function pvFind(id){
   for (var j=0;j<BLOG_QUEUE.drafts.length;j++) if (BLOG_QUEUE.drafts[j].id === id) return BLOG_QUEUE.drafts[j];
   return null;
 }
+function pvCutN(v){
+  if (v == null || v === "") return "";
+  var s = String(v);
+  return /^\d+$/.test(s) ? s + "컷" : s;
+}
 function pvBadges(p, max){
   var h = "", st = p.status || [];
   for (var i=0;i<st.length && i<(max||3);i++)
@@ -2996,7 +3005,7 @@ function renderPreview(){
       (p.hot ? '<span class="pc-hot">검수 1순위</span>' : '')+
       '<span class="pc-ch">'+esc(p.channelName || p.channel)+'</span></span>'+
       '<b class="pc-title">'+esc(p.title)+'</b>'+
-      '<span class="pc-meta">'+esc(p.dur)+(p.cutN?" · "+esc(p.cutN)+"":"")+'</span>'+
+      '<span class="pc-meta">'+esc(p.dur)+(p.cutN?" · "+esc(pvCutN(p.cutN)):"")+(p.sentN?" · "+esc(p.sentN)+"문장":"")+'</span>'+
       '<span class="pc-badges">'+pvBadges(p, 2)+
         (d ? '<span class="pc-dec '+(DEC_CLS[d.d]||"")+'">'+DEC_LABEL[d.d]+'</span>' : '')+
       '</span></button>';
@@ -3047,7 +3056,7 @@ function pvBody(p){
     h += '<div class="pv-kv"><div><span>제작</span><b>'+esc(p.who)+'</b></div>'+
          '<div><span>채널</span><b>'+esc(p.channelName || p.channel)+'</b></div>'+
          '<div><span>길이</span><b>'+esc(p.dur)+'</b></div>'+
-         '<div><span>컷 / 문장</span><b>'+esc(p.cutN)+' / '+esc(p.sentN)+'</b></div></div>';
+         '<div><span>컷 / 문장</span><b>'+esc(pvCutN(p.cutN))+' / '+esc(p.sentN)+'</b></div></div>';
     if (p.hook && p.hook.length){
       h += '<ul class="pv-hook">';
       for (var k=0;k<p.hook.length;k++) h += '<li>훅 '+(k+1)+' · '+esc(p.hook[k])+'</li>';
@@ -3128,7 +3137,7 @@ function openPreview(id){
   var b = document.getElementById("pvBody");
   lastFocus = document.activeElement;
   if (t) t.innerHTML = '<span class="pc-own '+esc(p.owner||"")+'">'+esc(p.who||"")+'</span> ' + esc(p.title);
-  if (s) s.textContent = (p.channelName || p.channel || "") + (p.dur ? " · " + p.dur : "") + (p.cutN ? " · " + p.cutN + "컷" : "") + " · " + (p.slug || "");
+  if (s) s.textContent = (p.channelName || p.channel || "") + (p.dur ? " · " + p.dur : "") + (p.cutN ? " · " + pvCutN(p.cutN) : "") + (p.slug ? " · " + p.slug : "");
   if (b) b.innerHTML = pvBody(p);
   pvFooter();
   if (m){ m.hidden = false; document.body.classList.add("modal-open"); }
