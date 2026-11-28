@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v3.7.2 바로가기 복원 · 전신 골프모델 라운딩 · 보고 없으면 스윙 연습</title>
-<meta name="description" content="Park Lab AI 실사 오피스 v3.7.2 — 전신 골프웨어 모델로 세운 대표·쎄컨·빡이·인스팅트·뮤즈가 페어웨이에서 스윙 연습하며, 오더·보고가 오면 스윙을 멈추고 Google Drive 결재라인을 도는 야외 골프장 대시보드">
+<title>Park Lab AI Office v3.8 · 제작물 미리보기 · 어제 실적 · 5계정 한도</title>
+<meta name="description" content="Park Lab AI Office v3.8 — 올리기 전 제작물(유튜브 28편·블로그 초안)을 대시보드에서 바로 미리보고 메모를 적어 승인/수정 요청/보류하는 팀 대시보드. 어제 실적·5계정 한도 바 포함">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v3.7.2 · 전신 골프모델 라운딩">
-<meta property="og:description" content="보고 없을 땐 골프 ㅋㅋ — 전신 골프웨어 모델 스윙 모션 + 대표 최종 승인 결재라인 (v3.7.2)">
+<meta property="og:title" content="Park Lab AI Office v3.8 · 제작물 미리보기">
+<meta property="og:description" content="올리기 전 제작물을 대시보드에서 미리보고 메모와 함께 승인 — 유튜브 28편 · 블로그 초안 (v3.8)">
 <meta property="og:image" content="assets/golf_bg_v36.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/golf_bg_v36.webp" type="image/webp">
@@ -322,6 +322,126 @@ body{
   .ql .ico{width:24px;height:24px;border-radius:8px;font-size:11px}
   .ql .go{display:none}
 }
+
+/* ══════ v3.8 실적·한도 바 (11-28 22시 실측 · 앱 화면 확인값) ══════ */
+.bars{margin-top:12px;display:grid;gap:7px}
+.revbar,.limitbar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-radius:12px;padding:8px 11px;
+  font-size:10.5px;color:var(--ink2);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+}
+.revbar{background:linear-gradient(90deg,rgba(46,35,12,.5),rgba(255,255,255,.02) 72%)}
+.rb-l,.lb-l{font-size:9px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:5px;flex:0 0 auto;white-space:nowrap}
+.rb-l{color:#241a02;background:var(--yellow)}
+.lb-l{color:#bcd8ff;background:rgba(90,162,255,.16);border:1px solid rgba(90,162,255,.3)}
+.rb,.lb{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;white-space:nowrap;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.rb b,.lb b{color:#f2f7ff;font-weight:750;font-variant-numeric:tabular-nums}
+.rb i{font-style:normal;font-size:9px;color:var(--mute2)}
+.rb.wait{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.26)}
+.rb.wait b{color:#ffe6b0}
+.lb.hot{color:#ffc9c9;background:rgba(255,122,122,.13);border-color:rgba(255,122,122,.3)}
+.lb.ok{color:#a8f3c9;background:rgba(74,222,128,.11);border-color:rgba(74,222,128,.26)}
+.lb.dim{color:var(--mute);background:rgba(255,255,255,.028)}
+.lb-bar{margin-left:auto;display:flex;align-items:center;gap:7px;flex:1 1 260px;min-width:230px}
+.lb-bar .bar{position:relative;flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.lb-bar .bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#37e0c6,#5aa2ff)}
+.lb-bar .lb-t{font-size:9px;color:var(--mute);white-space:nowrap}
+.lb-bar .lb-v{font-size:9px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lb-bar .lb-v b{color:#fff}
+
+/* ══════ v3.8 제작물 미리보기 ══════ */
+.prev{margin-top:12px;border-radius:var(--r2);padding:13px 15px 14px;
+  background:linear-gradient(180deg,rgba(10,34,42,.62),rgba(8,13,20,.62));
+  border:1px solid rgba(55,224,198,.22);box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+.prev-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prev-h h2{margin:0;font-size:13px;font-weight:750;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.prev-h p{margin:4px 0 0;font-size:10.5px;color:var(--mute);line-height:1.5}
+.prev-tabs{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.ptab{font-family:inherit;font-size:11px;font-weight:750;color:var(--mute);background:none;border:0;border-radius:8px;
+  padding:6px 11px;cursor:pointer;display:inline-flex;gap:5px;align-items:center;transition:.15s ease}
+.ptab b{font-size:9px;font-weight:800;color:var(--ink2);background:rgba(255,255,255,.1);border-radius:99px;padding:0 5px}
+.ptab:hover{color:var(--ink)}
+.ptab.on{color:#04141a;background:linear-gradient(120deg,#9ff7e2,#4fd6c4)}
+.ptab.on b{background:rgba(4,20,26,.26);color:#eafff9}
+.prev-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.pchip{font-family:inherit;font-size:10.5px;font-weight:700;color:var(--ink2);cursor:pointer;padding:5px 9px;border-radius:99px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);transition:.15s ease;white-space:nowrap}
+.pchip b{font-weight:800;opacity:.6;margin-left:3px}
+.pchip:hover{border-color:rgba(55,224,198,.45);color:#fff}
+.pchip.on{color:#04141a;background:linear-gradient(120deg,#9ff7e2,#4fd6c4);border-color:transparent}
+.pchip.on b{opacity:.75}
+.prev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:7px;margin-top:9px;max-height:366px;overflow:auto;padding-right:2px;overscroll-behavior:contain}
+.pcard{text-align:left;font-family:inherit;color:inherit;cursor:pointer;display:grid;gap:4px;padding:9px 10px;border-radius:10px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);transition:.16s ease;min-width:0}
+.pcard:hover{background:rgba(255,255,255,.075);border-color:rgba(55,224,198,.45);transform:translateY(-1px)}
+.pcard.approve{border-color:rgba(74,222,128,.4);background:rgba(14,38,27,.4)}
+.pcard.revise{border-color:rgba(255,209,102,.38);background:rgba(44,34,12,.4)}
+.pcard.hold{border-color:rgba(255,255,255,.16)}
+.pc-top{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pc-own{font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:4px;color:#04141a;background:#9ff7e2;white-space:nowrap}
+.pc-own.secon{background:#37e0c6}
+.pc-own.sunny{background:#b18cff;color:#120626}
+.pc-own.jjini{background:#7fb0ff;color:#06172e}
+.pc-own.jju{background:#ffd166;color:#241a02}
+.pc-ch{font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:4px;color:#a9c8ee;background:rgba(90,162,255,.12);border:1px solid rgba(90,162,255,.24);white-space:nowrap}
+.pc-hot{font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:4px;color:#ffd7d7;background:rgba(255,122,122,.18);border:1px solid rgba(255,122,122,.4);white-space:nowrap}
+.pc-title{font-size:11.5px;font-weight:750;color:#f2f7ff;line-height:1.34;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pc-meta{font-size:9px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-badges{display:flex;gap:3px;flex-wrap:wrap;margin-top:1px}
+.pb{font-size:8px;font-weight:750;padding:1px 4px;border-radius:4px;border:1px solid;line-height:1.4}
+.pb.ok{color:#a8f3c9;background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.28)}
+.pb.wait{color:#ffe1a3;background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.3)}
+.pb.bad{color:#ffc9c9;background:rgba(255,122,122,.12);border-color:rgba(255,122,122,.3)}
+.pc-dec{font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:4px;color:#04141a;background:#a8f3c9;white-space:nowrap}
+.pc-dec.revise{background:#ffe1a3}
+.pc-dec.hold{background:#c3cfe2}
+.prev-empty{font-size:10.5px;color:var(--mute);line-height:1.6;padding:11px 13px;border-radius:10px;
+  background:rgba(255,255,255,.028);border:1px dashed rgba(255,255,255,.14)}
+.prev-empty b{color:#dbe9ff}
+.prev-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.prev-links a{font-size:10px;font-weight:650;text-decoration:none;color:#cfe2ff;padding:5px 9px;border-radius:7px;
+  background:rgba(90,162,255,.12);border:1px solid rgba(90,162,255,.26)}
+.prev-links a:hover{background:rgba(90,162,255,.24);color:#fff}
+
+/* 미리보기 모달 */
+.pv-badges{display:flex;gap:5px;flex-wrap:wrap}
+.pv-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}
+.pv-kv div{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:7px 9px;min-width:0}
+.pv-kv span{display:block;font-size:8.5px;color:var(--mute2);letter-spacing:.02em}
+.pv-kv b{font-size:11.5px;color:#f2f7ff;font-weight:750;line-height:1.3;word-break:keep-all}
+.pv-hook{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.pv-hook li{font-size:11px;font-weight:700;color:#eaf2fd;padding:5px 9px;border-radius:7px;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.2)}
+.pv-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.pv-imgs figure{margin:0;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.3)}
+.pv-imgs a{display:block}
+.pv-imgs img{display:block;width:100%;height:auto}
+.pv-imgs figcaption{font-size:8px;color:var(--mute);padding:4px 6px;line-height:1.4}
+.pv-scroll{max-height:252px;overflow:auto;border:1px solid rgba(255,255,255,.07);border-radius:9px;overscroll-behavior:contain}
+.pv-tbl{width:100%;border-collapse:collapse;font-size:9.5px}
+.pv-tbl th{position:sticky;top:0;z-index:1;text-align:left;font-size:8.5px;font-weight:800;color:#9fb6d6;letter-spacing:.04em;
+  background:#111a27;border-bottom:1px solid rgba(255,255,255,.1);padding:5px 7px;white-space:nowrap}
+.pv-tbl td{padding:5px 7px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--ink2);vertical-align:top;line-height:1.45}
+.pv-tbl tr:last-child td{border-bottom:0}
+.pv-tbl td.n{font-weight:800;color:#9ff7e2;white-space:nowrap}
+.pv-tbl td.s{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pv-tbl td.sm{color:var(--mute2);font-size:8.5px}
+.pv-notes{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.pv-notes li{font-size:9.5px;color:var(--mute);line-height:1.5;padding-left:9px;position:relative}
+.pv-notes li:before{content:"·";position:absolute;left:1px;color:var(--teal)}
+details.pv-det{border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.02);padding:0 10px 8px}
+details.pv-det>summary{cursor:pointer;font-size:10.5px;font-weight:750;padding:8px 0;color:#dbe9ff;list-style:none;display:flex;gap:6px;align-items:center}
+details.pv-det>summary::-webkit-details-marker{display:none}
+details.pv-det>summary .cnt{font-size:8.5px;font-weight:800;color:#04141a;background:#9ff7e2;border-radius:99px;padding:0 5px}
+details.pv-det>summary .arw{color:var(--teal);font-size:9px;margin-left:auto}
+details.pv-det[open]>summary .arw{transform:rotate(90deg)}
+.pv-memo{flex:1 1 100%;display:grid;gap:4px}
+.pv-memo label{font-size:8.5px;font-weight:800;color:var(--mute2);letter-spacing:.04em}
+.memo{width:100%;font-family:inherit;font-size:11px;line-height:1.45;color:#eaf2ff;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.13);border-radius:8px;padding:7px 9px;resize:vertical;min-height:33px;transition:.15s ease}
+.memo:hover{border-color:rgba(255,255,255,.22)}
+.memo:focus{outline:none;border-color:rgba(55,224,198,.65);background:rgba(255,255,255,.08)}
+.memo::placeholder{color:var(--mute2)}
+.ditem .memo{margin-top:9px}
 
 /* ══════ 최종 승인 대기 · 결정 패널 (v3.7.1) ══════ */
 .appr{
@@ -815,6 +935,64 @@ body.light .dit-state{color:#78889b}
 body.light .dit-state.on{color:#0e7a44}
 body.light .modal-f{border-top-color:rgba(16,38,64,.1)}
 body.light .modal-note{color:#6b7d92}
+/* v3.8 실적·한도 바 · 미리보기 — 밝게 모드 */
+body.light .revbar,body.light .limitbar{background:#fff;border-color:rgba(16,38,64,.12)}
+body.light .revbar{background:linear-gradient(90deg,rgba(255,247,226,.9),#fff 75%)}
+body.light .rb,body.light .lb{background:rgba(16,38,64,.035);border-color:rgba(16,38,64,.1);color:#33475c}
+body.light .rb b,body.light .lb b{color:#0f1e2e}
+body.light .rb.wait{background:rgba(255,196,0,.16);border-color:rgba(200,150,0,.32)}
+body.light .rb.wait b{color:#6f5300}
+body.light .lb-l{color:#1d4f8c;background:rgba(90,162,255,.14);border-color:rgba(90,162,255,.3)}
+body.light .lb.hot{color:#a53434;background:rgba(255,122,122,.12);border-color:rgba(255,122,122,.32)}
+body.light .lb.ok{color:#0b6b3a;background:rgba(74,222,128,.16);border-color:rgba(19,146,86,.3)}
+body.light .lb.dim{color:#6b7d92;background:rgba(16,38,64,.03)}
+body.light .lb-bar .bar{background:rgba(16,38,64,.1)}
+body.light .lb-bar .lb-t{color:#6b7d92}
+body.light .lb-bar .lb-v{color:#33475c}
+body.light .lb-bar .lb-v b{color:#0f1e2e}
+body.light .prev{background:linear-gradient(180deg,rgba(240,251,249,.95),rgba(255,255,255,.92));border-color:rgba(16,140,120,.2)}
+body.light .prev-h h2{color:#0f1e2e}
+body.light .prev-h p{color:#6b7d92}
+body.light .prev-tabs{background:rgba(16,38,64,.05);border-color:rgba(16,38,64,.1)}
+body.light .ptab{color:#5b6d83}
+body.light .ptab b{color:#33475c;background:rgba(16,38,64,.08)}
+body.light .ptab.on{color:#fff;background:linear-gradient(120deg,#0f9e86,#0b7f8f)}
+body.light .ptab.on b{background:rgba(255,255,255,.24);color:#fff}
+body.light .pchip{background:#eef3f9;border-color:rgba(16,38,64,.1);color:#33475c}
+body.light .pchip.on{color:#fff;background:linear-gradient(120deg,#0f9e86,#0b7f8f);border-color:transparent}
+body.light .pcard{background:rgba(255,255,255,.85);border-color:rgba(16,38,64,.1)}
+body.light .pcard:hover{background:#fff;border-color:rgba(15,158,134,.5)}
+body.light .pcard.approve{border-color:rgba(19,146,86,.35);background:rgba(232,248,238,.9)}
+body.light .pcard.revise{border-color:rgba(200,150,0,.4);background:rgba(255,249,235,.9)}
+body.light .pc-title{color:#0f1e2e}
+body.light .pc-meta{color:#6b7d92}
+body.light .pc-ch{color:#1d4f8c;background:rgba(90,162,255,.14);border-color:rgba(90,162,255,.3)}
+body.light .pc-hot{color:#a53434;background:rgba(255,122,122,.14);border-color:rgba(255,122,122,.36)}
+body.light .pb.ok{color:#0b6b3a;background:rgba(74,222,128,.18);border-color:rgba(19,146,86,.3)}
+body.light .pb.wait{color:#6f5300;background:rgba(255,196,0,.2);border-color:rgba(200,150,0,.34)}
+body.light .pb.bad{color:#a53434;background:rgba(255,122,122,.14);border-color:rgba(255,122,122,.36)}
+body.light .prev-empty{background:rgba(16,38,64,.03);border-color:rgba(16,38,64,.16);color:#5b6d83}
+body.light .prev-empty b{color:#1d4f8c}
+body.light .prev-links a{color:#1d4f8c;background:rgba(90,162,255,.14);border-color:rgba(90,162,255,.3)}
+body.light .pv-kv div{background:rgba(16,38,64,.03);border-color:rgba(16,38,64,.09)}
+body.light .pv-kv span{color:#78889b}
+body.light .pv-kv b{color:#0f1e2e}
+body.light .pv-hook li{color:#17293c;background:rgba(255,196,0,.14);border-color:rgba(200,150,0,.26)}
+body.light .pv-imgs figure{border-color:rgba(16,38,64,.12);background:#f2f6fb}
+body.light .pv-imgs figcaption{color:#6b7d92}
+body.light .pv-scroll{border-color:rgba(16,38,64,.1)}
+body.light .pv-tbl th{background:#eef4fb;color:#4a6076;border-bottom-color:rgba(16,38,64,.12)}
+body.light .pv-tbl td{color:#33475c;border-bottom-color:rgba(16,38,64,.06)}
+body.light .pv-tbl td.n{color:#06655c}
+body.light .pv-tbl td.s,body.light .pv-tbl td.sm{color:#78889b}
+body.light .pv-notes li{color:#5b6d83}
+body.light details.pv-det{background:#fff;border-color:rgba(16,38,64,.1)}
+body.light details.pv-det>summary{color:#1d4f8c}
+body.light details.pv-det>summary .cnt{color:#fff;background:#0f9e86}
+body.light .memo{background:#fff;border-color:rgba(16,38,64,.16);color:#0f1e2e}
+body.light .memo:focus{border-color:rgba(15,158,134,.6);background:#fff}
+body.light .memo::placeholder{color:#93a3b6}
+body.light .pv-memo label{color:#78889b}
 @media (max-width:1180px){ .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:1020px){ .prc{grid-template-columns:repeat(2,minmax(0,1fr))} .today{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:760px){ .tgrid,.tgrid.t2{grid-template-columns:repeat(2,minmax(0,1fr))} .prc,.today{grid-template-columns:1fr} }
@@ -1088,7 +1266,7 @@ body.still .walker .w-fig{animation:none !important}
       </div>
       <div>
         <h1>PARK LAB <em>AI OFFICE</em></h1>
-        <p>쎄컨 · 빡이 · 인스팅트 · 뮤즈 — 대표 최종 승인 결재라인 · <b style="color:var(--teal)">v3.7.2 · 유튜브 4채널 · 블로그 3곳(네이버 포함) 바로가기</b></p>
+        <p>대표 → 빡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.8 · 제작물 미리보기 · 어제 실적 · 5계정 한도</b></p>
       </div>
     </div>
     <div class="topbar-r">
@@ -1156,6 +1334,28 @@ body.still .walker .w-fig{animation:none !important}
     </div>
   </section>
 
+  <section class="bars" id="bars" aria-label="11-28 실적 요약 · 5계정 한도">
+    <div class="revbar">
+      <span class="rb-l">11-28 실적</span>
+      <span class="rb">애드센스 <b>$0.00</b></span>
+      <span class="rb">네이버페이 <b>1,420원</b> <i>신규 0</i></span>
+      <span class="rb">링크프라이스·쿠팡 <b>0원</b></span>
+      <span class="rb wait">유튜브 <b>11-28 집계 대기</b></span>
+    </div>
+    <div class="limitbar">
+      <span class="lb-l">5계정 한도</span>
+      <span class="lb hot">빡이 한도 임박</span>
+      <span class="lb ok">찌니·쮸·써니·쎄컨 새벽 작업 가동</span>
+      <span class="lb">초기화 티켓 <b>2장</b></span>
+      <span class="lb dim">자동 조회 미지원 · 보고 기준</span>
+      <div class="lb-bar" title="일레븐랩스 Starter 잔여 — 앱 화면 확인값">
+        <span class="lb-t">일레븐랩스 Starter</span>
+        <span class="bar"><i style="width:52.3%"></i></span>
+        <span class="lb-v"><b>20,935</b> / 40,000 · 52.3% 잔여 · ~12/15</span>
+      </div>
+    </div>
+  </section>
+
   <section class="appr" id="appr" aria-label="최종 승인 대기 — 대표 결정">
     <div class="appr-h">
       <h2>최종 승인 대기 <span class="tag warn">대표 결정 <b id="apprLeft">5</b>건</span></h2>
@@ -1163,6 +1363,24 @@ body.still .walker .w-fig{animation:none !important}
       <button class="btn ok" id="apprOpen" type="button" aria-haspopup="dialog">결정하러 열기 →</button>
     </div>
     <div class="appr-rows" id="apprRows"></div>
+  </section>
+
+  <section class="prev" id="prev" aria-label="제작물 미리보기 — 올리기 전 검수">
+    <div class="prev-h">
+      <div>
+        <h2>🔍 제작물 미리보기 <span class="tag">올리기 전 · 대표 검수</span> <span class="tag warn" id="prevDecTag">편별 결정 0 / 28</span></h2>
+        <p>편을 누르면 대본·콘티·이미지·검수 상태가 열립니다. 하단에 메모를 적고 <b>승인 / 수정 요청 / 보류</b>를 고르면 그대로 기록·복사됩니다.</p>
+      </div>
+      <div class="prev-tabs" id="prevTabs" role="tablist" aria-label="미리보기 종류">
+        <button class="ptab on" type="button" role="tab" aria-selected="true" data-tab="yt">🎬 유튜브 <b id="ptabYtN">28</b></button>
+        <button class="ptab" type="button" role="tab" aria-selected="false" data-tab="blog">✍️ 블로그 <b id="ptabBlogN">1</b></button>
+      </div>
+    </div>
+    <div id="prevYt">
+      <div class="prev-chips" id="prevChips"></div>
+      <div class="prev-grid" id="prevGrid"></div>
+    </div>
+    <div id="prevBlog" hidden></div>
   </section>
 
   <section class="kpis" id="kpiStrip" aria-label="핵심 지표"></section>
@@ -1221,7 +1439,7 @@ body.still .walker .w-fig{animation:none !important}
 
       <article class="card full" id="team">
         <h3>피클 5계정 + 제작 파트너 + 최종 승인자 <span class="tag">상호 크로스 검증</span></h3>
-        <p class="cap">대표(최종 승인) · 빡이 <code>@pdy1124</code>(총괄·보고·지시 창구) · 쎄컨 <code>@ppppdy1124</code>(부총괄·리텐션/QA) · 찌니·쮸·써니(부캐 3계정) · 인스팅트(조립·업로드) · 뮤즈(사진·목소리). 카드를 누르면 상세가 열립니다.</p>
+        <p class="cap">대표(최종 승인) → 총괄·대장 빡이 <code>@pdy1124</code>(보고·지시 창구) → 부총괄 쎄컨 <code>@ppppdy1124</code>(리텐션/QA) → 찌니·쮸·써니(부캐 3계정) → 인스팅트(조립·업로드) · 뮤즈(사진·목소리). 카드를 누르면 상세가 열립니다.</p>
         <div id="teamList"></div>
         <div class="principles" id="principles"></div>
       </article>
@@ -1260,9 +1478,10 @@ body.still .walker .w-fig{animation:none !important}
   </section>
 
   <footer>
+    <p><b>v3.8 미리보기 데이터</b> — 편별 제목·길이·컷·대본·콘티는 Drive 원본(찌니 <code>2026-11-29_ppdy1124_사전제작</code> · 쮸 <code>2026-11-29_pppdy1124_사전제작</code>) JSON과 써니 완결팩 <code>패키지.md</code>·<code>qa_gate_log.txt</code>, 쎄컨 <code>고퀄_유튜브_대본_콘티팩_20261129.md</code>에서 기계 추출했습니다. 값은 지어내지 않았고, 이미지는 실제 썸네일·프레임·콘택트시트를 WebP로 줄여 <code>assets/previews/</code>에 넣었습니다.</p>
     <p><b>v3.7.2 기준 블로그 바로가기 3곳</b> — 블로그스팟(<code>pparkdoo.blogspot.com</code>) · 티스토리(<code>pdy1124.tistory.com</code>) · 네이버 블로그(<code>blog.naver.com/pparkdoo</code>, pparkdoo님의 블로그). 운영 중인 블로그 3곳만 담았습니다.</p>
     <p><b>데이터 출처</b> — 이 화면의 발행 상태·영상 ID·작업 진행은 워크스페이스 기록과 직접 확인한 페이지에서만 가져왔습니다.
-      <code>downloads/qa_audit/</code> · <code>downloads/instinct_analysis/</code> · <code>downloads/production_packs/</code> · 유튜브 watch·채널 페이지 · <code>scheduled-actions/</code></p>
+      <code>downloads/qa_audit/</code> · <code>downloads/instinct_analysis/</code> · <code>downloads/production_packs/</code> · 유튜브 watch·채널 페이지 · <code>scheduled-actions/</code> · <code>blog-backup-publisher/queue</code></p>
     <p>비공개 정보(연락처·주소·계좌·이메일·가족·투자 정보) 없이 공개 브랜드·계정 핸들·공개 영상 ID·작업 상태만 담았습니다.
       데이터는 <b id="stamp2">—</b> KST 스냅샷이며, 시계·카운트다운·결재 시연만 실시간으로 흐릅니다.</p>
     <p>v3.7.1 바로가기 복원 판 — 유튜브 4채널 · 블로그 3곳 바로가기 신설. v3.7 전신 골프모델 에디션 — 대표(최종 승인)·총괄 빡이·부총괄 쎄컨과 인스팅트·뮤즈를 전신 골프웨어 모델로 세우고, 보고가 없을 때는 페어웨이를 거닐며 스윙·퍼팅 연습을 합니다. 전신 모델 8인과 아바타는 새로 생성해 크로마키로 배경을 걷어낸 이미지입니다. 모든 이미지는 <code>assets/*.webp</code> 로컬 파일(외부 CDN·추적 0건)입니다. 밝은 화면은 우상단 <b>밝게</b> 버튼으로 전환합니다.</p>
@@ -1291,8 +1510,34 @@ body.still .walker .w-fig{animation:none !important}
       </div>
     </div>
   </div>
+  <div class="modal" id="pvModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+      <div class="modal-h">
+        <div>
+          <h2 id="pvTitle">제작물 미리보기</h2>
+          <p id="pvSub">대본 · 콘티 · 검수 상태</p>
+        </div>
+        <button class="modal-x" id="pvClose" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="pvBody"></div>
+      <div class="modal-f pv-f">
+        <div class="pv-memo">
+          <label for="pvMemo">수정 사항 · 코멘트</label>
+          <textarea class="memo" id="pvMemo" rows="1" placeholder="수정 지시나 코멘트 입력 (선택) — 예: 3초 훅 문구 수정 후 진행"></textarea>
+        </div>
+        <div class="modal-fb" id="pvDec">
+          <button class="dbtn approve" type="button" data-pvdec="approve">✅ 승인</button>
+          <button class="dbtn revise" type="button" data-pvdec="revise">🔁 수정 요청</button>
+          <button class="dbtn hold" type="button" data-pvdec="hold">⏸️ 보류</button>
+          <span class="dit-state" id="pvState"></span>
+        </div>
+        <p class="modal-note">고른 즉시 이 브라우저에 기록되고, 위 문구가 쎄컨 채팅방에 붙여넣을 형식으로 복사됩니다.</p>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/previews/previews.js"></script>
 <script>
 "use strict";
 /* =========================================================
@@ -1425,7 +1670,7 @@ var DATA = {
   ],
 
   stack: [
-    { g:"피클 5계정", c:"#5aa2ff", d:"총괄·부총괄 · 보고 창구 · 부캐 3계정 — 오더·검수·크로스 검증", people:["secon","bro","c1","c2","c3"] },
+    { g:"피클 5계정", c:"#5aa2ff", d:"총괄·부총괄 · 보고 창구 · 부캐 3계정 — 오더·검수·크로스 검증", people:["bro","secon","c1","c2","c3"] },
     { g:"자동 검수", c:"#37e0c6", d:"납품 전 규격·무음·길이·화면 채움을 수치로 판정", tools:[
       { n:"qa_gate.py", s:"FAIL 1건도 납품 금지" },
       { n:"probe · voice · shots", s:"ffmpeg 실측 스크립트" }
@@ -1462,7 +1707,7 @@ var PEOPLE = {
     links:[["결재라인 보기","#flowList"]],
     say:["최종 승인은 대표","승인 전 업로드 없음"] },
 
-  secon:{ name:"쎄컨", short:"쎄컨", handle:"@ppppdy1124", role:"부총괄 · 리텐션/QA", color:"#37e0c6", kind:"person", badge:"부총괄",
+  secon:{ name:"쎄컨", short:"쎄컨", handle:"@ppppdy1124", role:"부총괄 · 리텐션/QA", rank:2, color:"#37e0c6", kind:"person", badge:"부총괄",
     img:"assets/avatar_secon_v37.webp", full:"assets/full/secon.webp",
     rows:[["계정","@ppppdy1124 · 피클 부총괄"],
           ["역할","실무·리텐션/QA 기준 · 부캐 3계정 검증 지휘 · 총괄 배분 보좌"],
@@ -1471,7 +1716,7 @@ var PEOPLE = {
     links:[["결재라인 보기","#flowList"],["적용 지침","#guideList"]],
     say:["기준 먼저 맞춥니다","qa_gate 통과분만 올려요","검증은 3계정이 나눕니다"] },
 
-  bro:{ name:"빡이", short:"빡이", handle:"@pdy1124", role:"총괄 · 보고·지시 창구", color:"#5aa2ff", kind:"person", badge:"총괄",
+  bro:{ name:"빡이", short:"빡이", handle:"@pdy1124", role:"총괄 · 대장 · 보고·지시 창구", rank:1, color:"#5aa2ff", kind:"person", badge:"총괄 · 대장",
     img:"assets/avatar_bro_v37.webp", full:"assets/full/bro.webp",
     rows:[["계정","@pdy1124 · 피클 본캐 · 총괄"],
           ["역할","총괄 — 대표 보고 · 지시 전달·회신 창구 · 일감 배분"],
@@ -1551,13 +1796,13 @@ var ZONES = {
 };
 
 var SCENE_ZONES = ["meet","lounge","tips","dict","sound","ssada","golf"];
-var ENTITY_IDS = ["ceo","secon","bro","c1","c2","c3","instinct","muse","meet","lounge","tips","dict","sound","ssada","golf"];
+var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","instinct","muse","meet","lounge","tips","dict","sound","ssada","golf"];
 
 /* 좌표: 장면 대비 % (바닥 기준점 · 캐릭터는 그 위에 서 있음) */
 var SPOT = {
   museDesk:{ x:25, y:89 },
-  seconDesk:{ x:37, y:92.5 },
-  broDesk:{ x:49, y:89 },
+  seconDesk:{ x:37, y:89 },
+  broDesk:{ x:49, y:92.5 },
   instinctDesk:{ x:61, y:92.5 },
   ceoSpot:{ x:71.5, y:89.5 },
   meet:{ x:43, y:72 },
@@ -1566,7 +1811,7 @@ var SPOT = {
   nbro:{ x:43.5, y:86 }
 };
 var DESK_OF = { bro:"broDesk", secon:"seconDesk", instinct:"instinctDesk", muse:"museDesk" };
-var WALKER_IDS = ["secon","bro","instinct","muse"];
+var WALKER_IDS = ["bro","secon","instinct","muse"];
 var MEET_OFFSET = { bro:{x:-10,y:-8.6}, secon:{x:10,y:-8.6}, instinct:{x:-10,y:8.6}, muse:{x:10,y:8.6} };
 
 /* =========================================================
@@ -2129,7 +2374,7 @@ function renderTeam(){
   var host = document.getElementById("teamList");
   var groups = [
     { t:"최종 승인자", c:"#ffd166", ids:["ceo"], cls:"t5" },
-    { t:"피클 5계정", c:"#5aa2ff", note:"총괄·부총괄 · 보고 창구 · 부캐 3계정", ids:["secon","bro","c1","c2","c3"], cls:"t5" },
+    { t:"피클 5계정", c:"#5aa2ff", note:"총괄·부총괄 · 보고 창구 · 부캐 3계정", ids:["bro","secon","c1","c2","c3"], cls:"t5" },
     { t:"제작 파트너", c:"#8b8cff", ids:["instinct","muse"], cls:"t5" }
   ];
   var html = "";
@@ -2419,21 +2664,50 @@ renderTeam();
    9. 최종 승인 대기 — 대표 결정 패널 (v3.7.1)
    ========================================================= */
 var DEC_KEY = "ai-office-decisions-v1";
-var DEC = {};
+var MEMO_KEY = "ai-office-memos-v1";   /* v3.8 — 안건·편별 수정 메모 */
+var DEC = {}, MEMO = {};
 try { DEC = JSON.parse(localStorage.getItem(DEC_KEY) || "{}") || {}; } catch (e) { DEC = {}; }
+try { MEMO = JSON.parse(localStorage.getItem(MEMO_KEY) || "{}") || {}; } catch (e) { MEMO = {}; }
 var DEC_LABEL = { approve: "✅ 승인", revise: "🔁 수정 요청", hold: "⏸️ 보류" };
 var DEC_CLS = { approve: "approve", revise: "revise", hold: "hold" };
 
 function decSave(){
   try { localStorage.setItem(DEC_KEY, JSON.stringify(DEC)); } catch (e) {}
 }
-function decLine(it, d){
-  return "[대시보드 결정] " + it.who + " " + it.title + " → " + DEC_LABEL[d];
+function memoSave(){
+  try { localStorage.setItem(MEMO_KEY, JSON.stringify(MEMO)); } catch (e) {}
+}
+function memoOf(id){
+  var v = MEMO[id];
+  return (v == null ? "" : String(v)).trim();
+}
+function setMemo(id, v){
+  var t = (v == null ? "" : String(v)).trim();
+  if (t) MEMO[id] = t; else delete MEMO[id];
+  memoSave();
+}
+/* 결정 복사 문구 — 메모가 있으면 같은 줄에 붙는다 */
+function decLine(it, d, memo){
+  var m = (memo == null ? memoOf(it.id) : memo);
+  var line = "[대시보드 결정] " + it.who + " " + it.title + " → " + DEC_LABEL[d];
+  return line + (m ? " | 메모: " + m : "");
 }
 function decCount(){
   var n = 0;
   for (var i=0;i<DATA.decisions.length;i++) if (DEC[DATA.decisions[i].id]) n++;
   return n;
+}
+function pvData(){
+  return (window.PREVIEW_DATA && window.PREVIEW_DATA.pieces) ? window.PREVIEW_DATA.pieces : [];
+}
+function pvCount(){
+  var n = 0, ps = pvData();
+  for (var i=0;i<ps.length;i++) if (DEC[ps[i].id]) n++;
+  return n;
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function toast(msg){
   var t = document.getElementById("toast");
@@ -2479,7 +2753,7 @@ function renderDecisionStrip(){
     html += '<button class="arow" type="button" data-open="'+it.id+'">'+
       '<b><i>'+it.no+'</i>'+it.title+'</b>'+
       '<em>'+it.who+' · '+it.meta+'</em>'+
-      (d ? '<span class="dchip '+(DEC_CLS[d.d]||"")+'">'+DEC_LABEL[d.d]+'</span>'
+      (d ? '<span class="dchip '+(DEC_CLS[d.d]||"")+'">'+DEC_LABEL[d.d]+(memoOf(it.id) ? ' · 메모' : '')+'</span>'
          : '<span class="dchip wait">결정 대기</span>')+
       '</button>';
   }
@@ -2511,7 +2785,8 @@ function renderDecisionItems(){
       '<p class="dit-meta">'+it.meta+'</p>'+
       (it.pkg ? '<span class="dit-pkg">'+it.pkg+'</span>' : '')+
       '<div class="dit-links">'+links+'</div>'+
-      '<div class="dit-dec">'+
+      '<textarea class="memo" data-memo="'+it.id+'" rows="1" placeholder="수정 지시나 코멘트 입력 (선택) — 예: 3초 훅 문구 수정 후 진행">'+esc(memoOf(it.id))+'</textarea>'+
+      '<div class="dit-dec">'
         '<button class="dbtn approve'+(d==="approve"?" on":"")+'" type="button" data-dec="approve" data-id="'+it.id+'">✅ 승인</button>'+
         '<button class="dbtn revise'+(d==="revise"?" on":"")+'" type="button" data-dec="revise" data-id="'+it.id+'">🔁 수정 요청</button>'+
         '<button class="dbtn hold'+(d==="hold"?" on":"")+'" type="button" data-dec="hold" data-id="'+it.id+'">⏸️ 보류</button>'+
@@ -2550,11 +2825,13 @@ function pickDecision(id, d){
   var it = null;
   for (var i=0;i<DATA.decisions.length;i++) if (DATA.decisions[i].id === id) it = DATA.decisions[i];
   if (!it) return;
+  var memoEl = document.querySelector('[data-memo="'+id+'"]');
+  if (memoEl) setMemo(id, memoEl.value);
   if (DEC[id] && DEC[id].d === d){ delete DEC[id]; decSave(); }        // 같은 버튼 다시 누르면 취소
   else { DEC[id] = { d: d, at: new Date().toISOString() }; decSave(); }
   renderDecisionItems();
   renderDecisionStrip();
-  if (DEC[id]) copyText(decLine(it, d));
+  if (DEC[id]) copyText(decLine(it, d, memoOf(id)));
   else toast("결정 취소됨 · " + it.title);
 }
 
@@ -2572,11 +2849,18 @@ function pickDecision(id, d){
     if (t && t !== rows) openDecisions(t.getAttribute("data-open"));
   });
   var items = document.getElementById("apprItems");
-  if (items) items.addEventListener("click", function(ev){
-    var t = ev.target;
-    while (t && t !== items && !(t.getAttribute && (t.getAttribute("data-dec")))) t = t.parentNode;
-    if (t && t !== items) pickDecision(t.getAttribute("data-id"), t.getAttribute("data-dec"));
-  });
+  if (items){
+    items.addEventListener("click", function(ev){
+      var t = ev.target;
+      while (t && t !== items && !(t.getAttribute && (t.getAttribute("data-dec")))) t = t.parentNode;
+      if (t && t !== items) pickDecision(t.getAttribute("data-id"), t.getAttribute("data-dec"));
+    });
+    /* v3.8 — 메모 입력은 누를 때마다 저장(결정 전에 적어도 남는다) */
+    items.addEventListener("input", function(ev){
+      var t = ev.target;
+      if (t && t.getAttribute && t.getAttribute("data-memo")) setMemo(t.getAttribute("data-memo"), t.value);
+    });
+  }
   var x = document.getElementById("apprClose");
   var dn = document.getElementById("apprDone");
   if (x) x.addEventListener("click", closeDecisions);
@@ -2593,16 +2877,339 @@ function pickDecision(id, d){
       var it = DATA.decisions[k];
       out.push((DEC[it.id] ? decLine(it, DEC[it.id].d) : "[대시보드 결정] " + it.who + " " + it.title + " → 아직 결정 없음"));
     }
+    /* v3.8 — 미리보기에서 정한 편별 결정·메모도 같이 복사 */
+    var ps = pvData(), pvLines = [];
+    for (var j=0;j<ps.length;j++){
+      var p = ps[j];
+      if (DEC[p.id]) pvLines.push(decLine(p, DEC[p.id].d, memoOf(p.id)));
+      else if (memoOf(p.id)) pvLines.push("[대시보드 메모] " + p.who + " " + p.title + " | 메모: " + memoOf(p.id));
+    }
+    if (pvLines.length){
+      out.push("--- 미리보기(" + pvLines.length + "건) ---");
+      out.push.apply(out, pvLines);
+    }
     copyText(out.join("\n"));
   });
   var rs = document.getElementById("apprReset");
   if (rs) rs.addEventListener("click", function(){
-    DEC = {}; decSave(); renderDecisionItems(); renderDecisionStrip(); toast("결정 기록을 지웠습니다");
+    DEC = {}; MEMO = {}; decSave(); memoSave();
+    renderDecisionItems(); renderDecisionStrip(); renderPreview();
+    toast("결정·메모 기록을 지웠습니다");
   });
   /* 대표 캐릭터 패널에서도 열기 */
   var panel = document.getElementById("panel");
   if (panel) panel.addEventListener("click", function(ev){
     if (ev.target && ev.target.id === "panelAppr") openDecisions();
+  });
+})();
+
+/* =========================================================
+   10. 제작물 미리보기 — v3.8 (assets/previews/previews.js 실물 추출값)
+   ========================================================= */
+var PV_OWNERS = [
+  { key:"secon", name:"쎄컨", handle:"@ppppdy1124", tag:"부총괄 · 8편" },
+  { key:"sunny", name:"써니", handle:"@pppppdy1124", tag:"부캐 · 완결팩 1편" },
+  { key:"jjini", name:"찌니", handle:"@ppdy1124", tag:"부캐 · 10편" },
+  { key:"jju",   name:"쮸",   handle:"@pppdy1124", tag:"부캐 · 9편 v2" }
+];
+/* 블로그 대기 — blog-backup-publisher/queue + Drive 검수대기 실제 조회(2026-11-29) */
+var BLOG_QUEUE = {
+  pending: 0,
+  lastDone: "blog95 (2026-11-26 18:00)",
+  checked: "2026-11-29 조회",
+  drafts: [{
+    id:"blog_B_v5", who:"블로그스팟", no:"B", kind:"blog",
+    title:"생계급여 기준 2030년까지 중위소득 35%로, 제4차 기초생활보장 종합계획 정리",
+    channelName:"블로그스팟 · B슬롯", dur:"게이트 4/4 PASS", cutN:2, sentN:0,
+    summary:"보건복지부는 11월 23일 중앙생활보장위원회를 거쳐 제4차 기초생활보장 종합계획(2027~2029)을 발표했습니다(정책브리핑, 2026-11-23). 이 글은 발표된 계획이며, 모든 항목이 이미 시행되는 것은 아닙니다.",
+    statusCls:"wait",
+    status:[{k:"상태",v:"DRAFT v5 · 미발행",c:"wait"},{k:"게이트",v:"4/4 PASS",c:"ok"},{k:"슬롯",v:"B",c:"ok"}],
+    images:[], script:[], cuts:[],
+    notes:["상태 값: DRAFT_v5_B_peer_conditional_edit_applied_not_published",
+           "blog-backup-publisher/queue 미발행 대기 0건 — 마지막 발행 완료 " + "blog95 (2026-11-26 18:00)"],
+    links:[{t:"원고 전문 열기 (Drive)", u:"https://drive.google.com/file/d/15YEgExRPQ-4Xf-1TGzOwJZxF8S9vjoeL/view"}]
+  }]
+};
+var PV_FILTER = "all", PV_TAB = "yt", PV_CUR = null;
+
+function pvOrdered(){
+  var ps = pvData(), out = [];
+  for (var o=0;o<PV_OWNERS.length;o++){
+    var k = PV_OWNERS[o].key, nm = PV_OWNERS[o].name;
+    for (var i=0;i<ps.length;i++){
+      if (ps[i].owner !== k) continue;
+      var p = ps[i];
+      p.who = nm;
+      if (k === "sunny") p.hot = true;
+      out.push(p);
+    }
+  }
+  return out;
+}
+function pvOwnerName(k){
+  for (var i=0;i<PV_OWNERS.length;i++) if (PV_OWNERS[i].key === k) return PV_OWNERS[i].name;
+  return k;
+}
+function pvFind(id){
+  var ps = pvOrdered();
+  for (var i=0;i<ps.length;i++) if (ps[i].id === id) return ps[i];
+  for (var j=0;j<BLOG_QUEUE.drafts.length;j++) if (BLOG_QUEUE.drafts[j].id === id) return BLOG_QUEUE.drafts[j];
+  return null;
+}
+function pvBadges(p, max){
+  var h = "", st = p.status || [];
+  for (var i=0;i<st.length && i<(max||3);i++)
+    h += '<span class="pb '+(st[i].c||"wait")+'">'+esc(st[i].k)+" "+esc(st[i].v)+'</span>';
+  return h;
+}
+
+function renderPreview(){
+  var host = document.getElementById("prevGrid");
+  if (!host) return;
+  var ps = pvOrdered(), i;
+  var ytN = document.getElementById("ptabYtN");
+  if (ytN) ytN.textContent = ps.length;
+  var bgN = document.getElementById("ptabBlogN");
+  if (bgN) bgN.textContent = BLOG_QUEUE.drafts.length;
+  var tag = document.getElementById("prevDecTag");
+  if (tag) tag.textContent = "편별 결정 " + (pvCount() + (function(){ var n=0; for (var j=0;j<BLOG_QUEUE.drafts.length;j++) if (DEC[BLOG_QUEUE.drafts[j].id]) n++; return n; })()) + " / " + (ps.length + BLOG_QUEUE.drafts.length);
+
+  var chips = document.getElementById("prevChips");
+  if (chips){
+    var cHtml = '<button class="pchip'+(PV_FILTER==="all"?" on":"")+'" type="button" data-pvowner="all">전체<b>'+ps.length+'</b></button>';
+    for (i=0;i<PV_OWNERS.length;i++){
+      var o = PV_OWNERS[i], n = 0;
+      for (var j=0;j<ps.length;j++) if (ps[j].owner === o.key) n++;
+      if (!n) continue;
+      cHtml += '<button class="pchip'+(PV_FILTER===o.key?" on":"")+'" type="button" data-pvowner="'+o.key+'">'+o.name+'<b>'+n+'</b></button>';
+    }
+    chips.innerHTML = cHtml;
+  }
+
+  var html = "";
+  for (i=0;i<ps.length;i++){
+    var p = ps[i];
+    if (PV_FILTER !== "all" && p.owner !== PV_FILTER) continue;
+    var d = DEC[p.id];
+    html += '<button class="pcard '+(d ? (DEC_CLS[d.d]||"") : "")+'" type="button" data-pv="'+p.id+'">'+
+      '<span class="pc-top"><span class="pc-own '+p.owner+'">'+pvOwnerName(p.owner)+'</span>'+
+      (p.hot ? '<span class="pc-hot">검수 1순위</span>' : '')+
+      '<span class="pc-ch">'+esc(p.channelName || p.channel)+'</span></span>'+
+      '<b class="pc-title">'+esc(p.title)+'</b>'+
+      '<span class="pc-meta">'+esc(p.dur)+(p.cutN?" · "+esc(p.cutN)+"":"")+'</span>'+
+      '<span class="pc-badges">'+pvBadges(p, 2)+
+        (d ? '<span class="pc-dec '+(DEC_CLS[d.d]||"")+'">'+DEC_LABEL[d.d]+'</span>' : '')+
+      '</span></button>';
+  }
+  if (!html) html = '<div class="prev-empty">이 조건에 해당하는 제작물이 없습니다.</div>';
+  host.innerHTML = html;
+  renderBlogTab();
+}
+
+function renderBlogTab(){
+  var host = document.getElementById("prevBlog");
+  if (!host) return;
+  var html = '<div class="prev-empty" style="margin-top:10px">'+
+    '<b>blog-backup-publisher/queue</b> 미발행 대기 <b>'+BLOG_QUEUE.pending+'건</b> — 마지막 발행 완료 '+esc(BLOG_QUEUE.lastDone)+' · '+esc(BLOG_QUEUE.checked)+
+    '<br>드라이브 검수 대기 <b>'+BLOG_QUEUE.drafts.length+'건</b>은 아래 카드에서 바로 미리보기·승인하시면 됩니다.</div>';
+  if (BLOG_QUEUE.drafts.length){
+    html += '<div class="prev-grid" style="margin-top:8px;max-height:none">';
+    for (var i=0;i<BLOG_QUEUE.drafts.length;i++){
+      var b = BLOG_QUEUE.drafts[i], d = DEC[b.id];
+      html += '<button class="pcard '+(d?(DEC_CLS[d.d]||""):"")+'" type="button" data-pv="'+b.id+'">'+
+        '<span class="pc-top"><span class="pc-own jjini">'+esc(b.who)+'</span><span class="pc-hot">발행 승인 대기</span>'+
+        '<span class="pc-ch">'+esc(b.channelName)+'</span></span>'+
+        '<b class="pc-title">'+esc(b.title)+'</b>'+
+        '<span class="pc-meta">'+esc(b.dur)+' · 초안 v5</span>'+
+        '<span class="pc-badges">'+pvBadges(b, 2)+(d?'<span class="pc-dec '+(DEC_CLS[d.d]||"")+'">'+DEC_LABEL[d.d]+'</span>':'')+'</span></button>';
+    }
+    html += '</div>';
+  }
+  html += '<div class="prev-links">';
+  for (var k=0;k<DATA.links.blog.length;k++)
+    html += '<a href="'+DATA.links.blog[k].url+'" target="_blank" rel="noopener">'+DATA.links.blog[k].name+' ↗</a>';
+  html += '</div>';
+  host.innerHTML = html;
+}
+
+function pvBody(p){
+  var h = '<div class="pv-badges">';
+  for (var i=0;i<(p.status||[]).length;i++)
+    h += '<span class="pb '+(p.status[i].c||"wait")+'">'+esc(p.status[i].k)+" · "+esc(p.status[i].v)+'</span>';
+  h += '</div>';
+
+  if (p.kind === "blog"){
+    h += '<div class="pv-kv"><div><span>채널</span><b>'+esc(p.channelName)+'</b></div>'+
+         '<div><span>상태</span><b>DRAFT v5 · 미발행</b></div>'+
+         '<div><span>게이트</span><b>4/4 PASS</b></div></div>'+
+         '<p class="dit-meta">'+esc(p.summary)+'</p>';
+  } else {
+    h += '<div class="pv-kv"><div><span>제작</span><b>'+esc(p.who)+'</b></div>'+
+         '<div><span>채널</span><b>'+esc(p.channelName || p.channel)+'</b></div>'+
+         '<div><span>길이</span><b>'+esc(p.dur)+'</b></div>'+
+         '<div><span>컷 / 문장</span><b>'+esc(p.cutN)+' / '+esc(p.sentN)+'</b></div></div>';
+    if (p.hook && p.hook.length){
+      h += '<ul class="pv-hook">';
+      for (var k=0;k<p.hook.length;k++) h += '<li>훅 '+(k+1)+' · '+esc(p.hook[k])+'</li>';
+      h += '</ul>';
+      if (p.hookSub) h += '<p class="dit-meta">'+esc(p.hookSub)+'</p>';
+    }
+    if (p.summary) h += '<p class="dit-meta">'+esc(p.summary)+'</p>';
+    if (p.images && p.images.length){
+      h += '<div class="pv-imgs">';
+      for (var m=0;m<p.images.length;m++)
+        h += '<figure><a href="'+esc(p.images[m].src)+'" target="_blank" rel="noopener">'+
+             '<img src="'+esc(p.images[m].src)+'" alt="'+esc(p.images[m].cap)+'" loading="lazy" decoding="async"></a>'+
+             '<figcaption>'+esc(p.images[m].cap)+'</figcaption></figure>';
+      h += '</div>';
+    }
+  }
+
+  if (p.links && p.links.length){
+    h += '<div class="dit-links">';
+    for (var l=0;l<p.links.length;l++)
+      h += '<a href="'+esc(p.links[l].u)+'" target="_blank" rel="noopener">'+esc(p.links[l].t)+' ↗</a>';
+    h += '</div>';
+  }
+
+  if (p.script && p.script.length){
+    h += '<details class="pv-det" open><summary>대본 전문 <span class="cnt">'+p.script.length+'</span><span class="arw">▸</span></summary>'+
+         '<div class="pv-scroll"><table class="pv-tbl"><thead><tr><th>#</th><th>구간</th><th>음성 문장</th><th>화면 자막</th></tr></thead><tbody>';
+    for (var s=0;s<p.script.length;s++){
+      var sc = p.script[s];
+      h += '<tr><td class="n">'+esc(sc.n)+'</td><td class="s">'+esc(sc.t||sc.sec||"")+'</td><td>'+esc(sc.text)+'</td><td class="sm">'+esc(sc.cap||"")+'</td></tr>';
+    }
+    h += '</tbody></table></div></details>';
+  }
+  if (p.cuts && p.cuts.length){
+    h += '<details class="pv-det"><summary>컷 콘티 <span class="cnt">'+p.cuts.length+'</span><span class="arw">▸</span></summary>'+
+         '<div class="pv-scroll"><table class="pv-tbl"><thead><tr><th>컷</th><th>구간</th><th>자막</th><th>화면</th></tr></thead><tbody>';
+    for (var c=0;c<p.cuts.length;c++){
+      var ct = p.cuts[c];
+      h += '<tr><td class="n">'+esc(ct.n)+'</td><td class="s">'+esc(ct.t||ct.sec||"")+'</td><td>'+esc(ct.sub||ct.sent||"")+'</td><td class="sm">'+esc(ct.scene||"")+'</td></tr>';
+    }
+    h += '</tbody></table></div></details>';
+  }
+  if (p.notes && p.notes.length){
+    h += '<details class="pv-det"><summary>검수 메모 <span class="cnt">'+p.notes.length+'</span><span class="arw">▸</span></summary><ul class="pv-notes">';
+    for (var q=0;q<p.notes.length;q++) h += '<li>'+esc(p.notes[q])+'</li>';
+    h += '</ul></details>';
+  }
+  return h;
+}
+
+function pvFooter(){
+  var p = PV_CUR;
+  if (!p) return;
+  var d = DEC[p.id];
+  var btns = document.querySelectorAll("#pvDec .dbtn");
+  for (var i=0;i<btns.length;i++){
+    var on = d && btns[i].getAttribute("data-pvdec") === d.d;
+    btns[i].classList.toggle("on", !!on);
+  }
+  var st = document.getElementById("pvState");
+  if (st){
+    st.className = "dit-state" + (d ? " on" : "");
+    st.textContent = d
+      ? DEC_LABEL[d.d] + (memoOf(p.id) ? " · 메모 있음" : "") + " · " + new Date(d.at).toLocaleString("ko-KR",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})
+      : "아직 결정 없음";
+  }
+  var mem = document.getElementById("pvMemo");
+  if (mem) mem.value = memoOf(p.id);
+}
+
+function openPreview(id){
+  var p = pvFind(id);
+  if (!p) return;
+  PV_CUR = p;
+  var m = document.getElementById("pvModal");
+  var t = document.getElementById("pvTitle");
+  var s = document.getElementById("pvSub");
+  var b = document.getElementById("pvBody");
+  lastFocus = document.activeElement;
+  if (t) t.innerHTML = '<span class="pc-own '+esc(p.owner||"")+'">'+esc(p.who||"")+'</span> ' + esc(p.title);
+  if (s) s.textContent = (p.channelName || p.channel || "") + (p.dur ? " · " + p.dur : "") + (p.cutN ? " · " + p.cutN + "컷" : "") + " · " + (p.slug || "");
+  if (b) b.innerHTML = pvBody(p);
+  pvFooter();
+  if (m){ m.hidden = false; document.body.classList.add("modal-open"); }
+  var cb = document.getElementById("pvClose");
+  if (cb) cb.focus();
+  var body = document.getElementById("pvBody");
+  if (body) body.scrollTop = 0;
+}
+function closePreview(){
+  var m = document.getElementById("pvModal");
+  if (!m) return;
+  m.hidden = true;
+  document.body.classList.remove("modal-open");
+  PV_CUR = null;
+  if (lastFocus && lastFocus.focus){ try { lastFocus.focus(); } catch (e) {} }
+}
+function pvDecide(d){
+  var p = PV_CUR;
+  if (!p) return;
+  var memoEl = document.getElementById("pvMemo");
+  if (memoEl) setMemo(p.id, memoEl.value);
+  if (DEC[p.id] && DEC[p.id].d === d){ delete DEC[p.id]; decSave(); }
+  else { DEC[p.id] = { d: d, at: new Date().toISOString() }; decSave(); }
+  pvFooter();
+  renderPreview();
+  if (DEC[p.id]) copyText(decLine(p, d, memoOf(p.id)));
+  else toast("결정 취소됨 · " + p.title);
+}
+
+(function initPreview(){
+  renderPreview();
+  var tabs = document.getElementById("prevTabs");
+  if (tabs) tabs.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== tabs && !(t.getAttribute && t.getAttribute("data-tab"))) t = t.parentNode;
+    if (!t || t === tabs) return;
+    PV_TAB = t.getAttribute("data-tab");
+    var bs = tabs.querySelectorAll(".ptab");
+    for (var i=0;i<bs.length;i++){
+      var on = bs[i].getAttribute("data-tab") === PV_TAB;
+      bs[i].classList.toggle("on", on);
+      bs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    var yt = document.getElementById("prevYt"), bg = document.getElementById("prevBlog");
+    if (yt) yt.hidden = PV_TAB !== "yt";
+    if (bg) bg.hidden = PV_TAB !== "blog";
+  });
+  var chips = document.getElementById("prevChips");
+  if (chips) chips.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== chips && !(t.getAttribute && t.getAttribute("data-pvowner"))) t = t.parentNode;
+    if (!t || t === chips) return;
+    PV_FILTER = t.getAttribute("data-pvowner");
+    renderPreview();
+  });
+  var grid = document.getElementById("prevGrid");
+  if (grid) grid.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== grid && !(t.getAttribute && t.getAttribute("data-pv"))) t = t.parentNode;
+    if (t && t !== grid) openPreview(t.getAttribute("data-pv"));
+  });
+  var blog = document.getElementById("prevBlog");
+  if (blog) blog.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== blog && !(t.getAttribute && t.getAttribute("data-pv"))) t = t.parentNode;
+    if (t && t !== blog) openPreview(t.getAttribute("data-pv"));
+  });
+  var x = document.getElementById("pvClose");
+  if (x) x.addEventListener("click", closePreview);
+  var mm = document.getElementById("pvModal");
+  if (mm) mm.addEventListener("click", function(ev){ if (ev.target === mm) closePreview(); });
+  var dec = document.getElementById("pvDec");
+  if (dec) dec.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== dec && !(t.getAttribute && t.getAttribute("data-pvdec"))) t = t.parentNode;
+    if (t && t !== dec) pvDecide(t.getAttribute("data-pvdec"));
+  });
+  var mem = document.getElementById("pvMemo");
+  if (mem) mem.addEventListener("input", function(){ if (PV_CUR) setMemo(PV_CUR.id, mem.value); });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && mm && !mm.hidden) closePreview();
   });
 })();
 
@@ -2612,8 +3219,9 @@ renderBlogs();
 renderSched();
 renderSys();
 renderToday();
+renderPreview();
 renderFlow(0, false);
-select("secon");
+select("bro");
 tickSched();
 tickClock();
 initParallax();
