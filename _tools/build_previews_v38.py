@@ -135,7 +135,6 @@ def build_sunny():
         'links': [
             {'t': '무음 프리뷰 mp4 (37.4초) 열기', 'u': 'https://drive.google.com/file/d/1Xb52iOB4lzEtQYlMqU1bJKQiJGTJzJQf/view'},
             {'t': '클린 20장 콘택트시트 열기 (601KB)', 'u': 'https://drive.google.com/file/d/1r6_Ky9984qFi-h9Z48f4cdw224gHHarN/view'},
-            {'t': '완결팩 폴더 열기 (Drive)', 'u': 'https://drive.google.com/drive/folders/1cLpKVZCD6b-NcT62dz9A3-9FpjOTTJpT'},
         ],
     }
 
@@ -186,7 +185,7 @@ def build_jjini():
             'notes': ['내용은 편별 JSON 원문에서 그대로 읽었습니다 (문장 %d · 컷 %d).' % (len(script), len(cuts)),
                       'Drive 06:46 보완판 기준 — 전 10편 18컷 이상(합 209컷) · 컷당 2.0~2.5초 · voice_spec 14항목.',
                       'images 배열 비어 있음 · 음성 파일 없음 — 대본·콘티(설계도) 단계입니다.'],
-            'links': [{'t': '찌니 10편 폴더 열기 (Drive)', 'u': 'https://drive.google.com/drive/folders/1QdkBEkO3YnK-kmG3zAwQvq7W3nWMdhq_'}],
+            'links': [],
         })
     return out
 
@@ -229,7 +228,7 @@ def build_jju():
             'statusCls': 'ok', 'status': st,
             'images': [], 'script': script, 'cuts': cuts,
             'notes': notes,
-            'links': [{'t': '쮸 9편 v2 폴더 열기 (Drive)', 'u': 'https://drive.google.com/drive/folders/1KWEotNaogevgV8Qzl_6j0aJABo3T4nNi'}],
+            'links': [],
         })
     return out
 
@@ -322,13 +321,14 @@ def main():
     pieces = [build_sunny()] + build_jjini() + build_jju() + build_secon()
     data = {
         'builtAt': '2026-11-29 06:58 KST',
+        # v3.8.6 — 대표 지시로 Drive 폴더 링크는 쓰지 않는다(영상 바로보기·대본·컷 미리보기만)
         'owners': [
             {'key': 'sunny', 'name': '써니', 'handle': '@pppppdy1124', 'tag': '완결팩 1편',
-             'folder': 'https://drive.google.com/drive/folders/1cLpKVZCD6b-NcT62dz9A3-9FpjOTTJpT'},
+             'folder': ''},
             {'key': 'jjini', 'name': '찌니', 'handle': '@ppdy1124', 'tag': '10편',
-             'folder': 'https://drive.google.com/drive/folders/1QdkBEkO3YnK-kmG3zAwQvq7W3nWMdhq_'},
+             'folder': ''},
             {'key': 'jju', 'name': '쮸', 'handle': '@pppdy1124', 'tag': '9편 v2',
-             'folder': 'https://drive.google.com/drive/folders/1KWEotNaogevgV8Qzl_6j0aJABo3T4nNi'},
+             'folder': ''},
             {'key': 'secon', 'name': '쎄컨', 'handle': '@ppppdy1124', 'tag': '8편 (팩 1개)',
              'folder': ''},
         ],
