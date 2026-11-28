@@ -429,7 +429,7 @@ details.pv-det[open]>summary .arw{transform:rotate(90deg)}
 .pv-memo{flex:1 1 100%;display:grid;gap:4px}
 .pv-memo label{font-size:8.5px;font-weight:800;color:var(--mute2);letter-spacing:.04em}
 .memo{width:100%;font-family:inherit;font-size:11px;line-height:1.45;color:#eaf2ff;background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.13);border-radius:8px;padding:7px 9px;resize:vertical;min-height:33px;transition:.15s ease}
+  border:1px solid rgba(255,255,255,.13);border-radius:8px;padding:7px 9px;resize:vertical;min-height:46px;transition:.15s ease}
 .memo:hover{border-color:rgba(255,255,255,.22)}
 .memo:focus{outline:none;border-color:rgba(55,224,198,.65);background:rgba(255,255,255,.08)}
 .memo::placeholder{color:var(--mute2)}
@@ -1513,7 +1513,7 @@ body.still .walker .w-fig{animation:none !important}
       <div class="modal-f pv-f">
         <div class="pv-memo">
           <label for="pvMemo">수정 사항 · 코멘트</label>
-          <textarea class="memo" id="pvMemo" rows="1" placeholder="수정 지시나 코멘트 입력 (선택) — 예: 3초 훅 문구 수정 후 진행"></textarea>
+          <textarea class="memo" id="pvMemo" rows="2" placeholder="수정 지시나 코멘트 입력 (선택) — 예: 3초 훅 문구 수정 후 진행"></textarea>
         </div>
         <div class="modal-fb" id="pvDec">
           <button class="dbtn approve" type="button" data-pvdec="approve">✅ 승인</button>
@@ -2794,7 +2794,7 @@ function renderDecisionItems(){
       '<div class="dit-links">'+links+
         (it.pview ? '<button class="dbtn" type="button" data-pvopen="'+it.pview+'" style="font-size:10px;padding:5px 9px">🔍 이 편 미리보기</button>' : '')+
       '</div>'+
-      '<textarea class="memo" data-memo="'+it.id+'" rows="1" placeholder="수정 지시나 코멘트 입력 (선택) — 예: 3초 훅 문구 수정 후 진행">'+esc(memoOf(it.id))+'</textarea>'+
+      '<textarea class="memo" data-memo="'+it.id+'" rows="2" placeholder="수정 지시나 코멘트 입력 (선택) — 예: 3초 훅 문구 수정 후 진행">'+esc(memoOf(it.id))+'</textarea>'+
       '<div class="dit-dec">'+
         '<button class="dbtn approve'+(d==="approve"?" on":"")+'" type="button" data-dec="approve" data-id="'+it.id+'">✅ 승인</button>'+
         '<button class="dbtn revise'+(d==="revise"?" on":"")+'" type="button" data-dec="revise" data-id="'+it.id+'">🔁 수정 요청</button>'+
