@@ -1720,7 +1720,7 @@ function renderPanel(id){
     '</div>'+
     '<dl class="kv">'+rows+'</dl>'+
     (links ? '<div class="lnks">'+links+'</div>' : '')+
-    (id === "ceo" ? '<button class="btn ok panel-appr" id="panelAppr" type="button" aria-haspopup="dialog">✅ 최종 승인 대기 '+DATA.decisions.length+'건 결정하기</button>' : '');
+    (id === "ceo" ? '<button class="btn ok panel-appr" id="panelAppr" type="button" aria-haspopup="dialog">✅ 최종 승인 대기 '+(DATA.decisions.length - decCount())+'건 결정하기</button>' : '');
 }
 
 function select(id){
