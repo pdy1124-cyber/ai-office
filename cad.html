@@ -629,6 +629,10 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
       clock.textContent = p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()) + " KST";
     }
     tick(); setInterval(tick, 1000);
+    // 해시로 모듈 바로 열기 (#sim · #part · #3d · #plan)
+    var hmap = { plan: "plan", "2d": "plan", part: "part", "3d": "part", sim: "sim" };
+    var hkey = String(location.hash || "").replace("#", "").toLowerCase();
+    if (hmap[hkey]) setTimeout(function(){ CAD.setTab(hmap[hkey]); }, 60);
     // "/" 로 명령창 포커스
     document.addEventListener("keydown", function(e){
       if (e.key === "/" && document.activeElement !== input && !/input|textarea|select/i.test((document.activeElement.tagName || ""))) {
