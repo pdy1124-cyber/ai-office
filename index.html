@@ -72,6 +72,8 @@ body{
 .pill.clock .day{color:var(--mute2);font-size:10.5px;font-weight:600;padding-left:7px;margin-left:1px;border-left:1px solid rgba(255,255,255,.1);white-space:nowrap}
 .pill.drive{color:#bcd8ff;border-color:rgba(90,162,255,.28);background:rgba(20,34,56,.5)}
 .pill.drive b{color:#dcebff;font-weight:650}
+.pill.cad-pill{text-decoration:none;color:#a7f6ea;border-color:rgba(55,224,198,.34);background:rgba(14,46,42,.46);font-weight:700}
+.pill.cad-pill:hover{color:#06251f;background:var(--teal);border-color:var(--teal)}
 @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
 
 /* ══════ stage ══════ */
@@ -1319,6 +1321,7 @@ body.still .walker .w-fig{animation:none !important}
       </div>
     </div>
     <div class="topbar-r">
+      <a class="pill cad-pill" href="./cad.html" title="AI CAD 스튜디오 — 2D 도면 · 3D 파라메트릭 · AGV 시뮬레이션">📐 AI CAD 스튜디오</a>
       <button class="pill appr-pill" id="apprPill" type="button" aria-haspopup="dialog" aria-controls="apprModal">✅ 승인 대기 <b id="apprPillN">5</b></button>
       <div class="pill live"><i></i>LIVE</div>
       <div class="pill clock"><b id="clock">--:--:--</b><span class="day" id="today">—</span></div>
@@ -1368,10 +1371,25 @@ body.still .walker .w-fig{animation:none !important}
 
   <nav class="chips" id="chips" aria-label="멤버·워크스테이션 바로가기"></nav>
 
-  <section class="quick" id="quick" aria-label="유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 바로가기">
+  <section class="quick" id="quick" aria-label="유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · AI CAD 스튜디오 바로가기">
     <div class="quick-h">
-      <h2>바로가기 <span class="tag">유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북</span></h2>
-      <p>탭하면 새 창에서 바로 열립니다 · v3.8.9 틱톡·인스타·페북 추가</p>
+      <h2>바로가기 <span class="tag">유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · 📐 CAD</span></h2>
+      <p>탭하면 새 창에서 바로 열립니다 · v3.9.0 AI CAD 스튜디오 추가</p>
+    </div>
+    <div class="qg">
+      <div class="qg-h"><b>📐</b> 자체 도구</div>
+      <div class="qrows" id="quickTools" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <a class="ql" href="./cad.html" style="--qc:#37e0c6" title="AI CAD 스튜디오 · 2D 도면(DXF·SVG·PNG) · 3D 파라메트릭(STL) · 공정 AGV 시뮬레이션">
+          <span class="ico" aria-hidden="true">📐</span>
+          <span class="tx"><b>AI CAD 스튜디오</b><em>자연어로 2D 도면 · 3D 부품 · AGV 시뮬레이션</em></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="ql" href="./cad.html#sim" style="--qc:#5aa2ff" title="공정 · AGV 라인 시뮬레이션 바로 열기">
+          <span class="ico" aria-hidden="true">🏭</span>
+          <span class="tx"><b>공정·AGV 시뮬레이터</b><em>설비·AGV·사이클 타임 → 생산량·병목 진단</em></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
     <div class="qg">
       <div class="qg-h"><b>▶</b> 유튜브 4채널</div>
