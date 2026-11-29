@@ -1368,10 +1368,10 @@ body.still .walker .w-fig{animation:none !important}
 
   <nav class="chips" id="chips" aria-label="멤버·워크스테이션 바로가기"></nav>
 
-  <section class="quick" id="quick" aria-label="유튜브 4채널 · 블로그 3곳 바로가기">
+  <section class="quick" id="quick" aria-label="유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 바로가기">
     <div class="quick-h">
-      <h2>바로가기 <span class="tag">유튜브 4채널 · 블로그 3곳</span></h2>
-      <p>탭하면 새 창에서 바로 열립니다 · v3.7.2 네이버 블로그 추가</p>
+      <h2>바로가기 <span class="tag">유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북</span></h2>
+      <p>탭하면 새 창에서 바로 열립니다 · v3.8.9 틱톡·인스타·페북 추가</p>
     </div>
     <div class="qg">
       <div class="qg-h"><b>▶</b> 유튜브 4채널</div>
@@ -1380,6 +1380,10 @@ body.still .walker .w-fig{animation:none !important}
     <div class="qg">
       <div class="qg-h"><b>✎</b> 블로그 3곳</div>
       <div class="qrows b3" id="quickBlog"></div>
+    </div>
+    <div class="qg">
+      <div class="qg-h"><b>↗</b> 틱톡 · 인스타 · 페이스북</div>
+      <div class="qrows" id="quickSns"></div>
     </div>
   </section>
 
@@ -1656,6 +1660,16 @@ var DATA = {
         url:"https://pdy1124.tistory.com" },
       { name:"네이버 블로그", handle:"blog.naver.com/pparkdoo", c:"#03c75a", ic:"N",
         url:"https://blog.naver.com/pparkdoo" }
+    ],
+    sns: [
+      { name:"틱톡", handle:"@pparkdoo", c:"#ff2d55", ic:"♪",
+        url:"https://www.tiktok.com/@pparkdoo" },
+      { name:"인스타그램", handle:"@pparkdoo", c:"#e1306c", ic:"◎",
+        url:"https://www.instagram.com/pparkdoo/" },
+      { name:"페이스북 · 골프", handle:"골프, 기본이 전부다", c:"#1877f2", ic:"f",
+        url:"https://www.facebook.com/search/pages/?q=%EA%B3%A8%ED%94%84%2C%20%EA%B8%B0%EB%B3%B8%EC%9D%B4%20%EC%A0%84%EB%B6%80%EB%8B%A4" },
+      { name:"페이스북 · 꿀팁", handle:"꿀팁, 일상, 캠핑, 가성비", c:"#3b82f6", ic:"f",
+        url:"https://www.facebook.com/search/pages/?q=%EA%BF%80%ED%8C%81%2C%20%EC%9D%BC%EC%83%81%2C%20%EC%BA%A0%ED%95%91%2C%20%EA%B0%80%EC%84%B1%EB%B9%84" }
     ]
   },
 
@@ -2640,14 +2654,17 @@ function renderQuick(){
       '<span class="ico" aria-hidden="true">'+ico+'</span>'+
       '<span class="tx"><b>'+o.name+'</b><em>'+o.handle+'</em></span>'+badge+'</a>';
   }
-  var L = DATA.links, i, y = "", b = "";
+  var L = DATA.links, i, y = "", b = "", s = "";
   for (i=0;i<L.yt.length;i++)   y += tile(L.yt[i], "yt");
   for (i=0;i<L.blog.length;i++) b += tile(L.blog[i], "blog");
+  if (L.sns) for (i=0;i<L.sns.length;i++) s += tile(L.sns[i], "sns");
 
   var qy = document.getElementById("quickYt");
   var qb = document.getElementById("quickBlog");
+  var qs = document.getElementById("quickSns");
   if (qy) qy.innerHTML = y;
   if (qb) qb.innerHTML = b;
+  if (qs) qs.innerHTML = s;
 
   function jump(list, host){
     var out = "";
