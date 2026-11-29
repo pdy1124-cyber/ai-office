@@ -1,0 +1,2077 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>📐 AI CAD 스튜디오 · 2D 도면 · 3D 파라메트릭 · AGV 시뮬레이션 | PARK LAB AI OFFICE</title>
+<meta name="description" content="자연어 한 줄로 2D 평면도(DXF·SVG·PNG 내보내기), 3D 파라메트릭 부품(STL)과 정면·평면·측면 도면, 공정·AGV 라인 시뮬레이션까지 브라우저에서 실행하는 AI CAD 스튜디오">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Cpath d='M8 24V10l8 8 8-8v14' fill='none' stroke='%2337e0c6' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070a10; --bg2:#0a1020; --panel:#0b1220; --panel2:#0f1728; --panel3:#131d31;
+  --ink:#eef3fb; --ink2:#c3cfe2; --mute:#8595ad; --mute2:#5d6c85;
+  --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.16);
+  --teal:#37e0c6; --blue:#5aa2ff; --purple:#b18cff; --yellow:#ffd166; --green:#4ade80; --red:#ff7a7a; --orange:#ff9f43;
+  --r:16px; --r2:11px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh; color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+  background:
+    radial-gradient(1100px 560px at 8% -10%, rgba(90,162,255,.14), transparent 62%),
+    radial-gradient(900px 520px at 96% 0%, rgba(177,140,255,.11), transparent 60%),
+    radial-gradient(1000px 700px at 50% 112%, rgba(55,224,198,.07), transparent 62%),
+    var(--bg);
+  padding:16px 18px 44px;
+}
+.wrap{max-width:1560px;margin:0 auto}
+a{color:inherit}
+button,input,select{font-family:inherit;letter-spacing:-.01em}
+h1,h2,h3,h4{margin:0}
+::selection{background:rgba(55,224,198,.28)}
+
+/* ══════ 상단 ══════ */
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:0 0 auto;
+  background:linear-gradient(150deg,rgba(90,162,255,.26),rgba(55,224,198,.16) 55%,rgba(177,140,255,.24));
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px -12px rgba(90,162,255,.7), inset 0 1px 0 rgba(255,255,255,.2)}
+.brand h1{font-size:17px;font-weight:780;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.brand h1 em{font-style:normal;font-size:11px;font-weight:750;letter-spacing:.02em;padding:3px 8px;border-radius:999px;
+  color:#a7f6ea;background:rgba(55,224,198,.1);border:1px solid rgba(55,224,198,.28)}
+.brand p{margin:4px 0 0;font-size:11.5px;color:var(--mute)}
+.top-r{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;
+  font-size:11px;font-weight:650;color:var(--ink2);text-decoration:none;white-space:nowrap;
+  background:rgba(14,20,31,.72);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.pill:hover{color:#fff;border-color:var(--line2)}
+.pill.ok{color:#a7f6ea;border-color:rgba(55,224,198,.3);background:rgba(15,48,44,.4)}
+.pill.ok i{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.pill.warn{color:#ffe3a8;border-color:rgba(255,209,102,.32);background:rgba(48,38,16,.42)}
+.pill.bad{color:#ffc9c9;border-color:rgba(255,122,122,.34);background:rgba(48,18,20,.44)}
+
+/* ══════ 명령 바 ══════ */
+.cmdbar{border-radius:var(--r);padding:12px 14px 11px;margin-bottom:12px;
+  background:linear-gradient(180deg,rgba(19,29,48,.82),rgba(9,14,24,.72));border:1px solid var(--line);
+  box-shadow:0 22px 50px -40px #000}
+.cmd-in{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.34);border:1px solid var(--line2);
+  border-radius:12px;padding:5px 5px 5px 12px;transition:.16s}
+.cmd-in:focus-within{border-color:rgba(55,224,198,.55);box-shadow:0 0 0 3px rgba(55,224,198,.09)}
+.cmd-ico{font-family:var(--mono);font-size:13px;color:var(--teal);opacity:.9}
+#cmdInput{flex:1 1 auto;min-width:0;background:none;border:0;outline:0;color:var(--ink);font-size:14px;height:36px}
+#cmdInput::placeholder{color:var(--mute2)}
+.cmd-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.cc{font-size:10.5px;font-weight:650;color:var(--ink2);padding:4px 9px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);white-space:nowrap}
+.cc:hover{color:#fff;border-color:rgba(55,224,198,.45);background:rgba(55,224,198,.1)}
+.cc b{color:var(--teal);font-weight:800;margin-right:4px;font-family:var(--mono);font-size:9.5px}
+.cmd-out{margin-top:9px;font-size:11px;color:var(--mute);min-height:15px;display:flex;align-items:center;gap:6px}
+.cmd-out b{color:var(--teal);font-weight:750}
+.cmd-out .bad{color:#ffb4b4}
+
+/* ══════ 탭 ══════ */
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.tab{display:flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:11px;cursor:pointer;
+  font-size:12.5px;font-weight:700;color:var(--mute);background:rgba(255,255,255,.028);
+  border:1px solid var(--line);transition:.16s}
+.tab b{display:grid;place-items:center;width:18px;height:18px;border-radius:6px;font-size:10px;font-weight:800;
+  color:var(--mute2);background:rgba(255,255,255,.06)}
+.tab:hover{color:var(--ink2);border-color:var(--line2)}
+.tab.on{color:#fff;border-color:rgba(55,224,198,.5);background:linear-gradient(180deg,rgba(55,224,198,.16),rgba(55,224,198,.05));
+  box-shadow:0 10px 26px -20px rgba(55,224,198,.9)}
+.tab.on b{color:#06251f;background:var(--teal)}
+.panel{display:none}
+.panel.on{display:block}
+
+/* ══════ 공통 레이아웃 ══════ */
+.ws{display:grid;grid-template-columns:294px minmax(0,1fr);gap:12px;align-items:start}
+.side{display:grid;gap:10px;min-width:0}
+.card{border-radius:var(--r2);background:linear-gradient(180deg,rgba(16,23,38,.82),rgba(10,15,25,.76));
+  border:1px solid var(--line);padding:11px 12px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.card-h h3{font-size:11px;font-weight:780;letter-spacing:.04em;color:var(--ink2);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.card-h .tag{font-size:9px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--mute);padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.hint{font-size:10px;line-height:1.55;color:var(--mute);margin:0}
+.stage{min-width:0}
+.stage-card{border-radius:var(--r2);background:linear-gradient(180deg,rgba(13,20,33,.9),rgba(8,12,20,.9));
+  border:1px solid var(--line);padding:8px;position:relative}
+.cwrap{position:relative;border-radius:9px;overflow:hidden;background:#070b12;border:1px solid rgba(255,255,255,.06)}
+canvas{display:block;width:100%;touch-action:none}
+.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.toolbar .sp{flex:1 1 auto}
+.tb{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;min-width:28px;padding:0 9px;
+  font-size:10.5px;font-weight:700;color:var(--ink2);background:rgba(255,255,255,.04);border:1px solid var(--line);
+  border-radius:7px;cursor:pointer;white-space:nowrap}
+.tb:hover{color:#fff;border-color:var(--line2);background:rgba(255,255,255,.08)}
+.tb.on{color:#06251f;background:var(--teal);border-color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 11px;border-radius:8px;
+  font-size:11px;font-weight:720;color:var(--ink2);background:rgba(255,255,255,.045);border:1px solid var(--line);
+  cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{color:#fff;background:rgba(255,255,255,.09);border-color:var(--line2)}
+.btn.primary{color:#04211c;background:linear-gradient(180deg,#48e7cd,#2fc9b1);border-color:rgba(55,224,198,.6);font-weight:800}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.blue{color:#dcebff;background:rgba(90,162,255,.14);border-color:rgba(90,162,255,.36)}
+.btn.blue:hover{background:rgba(90,162,255,.24);color:#fff}
+.btn.purple{color:#eadcff;background:rgba(177,140,255,.13);border-color:rgba(177,140,255,.34)}
+.btn.purple:hover{background:rgba(177,140,255,.22);color:#fff}
+.btn.warn{color:#ffe3a8;background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.3)}
+.btn.danger{color:#ffc9c9;background:rgba(255,122,122,.1);border-color:rgba(255,122,122,.3)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.field{display:grid;gap:4px}
+.field label{font-size:9.5px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.field input,.field select{height:28px;width:100%;padding:0 8px;font-size:11px;color:var(--ink);
+  background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:6px;outline:0}
+.field input:focus,.field select:focus{border-color:rgba(55,224,198,.55);box-shadow:0 0 0 2px rgba(55,224,198,.1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:rgba(255,255,255,.14)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;
+  background:var(--teal);border:2px solid #04211c;box-shadow:0 0 8px rgba(55,224,198,.6)}
+input[type=range]::-moz-range-track{height:4px;border-radius:3px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid #04211c}
+.chk{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--ink2);cursor:pointer;padding:3px 0}
+.chk input{accent-color:var(--teal);width:13px;height:13px;margin:0}
+.list{display:grid;gap:5px}
+.li{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;font-size:11px;color:var(--ink2);
+  background:rgba(255,255,255,.025);border:1px solid var(--line);cursor:pointer;text-align:left;width:100%}
+.li:hover{background:rgba(255,255,255,.07);border-color:var(--line2);color:#fff}
+.li b{font-weight:720}
+.li em{font-style:normal;font-size:9.5px;color:var(--mute);margin-left:auto;text-align:right;line-height:1.35}
+.li .ic{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;flex:0 0 auto;background:rgba(55,224,198,.1);border:1px solid rgba(55,224,198,.24);color:var(--la,var(--teal))}
+table.mini{width:100%;border-collapse:collapse;font-size:10px}
+table.mini th{text-align:left;font-weight:700;color:var(--mute2);padding:3px 2px;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.03em}
+table.mini td{padding:3px 2px;border-bottom:1px dashed rgba(255,255,255,.05);color:var(--ink2);font-variant-numeric:tabular-nums}
+table.mini td.n{text-align:right}
+table.mini tr:last-child td{border-bottom:0}
+table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2);border-bottom:0;background:rgba(55,224,198,.05)}
+.sep{height:1px;background:var(--line);margin:9px 0}
+.empty{font-size:10px;color:var(--mute2);line-height:1.6;padding:9px 8px;border:1px dashed var(--line);border-radius:7px;text-align:center}
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--mute);padding:3px 0}
+.kv b{color:#fff;font-weight:750;font-variant-numeric:tabular-nums;font-size:11.5px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kpi .k{padding:8px 9px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.kpi .k span{display:block;font-size:9px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.kpi .k b{display:block;margin-top:3px;font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .k b i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--mute);margin-left:2px}
+.bottleneck{font-size:10.5px;line-height:1.5;padding:8px 9px;border-radius:8px;border:1px solid rgba(255,209,102,.28);
+  background:rgba(255,209,102,.08);color:#ffe3a8}
+.bottleneck b{color:#fff}
+.bottleneck.ok{border-color:rgba(74,222,128,.26);background:rgba(74,222,128,.07);color:#b7f5cf}
+
+/* 3D / 도면 시트 */
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+.viewbox{position:relative;border-radius:9px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#101b2e,#070b12 70%);
+  border:1px solid rgba(255,255,255,.07);min-height:340px;height:clamp(340px,52vh,620px)}
+.viewbox canvas{width:100%;height:100%;display:block}
+.viewhud{position:absolute;left:9px;top:9px;display:flex;gap:5px;flex-wrap:wrap;pointer-events:none}
+.viewhud span{font-size:9px;font-weight:700;padding:3px 7px;border-radius:5px;color:#bcd8ff;
+  background:rgba(6,12,22,.72);border:1px solid rgba(90,162,255,.24);backdrop-filter:blur(6px)}
+.viewhud span.t{color:#a7f6ea;border-color:rgba(55,224,198,.26)}
+.viewhint{position:absolute;right:9px;bottom:8px;font-size:9px;color:#7d8ea6;background:rgba(6,12,22,.7);padding:3px 7px;border-radius:5px;border:1px solid var(--line)}
+.sheet{position:relative;border-radius:9px;overflow:hidden;background:#f5f6f4;border:1px solid rgba(255,255,255,.1);min-height:340px;height:clamp(340px,52vh,620px)}
+.sheet canvas{width:100%;height:100%;display:block}
+.feat{display:grid;gap:3px;font-family:var(--mono)}
+.feat .fr{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--ink2);padding:4px 6px;border-radius:5px;background:rgba(255,255,255,.026);border:1px solid rgba(255,255,255,.05)}
+.feat .fr i{font-style:normal;font-size:9px;width:14px;height:14px;border-radius:4px;display:grid;place-items:center;background:rgba(90,162,255,.14);color:#bcd8ff;flex:0 0 auto}
+.feat .fr em{margin-left:auto;font-style:normal;color:var(--mute);font-size:9px}
+.feat .fr.dim{opacity:.55}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:9.5px;color:var(--mute);margin-top:7px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  padding:9px 15px;border-radius:10px;font-size:11.5px;font-weight:700;color:#04211c;
+  background:linear-gradient(180deg,#5cf0d8,#2fc9b1);box-shadow:0 18px 40px -18px rgba(0,0,0,.9);z-index:99;transition:.22s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.bad{background:linear-gradient(180deg,#ffa0a0,#ff7a7a);color:#2a0808}
+
+@media (max-width:1180px){
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .viewbox,.sheet{height:clamp(300px,46vh,460px)}
+}
+@media (max-width:900px){
+  body{padding:12px 11px 40px}
+  .ws{grid-template-columns:minmax(0,1fr)}
+  .side{order:2}
+  .stage{order:1}
+  .tabs .tab{flex:1 1 auto;justify-content:center;font-size:11px;padding:0 10px}
+  .brand h1{font-size:15px}
+  #cmdInput{font-size:13px}
+}
+@media (max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  .kpi{grid-template-columns:1fr 1fr}
+  .tab{font-size:10.5px!important}
+  .tab b{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">📐</span>
+      <div>
+        <h1>AI CAD 스튜디오 <em>2D · 3D · SIM</em></h1>
+        <p>자연어 한 줄로 평면도 · 파라메트릭 부품 · AGV 공정 라인까지 — 설치 없이 브라우저에서</p>
+      </div>
+    </div>
+    <div class="top-r">
+      <a class="pill" href="./index.html">← AI OFFICE</a>
+      <span class="pill ok" id="enginePill"><i></i>2D 엔진 준비</span>
+      <span class="pill" id="clockPill">—</span>
+    </div>
+  </header>
+
+  <section class="cmdbar" aria-label="자연어 명령">
+    <div class="cmd-in">
+      <span class="cmd-ico" aria-hidden="true">⌘</span>
+      <input id="cmdInput" type="text" autocomplete="off" spellcheck="false" aria-label="자연어 명령"
+        placeholder="40평 전원주택 방3 화장실2 거실 주방  ·  가로 120 세로 60 두께 12 브라켓  ·  설비 3대 AGV 2대 8시간 시뮬레이션">
+      <button class="btn primary" id="cmdRun" type="button">실행 ⏎</button>
+    </div>
+    <div class="cmd-chips" id="cmdChips"></div>
+    <div class="cmd-out" id="cmdOut" aria-live="polite">탭을 고르거나 명령을 입력하세요 — 알맞은 탭으로 자동 연결됩니다.</div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="CAD 모듈">
+    <button class="tab on" data-tab="plan" role="tab" aria-selected="true" type="button"><b>1</b>2D 도면 · 레이아웃</button>
+    <button class="tab" data-tab="part" role="tab" aria-selected="false" type="button"><b>2</b>3D 파라메트릭 + 2D 추출</button>
+    <button class="tab" data-tab="sim" role="tab" aria-selected="false" type="button"><b>3</b>공정 · AGV 시뮬레이션</button>
+  </nav>
+
+  <!-- ══════════════════ TAB 1 · 2D ══════════════════ -->
+  <section class="panel on" id="panel-plan" role="tabpanel" aria-label="2D 도면·레이아웃">
+    <div class="ws">
+      <aside class="side">
+        <div class="card">
+          <div class="card-h"><h3>도면 프리셋</h3><span class="tag">클릭 즉시 생성</span></div>
+          <div class="list" id="planPresets"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>그리기 도구</h3><span class="tag" id="toolTag">선택</span></div>
+          <div class="grid2" id="planTools"></div>
+          <div class="sep"></div>
+          <label class="chk"><input type="checkbox" id="snapChk" checked>스냅 100mm</label>
+          <label class="chk"><input type="checkbox" id="gridChk" checked>그리드 표시</label>
+          <div class="hint" style="margin-top:5px">끌어서 이동 · 모서리 손잡이로 크기 조절 · Del 삭제</div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>레이어</h3><span class="tag">내보내기 반영</span></div>
+          <label class="chk"><input type="checkbox" data-layer="arch" checked>건축 — 벽 · 방 · 문</label>
+          <label class="chk"><input type="checkbox" data-layer="dim" checked>치수 — 치수선 · 표제란</label>
+          <label class="chk"><input type="checkbox" data-layer="pipe" checked>배관</label>
+          <label class="chk"><input type="checkbox" data-layer="elec" checked>전기</label>
+          <label class="chk"><input type="checkbox" data-layer="equip" checked>장비</label>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>선택 요소</h3><span class="tag" id="selTag">없음</span></div>
+          <div id="planInspector"><div class="empty">도면에서 요소를 클릭하면<br>이름 · 치수 · 위치를 수정할 수 있습니다.</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>면적표</h3><span class="tag" id="areaTot">—</span></div>
+          <div id="areaTable"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>내보내기</h3><span class="tag">도면 그대로</span></div>
+          <div class="row">
+            <button class="btn blue" id="btnPng2d" type="button">PNG</button>
+            <button class="btn blue" id="btnSvg2d" type="button">SVG</button>
+            <button class="btn purple" id="btnDxf2d" type="button">DXF</button>
+          </div>
+          <p class="hint" style="margin-top:7px">PNG/SVG는 흰 용지 도면(축척·표제란 포함), DXF는 CAD에서 여는 R12 ASCII.</p>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="stage-card">
+          <div class="toolbar">
+            <button class="tb" id="btnPlanZoomIn" type="button" aria-label="확대">＋</button>
+            <button class="tb" id="btnPlanZoomOut" type="button" aria-label="축소">－</button>
+            <button class="tb" id="btnPlanFit" type="button">전체 보기</button>
+            <span class="sp"></span>
+            <span class="pill" id="planScale" style="height:26px;font-size:9.5px">—</span>
+            <button class="tb" id="btnPlanClear" type="button">새 도면</button>
+          </div>
+          <div class="cwrap"><canvas id="planCanvas" aria-label="2D 평면 도면 캔버스"></canvas></div>
+          <div class="legend">
+            <span><i style="background:#7f97b3"></i>벽</span>
+            <span><i style="background:rgba(55,224,198,.5)"></i>방</span>
+            <span><i style="background:#ffd166"></i>문</span>
+            <span><i style="background:#5aa2ff"></i>배관</span>
+            <span><i style="background:#b18cff"></i>전기</span>
+            <span><i style="background:#ff9f43"></i>장비</span>
+            <span style="margin-left:auto;color:var(--mute2)" id="planStat">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ TAB 2 · 3D ══════════════════ -->
+  <section class="panel" id="panel-part" role="tabpanel" aria-label="3D 파라메트릭">
+    <div class="ws">
+      <aside class="side">
+        <div class="card">
+          <div class="card-h"><h3>부품 · 파라미터</h3><span class="tag" id="partTag">브라켓</span></div>
+          <div class="field" style="margin-bottom:8px">
+            <label for="partType">부품 종류</label>
+            <select id="partType">
+              <option value="bracket">알루미늄 브라켓</option>
+              <option value="flange">플랜지</option>
+              <option value="shaft">샤프트 블록</option>
+            </select>
+          </div>
+          <div id="partFields"></div>
+          <div class="row" style="margin-top:9px">
+            <button class="btn primary" id="btnRebuild" type="button" style="flex:1 1 auto">재빌드 ⟳</button>
+            <button class="btn" id="btnPartDefault" type="button">기본값</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>피처 트리</h3><span class="tag" id="featTag">—</span></div>
+          <div class="feat" id="featureTree"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>3D 표시</h3></div>
+          <label class="chk"><input type="checkbox" id="chkEdges" checked>엣지(모서리) 표시</label>
+          <label class="chk"><input type="checkbox" id="chkGrid" checked>바닥 그리드</label>
+          <label class="chk"><input type="checkbox" id="chkWire">와이어프레임</label>
+          <div class="row" style="margin-top:7px">
+            <button class="tb" id="btnViewIso" type="button">아이소</button>
+            <button class="tb" id="btnViewFront" type="button">정면</button>
+            <button class="tb" id="btnViewTop" type="button">평면</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>내보내기</h3><span class="tag">실물 제작용</span></div>
+          <div class="row">
+            <button class="btn blue" id="btnStl" type="button" style="flex:1 1 auto">STL 다운로드</button>
+            <button class="btn purple" id="btnPartPng" type="button">도면 PNG</button>
+          </div>
+          <p class="hint" style="margin-top:7px">STL은 ASCII 3각 페이셋, 도면 PNG는 정면·평면·우측면 치수 포함 시트입니다.</p>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="stage-card">
+          <div class="toolbar">
+            <span class="pill" id="partStatus" style="height:26px;font-size:10px">3D 엔진 로드 중…</span>
+            <span class="sp"></span>
+            <span class="pill" id="partStats" style="height:26px;font-size:9.5px">—</span>
+          </div>
+          <div class="duo">
+            <div class="viewbox" id="view3d">
+              <div class="viewhud">
+                <span class="t" id="hudPart">브라켓</span>
+                <span id="hudDim">—</span>
+              </div>
+              <div class="viewhint">드래그 회전 · 휠 확대 · Shift+드래그 이동</div>
+            </div>
+            <div class="sheet" id="partSheetWrap">
+              <canvas id="partSheet" aria-label="부품 2D 도면 시트"></canvas>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#5aa2ff"></i>정면도</span>
+            <span><i style="background:#37e0c6"></i>평면도</span>
+            <span><i style="background:#b18cff"></i>우측면도</span>
+            <span style="margin-left:auto;color:var(--mute2)">축척 자동 · 단위 mm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ TAB 3 · SIM ══════════════════ -->
+  <section class="panel" id="panel-sim" role="tabpanel" aria-label="공정 시뮬레이션">
+    <div class="ws">
+      <aside class="side">
+        <div class="card">
+          <div class="card-h"><h3>라인 파라미터</h3><span class="tag">적용 시 재시작</span></div>
+          <div class="grid2">
+            <div class="field"><label for="simMachines">설비 수 (1~6)</label><input id="simMachines" type="number" min="1" max="6" step="1" value="3"></div>
+            <div class="field"><label for="simAgvs">AGV 수 (1~4)</label><input id="simAgvs" type="number" min="1" max="4" step="1" value="2"></div>
+            <div class="field"><label for="simCycle">사이클 타임 (초)</label><input id="simCycle" type="number" min="5" max="300" step="1" value="45"></div>
+            <div class="field"><label for="simAgvSpeed">AGV 속도 (m/s)</label><input id="simAgvSpeed" type="number" min="0.2" max="4" step="0.1" value="1.2"></div>
+            <div class="field"><label for="simShift">교대 시간 (시간)</label><input id="simShift" type="number" min="1" max="24" step="0.5" value="8"></div>
+            <div class="field"><label for="simBuffer">버퍼 용량 (대)</label><input id="simBuffer" type="number" min="1" max="6" step="1" value="2"></div>
+          </div>
+          <button class="btn primary" id="btnSimApply" type="button" style="width:100%;margin-top:9px">적용 · 처음부터</button>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>실행 제어</h3><span class="tag" id="simState">대기</span></div>
+          <div class="row">
+            <button class="btn primary" id="btnSimPlay" type="button" style="flex:1 1 auto">▶ 재생</button>
+            <button class="btn" id="btnSimReset" type="button">리셋</button>
+          </div>
+          <div class="field" style="margin-top:9px">
+            <label for="simSpeed">속도 <b id="simSpeedVal" style="color:var(--teal)">×1</b> <span style="color:var(--mute2);font-weight:600">(×1 ≈ 10배속 시뮬레이션)</span></label>
+            <input id="simSpeed" type="range" min="1" max="10" step="1" value="1">
+          </div>
+          <div class="kv" style="margin-top:4px"><span>시뮬레이션 시계</span><b id="simClock">00:00:00</b></div>
+          <div style="height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px">
+            <div id="simProgress" style="height:100%;width:0;background:linear-gradient(90deg,#37e0c6,#5aa2ff)"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>KPI</h3><span class="tag" id="kpiTag">실시간</span></div>
+          <div class="kpi">
+            <div class="k"><span>총 생산량</span><b id="kpiOut">0<i>대</i></b></div>
+            <div class="k"><span>시간당 생산</span><b id="kpiTph">0<i>대/h</i></b></div>
+            <div class="k"><span>평균 사이클</span><b id="kpiCycle">—</b></div>
+            <div class="k"><span>평균 가동률</span><b id="kpiUtil">0<i>%</i></b></div>
+          </div>
+          <div id="simBottleneck" class="bottleneck ok" style="margin-top:8px">시뮬레이션을 시작하면 병목을 자동 진단합니다.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>설비별 가동률</h3></div>
+          <div id="simUtilTable"><div class="empty">재생하면 설비별 가동률이 표시됩니다.</div></div>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="stage-card">
+          <div class="toolbar">
+            <span class="pill" id="simLayoutPill" style="height:26px;font-size:10px">설비 3 · AGV 2 · 8h</span>
+            <span class="sp"></span>
+            <span class="pill" id="simAgvPill" style="height:26px;font-size:9.5px">AGV 대기</span>
+          </div>
+          <div class="cwrap"><canvas id="simCanvas" aria-label="공정·AGV 시뮬레이션 캔버스"></canvas></div>
+          <div class="legend">
+            <span><i style="background:#4ade80"></i>가동</span>
+            <span><i style="background:#ffd166"></i>대기</span>
+            <span><i style="background:#ff7a7a"></i>막힘(버퍼 만재)</span>
+            <span><i style="background:#5aa2ff"></i>AGV</span>
+            <span><i style="background:#b18cff"></i>반제품</span>
+            <span style="margin-left:auto;color:var(--mute2)">위에서 본 라인 · 실시간 애니메이션</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   공통 · 토스트 · 다운로드 · 탭 · 자연어 명령 라우터
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  "use strict";
+  var CAD = window.CAD = { ver: "1.0.0" };
+  CAD.$ = function(sel, root){ return (root || document).querySelector(sel); };
+  CAD.$$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var toastEl = document.getElementById("toast"), toastT = 0;
+  CAD.toast = function(msg, bad){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.className = "on" + (bad ? " bad" : "");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.className = bad ? "bad" : ""; }, 2600);
+  };
+
+  CAD.dl = function(blob, name){
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; a.rel = "noopener";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
+  };
+  CAD.stamp = function(){
+    var d = new Date(), p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  };
+  CAD.esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  };
+  CAD.num = function(v, d){
+    var n = Number(v);
+    if (!isFinite(n)) return 0;
+    return Math.round(n * Math.pow(10, d || 0)) / Math.pow(10, d || 0);
+  };
+  CAD.comma = function(v, d){
+    var n = Number(v) || 0;
+    return n.toLocaleString("ko-KR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  };
+  CAD.clamp = function(v, a, b){ return Math.max(a, Math.min(b, v)); };
+
+  /* ── 탭 전환 ── */
+  var CHIPS = {
+    plan: [
+      ["프리셋", "40평 전원주택 방3 화장실2 거실 주방"],
+      ["클린룸", "클린룸 장비 4대 배치"],
+      ["사무실", "20평 사무실 회의실"],
+      ["편집", "벽 제거"],
+      ["설비", "배관 추가"],
+      ["전기", "전기 배선 추가"]
+    ],
+    part: [
+      ["브라켓", "가로 120 세로 60 두께 12 브라켓"],
+      ["플랜지", "플랜지 외경 160 PCD 120 볼트홀 6"],
+      ["샤프트", "샤프트 블록 가로 90 두께 40 그루브 40"],
+      ["얇은 판", "가로 200 세로 80 두께 6 브라켓"]
+    ],
+    sim: [
+      ["기본", "설비 3대 AGV 2대 8시간 시뮬레이션"],
+      ["증설", "설비 5대 AGV 3대 사이클 30초 8시간"],
+      ["단축", "설비 2대 AGV 1대 사이클 60초 6시간"],
+      ["병목", "병목 진단"]
+    ]
+  };
+  var ACTIVE = "plan";
+
+  CAD.setTab = function(tab, silent){
+    if (!tab || tab === ACTIVE) { if (!silent) renderChips(); return; }
+    ACTIVE = tab;
+    CAD.$$(".tab").forEach(function(b){
+      var on = b.getAttribute("data-tab") === tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    CAD.$$(".panel").forEach(function(p){ p.classList.toggle("on", p.id === "panel-" + tab); });
+    renderChips();
+    var mod = CAD[tab];
+    if (mod && typeof mod.activate === "function") {
+      try { mod.activate(); } catch (e) { CAD.toast("탭 초기화 오류: " + e.message, true); }
+    }
+  };
+  CAD.activeTab = function(){ return ACTIVE; };
+
+  function renderChips(){
+    var host = CAD.$("#cmdChips"); if (!host) return;
+    var list = CHIPS[ACTIVE] || [], html = "";
+    for (var i = 0; i < list.length; i++) {
+      html += '<button class="cc" type="button" data-cmd="' + CAD.esc(list[i][1]) + '"><b>' + CAD.esc(list[i][0]) + "</b>" + CAD.esc(list[i][1]) + "</button>";
+    }
+    host.innerHTML = html;
+  }
+
+  /* ── 자연어 명령 라우터 ── */
+  function pickTab(text){
+    if (/클린룸|전원주택|주택|사무실|창고|방\s*\d|화장실\s*\d|배치|평면|벽\s*제거|배관|배선|전기|도면/i.test(text)) return "plan";
+    if (/브라켓|플랜지|샤프트|파라메트릭|부품|stl|가로|세로|외경|pcd/i.test(text)) return "part";
+    if (/agv|시뮬|설비|공정|라인|사이클|가동|병목|교대|생산/i.test(text)) return "sim";
+    return "plan";
+  }
+
+  CAD.runCommand = function(raw){
+    var text = String(raw == null ? "" : raw).trim();
+    if (!text) return;
+    var tab = pickTab(text), mod = CAD[tab], res;
+    if (!mod || typeof mod.exec !== "function") {
+      setOut("이 명령을 처리할 모듈이 아직 준비되지 않았습니다.", true); return;
+    }
+    try { res = mod.exec(text); }
+    catch (e) { res = { ok: false, msg: "처리 중 오류: " + e.message }; }
+    res = res || { ok: true, msg: "실행했습니다." };
+    setOut('<b>' + tabName(tab) + "</b> · " + CAD.esc(res.msg), !res.ok);
+    if (res.ok) CAD.setTab(tab, true);
+    if (res.ok) CAD.toast(res.msg);
+  };
+  function tabName(t){ return t === "plan" ? "2D 도면" : t === "part" ? "3D 파트" : "공정 시뮬"; }
+  function setOut(html, bad){
+    var el = CAD.$("#cmdOut"); if (!el) return;
+    el.innerHTML = (bad ? '<span class="bad">!</span> ' : "") + html;
+  }
+  CAD.say = function(msg, bad){ setOut(CAD.esc(msg), bad); };
+
+  document.addEventListener("DOMContentLoaded", function(){
+    renderChips();
+    var input = CAD.$("#cmdInput"), run = CAD.$("#cmdRun");
+    function go(){
+      var v = input.value;
+      if (!v.trim()) { input.focus(); return; }
+      CAD.runCommand(v);
+      input.value = "";
+    }
+    if (run) run.addEventListener("click", go);
+    if (input) input.addEventListener("keydown", function(e){
+      if (e.key === "Enter") { e.preventDefault(); go(); }
+    });
+    var chipHost = CAD.$("#cmdChips");
+    if (chipHost) chipHost.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest(".cc") : null;
+      if (!b) return;
+      input.value = b.getAttribute("data-cmd") || b.textContent;
+      input.focus();
+      go();
+    });
+    CAD.$$(".tab").forEach(function(b){
+      b.addEventListener("click", function(){ CAD.setTab(b.getAttribute("data-tab")); });
+    });
+    // 시계
+    var clock = CAD.$("#clockPill");
+    function tick(){
+      if (!clock) return;
+      var d = new Date(), p = function(n){ return (n < 10 ? "0" : "") + n; };
+      clock.textContent = p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()) + " KST";
+    }
+    tick(); setInterval(tick, 1000);
+    // "/" 로 명령창 포커스
+    document.addEventListener("keydown", function(e){
+      if (e.key === "/" && document.activeElement !== input && !/input|textarea|select/i.test((document.activeElement.tagName || ""))) {
+        e.preventDefault(); input.focus();
+      }
+    });
+  });
+})();
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   TAB 1 · 2D 도면 · 레이아웃 (평면 CAD)
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  "use strict";
+  var CAD = window.CAD;
+
+  var canvas = document.getElementById("planCanvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var W = 900, H = 560;
+
+  var M = { rooms: [], walls: [], doors: [], equip: [], pipes: [], elec: [] };
+  var META = { project: "새 도면", drawing: "평면도", no: "A-101", author: "PARK LAB" };
+  var V = { cx: 6000, cy: 5500, k: 0.055 };
+  var S = {
+    tool: "select", sel: null, grid: true, snap: true,
+    layers: { arch: true, dim: true, pipe: true, elec: true, equip: true },
+    drag: null, seq: 0, preview: null, pts: []
+  };
+
+  var KIND_COLOR = {
+    living: "rgba(55,224,198,.10)", bed: "rgba(90,162,255,.095)", bath: "rgba(177,140,255,.10)",
+    kitchen: "rgba(255,209,102,.075)", hall: "rgba(255,255,255,.05)", clean: "rgba(55,224,198,.07)",
+    office: "rgba(90,162,255,.07)", store: "rgba(255,159,67,.075)", room: "rgba(255,255,255,.045)"
+  };
+  var KIND_LABEL = {
+    living: "거실", bed: "방", bath: "욕실", kitchen: "주방", hall: "현관·복도",
+    clean: "클린룸", office: "업무", store: "수납"
+  };
+
+  function nid(p){ S.seq += 1; return p + S.seq; }
+  function snapV(v){ return S.snap ? Math.round(v / 100) * 100 : Math.round(v); }
+
+  /* ── 좌표 ── */
+  function sx(wx){ return (wx - V.cx) * V.k + W / 2; }
+  function sy(wy){ return (wy - V.cy) * V.k + H / 2; }
+  function wx(px){ return (px - W / 2) / V.k + V.cx; }
+  function wy(py){ return (py - H / 2) / V.k + V.cy; }
+  function rectScreen(r){ return { x: sx(r.x), y: sy(r.y), w: r.w * V.k, h: r.h * V.k }; }
+
+  /* ── 모델 조작 ── */
+  function begin(project, drawing){
+    M = { rooms: [], walls: [], doors: [], equip: [], pipes: [], elec: [] };
+    META.project = project || "새 도면";
+    META.drawing = drawing || "평면도";
+    S.sel = null;
+  }
+  function addRoom(x, y, w, h, name, kind){
+    var r = { id: nid("R"), x: x, y: y, w: w, h: h, name: name || "공간", kind: kind || "room" };
+    M.rooms.push(r); return r;
+  }
+  function addWall(x1, y1, x2, y2, t){
+    var w = { id: nid("W"), x1: x1, y1: y1, x2: x2, y2: y2, t: t || 120 };
+    M.walls.push(w); return w;
+  }
+  function addDoor(x, y, w, rot, dir){
+    var d = { id: nid("D"), x: x, y: y, w: w || 900, rot: rot || 0, dir: dir == null ? 1 : dir };
+    M.doors.push(d); return d;
+  }
+  function addEquip(x, y, w, h, name){
+    var e = { id: nid("E"), x: x, y: y, w: w, h: h, name: name || "장비" };
+    M.equip.push(e); return e;
+  }
+  function addPipe(pts, name){
+    var p = { id: nid("P"), pts: pts, name: name || "배관" };
+    M.pipes.push(p); return p;
+  }
+  function addElec(x, y, type, name){
+    var e = { id: nid("L"), x: x, y: y, type: type || "outlet", name: name || (type === "panel" ? "분전반" : type === "light" ? "조명" : "콘센트") };
+    M.elec.push(e); return e;
+  }
+
+  function modelBBox(){
+    var xs = [], ys = [];
+    function add(x, y){ xs.push(x); ys.push(y); }
+    for (var i = 0; i < M.rooms.length; i++) { add(M.rooms[i].x, M.rooms[i].y); add(M.rooms[i].x + M.rooms[i].w, M.rooms[i].y + M.rooms[i].h); }
+    for (var j = 0; j < M.walls.length; j++) { add(M.walls[j].x1, M.walls[j].y1); add(M.walls[j].x2, M.walls[j].y2); }
+    for (var k = 0; k < M.equip.length; k++) { add(M.equip[k].x, M.equip[k].y); add(M.equip[k].x + M.equip[k].w, M.equip[k].y + M.equip[k].h); }
+    for (var p = 0; p < M.pipes.length; p++) for (var q = 0; q < M.pipes[p].pts.length; q++) add(M.pipes[p].pts[q][0], M.pipes[p].pts[q][1]);
+    for (var e = 0; e < M.elec.length; e++) add(M.elec[e].x, M.elec[e].y);
+    if (!xs.length) return null;
+    var x1 = Math.min.apply(null, xs), x2 = Math.max.apply(null, xs);
+    var y1 = Math.min.apply(null, ys), y2 = Math.max.apply(null, ys);
+    return { x1: x1, y1: y1, x2: x2, y2: y2, w: x2 - x1, h: y2 - y1 };
+  }
+
+  function fit(){
+    var b = modelBBox();
+    if (!b || b.w <= 0 || b.h <= 0) { V.cx = 6000; V.cy = 5500; V.k = 0.055; draw(); return; }
+    var padX = 74, padY = 58;
+    V.k = Math.min((W - padX * 2) / b.w, (H - padY * 2) / b.h);
+    V.cx = (b.x1 + b.x2) / 2;
+    V.cy = (b.y1 + b.y2) / 2 - (8 / V.k) * 0;
+    draw();
+  }
+  function zoomAt(factor, px, py){
+    var cxw = wx(px), cyw = wy(py);
+    V.k = CAD.clamp(V.k * factor, 0.004, 2.2);
+    V.cx = cxw - (px - W / 2) / V.k;
+    V.cy = cyw - (py - H / 2) / V.k;
+    draw();
+  }
+
+  function scaleModel(f){
+    function sr(r){ r.x *= f; r.y *= f; r.w *= f; r.h *= f; }
+    M.rooms.forEach(sr); M.equip.forEach(sr);
+    M.walls.forEach(function(w){ w.x1 *= f; w.y1 *= f; w.x2 *= f; w.y2 *= f; w.t *= f; });
+    M.doors.forEach(function(d){ d.x *= f; d.y *= f; d.w *= f; });
+    M.pipes.forEach(function(p){ p.pts = p.pts.map(function(pt){ return [pt[0] * f, pt[1] * f]; }); });
+    M.elec.forEach(function(e){ e.x *= f; e.y *= f; });
+  }
+
+  /* ── 프리셋 ── */
+  function housePreset(pyeong, beds, baths){
+    begin(pyeong + "평 전원주택", "평면도");
+    var B = 240, I = 120;
+    addRoom(0, 0, 6000, 6000, "거실", "living");
+    addRoom(6000, 0, 6000, 3600, "주방", "kitchen");
+    addRoom(6000, 3600, 6000, 2400, "현관", "hall");
+    addRoom(0, 6000, 4000, 5000, "방 1", "bed");
+    addRoom(4000, 6000, 4000, 5000, "방 2", "bed");
+    if (beds >= 4) {
+      M.rooms.pop();
+      addRoom(4000, 6000, 4000, 2500, "방 2", "bed");
+      addRoom(4000, 8500, 4000, 2500, "방 4", "bed");
+    }
+    addRoom(8000, 6000, 4000, 2800, "방 3", "bed");
+    if (baths >= 2) {
+      addRoom(8000, 8800, 2000, 2200, "욕실 1", "bath");
+      addRoom(10000, 8800, 2000, 2200, "욕실 2", "bath");
+    } else {
+      addRoom(8000, 8800, 4000, 2200, "욕실", "bath");
+    }
+    // 외벽
+    addWall(0, 0, 12000, 0, B); addWall(12000, 0, 12000, 11000, B);
+    addWall(12000, 11000, 0, 11000, B); addWall(0, 11000, 0, 0, B);
+    // 내벽
+    addWall(6000, 0, 6000, 6000, I);          // 거실 | 주방·현관
+    addWall(6000, 3600, 12000, 3600, I);      // 주방 | 현관
+    addWall(0, 6000, 12000, 6000, I);         // 상부 | 하부
+    addWall(4000, 6000, 4000, 11000, I);      // 방1 | 방2
+    addWall(8000, 6000, 8000, 11000, I);      // 방2 | 방3
+    if (beds >= 4) addWall(4000, 8500, 8000, 8500, I);
+    addWall(8000, 8800, 12000, 8800, I);      // 방3 | 욕실
+    if (baths >= 2) addWall(10000, 8800, 10000, 11000, I);
+    // 문
+    addDoor(6000, 5000, 900, 90, 1);    // 현관 → 거실
+    addDoor(12000, 4600, 1000, 90, -1); // 외부 현관문
+    addDoor(6000, 1800, 900, 90, -1);   // 주방 → 거실
+    addDoor(3000, 6000, 900, 0, 1);     // 거실 → 방1
+    addDoor(5000, 6000, 900, 0, 1);     // 거실 → 방2
+    addDoor(10000, 6000, 900, 0, 1);    // 현관 → 방3
+    addDoor(9000, 8800, 800, 0, 1);     // 방3 → 욕실1
+    if (baths >= 2) addDoor(11000, 8800, 800, 0, 1);
+    // 반복 요소(전기)
+    addElec(1500, 300, "outlet"); addElec(4500, 300, "outlet");
+    addElec(7200, 300, "outlet"); addElec(9000, 5880, "outlet");
+    addElec(1350, 7250, "outlet"); addElec(4650, 7250, "outlet"); addElec(8750, 7250, "outlet");
+    addElec(11880, 2500, "panel", "분전반");
+    addElec(3000, 3000, "light", "조명"); addElec(9000, 1800, "light", "조명");
+    addElec(2000, 8500, "light", "조명"); addElec(6000, 8500, "light", "조명");
+    // 목표 평수로 정규화
+    var areaMM = 0;
+    M.rooms.forEach(function(r){ areaMM += r.w * r.h; });
+    var target = (pyeong ? pyeong : 40) * 3.305785 * 1e6;
+    if (areaMM > 0) scaleModel(Math.sqrt(target / areaMM));
+    return "전원주택 " + (pyeong || 40) + "평 · 방 " + (beds || 3) + " · 욕실 " + (baths || 2);
+  }
+
+  function cleanroomPreset(nEq){
+    nEq = CAD.clamp(Math.round(nEq || 4), 1, 6);
+    begin("클린룸 장비 " + nEq + "대 배치", "평면도");
+    var B = 240, I = 150;
+    addRoom(0, 0, 2200, 9000, "서비스 코리도어", "hall");
+    addRoom(2200, 0, 1400, 1400, "에어락", "hall");
+    addRoom(2200, 1400, 9800, 7600, "클린룸", "clean");
+    addWall(0, 0, 12000, 0, B); addWall(12000, 0, 12000, 9000, B);
+    addWall(12000, 9000, 0, 9000, B); addWall(0, 9000, 0, 0, B);
+    addWall(2200, 0, 2200, 9000, I);
+    addWall(2200, 1400, 3600, 1400, I);
+    addWall(3600, 0, 3600, 1400, I);
+    addDoor(2200, 7000, 1200, 90, 1);
+    addDoor(2200, 700, 1000, 90, -1);
+    addDoor(2900, 1400, 1000, 0, 1);
+    var span = 9600, gap = span / nEq, eqw = Math.min(2000, gap * 0.82);
+    for (var i = 0; i < nEq; i++) {
+      var cx = 2300 + gap * (i + 0.5), x = cx - eqw / 2;
+      addEquip(x, 2500, eqw, 1400, "EQP-0" + (i + 1));
+      addPipe([[1600, 3000 + i * 260], [1600 + 700, 3000 + i * 260], [x + 100, 3000 + i * 260], [x + 100, 2500 + 1400]], "배관 " + (i + 1));
+      addElec(cx, 1950, "outlet");
+      addElec(cx, 4700, "light", "조명");
+    }
+    addPipe([[1600, 1200], [1600, 3000], [1600, 3000 + (nEq - 1) * 260 + 400]], "헤더");
+    addElec(2800, 420, "panel", "분전반");
+    addElec(5400, 8650, "outlet"); addElec(8800, 8650, "outlet");
+    return "클린룸 · 장비 " + nEq + "대 · 에어락 · 서비스 코리도어";
+  }
+
+  function officePreset(pyeong){
+    begin((pyeong || 20) + "평 사무실", "평면도");
+    var B = 200, I = 100;
+    addRoom(0, 0, 6000, 4700, "업무공간", "office");
+    addRoom(6000, 0, 3000, 4700, "회의실", "office");
+    addRoom(0, 4700, 3200, 2650, "탕비실", "kitchen");
+    addRoom(3200, 4700, 1800, 2650, "화장실", "bath");
+    addRoom(5000, 4700, 4000, 2650, "서버·창고", "store");
+    addWall(0, 0, 9000, 0, B); addWall(9000, 0, 9000, 7350, B);
+    addWall(9000, 7350, 0, 7350, B); addWall(0, 7350, 0, 0, B);
+    addWall(6000, 0, 6000, 4700, I);
+    addWall(0, 4700, 9000, 4700, I);
+    addWall(3200, 4700, 3200, 7350, I);
+    addWall(5000, 4700, 5000, 7350, I);
+    addDoor(6000, 1200, 900, 90, 1);
+    addDoor(9000, 2350, 1000, 90, -1);
+    addDoor(1600, 4700, 900, 0, 1);
+    addDoor(4100, 4700, 800, 0, 1);
+    addDoor(7000, 4700, 900, 0, 1);
+    addElec(1200, 200, "panel", "분전반");
+    addElec(2000, 4500, "outlet"); addElec(4500, 4500, "outlet"); addElec(7800, 4500, "outlet");
+    addElec(3000, 2350, "light", "조명"); addElec(7500, 2350, "light", "조명");
+    var areaMM = 0; M.rooms.forEach(function(r){ areaMM += r.w * r.h; });
+    if (pyeong) scaleModel(Math.sqrt((pyeong * 3.305785 * 1e6) / areaMM));
+    return "사무실 " + (pyeong || 20) + "평 · 회의실 · 탕비실 · 화장실";
+  }
+
+  function warehousePreset(pyeong){
+    begin((pyeong || 30) + "평 창고", "평면도");
+    var B = 240, I = 120;
+    addRoom(0, 0, 12000, 6000, "창고", "store");
+    addRoom(0, 6000, 4000, 2300, "사무실", "office");
+    addRoom(4000, 6000, 8000, 2300, "출하장", "hall");
+    addWall(0, 0, 12000, 0, B); addWall(12000, 0, 12000, 8300, B);
+    addWall(12000, 8300, 0, 8300, B); addWall(0, 8300, 0, 0, B);
+    addWall(0, 6000, 12000, 6000, I);
+    addWall(4000, 6000, 4000, 8300, I);
+    addDoor(4000, 7200, 1000, 90, 1);
+    addDoor(4000, 6600, 1000, 90, 1);
+    addDoor(12000, 3000, 2400, 90, -1);
+    addDoor(12000, 7200, 2400, 90, -1);
+    for (var i = 0; i < 4; i++) addEquip(1500, 900 + i * 1250, 2600, 900, "랙 " + (i + 1));
+    addEquip(9000, 6800, 1500, 700, "포장대");
+    addElec(1000, 300, "panel", "분전반");
+    addElec(6000, 300, "light", "조명"); addElec(3000, 4000, "light", "조명");
+    addElec(9000, 300, "outlet"); addElec(2000, 8000, "outlet");
+    var areaMM = 0; M.rooms.forEach(function(r){ areaMM += r.w * r.h; });
+    if (pyeong) scaleModel(Math.sqrt((pyeong * 3.305785 * 1e6) / areaMM));
+    return "창고 " + (pyeong || 30) + "평 · 랙 4 · 출하장";
+  }
+
+  function blankPlan(){
+    begin("새 도면", "평면도");
+    addRoom(0, 0, 8000, 6000, "공간", "room");
+    addWall(0, 0, 8000, 0, 240); addWall(8000, 0, 8000, 6000, 240);
+    addWall(8000, 6000, 0, 6000, 240); addWall(0, 6000, 0, 0, 240);
+    return "빈 도면 8,000 × 6,000";
+  }
+
+  var PRESETS = [
+    { key: "house40", icon: "🏠", name: "40평 전원주택", desc: "방3 · 욕실2 · 거실 · 주방", run: function(){ return housePreset(40, 3, 2); } },
+    { key: "clean4", icon: "🧪", name: "클린룸 장비 4대", desc: "에어락 · 서비스 코리도어 · 배관", run: function(){ return cleanroomPreset(4); } },
+    { key: "office20", icon: "🏢", name: "20평 사무실", desc: "업무 · 회의실 · 탕비실", run: function(){ return officePreset(20); } },
+    { key: "ware30", icon: "📦", name: "30평 창고", desc: "랙 4 · 출하장 · 사무실", run: function(){ return warehousePreset(30); } },
+    { key: "blank", icon: "⬜", name: "빈 도면", desc: "8,000 × 6,000 외벽만", run: function(){ return blankPlan(); } }
+  ];
+
+  function renderPresets(){
+    var host = CAD.$("#planPresets"); if (!host) return;
+    host.innerHTML = PRESETS.map(function(p){
+      return '<button class="li" type="button" data-preset="' + p.key + '"><span class="ic">' + p.icon +
+        "</span><span><b>" + p.name + "</b></span><em>" + p.desc + "</em></button>";
+    }).join("");
+  }
+
+  /* ── 치수·면적 ── */
+  function roomAreaM2(r){ return r.w * r.h / 1e6; }
+  function totalAreaM2(){ var a = 0; M.rooms.forEach(function(r){ a += roomAreaM2(r); }); return a; }
+
+  function renderAreaTable(){
+    var host = CAD.$("#areaTable"), tot = CAD.$("#areaTot");
+    if (!host) return;
+    if (!M.rooms.length) { host.innerHTML = '<div class="empty">도면을 만들면 면적이 자동 계산됩니다.</div>'; if (tot) tot.textContent = "—"; return; }
+    var rows = "", sum = 0;
+    for (var i = 0; i < M.rooms.length; i++) {
+      var r = M.rooms[i], a = roomAreaM2(r); sum += a;
+      rows += "<tr><td>" + CAD.esc(r.name) + '</td><td class="n">' + CAD.comma(a, 1) + '</td><td class="n">' + CAD.comma(a / 3.305785, 1) + "</td></tr>";
+    }
+    rows += '<tr class="tot"><td>합계</td><td class="n">' + CAD.comma(sum, 1) + '</td><td class="n">' + CAD.comma(sum / 3.305785, 1) + "</td></tr>";
+    host.innerHTML = '<table class="mini"><thead><tr><th>공간</th><th class="n">㎡</th><th class="n">평</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    if (tot) tot.textContent = CAD.comma(sum, 1) + "㎡ · " + CAD.comma(sum / 3.305785, 1) + "평";
+  }
+
+  /* ── 그리기 ── */
+  function drawGrid(){
+    var steps = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000];
+    var step = steps[0];
+    for (var i = 0; i < steps.length; i++) { if (steps[i] * V.k >= 15) { step = steps[i]; break; } step = steps[i]; }
+    var x0 = wx(0), x1 = wx(W), y0 = wy(0), y1 = wy(H);
+    var gx0 = Math.floor(x0 / step) * step, gy0 = Math.floor(y0 / step) * step;
+    ctx.save();
+    ctx.lineWidth = 1;
+    for (var gx = gx0; gx <= x1; gx += step) {
+      var X = Math.round(sx(gx)) + 0.5;
+      var major = Math.abs(gx / step) % 5 < 0.001;
+      ctx.strokeStyle = major ? "rgba(120,170,220,.13)" : "rgba(120,170,220,.055)";
+      ctx.beginPath(); ctx.moveTo(X, 0); ctx.lineTo(X, H); ctx.stroke();
+    }
+    for (var gy = gy0; gy <= y1; gy += step) {
+      var Y = Math.round(sy(gy)) + 0.5;
+      var major2 = Math.abs(gy / step) % 5 < 0.001;
+      ctx.strokeStyle = major2 ? "rgba(120,170,220,.13)" : "rgba(120,170,220,.055)";
+      ctx.beginPath(); ctx.moveTo(0, Y); ctx.lineTo(W, Y); ctx.stroke();
+    }
+    // 원점(0,0) 표시
+    var ox = sx(0), oy = sy(0);
+    if (ox > -40 && ox < W + 40 && oy > -40 && oy < H + 40) {
+      ctx.strokeStyle = "rgba(255,209,102,.5)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(ox, oy, 5, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox - 9, oy); ctx.lineTo(ox + 9, oy); ctx.moveTo(ox, oy - 9); ctx.lineTo(ox, oy + 9); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawRooms(){
+    for (var i = 0; i < M.rooms.length; i++) {
+      var r = M.rooms[i], b = rectScreen(r);
+      if (b.x > W || b.y > H || b.x + b.w < 0 || b.y + b.h < 0) continue;
+      ctx.fillStyle = KIND_COLOR[r.kind] || KIND_COLOR.room;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      var sel = S.sel && S.sel.kind === "room" && S.sel.id === r.id;
+      ctx.strokeStyle = sel ? "rgba(55,224,198,.75)" : "rgba(55,224,198,.22)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
+
+      if (b.w > 54 && b.h > 34) {
+        var cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+        var f1 = Math.min(14, Math.max(9.5, r.h * V.k / 9));
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(238,243,251,.94)";
+        ctx.font = "750 " + f1.toFixed(1) + "px Pretendard, 'Malgun Gothic', system-ui, sans-serif";
+        ctx.fillText(r.name, cx, cy - (b.h > 52 ? 9 : 0));
+        if (b.h > 52) {
+          ctx.font = "600 9px ui-monospace, SFMono-Regular, monospace";
+          ctx.fillStyle = "rgba(195,207,226,.72)";
+          ctx.fillText(CAD.comma(r.w) + " × " + CAD.comma(r.h), cx, cy + 3);
+          ctx.fillStyle = "rgba(55,224,198,.9)";
+          ctx.fillText(CAD.comma(roomAreaM2(r), 1) + "㎡ · " + CAD.comma(roomAreaM2(r) / 3.305785, 1) + "평", cx, cy + 15);
+        }
+      }
+    }
+  }
+
+  function drawWalls(){
+    ctx.save();
+    ctx.lineCap = "butt";
+    for (var i = 0; i < M.walls.length; i++) {
+      var w = M.walls[i], x1 = sx(w.x1), y1 = sy(w.y1), x2 = sx(w.x2), y2 = sy(w.y2);
+      if (Math.max(x1, x2) < -20 || Math.min(x1, x2) > W + 20 || Math.max(y1, y2) < -20 || Math.min(y1, y2) > H + 20) continue;
+      var tw = Math.max(2.2, w.t * V.k);
+      ctx.strokeStyle = w.t >= 200 ? "rgba(158,182,210,.85)" : "rgba(130,155,185,.7)";
+      ctx.lineWidth = tw + 1.6;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = w.t >= 200 ? "#1d2b3d" : "#182434";
+      ctx.lineWidth = tw;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawDoors(){
+    ctx.save();
+    for (var i = 0; i < M.doors.length; i++) {
+      var d = M.doors[i];
+      var cx = sx(d.x), cy = sy(d.y), len = d.w * V.k;
+      if (len < 3) continue;
+      if (cx < -60 || cx > W + 60 || cy < -60 || cy > H + 60) continue;
+      var rad = (d.rot || 0) * Math.PI / 180, tw = Math.max(3, 120 * V.k + 3);
+      ctx.save();
+      ctx.translate(cx, cy); ctx.rotate(rad);
+      // 벽을 지워 문 개구부
+      ctx.fillStyle = "#070b12";
+      ctx.fillRect(-len / 2, -tw, len, tw * 2);
+      // 문짝 + 스윙 아크
+      ctx.strokeStyle = "rgba(255,209,102,.9)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(-len / 2, 0); ctx.lineTo(-len / 2, -len * d.dir); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,209,102,.42)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (d.dir > 0) ctx.arc(-len / 2, 0, len, -Math.PI / 2, 0);
+      else ctx.arc(-len / 2, 0, len, 0, Math.PI / 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawEquip(){
+    for (var i = 0; i < M.equip.length; i++) {
+      var e = M.equip[i], b = rectScreen(e);
+      if (b.x > W || b.y > H || b.x + b.w < 0 || b.y + b.h < 0) continue;
+      ctx.fillStyle = "rgba(255,159,67,.14)";
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeStyle = "rgba(255,159,67,.9)";
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
+      // 모서리 마커
+      var m = Math.min(9, b.w / 4, b.h / 4);
+      ctx.strokeStyle = "rgba(255,159,67,.55)"; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y + m); ctx.lineTo(b.x, b.y); ctx.lineTo(b.x + m, b.y);
+      ctx.moveTo(b.x + b.w - m, b.y); ctx.lineTo(b.x + b.w, b.y); ctx.lineTo(b.x + b.w, b.y + m);
+      ctx.moveTo(b.x + b.w, b.y + b.h - m); ctx.lineTo(b.x + b.w, b.y + b.h); ctx.lineTo(b.x + b.w - m, b.y + b.h);
+      ctx.moveTo(b.x + m, b.y + b.h); ctx.lineTo(b.x, b.y + b.h); ctx.lineTo(b.x, b.y + b.h - m);
+      ctx.stroke();
+      if (b.w > 40 && b.h > 16) {
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "#ffd9b0";
+        ctx.font = "700 " + Math.min(11, Math.max(8, b.h / 3)).toFixed(1) + "px Pretendard, 'Malgun Gothic', sans-serif";
+        ctx.fillText(e.name, b.x + b.w / 2, b.y + b.h / 2);
+      }
+    }
+  }
+
+  function drawPipes(){
+    ctx.save();
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    for (var i = 0; i < M.pipes.length; i++) {
+      var pts = M.pipes[i].pts;
+      if (pts.length < 2) continue;
+      ctx.beginPath();
+      for (var j = 0; j < pts.length; j++) {
+        var X = sx(pts[j][0]), Y = sy(pts[j][1]);
+        if (j === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+      }
+      ctx.strokeStyle = "rgba(90,162,255,.28)"; ctx.lineWidth = 5; ctx.stroke();
+      ctx.strokeStyle = "#5aa2ff"; ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawElec(){
+    for (var i = 0; i < M.elec.length; i++) {
+      var e = M.elec[i], X = sx(e.x), Y = sy(e.y);
+      if (X < -20 || X > W + 20 || Y < -20 || Y > H + 20) continue;
+      ctx.save();
+      ctx.translate(X, Y);
+      ctx.strokeStyle = "#b18cff"; ctx.fillStyle = "rgba(177,140,255,.2)"; ctx.lineWidth = 1.4;
+      if (e.type === "panel") {
+        ctx.fillRect(-7, -7, 14, 14); ctx.strokeRect(-7, -7, 14, 14);
+        ctx.beginPath(); ctx.moveTo(-2, -3); ctx.lineTo(2, -3); ctx.lineTo(0, 3); ctx.stroke();
+      } else if (e.type === "light") {
+        ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-3.4, 0); ctx.lineTo(3.4, 0); ctx.moveTo(0, -3.4); ctx.lineTo(0, 3.4); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-2, 1.6); ctx.lineTo(0, -2.2); ctx.lineTo(2, 1.6); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function dimText(v){ return CAD.comma(v); }
+
+  function drawOverallDims(){
+    var b = modelBBox(); if (!b) return;
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,209,102,.55)";
+    ctx.fillStyle = "rgba(255,224,160,.92)";
+    ctx.lineWidth = 1;
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+    var left = sx(b.x1), right = sx(b.x2), top = sy(b.y1), bot = sy(b.y2);
+    var y = bot + 30;
+    if (y < H - 6) {
+      ctx.beginPath();
+      ctx.moveTo(left, bot + 5); ctx.lineTo(left, y + 7);
+      ctx.moveTo(right, bot + 5); ctx.lineTo(right, y + 7);
+      ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+      // 틱
+      ctx.beginPath(); ctx.moveTo(left + 4, y - 4); ctx.lineTo(left - 4, y + 4); ctx.moveTo(right + 4, y - 4); ctx.lineTo(right - 4, y + 4); ctx.stroke();
+      ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.fillText(dimText(b.w), (left + right) / 2, y - 3);
+    }
+    var x = left - 34;
+    if (x > 6) {
+      ctx.beginPath();
+      ctx.moveTo(left - 5, top); ctx.lineTo(x - 7, top);
+      ctx.moveTo(left - 5, bot); ctx.lineTo(x - 7, bot);
+      ctx.moveTo(x, top); ctx.lineTo(x, bot); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 4, top + 4); ctx.lineTo(x - 4, top - 4); ctx.moveTo(x + 4, bot + 4); ctx.lineTo(x - 4, bot - 4); ctx.stroke();
+      ctx.save(); ctx.translate(x - 4, (top + bot) / 2); ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.fillText(dimText(b.h), 0, 0); ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawTitleBlock(){
+    var bw = 262, bh = 64, x = W - bw - 12, y = H - bh - 12;
+    ctx.save();
+    ctx.fillStyle = "rgba(10,16,26,.92)";
+    ctx.strokeStyle = "rgba(255,255,255,.16)";
+    ctx.lineWidth = 1;
+    ctx.fillRect(x, y, bw, bh); ctx.strokeRect(x + 0.5, y + 0.5, bw - 1, bh - 1);
+    ctx.strokeStyle = "rgba(255,255,255,.1)";
+    ctx.beginPath(); ctx.moveTo(x, y + 22); ctx.lineTo(x + bw, y + 22);
+    ctx.moveTo(x + 150, y + 22); ctx.lineTo(x + 150, y + bh);
+    ctx.moveTo(x + 150, y + 43); ctx.lineTo(x + bw, y + 43); ctx.stroke();
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(238,243,251,.94)";
+    ctx.font = "750 11.5px Pretendard, 'Malgun Gothic', sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(META.project, x + 10, y + 11);
+    ctx.font = "600 9px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(55,224,198,.9)";
+    ctx.textAlign = "right";
+    ctx.fillText("PARK LAB · AI CAD", x + bw - 10, y + 11);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(195,207,226,.75)";
+    ctx.fillText(META.drawing + " · " + META.no, x + 10, y + 32);
+    ctx.fillText("축척 1:" + planScaleDenom() + " · A3", x + 10, y + 53);
+    ctx.textAlign = "right";
+    ctx.fillText(META.author, x + bw - 10, y + 32);
+    ctx.fillText(CAD.stamp().slice(0, 10), x + bw - 10, y + 53);
+    ctx.restore();
+  }
+
+  function drawSelection(){
+    if (!S.sel) return;
+    var o = selectedObj(); if (!o) return;
+    ctx.save();
+    ctx.strokeStyle = "#37e0c6"; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+    if (S.sel.kind === "room" || S.sel.kind === "equip") {
+      var b = rectScreen(o);
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+      ctx.setLineDash([]);
+      var hs = [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y + b.h], [b.x, b.y + b.h]];
+      for (var i = 0; i < hs.length; i++) {
+        ctx.fillStyle = "#04211c"; ctx.strokeStyle = "#37e0c6";
+        ctx.beginPath(); ctx.rect(hs[i][0] - 4, hs[i][1] - 4, 8, 8); ctx.fill(); ctx.stroke();
+      }
+    } else if (S.sel.kind === "wall") {
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(55,224,198,.9)"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(sx(o.x1), sy(o.y1)); ctx.lineTo(sx(o.x2), sy(o.y2)); ctx.stroke();
+      var pts = [[o.x1, o.y1], [o.x2, o.y2]];
+      for (var j = 0; j < 2; j++) {
+        ctx.fillStyle = "#04211c"; ctx.strokeStyle = "#37e0c6"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(sx(pts[j][0]), sy(pts[j][1]), 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+    } else if (S.sel.kind === "door") {
+      ctx.setLineDash([]); ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(sx(o.x), sy(o.y), Math.hypot(o.w * V.k / 2, 8) + 6, 0, Math.PI * 2); ctx.stroke();
+    } else if (S.sel.kind === "pipe") {
+      ctx.setLineDash([]); ctx.strokeStyle = "#5aa2ff"; ctx.lineWidth = 1;
+      for (var p = 0; p < o.pts.length; p++) {
+        ctx.beginPath(); ctx.arc(sx(o.pts[p][0]), sy(o.pts[p][1]), 4, 0, Math.PI * 2); ctx.stroke();
+      }
+    } else if (S.sel.kind === "elec") {
+      ctx.setLineDash([]); ctx.strokeStyle = "#b18cff"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(sx(o.x), sy(o.y), 11, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawPreview(){
+    ctx.save();
+    if (S.drag && S.drag.mode === "band") {
+      var a = S.drag.start, b = S.drag.cur || a;
+      ctx.fillStyle = "rgba(55,224,198,.09)";
+      ctx.strokeStyle = "rgba(55,224,198,.8)"; ctx.lineWidth = 1.2; ctx.setLineDash([6, 4]);
+      var X = Math.min(sx(a[0]), sx(b[0])), Y = Math.min(sy(a[1]), sy(b[1]));
+      var Wd = Math.abs(sx(b[0]) - sx(a[0])), Hd = Math.abs(sy(b[1]) - sy(a[1]));
+      ctx.fillRect(X, Y, Wd, Hd); ctx.strokeRect(X + 0.5, Y + 0.5, Wd, Hd);
+      ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(55,224,198,.95)";
+      ctx.font = "600 10px ui-monospace, monospace";
+      ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+      ctx.fillText(CAD.comma(Math.abs(b[0] - a[0])) + " × " + CAD.comma(Math.abs(b[1] - a[1])), X + 3, Y - 3);
+    }
+    if (S.pts.length) {
+      ctx.strokeStyle = "rgba(255,209,102,.9)"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      for (var i = 0; i < S.pts.length; i++) {
+        var P = [sx(S.pts[i][0]), sy(S.pts[i][1])];
+        if (i === 0) ctx.moveTo(P[0], P[1]); else ctx.lineTo(P[0], P[1]);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      for (var q = 0; q < S.pts.length; q++) {
+        ctx.fillStyle = "#ffd166";
+        ctx.beginPath(); ctx.arc(sx(S.pts[q][0]), sy(S.pts[q][1]), 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function updateStat(){
+    var el = CAD.$("#planStat");
+    if (el) el.textContent = "방 " + M.rooms.length + " · 벽 " + M.walls.length + " · 문 " + M.doors.length +
+      " · 장비 " + M.equip.length + " · 배관 " + M.pipes.length + " · 전기 " + M.elec.length;
+    var sc = CAD.$("#planScale");
+    if (sc) sc.textContent = CAD.planScaleLabel() + " · 1px≈" + CAD.comma(1 / V.k, 0) + "mm";
+  }
+
+  function draw(){
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#070b12"; ctx.fillRect(0, 0, W, H);
+    if (S.grid) drawGrid();
+    if (S.layers.arch) { drawRooms(); drawWalls(); drawDoors(); }
+    if (S.layers.equip) drawEquip();
+    if (S.layers.pipe) drawPipes();
+    if (S.layers.elec) drawElec();
+    if (S.layers.dim) { drawOverallDims(); drawTitleBlock(); }
+    drawSelection();
+    drawPreview();
+    updateStat();
+  }
+
+  /* ── 선택·히트 테스트 ── */
+  function selectedObj(){
+    if (!S.sel) return null;
+    var list = M[S.sel.kind === "room" ? "rooms" : S.sel.kind === "wall" ? "walls" : S.sel.kind === "door" ? "doors" : S.sel.kind === "equip" ? "equip" : S.sel.kind === "pipe" ? "pipes" : "elec"];
+    for (var i = 0; i < list.length; i++) if (list[i].id === S.sel.id) return list[i];
+    return null;
+  }
+  function distSeg(px, py, x1, y1, x2, y2){
+    var dx = x2 - x1, dy = y2 - y1, L = dx * dx + dy * dy;
+    var t = L ? CAD.clamp(((px - x1) * dx + (py - y1) * dy) / L, 0, 1) : 0;
+    var qx = x1 + t * dx, qy = y1 + t * dy;
+    return Math.hypot(px - qx, py - qy);
+  }
+  function hitTest(px, py){
+    var i;
+    for (i = M.elec.length - 1; i >= 0; i--) if (Math.hypot(px - sx(M.elec[i].x), py - sy(M.elec[i].y)) < 11) return { kind: "elec", id: M.elec[i].id };
+    for (i = M.equip.length - 1; i >= 0; i--) {
+      var e = M.equip[i], b = rectScreen(e);
+      if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) return { kind: "equip", id: e.id };
+    }
+    for (i = M.pipes.length - 1; i >= 0; i--) {
+      var pts = M.pipes[i].pts;
+      for (var j = 0; j < pts.length - 1; j++) {
+        if (distSeg(px, py, sx(pts[j][0]), sy(pts[j][1]), sx(pts[j + 1][0]), sy(pts[j + 1][1])) < 6) return { kind: "pipe", id: M.pipes[i].id };
+      }
+    }
+    for (i = M.doors.length - 1; i >= 0; i--) {
+      var d = M.doors[i];
+      if (Math.hypot(px - sx(d.x), py - sy(d.y)) < Math.max(8, d.w * V.k / 2)) return { kind: "door", id: d.id };
+    }
+    for (i = M.walls.length - 1; i >= 0; i--) {
+      var w = M.walls[i];
+      if (distSeg(px, py, sx(w.x1), sy(w.y1), sx(w.x2), sy(w.y2)) < Math.max(6, w.t * V.k / 2 + 3)) return { kind: "wall", id: w.id };
+    }
+    for (i = M.rooms.length - 1; i >= 0; i--) {
+      var r = M.rooms[i], rb = rectScreen(r);
+      if (px >= rb.x && px <= rb.x + rb.w && py >= rb.y && py <= rb.y + rb.h) return { kind: "room", id: r.id };
+    }
+    return null;
+  }
+  function hitHandle(px, py){
+    var o = selectedObj(); if (!o) return -1;
+    if (S.sel.kind === "room" || S.sel.kind === "equip") {
+      var b = rectScreen(o), hs = [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y + b.h], [b.x, b.y + b.h]];
+      for (var i = 0; i < 4; i++) if (Math.abs(px - hs[i][0]) < 8 && Math.abs(py - hs[i][1]) < 8) return i;
+    } else if (S.sel.kind === "wall") {
+      if (Math.hypot(px - sx(o.x1), py - sy(o.y1)) < 9) return 0;
+      if (Math.hypot(px - sx(o.x2), py - sy(o.y2)) < 9) return 1;
+    }
+    return -1;
+  }
+  function select(hit){ S.sel = hit; renderInspector(); draw(); }
+
+  /* ── 선택 요소 편집 패널 ── */
+  function fld(label, key, val, type){
+    return '<div class="field" style="margin-top:6px"><label>' + label + "</label>" +
+      '<input data-field="' + key + '" type="' + (type || "text") + '" value="' + CAD.esc(val) + '"></div>';
+  }
+  function renderInspector(){
+    var host = CAD.$("#planInspector"), tag = CAD.$("#selTag");
+    if (!host) return;
+    var o = selectedObj();
+    if (!o) {
+      host.innerHTML = '<div class="empty">도면에서 요소를 클릭하면<br>이름 · 치수 · 위치를 수정할 수 있습니다.</div>';
+      if (tag) tag.textContent = "없음";
+      return;
+    }
+    var kind = S.sel.kind;
+    var names = { room: "방", wall: "벽", door: "문", equip: "장비", pipe: "배관", elec: "전기" };
+    if (tag) tag.textContent = names[kind] || kind;
+    var h = "";
+    if (kind === "room") {
+      h += fld("이름", "name", o.name);
+      h += '<div class="grid2" style="margin-top:6px">' + fld("X (mm)", "x", Math.round(o.x), "number") + fld("Y (mm)", "y", Math.round(o.y), "number") +
+        fld("가로 (mm)", "w", Math.round(o.w), "number") + fld("세로 (mm)", "h", Math.round(o.h), "number") + "</div>";
+      h += '<div class="kv"><span>면적</span><b>' + CAD.comma(roomAreaM2(o), 1) + "㎡ · " + CAD.comma(roomAreaM2(o) / 3.305785, 1) + "평</b></div>";
+    } else if (kind === "equip") {
+      h += fld("이름", "name", o.name);
+      h += '<div class="grid2" style="margin-top:6px">' + fld("가로 (mm)", "w", Math.round(o.w), "number") + fld("세로 (mm)", "h", Math.round(o.h), "number") + "</div>";
+      h += '<div class="kv"><span>위치</span><b>' + CAD.comma(o.x) + ", " + CAD.comma(o.y) + "</b></div>";
+    } else if (kind === "wall") {
+      h += '<div class="kv"><span>길이</span><b>' + CAD.comma(Math.hypot(o.x2 - o.x1, o.y2 - o.y1)) + "mm</b></div>";
+      h += fld("두께 (mm)", "t", Math.round(o.t), "number");
+      h += '<p class="hint" style="margin-top:5px">끝점 손잡이를 끌어 벽 길이·방향을 바꿉니다.</p>';
+    } else if (kind === "door") {
+      h += fld("문 폭 (mm)", "w", Math.round(o.w), "number");
+      h += '<div class="kv"><span>개폐 방향</span><b>' + (o.dir > 0 ? "안쪽" : "바깥쪽") + "</b></div>";
+      h += '<button class="btn" type="button" data-act="flip" style="width:100%;margin-top:6px">방향 바꾸기</button>';
+    } else if (kind === "pipe") {
+      var len = 0;
+      for (var i = 0; i < o.pts.length - 1; i++) len += Math.hypot(o.pts[i + 1][0] - o.pts[i][0], o.pts[i + 1][1] - o.pts[i][1]);
+      h += '<div class="kv"><span>배관 총 길이</span><b>' + CAD.comma(len) + "mm</b></div>";
+      h += '<div class="kv"><span>구간</span><b>' + o.pts.length + "점</b></div>";
+    } else if (kind === "elec") {
+      h += '<div class="field" style="margin-top:6px"><label>종류</label><select data-field="type">' +
+        '<option value="outlet"' + (o.type === "outlet" ? " selected" : "") + ">콘센트</option>" +
+        '<option value="panel"' + (o.type === "panel" ? " selected" : "") + ">분전반</option>" +
+        '<option value="light"' + (o.type === "light" ? " selected" : "") + ">조명</option></select></div>";
+      h += '<div class="kv"><span>위치</span><b>' + CAD.comma(o.x) + ", " + CAD.comma(o.y) + "</b></div>";
+    }
+    h += '<button class="btn danger" type="button" data-act="del" style="width:100%;margin-top:8px">선택 삭제</button>';
+    host.innerHTML = h;
+  }
+
+  function applyField(key, raw){
+    var o = selectedObj(); if (!o) return;
+    if (key === "name") { o.name = raw || "공간"; }
+    else if (key === "type") { o.type = raw; o.name = raw === "panel" ? "분전반" : raw === "light" ? "조명" : "콘센트"; }
+    else {
+      var v = Number(raw);
+      if (!isFinite(v)) return;
+      if (key === "w") o.w = Math.max(300, snapV(v));
+      else if (key === "h") o.h = Math.max(300, snapV(v));
+      else if (key === "t") o.t = CAD.clamp(v, 60, 400);
+      else if (key === "x" || key === "y") o[key] = snapV(v);
+      else o[key] = v;
+    }
+    draw(); renderAreaTable(); renderInspectorValuesOnly();
+  }
+  function renderInspectorValuesOnly(){
+    // 값을 입력하는 중 커서가 튀지 않도록 선택 라벨만 갱신
+    var o = selectedObj();
+    if (o && S.sel && S.sel.kind === "room") {
+      var kb = CAD.$("#planInspector .kv b");
+      if (kb) kb.textContent = CAD.comma(roomAreaM2(o), 1) + "㎡ · " + CAD.comma(roomAreaM2(o) / 3.305785, 1) + "평";
+    }
+  }
+
+  function deleteSel(){
+    if (!S.sel) return;
+    var kind = S.sel.kind, id = S.sel.id, n = 0;
+    var map = { room: "rooms", wall: "walls", door: "doors", equip: "equip", pipe: "pipes", elec: "elec" };
+    var key = map[kind]; if (!key) return;
+    var before = M[key].length;
+    M[key] = M[key].filter(function(o){ return o.id !== id; });
+    n = before - M[key].length;
+    S.sel = null;
+    renderInspector(); renderAreaTable(); draw();
+    if (n) CAD.toast("선택한 요소를 삭제했습니다.");
+  }
+
+  /* ── 포인터 조작 ── */
+  function ptOf(e){
+    var r = canvas.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  }
+  canvas.addEventListener("pointerdown", function(e){
+    canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+    var p = ptOf(e), wp = [snapV(wx(p[0])), snapV(wy(p[1]))];
+    if (e.button === 1 || (S.tool === "select" && e.button === 0 && !hitHandle(p[0], p[1]) && !hitTest(p[0], p[1]))) {
+      S.drag = { mode: "pan", start: p, cx: V.cx, cy: V.cy };
+      if (S.tool === "select") select(null);
+      return;
+    }
+    if (S.tool === "select") {
+      var h = hitHandle(p[0], p[1]);
+      if (h >= 0 && S.sel) { S.drag = { mode: "resize", h: h, orig: JSON.parse(JSON.stringify(selectedObj())) }; return; }
+      var hit = hitTest(p[0], p[1]);
+      if (hit) {
+        select(hit);
+        S.drag = { mode: "move", start: p, orig: JSON.parse(JSON.stringify(selectedObj())) };
+      } else { select(null); S.drag = { mode: "pan", start: p, cx: V.cx, cy: V.cy }; }
+      return;
+    }
+    if (S.tool === "room" || S.tool === "equip") { S.drag = { mode: "band", start: wp, cur: wp }; draw(); return; }
+    if (S.tool === "wall") {
+      if (!S.pts.length) S.pts = [wp];
+      else {
+        var a = S.pts[0];
+        if (Math.hypot(wp[0] - a[0], wp[1] - a[1]) > 150) { addWall(a[0], a[1], wp[0], wp[1], 120); }
+        S.pts = [wp];
+        draw(); renderAreaTable();
+      }
+      return;
+    }
+    if (S.tool === "pipe") { S.pts.push(wp); draw(); return; }
+    if (S.tool === "elec") { addElec(wp[0], wp[1], "outlet"); draw(); return; }
+    if (S.tool === "door") {
+      var best = null, bestD = 1e9;
+      for (var i = 0; i < M.walls.length; i++) {
+        var w = M.walls[i];
+        var d = distSeg(p[0], p[1], sx(w.x1), sy(w.y1), sx(w.x2), sy(w.y2));
+        if (d < bestD) { bestD = d; best = w; }
+      }
+      if (best && bestD < 30) {
+        var L = Math.hypot(best.x2 - best.x1, best.y2 - best.y1);
+        var ux = (best.x2 - best.x1) / L, uy = (best.y2 - best.y1) / L;
+        var t = CAD.clamp((wp[0] - best.x1) * ux + (wp[1] - best.y1) * uy, 300, L - 300);
+        var cxw = best.x1 + ux * t, cyw = best.y1 + uy * t;
+        addDoor(Math.round(cxw), Math.round(cyw), 900, Math.abs(ux) > 0.5 ? 0 : 90, 1);
+        draw();
+      } else CAD.toast("문은 벽 위를 클릭해 추가합니다.", true);
+    }
+  });
+
+  canvas.addEventListener("pointermove", function(e){
+    var p = ptOf(e);
+    if (!S.drag) {
+      if (S.tool === "select") {
+        canvas.style.cursor = hitHandle(p[0], p[1]) >= 0 ? "nwse-resize" : hitTest(p[0], p[1]) ? "move" : "default";
+      } else canvas.style.cursor = "crosshair";
+      return;
+    }
+    var d = S.drag;
+    if (d.mode === "pan") {
+      V.cx = d.cx - (p[0] - d.start[0]) / V.k;
+      V.cy = d.cy - (p[1] - d.start[1]) / V.k;
+      draw(); return;
+    }
+    if (d.mode === "band") { d.cur = [snapV(wx(p[0])), snapV(wy(p[1]))]; draw(); return; }
+    var o = selectedObj(); if (!o) return;
+    if (d.mode === "move") {
+      var dx = (p[0] - d.start[0]) / V.k, dy = (p[1] - d.start[1]) / V.k;
+      if (S.sel.kind === "room" || S.sel.kind === "equip") {
+        o.x = snapV(d.orig.x + dx); o.y = snapV(d.orig.y + dy);
+      } else if (S.sel.kind === "wall") {
+        o.x1 = snapV(d.orig.x1 + dx); o.y1 = snapV(d.orig.y1 + dy);
+        o.x2 = snapV(d.orig.x2 + dx); o.y2 = snapV(d.orig.y2 + dy);
+      } else if (S.sel.kind === "door" || S.sel.kind === "elec") {
+        o.x = snapV(d.orig.x + dx); o.y = snapV(d.orig.y + dy);
+      } else if (S.sel.kind === "pipe") {
+        o.pts = d.orig.pts.map(function(q){ return [snapV(q[0] + dx), snapV(q[1] + dy)]; });
+      }
+      draw(); return;
+    }
+    if (d.mode === "resize") {
+      var O = d.orig;
+      if (S.sel.kind === "wall") {
+        if (d.h === 0) { o.x1 = snapV(wx(p[0])); o.y1 = snapV(wy(p[1])); }
+        else { o.x2 = snapV(wx(p[0])); o.y2 = snapV(wy(p[1])); }
+      } else {
+        var x2 = O.x + O.w, y2 = O.y + O.h;
+        var mx = snapV(wx(p[0])), my = snapV(wy(p[1]));
+        if (d.h === 0) { o.x = Math.min(mx, x2 - 300); o.y = Math.min(my, y2 - 300); }
+        else if (d.h === 1) { o.y = Math.min(my, y2 - 300); }
+        else if (d.h === 2) { }
+        else if (d.h === 3) { o.x = Math.min(mx, x2 - 300); }
+        o.w = Math.max(300, (d.h === 0 || d.h === 3) ? x2 - o.x : mx - O.x);
+        o.h = Math.max(300, (d.h === 0 || d.h === 1) ? y2 - o.y : my - O.y);
+      }
+      draw(); return;
+    }
+  });
+
+  function endDrag(e){
+    var d = S.drag; S.drag = null;
+    if (!d) { return; }
+    if (d.mode === "band") {
+      var a = d.start, b = d.cur || d.start;
+      var x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]);
+      var w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]);
+      if (w > 500 && h > 500) {
+        if (S.tool === "room") {
+          var n = M.rooms.length + 1;
+          select({ kind: "room", id: addRoom(x, y, w, h, "방 " + n, "room").id });
+        } else {
+          select({ kind: "equip", id: addEquip(x, y, w, h, "장비 " + (M.equip.length + 1)).id });
+        }
+        renderAreaTable();
+      }
+    } else if (d.mode === "move" || d.mode === "resize") {
+      renderInspector(); renderAreaTable();
+    }
+    draw();
+  }
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("wheel", function(e){
+    e.preventDefault();
+    var p = ptOf(e);
+    zoomAt(e.deltaY < 0 ? 1.13 : 1 / 1.13, p[0], p[1]);
+  }, { passive: false });
+  canvas.addEventListener("dblclick", function(e){
+    if (S.tool === "pipe") { finishPipe(); return; }
+    fit();
+  });
+  canvas.addEventListener("contextmenu", function(e){
+    e.preventDefault();
+    if (S.tool === "pipe") finishPipe(); else deleteSel();
+  });
+
+  function finishPipe(){
+    if (S.pts.length >= 2) {
+      addPipe(S.pts.slice(), "배관 " + (M.pipes.length + 1));
+      S.pts = [];
+      draw();
+      CAD.toast("배관을 추가했습니다.");
+    } else S.pts = [];
+  }
+
+  window.addEventListener("keydown", function(e){
+    if (/input|textarea|select/i.test((document.activeElement && document.activeElement.tagName) || "")) return;
+    if (CAD.activeTab && CAD.activeTab() !== "plan") return;
+    if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); deleteSel(); }
+    if (e.key === "Escape") { S.pts = []; S.drag = null; draw(); }
+    if (e.key === "Enter" && S.tool === "pipe") finishPipe();
+  });
+
+  /* ── 도구 버튼 ── */
+  var TOOLS = [
+    ["select", "선택"], ["wall", "벽"], ["room", "방"], ["equip", "장비"],
+    ["door", "문"], ["pipe", "배관"], ["elec", "전기"]
+  ];
+  function renderTools(){
+    var host = CAD.$("#planTools"); if (!host) return;
+    host.innerHTML = TOOLS.map(function(t){
+      return '<button class="tb' + (S.tool === t[0] ? " on" : "") + '" type="button" data-tool="' + t[0] + '">' + t[1] + "</button>";
+    }).join("");
+  }
+  function setTool(t){
+    S.tool = t; S.pts = []; S.drag = null;
+    var tag = CAD.$("#toolTag");
+    if (tag) tag.textContent = (TOOLS.filter(function(x){ return x[0] === t; })[0] || ["", "선택"])[1];
+    renderTools(); draw();
+  }
+
+  /* ── 내보내기 공통 ── */
+  function planScaleDenom(){
+    var b = modelBBox(); if (!b) return 100;
+    var dens = [20, 25, 30, 40, 50, 75, 100, 150, 200, 250, 500, 1000];
+    for (var i = 0; i < dens.length; i++) if (b.w / dens[i] <= 392 && b.h / dens[i] <= 232) return dens[i];
+    return 1000;
+  }
+  CAD.planScaleLabel = function(){ return "1:" + planScaleDenom(); };
+
+  function wallSegs(w){
+    var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1);
+    if (L < 1) return { L: 0, ux: 1, uy: 0, segs: [] };
+    var ux = (w.x2 - w.x1) / L, uy = (w.y2 - w.y1) / L;
+    var gaps = [];
+    for (var i = 0; i < M.doors.length; i++) {
+      var d = M.doors[i];
+      var perp = Math.abs((d.x - w.x1) * (-uy) + (d.y - w.y1) * ux);
+      if (perp > Math.max(90, w.t / 2 + 50)) continue;
+      var t = (d.x - w.x1) * ux + (d.y - w.y1) * uy;
+      if (t < -1 || t > L + 1) continue;
+      gaps.push([Math.max(0, t - d.w / 2), Math.min(L, t + d.w / 2)]);
+    }
+    gaps.sort(function(a, b){ return a[0] - b[0]; });
+    var segs = [], cur = 0;
+    for (var g = 0; g < gaps.length; g++) {
+      if (gaps[g][0] > cur + 1) segs.push([cur, gaps[g][0]]);
+      cur = Math.max(cur, gaps[g][1]);
+    }
+    if (cur < L - 1) segs.push([cur, L]);
+    return { L: L, ux: ux, uy: uy, segs: segs };
+  }
+
+  function buildSVG(){
+    var b = modelBBox() || { x1: 0, y1: 0, x2: 8000, y2: 6000, w: 8000, h: 6000 };
+    var d = planScaleDenom();
+    var ox = 14 + (392 - b.w / d) / 2, oy = 15 + (230 - b.h / d) / 2;
+    function X(x){ return ox + (x - b.x1) / d; }
+    function Y(y){ return oy + (y - b.y1) / d; }
+    function f(v){ return (Math.round(v * 100) / 100).toString(); }
+    function line(x1, y1, x2, y2, w, c, dash){
+      return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) +
+        '" stroke="' + (c || "#111111") + '" stroke-width="' + f(w || 0.2) + '"' +
+        (dash ? ' stroke-dasharray="' + dash + '"' : "") + ' stroke-linecap="butt"/>';
+    }
+    function text(x, y, s, size, anchor, weight, color, rot){
+      return '<text x="' + f(x) + '" y="' + f(y) + '" font-size="' + f(size) + '" font-family="Malgun Gothic, Noto Sans KR, sans-serif"' +
+        ' text-anchor="' + (anchor || "start") + '" font-weight="' + (weight || 400) + '" fill="' + (color || "#111") + '"' +
+        (rot ? ' transform="rotate(' + rot + " " + f(x) + " " + f(y) + ')"' : "") + ">" + CAD.esc(s) + "</text>";
+    }
+    var out = [];
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">');
+    out.push('<rect width="420" height="297" fill="#ffffff"/>');
+    out.push('<rect x="8" y="8" width="404" height="281" fill="none" stroke="#111" stroke-width="0.7"/>');
+    out.push('<rect x="10" y="10" width="400" height="277" fill="none" stroke="#111" stroke-width="0.25"/>');
+
+    // 방(공간)
+    if (S.layers.arch) {
+      for (var i = 0; i < M.rooms.length; i++) {
+        var r = M.rooms[i];
+        out.push('<rect x="' + f(X(r.x)) + '" y="' + f(Y(r.y)) + '" width="' + f(r.w / d) + '" height="' + f(r.h / d) +
+          '" fill="#fbfcfc" stroke="none"/>');
+        var cx = X(r.x + r.w / 2), cy = Y(r.y + r.h / 2);
+        var nameSize = CAD.clamp(Math.min(r.w / d, r.h / d) * 0.16, 1.8, 3.6);
+        out.push(text(cx, cy - 0.4, r.name, nameSize, "middle", 700, "#111"));
+        out.push(text(cx, cy + nameSize + 0.4, CAD.comma(r.w) + " × " + CAD.comma(r.h), Math.max(1.5, nameSize * 0.62), "middle", 400, "#444"));
+        out.push(text(cx, cy + nameSize * 1.9 + 0.5, CAD.comma(roomAreaM2(r), 1) + "㎡ (" + CAD.comma(roomAreaM2(r) / 3.305785, 1) + "평)", Math.max(1.4, nameSize * 0.58), "middle", 600, "#0a6b5c"));
+      }
+      // 벽 (문 개구부 분할 · 양면선)
+      for (var wi = 0; wi < M.walls.length; wi++) {
+        var w = M.walls[wi], info = wallSegs(w);
+        if (!info.L) continue;
+        var ht = w.t / d / 2, nx = -info.uy, ny = info.ux;
+        for (var si = 0; si < info.segs.length; si++) {
+          var s0 = info.segs[si][0], s1 = info.segs[si][1];
+          var ax = w.x1 + info.ux * s0, ay = w.y1 + info.uy * s0;
+          var bx = w.x1 + info.ux * s1, by = w.y1 + info.uy * s1;
+          out.push(line(X(ax + nx * w.t / 2), Y(ay + ny * w.t / 2), X(bx + nx * w.t / 2), Y(by + ny * w.t / 2), Math.max(0.18, ht * 0.28)));
+          out.push(line(X(ax - nx * w.t / 2), Y(ay - ny * w.t / 2), X(bx - nx * w.t / 2), Y(by - ny * w.t / 2), Math.max(0.18, ht * 0.28)));
+        }
+        // 벽 끝 마감선
+        var ends = [[info.segs.length ? info.segs[0][0] : 0], [info.L]];
+        for (var ei = 0; ei < ends.length; ei++) {
+          var tt = ends[ei][0], ex = w.x1 + info.ux * tt, ey = w.y1 + info.uy * tt;
+          out.push(line(X(ex + nx * w.t / 2), Y(ey + ny * w.t / 2), X(ex - nx * w.t / 2), Y(ey - ny * w.t / 2), Math.max(0.18, ht * 0.28)));
+        }
+      }
+    }
+    // 문
+    if (S.layers.arch) {
+      for (var di = 0; di < M.doors.length; di++) {
+        var dr = M.doors[di], rad = (dr.rot || 0) * Math.PI / 180;
+        var ux = Math.cos(rad), uy = Math.sin(rad);
+        var px = -uy, py = ux;
+        var hx = dr.x - ux * dr.w / 2, hy = dr.y - uy * dr.w / 2;
+        var lx = hx + px * dr.w * dr.dir, ly = hy + py * dr.w * dr.dir;
+        out.push(line(X(hx), Y(hy), X(lx), Y(ly), 0.22, "#111"));
+        var arc = 'M ' + f(X(lx)) + ' ' + f(Y(ly)) + ' A ' + f(dr.w / d) + ' ' + f(dr.w / d) + ' 0 0 ' + (dr.dir > 0 ? 1 : 0) +
+          ' ' + f(X(hx + ux * dr.w)) + ' ' + f(Y(hy + uy * dr.w));
+        out.push('<path d="' + arc + '" fill="none" stroke="#666" stroke-width="0.16" stroke-dasharray="0.9 0.7"/>');
+      }
+    }
+    // 장비
+    if (S.layers.equip) {
+      for (var ei2 = 0; ei2 < M.equip.length; ei2++) {
+        var e = M.equip[ei2];
+        out.push('<rect x="' + f(X(e.x)) + '" y="' + f(Y(e.y)) + '" width="' + f(e.w / d) + '" height="' + f(e.h / d) +
+          '" fill="none" stroke="#111" stroke-width="0.28"/>');
+        out.push('<rect x="' + f(X(e.x) + 0.6) + '" y="' + f(Y(e.y) + 0.6) + '" width="' + f(Math.max(0, e.w / d - 1.2)) + '" height="' + f(Math.max(0, e.h / d - 1.2)) +
+          '" fill="none" stroke="#999" stroke-width="0.1"/>');
+        out.push(text(X(e.x + e.w / 2), Y(e.y + e.h / 2) + 0.9, e.name, Math.max(1.4, Math.min(2.8, e.h / d * 0.3)), "middle", 600, "#111"));
+      }
+    }
+    // 배관
+    if (S.layers.pipe) {
+      for (var pi = 0; pi < M.pipes.length; pi++) {
+        var pts = M.pipes[pi].pts, dpath = "";
+        for (var pj = 0; pj < pts.length; pj++) dpath += (pj ? " L " : "M ") + f(X(pts[pj][0])) + " " + f(Y(pts[pj][1]));
+        out.push('<path d="' + dpath + '" fill="none" stroke="#1f5fbf" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>');
+      }
+    }
+    // 전기
+    if (S.layers.elec) {
+      for (var li = 0; li < M.elec.length; li++) {
+        var el = M.elec[li], cxx = X(el.x), cyy = Y(el.y);
+        if (el.type === "panel") {
+          out.push('<rect x="' + f(cxx - 1.1) + '" y="' + f(cyy - 1.1) + '" width="2.2" height="2.2" fill="none" stroke="#5b2a86" stroke-width="0.25"/>');
+          out.push(text(cxx, cyy + 0.6, "P", 1.6, "middle", 700, "#5b2a86"));
+        } else if (el.type === "light") {
+          out.push('<circle cx="' + f(cxx) + '" cy="' + f(cyy) + '" r="0.95" fill="none" stroke="#5b2a86" stroke-width="0.22"/>');
+          out.push(line(cxx - 0.95, cyy, cxx + 0.95, cyy, 0.18, "#5b2a86"), line(cxx, cyy - 0.95, cxx, cyy + 0.95, 0.18, "#5b2a86"));
+        } else {
+          out.push('<circle cx="' + f(cxx) + '" cy="' + f(cyy) + '" r="0.8" fill="none" stroke="#5b2a86" stroke-width="0.22"/>');
+          out.push(line(cxx - 0.8, cyy, cxx + 0.8, cyy, 0.16, "#5b2a86"));
+        }
+      }
+    }
+    // 치수
+    if (S.layers.dim) {
+      var yb = Y(b.y2) + 9, xl = X(b.x1) - 9;
+      out.push(line(X(b.x1), Y(b.y2) + 2, X(b.x1), yb + 2, 0.16, "#333"));
+      out.push(line(X(b.x2), Y(b.y2) + 2, X(b.x2), yb + 2, 0.16, "#333"));
+      out.push(line(X(b.x1), yb, X(b.x2), yb, 0.22, "#111"));
+      out.push(line(X(b.x1) - 1, yb + 1, X(b.x1) + 1, yb - 1, 0.22, "#111"));
+      out.push(line(X(b.x2) - 1, yb + 1, X(b.x2) + 1, yb - 1, 0.22, "#111"));
+      out.push(text((X(b.x1) + X(b.x2)) / 2, yb - 1.6, CAD.comma(b.w), 2.6, "middle", 600, "#111"));
+      out.push(line(X(b.x1) - 2, Y(b.y1), xl - 2, Y(b.y1), 0.16, "#333"));
+      out.push(line(X(b.x1) - 2, Y(b.y2), xl - 2, Y(b.y2), 0.16, "#333"));
+      out.push(line(xl, Y(b.y1), xl, Y(b.y2), 0.22, "#111"));
+      out.push(line(xl - 1, Y(b.y1) + 1, xl + 1, Y(b.y1) - 1, 0.22, "#111"));
+      out.push(line(xl - 1, Y(b.y2) + 1, xl + 1, Y(b.y2) - 1, 0.22, "#111"));
+      out.push(text(xl - 1.6, (Y(b.y1) + Y(b.y2)) / 2, CAD.comma(b.h), 2.6, "middle", 600, "#111", -90));
+    }
+    // 표제란
+    var tb = { x: 300, y: 237, w: 110, h: 50 };
+    out.push('<rect x="' + tb.x + '" y="' + tb.y + '" width="' + tb.w + '" height="' + tb.h + '" fill="#fff" stroke="#111" stroke-width="0.5"/>');
+    out.push(line(tb.x, tb.y + 13, tb.x + tb.w, tb.y + 13, 0.25));
+    out.push(line(tb.x, tb.y + 25, tb.x + tb.w, tb.y + 25, 0.25));
+    out.push(line(tb.x, tb.y + 37, tb.x + tb.w, tb.y + 37, 0.25));
+    out.push(line(tb.x + 72, tb.y + 25, tb.x + 72, tb.y + tb.h, 0.25));
+    out.push(text(tb.x + 3, tb.y + 9, META.project, 3.8, "start", 700, "#111"));
+    out.push(text(tb.x + tb.w - 3, tb.y + 8.5, "PARK LAB · AI CAD", 2, "end", 600, "#0a6b5c"));
+    out.push(text(tb.x + 3, tb.y + 21, META.drawing + "  " + META.no, 2.6, "start", 600, "#111"));
+    out.push(text(tb.x + tb.w - 3, tb.y + 21, "A3", 2.4, "end", 600, "#111"));
+    out.push(text(tb.x + 3, tb.y + 33, "축척 1:" + d, 2.6, "start", 600, "#111"));
+    out.push(text(tb.x + 75, tb.y + 33, "단위 mm", 2.2, "start", 400, "#444"));
+    var tot = totalAreaM2();
+    out.push(text(tb.x + 3, tb.y + 45, "면적 " + CAD.comma(tot, 1) + "㎡ (" + CAD.comma(tot / 3.305785, 1) + "평)", 2.4, "start", 600, "#111"));
+    out.push(text(tb.x + 75, tb.y + 45, CAD.stamp().slice(0, 10), 2.2, "start", 400, "#444"));
+    out.push(text(12, 291, "AI CAD 스튜디오 · 자연어 생성 평면도 · " + CAD.stamp(), 1.9, "start", 400, "#777"));
+    out.push("</svg>");
+    return out.join("\n");
+  }
+
+  function exportSVG(){
+    var svg = buildSVG();
+    CAD.dl(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), "plan_" + META.no.replace(/[^\w-]/g, "") + ".svg");
+    CAD.toast("SVG 도면을 내려받았습니다.");
+  }
+
+  function exportPNG(){
+    var svg = buildSVG();
+    var blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    var url = URL.createObjectURL(blob), img = new Image();
+    img.onload = function(){
+      try {
+        var scale = 2.2;
+        var cw = Math.round(img.width * scale), ch = Math.round(img.height * scale);
+        var cn = document.createElement("canvas");
+        cn.width = cw; cn.height = ch;
+        var c2 = cn.getContext("2d");
+        c2.fillStyle = "#fff"; c2.fillRect(0, 0, cw, ch);
+        c2.drawImage(img, 0, 0, cw, ch);
+        cn.toBlob(function(png){
+          CAD.dl(png, "plan_" + META.no.replace(/[^\w-]/g, "") + ".png");
+          CAD.toast("PNG 도면을 내려받았습니다.");
+        }, "image/png");
+      } catch (err) { CAD.toast("PNG 변환 실패: " + err.message, true); }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function(){ CAD.toast("PNG 변환에 실패했습니다. SVG로 받아 주세요.", true); URL.revokeObjectURL(url); };
+    img.src = url;
+  }
+
+  function buildDXF(){
+    var out = [];
+    function p(c, v){ out.push(String(c)); out.push(String(v)); }
+    function line(x1, y1, x2, y2, layer){
+      p(0, "LINE"); p(8, layer || "ARCH");
+      p(10, CAD.num(x1, 2)); p(20, CAD.num(-y1, 2)); p(30, 0);
+      p(11, CAD.num(x2, 2)); p(21, CAD.num(-y2, 2)); p(31, 0);
+    }
+    function text(x, y, h, s, layer, center){
+      p(0, "TEXT"); p(8, layer || "TEXT");
+      p(10, CAD.num(x, 2)); p(20, CAD.num(-y, 2)); p(30, 0);
+      p(40, h); p(1, s); p(7, "STANDARD");
+      if (center) { p(72, 1); p(11, CAD.num(x, 2)); p(21, CAD.num(-y, 2)); p(31, 0); }
+    }
+    function circle(x, y, r, layer){
+      p(0, "CIRCLE"); p(8, layer || "ELEC");
+      p(10, CAD.num(x, 2)); p(20, CAD.num(-y, 2)); p(30, 0); p(40, CAD.num(r, 2));
+    }
+    function arc(cx, cy, r, a1, a2, layer){
+      p(0, "ARC"); p(8, layer || "ARCH");
+      p(10, CAD.num(cx, 2)); p(20, CAD.num(-cy, 2)); p(30, 0); p(40, CAD.num(r, 2));
+      p(50, CAD.num(a1, 3)); p(51, CAD.num(a2, 3));
+    }
+    p(0, "SECTION"); p(2, "HEADER");
+    p(9, "$ACADVER"); p(1, "AC1009");
+    p(9, "$INSUNITS"); p(70, 4);
+    p(9, "$MEASUREMENT"); p(70, 1);
+    p(0, "ENDSEC");
+    p(0, "SECTION"); p(2, "TABLES");
+    p(0, "TABLE"); p(2, "LTYPE"); p(70, 1);
+    p(0, "LTYPE"); p(2, "CONTINUOUS"); p(70, 0); p(3, "Solid line"); p(72, 65); p(73, 0); p(40, 0);
+    p(0, "ENDTAB");
+    var LAYERS = [["0", 7], ["ARCH", 7], ["DIM", 2], ["PIPE", 5], ["ELEC", 6], ["EQUIP", 30], ["FRAME", 8], ["TEXT", 7]];
+    p(0, "TABLE"); p(2, "LAYER"); p(70, LAYERS.length);
+    for (var i = 0; i < LAYERS.length; i++) {
+      p(0, "LAYER"); p(2, LAYERS[i][0]); p(70, 0); p(62, LAYERS[i][1]); p(6, "CONTINUOUS");
+    }
+    p(0, "ENDTAB");
+    p(0, "TABLE"); p(2, "STYLE"); p(70, 1);
+    p(0, "STYLE"); p(2, "STANDARD"); p(70, 0); p(40, 0); p(41, 1); p(50, 0); p(71, 0); p(42, 2.5); p(3, "txt.shx"); p(4, "txt.shx");
+    p(0, "ENDTAB");
+    p(0, "ENDSEC");
+    p(0, "SECTION"); p(2, "ENTITIES");
+    var j;
+    if (S.layers.arch) {
+      for (j = 0; j < M.walls.length; j++) {
+        var w = M.walls[j], info = wallSegs(w);
+        if (!info.L) continue;
+        var nx = -info.uy, ny = info.ux, hlf = w.t / 2;
+        for (var s = 0; s < info.segs.length; s++) {
+          var a = info.segs[s][0], bb = info.segs[s][1];
+          var ax = w.x1 + info.ux * a, ay = w.y1 + info.uy * a;
+          var bx = w.x1 + info.ux * bb, by = w.y1 + info.uy * bb;
+          line(ax + nx * hlf, ay + ny * hlf, bx + nx * hlf, by + ny * hlf, "ARCH");
+          line(ax - nx * hlf, ay - ny * hlf, bx - nx * hlf, by - ny * hlf, "ARCH");
+        }
+        line(w.x1 + nx * hlf, w.y1 + ny * hlf, w.x1 - nx * hlf, w.y1 - ny * hlf, "ARCH");
+        line(w.x2 + nx * hlf, w.y2 + ny * hlf, w.x2 - nx * hlf, w.y2 - ny * hlf, "ARCH");
+      }
+      for (j = 0; j < M.rooms.length; j++) {
+        var r = M.rooms[j];
+        text(r.x + r.w / 2, r.y + r.h / 2, Math.max(180, Math.min(420, r.h / 14)), r.name, "TEXT", true);
+        text(r.x + r.w / 2, r.y + r.h / 2 - 420, 200, CAD.comma(r.w) + "x" + CAD.comma(r.h) + " (" + CAD.comma(roomAreaM2(r), 1) + "m2)", "DIM", true);
+      }
+      for (j = 0; j < M.doors.length; j++) {
+        var dr = M.doors[j], rad = (dr.rot || 0) * Math.PI / 180;
+        var ux = Math.cos(rad), uy = Math.sin(rad), px2 = -uy, py2 = ux;
+        var hx = dr.x - ux * dr.w / 2, hy = dr.y - uy * dr.w / 2;
+        var ex = hx + px2 * dr.w * dr.dir, ey = hy + py2 * dr.w * dr.dir;
+        line(hx, hy, ex, ey, "ARCH");
+        var a1 = Math.atan2(-(ey - hy), ex - hx) * 180 / Math.PI;
+        var a2 = Math.atan2(-(uy * dr.w), ux * dr.w) * 180 / Math.PI;
+        a1 = (a1 + 360) % 360; a2 = (a2 + 360) % 360;
+        var delta = (a2 - a1 + 360) % 360;
+        if (delta > 180) arc(hx, hy, dr.w, a2, a1, "ARCH"); else arc(hx, hy, dr.w, a1, a2, "ARCH");
+      }
+    }
+    if (S.layers.equip) {
+      for (j = 0; j < M.equip.length; j++) {
+        var e = M.equip[j];
+        line(e.x, e.y, e.x + e.w, e.y, "EQUIP"); line(e.x + e.w, e.y, e.x + e.w, e.y + e.h, "EQUIP");
+        line(e.x + e.w, e.y + e.h, e.x, e.y + e.h, "EQUIP"); line(e.x, e.y + e.h, e.x, e.y, "EQUIP");
+        text(e.x + e.w / 2, e.y + e.h / 2, Math.max(150, Math.min(300, e.h / 6)), e.name, "EQUIP", true);
+      }
+    }
+    if (S.layers.pipe) {
+      for (j = 0; j < M.pipes.length; j++) {
+        var pts = M.pipes[j].pts;
+        for (var k = 0; k < pts.length - 1; k++) line(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], "PIPE");
+      }
+    }
+    if (S.layers.elec) {
+      for (j = 0; j < M.elec.length; j++) {
+        var el = M.elec[j];
+        circle(el.x, el.y, el.type === "panel" ? 220 : 150, "ELEC");
+        if (el.type !== "outlet") text(el.x, el.y - 300, 180, el.name, "ELEC", true);
+      }
+    }
+    if (S.layers.dim) {
+      var mb = modelBBox();
+      if (mb) {
+        var yb = mb.y2 + 1200;
+        line(mb.x1, mb.y2 + 200, mb.x1, yb + 300, "DIM");
+        line(mb.x2, mb.y2 + 200, mb.x2, yb + 300, "DIM");
+        line(mb.x1, yb, mb.x2, yb, "DIM");
+        text((mb.x1 + mb.x2) / 2, yb + 380, 320, CAD.comma(mb.w), "DIM", true);
+        var xl = mb.x1 - 1200;
+        line(mb.x1 - 200, mb.y1, xl - 300, mb.y1, "DIM");
+        line(mb.x1 - 200, mb.y2, xl - 300, mb.y2, "DIM");
+        line(xl, mb.y1, xl, mb.y2, "DIM");
+        text(xl - 380, (mb.y1 + mb.y2) / 2, 320, CAD.comma(mb.h), "DIM", true);
+      }
+      text(0, -1500, 500, META.project + " · " + META.drawing + " · 1:" + planScaleDenom() + " · " + CAD.stamp().slice(0, 10), "TEXT", false);
+    }
+    p(0, "ENDSEC");
+    p(0, "EOF");
+    return out.join("\r\n") + "\r\n";
+  }
+
+  function exportDXF(){
+    CAD.dl(new Blob([buildDXF()], { type: "application/dxf;charset=utf-8" }), "plan_" + META.no.replace(/[^\w-]/g, "") + ".dxf");
+    CAD.toast("DXF(R12) 도면을 내려받았습니다.");
+  }
+
+  /* ── 자동 편집 명령 ── */
+  function removeWall(){
+    if (S.sel && S.sel.kind === "wall") { deleteSel(); return "벽 1개 삭제"; }
+    var b = modelBBox(); if (!b) return "도면이 비어 있습니다";
+    var idx = -1;
+    for (var i = M.walls.length - 1; i >= 0; i--) {
+      var w = M.walls[i];
+      var onEdge =
+        (Math.abs(w.x1 - b.x1) < 1 && Math.abs(w.x2 - b.x1) < 1) ||
+        (Math.abs(w.x1 - b.x2) < 1 && Math.abs(w.x2 - b.x2) < 1) ||
+        (Math.abs(w.y1 - b.y1) < 1 && Math.abs(w.y2 - b.y1) < 1) ||
+        (Math.abs(w.y1 - b.y2) < 1 && Math.abs(w.y2 - b.y2) < 1);
+      if (!onEdge) { idx = i; break; }
+    }
+    if (idx < 0) return "제거할 내부 벽이 없습니다";
+    var wall = M.walls[idx];
+    M.walls.splice(idx, 1);
+    M.doors = M.doors.filter(function(d){ return distSeg(d.x, d.y, wall.x1, wall.y1, wall.x2, wall.y2) > 80; });
+    return "내부 벽 1개 제거 (남은 벽 " + M.walls.length + ")";
+  }
+
+  function addPipesAuto(){
+    var b = modelBBox(); if (!b) return "배관을 놓을 도면이 없습니다";
+    var y = b.y1 + 900, n = 0;
+    addPipe([[b.x1 + 600, y], [b.x2 - 600, y]], "급수 헤더");
+    if (M.equip.length) {
+      M.equip.forEach(function(e){ addPipe([[e.x + e.w / 2, y], [e.x + e.w / 2, e.y]], "배관 " + (++n)); });
+    } else {
+      M.rooms.slice(0, 4).forEach(function(r){
+        addPipe([[r.x + r.w / 2, y], [r.x + r.w / 2, r.y + r.h / 2]], "배관 " + (++n));
+      });
+    }
+    return "배관 헤더 + 분기 " + n + "개 추가";
+  }
+
+  function addElecAuto(){
+    var b = modelBBox(); if (!b) return "도면이 없습니다";
+    addElec(b.x1 + 400, b.y1 + 400, "panel", "분전반");
+    var n = 0;
+    M.rooms.forEach(function(r){
+      addElec(Math.round(r.x + r.w / 2), Math.round(r.y + 200), "outlet");
+      n++;
+    });
+    return "분전반 1 · 콘센트 " + n + "개 추가";
+  }
+
+  function addDoorAuto(){
+    var best = null, bestL = 0;
+    for (var i = 0; i < M.walls.length; i++) {
+      var w = M.walls[i], L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1);
+      if (L < 1600) continue;
+      var has = false;
+      for (var j = 0; j < M.doors.length; j++) if (distSeg(M.doors[j].x, M.doors[j].y, w.x1, w.y1, w.x2, w.y2) < 80) has = true;
+      if (!has && L > bestL) { bestL = L; best = w; }
+    }
+    if (!best) return "문을 놓을 벽이 없습니다";
+    var ux = (best.x2 - best.x1) / bestL, uy = (best.y2 - best.y1) / bestL;
+    addDoor(Math.round(best.x1 + ux * bestL / 2), Math.round(best.y1 + uy * bestL / 2), 900, Math.abs(ux) > 0.5 ? 0 : 90, 1);
+    return "문 1개 추가 (폭 900)";
+  }
+
+  /* ── 명령 실행 ── */
+  function exec(text){
+    var t = String(text || "").replace(/\s+/g, " ").trim();
+    var msgs = [], presetDone = false;
+    function num(re, def){ var m = re.exec(t); return m ? Number(m[1]) : def; }
+
+    if (/클린룸|clean\s*room/i.test(t)) {
+      var nEq = num(/장비\s*(\d+)\s*대/, num(/(\d+)\s*대/, 4));
+      msgs.push(cleanroomPreset(nEq)); presetDone = true;
+    } else if (/사무실|오피스|office/i.test(t)) {
+      msgs.push(officePreset(num(/(\d+(?:\.\d+)?)\s*평/, 20))); presetDone = true;
+    } else if (/창고|warehouse/i.test(t)) {
+      msgs.push(warehousePreset(num(/(\d+(?:\.\d+)?)\s*평/, 30))); presetDone = true;
+    } else if (/전원주택|주택|집|house|방\s*\d|화장실|욕실|거실|주방|평형/i.test(t) || /(\d+(?:\.\d+)?)\s*평/.test(t)) {
+      var py = num(/(\d+(?:\.\d+)?)\s*평/, 40);
+      var beds = num(/방\s*(\d+)/, 3);
+      var baths = num(/화장실\s*(\d+)/, num(/욕실\s*(\d+)/, 2));
+      msgs.push(housePreset(py, beds, baths)); presetDone = true;
+    } else if (/(새|빈)\s*도면|초기화|리셋|비워|clear|empty/i.test(t)) {
+      msgs.push(blankPlan()); presetDone = true;
+    }
+
+    var editDone = false;
+    if (/벽\s*(제거|삭제|없애|빼|철거)/.test(t)) { msgs.push(removeWall()); editDone = true; }
+    if (/배관\s*(추가|배치|넣|연결)|급수|배관\s*해/.test(t) && !presetDone) { msgs.push(addPipesAuto()); editDone = true; }
+    if (/전기|배선|콘센트/.test(t) && !presetDone) { msgs.push(addElecAuto()); editDone = true; }
+    if (/문\s*(추가|넣)/.test(t) && !presetDone) { msgs.push(addDoorAuto()); editDone = true; }
+
+    if (!presetDone && !editDone) {
+      return { ok: false, msg: '도면 명령을 이해하지 못했습니다 — 예: "40평 전원주택 방3 화장실2", "클린룸 장비 4대 배치", "벽 제거", "배관 추가"' };
+    }
+    renderAreaTable(); renderInspector(); fit();
+    return { ok: true, msg: msgs.filter(Boolean).join(" · ") || "도면을 갱신했습니다." };
+  }
+
+  /* ── UI 바인딩 ── */
+  function bindUI(){
+    var host = CAD.$("#planPresets");
+    if (host) host.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("[data-preset]") : null;
+      if (!b) return;
+      var key = b.getAttribute("data-preset");
+      for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].key === key) {
+        var m = PRESETS[i].run();
+        renderAreaTable(); renderInspector(); fit();
+        CAD.toast(m);
+        break;
+      }
+    });
+    var tools = CAD.$("#planTools");
+    if (tools) tools.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("[data-tool]") : null;
+      if (b) setTool(b.getAttribute("data-tool"));
+    });
+    CAD.$$("[data-layer]").forEach(function(cb){
+      cb.addEventListener("change", function(){ S.layers[cb.getAttribute("data-layer")] = cb.checked; draw(); });
+    });
+    var sc = CAD.$("#snapChk"); if (sc) sc.addEventListener("change", function(){ S.snap = sc.checked; });
+    var gc = CAD.$("#gridChk"); if (gc) gc.addEventListener("change", function(){ S.grid = gc.checked; draw(); });
+    var zi = CAD.$("#btnPlanZoomIn"); if (zi) zi.addEventListener("click", function(){ zoomAt(1.22, W / 2, H / 2); });
+    var zo = CAD.$("#btnPlanZoomOut"); if (zo) zo.addEventListener("click", function(){ zoomAt(1 / 1.22, W / 2, H / 2); });
+    var bf = CAD.$("#btnPlanFit"); if (bf) bf.addEventListener("click", fit);
+    var bc = CAD.$("#btnPlanClear"); if (bc) bc.addEventListener("click", function(){
+      blankPlan(); renderAreaTable(); renderInspector(); fit(); CAD.toast("새 도면을 열었습니다.");
+    });
+    var insp = CAD.$("#planInspector");
+    if (insp) {
+      insp.addEventListener("input", function(e){
+        var f = e.target.getAttribute && e.target.getAttribute("data-field");
+        if (f) applyField(f, e.target.value);
+      });
+      insp.addEventListener("click", function(e){
+        var b = e.target.closest ? e.target.closest("[data-act]") : null;
+        if (!b) return;
+        var act = b.getAttribute("data-act");
+        if (act === "del") deleteSel();
+        else if (act === "flip") { var o = selectedObj(); if (o && o.dir != null) { o.dir *= -1; renderInspector(); draw(); } }
+      });
+    }
+    var png = CAD.$("#btnPng2d"); if (png) png.addEventListener("click", exportPNG);
+    var svg = CAD.$("#btnSvg2d"); if (svg) svg.addEventListener("click", exportSVG);
+    var dxf = CAD.$("#btnDxf2d"); if (dxf) dxf.addEventListener("click", exportDXF);
+    window.addEventListener("resize", resize);
+  }
+
+  function resize(){
+    var host = canvas.parentElement;
+    var w = Math.max(320, Math.floor(host.getBoundingClientRect().width));
+    var h = Math.round(CAD.clamp(w * 0.60, 320, 760));
+    if (w === W && h === H) return;
+    W = w; H = h;
+    canvas.style.height = H + "px";
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    draw();
+  }
+
+  function activate(){ resize(); draw(); }
+
+  /* ── 시작 ── */
+  renderPresets(); renderTools(); bindUI(); resize();
+  housePreset(40, 3, 2);
+  renderAreaTable(); renderInspector(); fit();
+  var ep = CAD.$("#enginePill"); if (ep) ep.innerHTML = "<i></i>2D · DXF 엔진 준비";
+
+  CAD.plan = {
+    exec: exec, activate: activate, fit: fit, presets: PRESETS,
+    model: function(){ return { rooms: M.rooms, walls: M.walls, doors: M.doors, equip: M.equip, pipes: M.pipes, elec: M.elec, meta: META }; },
+    stats: function(){ return { rooms: M.rooms.length, walls: M.walls.length, doors: M.doors.length, equip: M.equip.length, pipes: M.pipes.length, elec: M.elec.length, area: totalAreaM2(), scale: planScaleDenom() }; },
+    svg: buildSVG, dxf: buildDXF
+  };
+})();
+</script>
