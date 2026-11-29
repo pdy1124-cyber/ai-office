@@ -2538,8 +2538,7 @@ function tileHTML(id){
     : id === "instinct" ? "검수대기 → 업로드 큐"
     : id === "secon" ? "작업요약_인수인계/"
     : id === "bro" ? "대표 보고 · 지시 전달"
-    : id === "hark" ? "GitHub 커밋 · Gmail 초안"
-    : (id === "vooy" || id === "keyring") ? "Gmail 초안 → 5분 자동발송"
+    : (id === "vooy" || id === "keyring" || id === "hark") ? "Gmail 초안 → 5분 자동발송"
     : "메일 허브 · 변경점만";
   return '<button class="tm" data-id="'+id+'" style="--c:'+p.color+'" type="button">'+av+
     '<span><b>'+p.name+'</b>'+(p.handle ? '<em class="id">'+p.handle+'</em>' : '')+
