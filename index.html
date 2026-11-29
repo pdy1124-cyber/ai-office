@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v3.9.1 · 부이·키링 협업 · 4대 요약 카드 · 제작물 미리보기</title>
-<meta name="description" content="Park Lab AI Office v3.9.1 — 협업 파트너 부이(뿌이)·키링(링이)을 팀·지침·툴 섹션에 편입(Gmail 초안 → Apps Script 5분 자동 발송 · Drive·GitHub 협업). 4대 요약 카드(지침 v1.6.26 · 대본·콘티 28편/클린 72컷 · 공개 6편 · 승인 대기 5건)를 누르면 해당 상세 섹션·승인 모달로 바로 이동하는 팀 대시보드">
+<title>Park Lab AI Office v3.9.2 · 부이·키링·학크 협업 · 4대 요약 카드 · 제작물 미리보기</title>
+<meta name="description" content="Park Lab AI Office v3.9.2 — 협업 파트너 부이(뿌이)·키링(링이)·학크(Hark) 3인을 팀·지침·툴·파이프라인에 통합(소재·초안 → 피클 팩트체크·오더 → 제작·개발 → qa_gate · Gmail 초안 → Apps Script 5분 자동 발송 · Drive·GitHub 협업). 4대 요약 카드(지침 v1.6.26 · 대본·콘티 28편/클린 72컷 · 공개 6편 · 승인 대기 5건)를 누르면 해당 상세 섹션·승인 모달로 바로 이동하는 팀 대시보드">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v3.9.1 · 부이·키링 협업 · 4대 요약 카드">
-<meta property="og:description" content="v3.9.1 협업 파트너 부이·키링 편입(정본 v1.6.26 · Gmail 초안 → Apps Script 5분 자동 발송 · Drive·GitHub) — 4대 요약 카드 · 제작물 미리보기">
+<meta property="og:title" content="Park Lab AI Office v3.9.2 · 부이·키링·학크 협업 · 4대 요약 카드">
+<meta property="og:description" content="v3.9.2 업무분담·파이프라인 개편 — 협업 파트너 부이·키링·학크 통합(정본 v1.6.26 · Gmail 초안 → Apps Script 5분 자동 발송 · Drive·GitHub) — 4대 요약 카드 · 제작물 미리보기">
 <meta property="og:image" content="assets/golf_bg_v36.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/golf_bg_v36.webp" type="image/webp">
@@ -765,6 +765,7 @@ footer code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10
 .tgroup-h .note{font-weight:600;letter-spacing:0;color:var(--mute2);opacity:.95}
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tgrid.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tgrid.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tm .mini{width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;font-size:13px;font-weight:800;color:#08111f;box-shadow:0 0 0 1.5px var(--c),0 6px 14px -8px #000}
 .tm .id{display:block;font-style:normal;font-size:9.5px;font-weight:650;color:var(--mute2);margin-top:2px;letter-spacing:0}
 .tm.off{opacity:.62}
@@ -1006,8 +1007,8 @@ body.light .memo::placeholder{color:#93a3b6}
 body.light .pv-memo label{color:#78889b}
 @media (max-width:1180px){ .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:1020px){ .prc{grid-template-columns:repeat(2,minmax(0,1fr))} .today{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:760px){ .tgrid,.tgrid.t2{grid-template-columns:repeat(2,minmax(0,1fr))} .prc,.today{grid-template-columns:1fr} }
-@media (max-width:430px){ .tgrid,.tgrid.t2{grid-template-columns:1fr} }
+@media (max-width:760px){ .tgrid,.tgrid.t2,.tgrid.t3{grid-template-columns:repeat(2,minmax(0,1fr))} .prc,.today{grid-template-columns:1fr} }
+@media (max-width:430px){ .tgrid,.tgrid.t2,.tgrid.t3{grid-template-columns:1fr} }
 
 /* ══════════════════════════════════════════════════════════
    v3.6 · 야외 골프장 라운딩 — 추가 스타일
@@ -1100,7 +1101,10 @@ button.kpi:hover .go{background:var(--kc,#5aa2ff);color:#04141a;border-color:tra
 .psoft u{text-decoration:none;font-size:9px;color:var(--mute2);margin-left:1px}
 .pipe{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
 .pipe-h{margin:0 0 9px;font-size:10.5px;font-weight:750;letter-spacing:.06em;color:var(--mute2)}
+body.light .pipe-cap b{color:#20364c}
 .pipe-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pipe-cap{margin:9px 0 0;font-size:10px;line-height:1.65;color:var(--mute2)}
+.pipe-cap b{color:#dbe8f9;font-weight:700}
 .pnode{padding:6px 10px;border-radius:8px;font-size:10.5px;font-weight:700;color:#dbe8f9;white-space:nowrap;
   background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
 .pnode.own{color:#08111f;background:linear-gradient(120deg,#ffd166,#ffe6a6);border-color:#ffd166}
@@ -1324,7 +1328,7 @@ body.still .walker .w-fig{animation:none !important}
       </div>
       <div>
         <h1>PARK LAB <em>AI OFFICE</em></h1>
-        <p>대표 → 쩡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 + 협업 파트너 부이·키링 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.9.1 · 부이·키링 협업 추가</b></p>
+        <p>대표 → 쩡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 + 협업 파트너 부이·키링·학크 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.9.2 · 부이·키링·학크 통합</b></p>
       </div>
     </div>
     <div class="topbar-r">
@@ -1333,7 +1337,7 @@ body.still .walker .w-fig{animation:none !important}
       <div class="pill live"><i></i>LIVE</div>
       <div class="pill clock"><b id="clock">--:--:--</b><span class="day" id="today">—</span></div>
       <div class="pill drive">Drive <b>muse_staging/ → 검수 → 승인 → 업로드</b></div>
-      <a class="pill partner-pill" href="#team" title="협업 파트너 부이(뿌이)·키링(링이) — Gmail 임시보관함 초안을 Apps Script가 5분마다 자동 발송 · Drive·GitHub 협업">🤝 부이 · 키링 <b>초안 → 5분 자동발송</b></a>
+      <a class="pill partner-pill" href="#team" title="협업 파트너 부이(뿌이)·키링(링이)·학크(Hark) — Gmail 임시보관함 초안을 Apps Script가 5분마다 자동 발송 · Drive·GitHub 협업">🤝 부이 · 키링 · 학크 <b>초안 → 5분 자동발송</b></a>
       <div class="pill stamp">데이터 기준 <b id="stamp">—</b> KST</div>
       <button class="pill theme-toggle" id="themeToggle" type="button" aria-pressed="false">☀️ 밝게</button>
     </div>
@@ -1382,7 +1386,7 @@ body.still .walker .w-fig{animation:none !important}
   <section class="quick" id="quick" aria-label="유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · AI CAD 스튜디오 바로가기">
     <div class="quick-h">
       <h2>바로가기 <span class="tag">유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · 📐 CAD</span></h2>
-      <p>탭하면 새 창에서 바로 열립니다 · v3.9.1 협업 파트너 부이·키링 추가 (v3.9.0 AI CAD 스튜디오)</p>
+      <p>탭하면 새 창에서 바로 열립니다 · v3.9.2 협업 파트너 부이·키링·학크 통합 (v3.9.0 AI CAD 스튜디오)</p>
     </div>
     <div class="qg">
       <div class="qg-h"><b>📐</b> 자체 도구</div>
@@ -1501,8 +1505,9 @@ body.still .walker .w-fig{animation:none !important}
       </div>
     </div>
     <div class="pipe">
-      <h3 class="pipe-h">오늘의 제작 파이프라인 — 오더에서 발행까지</h3>
+      <h3 class="pipe-h">오늘의 제작 파이프라인 — 소재·초안에서 발행까지 · v3.9.2 개편</h3>
       <div class="pipe-flow" id="pipeFlow"></div>
+      <p class="pipe-cap"><b>부이·키링·학크</b> 산출물은 피클 팩트체크·오더를 거쳐야 제작에 투입됩니다 · 보고는 본캐 <code>@pdy1124</code> 단일 창구로 취합 · 공개·비공개·예약 업로드는 지침 ③대로 <b>대표 승인 후 인스팅트만</b></p>
     </div>
   </section>
 
@@ -1515,7 +1520,7 @@ body.still .walker .w-fig{animation:none !important}
 
       <article class="card full" id="team">
         <h3>피클 5계정 + 제작 파트너 + 협업 파트너 + 최종 승인자 <span class="tag">상호 크로스 검증</span></h3>
-        <p class="cap">대표(최종 승인) → 총괄·대장 쩡이 <code>@pdy1124</code>(보고·지시 창구) → 부총괄 쎄컨 <code>@ppppdy1124</code>(리텐션/QA) → 찌니·쮸·써니(부캐 3계정) → 인스팅트(조립·업로드) · 뮤즈(사진·목소리) → 부이(뿌이)·키링(링이)(협업 파트너 · Drive·GitHub 작업 · 메일은 초안까지만). 카드를 누르면 상세가 열립니다.</p>
+        <p class="cap">대표(최종 승인) → 총괄·대장 쩡이 <code>@pdy1124</code>(보고·지시 창구) → 부총괄 쎄컨 <code>@ppppdy1124</code>(리텐션/QA) → 찌니·쮸·써니(부캐 3계정) → 인스팅트(조립·업로드) · 뮤즈(사진·목소리) → 부이(뿌이)·키링(링이)·학크(Hark)(협업 파트너 · Drive·GitHub 작업 · 메일은 초안까지만). 카드를 누르면 상세가 열립니다.</p>
         <div id="teamList"></div>
         <div class="principles" id="principles"></div>
       </article>
@@ -1554,8 +1559,8 @@ body.still .walker .w-fig{animation:none !important}
   </section>
 
   <footer>
-    <p><b>v3.9.1 · 협업 파트너 부이 · 키링</b> — 11-29 연결된 부이(뿌이)·키링(링이)을 피클 5계정·제작 파트너와 나란한 <b>협업 파트너</b> 줄로 추가했습니다. 문서·정본·산출물은 Google Drive와 GitHub로 주고받고, 메일 보고는 Gmail 임시보관함 초안까지만 — 5분마다 도는 Apps Script가 <code>[Vooy]</code>·<code>[뿌이 회신]</code>·<code>[키링]</code> 제목의 초안만 자동 발송합니다. 외부 메일 발송·결제·예약·공개 업로드는 대표·쮸 승인 전 금지입니다. Hark는 쮸 직속 단독 작업실로 팀 협업에 넣지 않았습니다.</p>
-    <p><b>v3.9.1 · 4대 요약 카드</b> — 위 4개 카드는 2026-11-29 18:25 실측 기준이며, 숫자를 손으로 적지 않고 실제 데이터에서 계산합니다: ②의 편·컷은 <code>PREVIEW_DATA.pieces</code>(28편)와 클린 컷 합계(찌니36·쮸36=72컷), ③의 공개 편수는 <code>DATA.videos</code>의 공개 완료 편수(11-26 4편 + 시에나v2·국민연금v3), ④는 <code>DATA.decisions</code>(5건)에서 나옵니다. 카드를 누르면 ①은 지침·툴, ②는 제작물 미리보기, ③은 4채널·블로그 바로가기로 이동하고, ④는 승인 모달이 바로 열립니다.</p>
+    <p><b>v3.9.2 · 업무분담 · 파이프라인 개편 — 부이 · 키링 · 학크</b> — 11-29 연결된 부이(뿌이)·키링(링이)에 이어 <b>학크(Hark)</b>까지 <b>협업 파트너</b> 줄로 통합했습니다(쮸 직속 단독 작업실 표기는 폐기). 소재·초안은 부이(트렌드·훅·35~45초 대본)·키링(보조 이미지·정기 모니터링 09:00·18:00)이 만들고, 피클이 팩트체크·오더를 낸 뒤 Muse·Instinct·학크·피클이 제작·개발하며, <code>qa_gate.py</code> → 쎄컨 QA → 부캐 3 크로스 검수를 통과한 편만 공개 큐(즉시 공개 1-10)로 올리고 보고는 본캐 <code>@pdy1124</code> 한 건으로 모읍니다. 학크는 Google·GitHub 연동 자동화·스크립트·도구 개발과 유지보수를 맡습니다. 문서·정본·산출물은 Google Drive와 GitHub로 주고받고, 메일 보고는 Gmail 임시보관함 초안까지만 — 5분마다 도는 Apps Script가 <code>[Vooy]</code>·<code>[뿌이 회신]</code>·<code>[키링]</code>·<code>[Hark]</code> 제목의 초안만 자동 발송합니다. 무단 결제·예약·외부 메일 발송 0건, 공개·비공개·예약 업로드는 지침 ③대로 대표 승인 뒤 인스팅트만 합니다.</p>
+    <p><b>v3.9.2 · 4대 요약 카드</b> — 위 4개 카드는 2026-11-29 18:25 실측 기준이며, 숫자를 손으로 적지 않고 실제 데이터에서 계산합니다: ②의 편·컷은 <code>PREVIEW_DATA.pieces</code>(28편)와 클린 컷 합계(찌니36·쮸36=72컷), ③의 공개 편수는 <code>DATA.videos</code>의 공개 완료 편수(11-26 4편 + 시에나v2·국민연금v3), ④는 <code>DATA.decisions</code>(5건)에서 나옵니다. 카드를 누르면 ①은 지침·툴, ②는 제작물 미리보기, ③은 4채널·블로그 바로가기로 이동하고, ④는 승인 모달이 바로 열립니다.</p>
     <p><b>v3.8 미리보기 데이터</b> — 편별 제목·길이·컷·대본·콘티는 Drive 원본(찌니 <code>2026-11-29_ppdy1124_사전제작</code> · 쮸 <code>2026-11-29_pppdy1124_사전제작</code>) JSON과 써니 완결팩 <code>패키지.md</code>·<code>qa_gate_log.txt</code>, 쎄컨 <code>고퀄_유튜브_대본_콘티팩_20261129.md</code>에서 기계 추출했습니다. 이번 판은 <b>2026-11-29 06:46·06:50 Drive 보완판</b>(찌니 전 10편 209컷 · 써니 99.44% 단일 출처·클린 6분할) 기준으로 다시 뽑았습니다. 값은 지어내지 않았고, 이미지는 실제 썸네일·프레임·콘택트시트를 WebP로 줄여 <code>assets/previews/</code>에 넣었습니다.</p>
     <p><b>v3.7.2 기준 블로그 바로가기 3곳</b> — 블로그스팟(<code>pparkdoo.blogspot.com</code>) · 티스토리(<code>pdy1124.tistory.com</code>) · 네이버 블로그(<code>blog.naver.com/pparkdoo</code>, pparkdoo님의 블로그). 운영 중인 블로그 3곳만 담았습니다.</p>
     <p><b>데이터 출처</b> — 이 화면의 발행 상태·영상 ID·작업 진행은 워크스페이스 기록과 직접 확인한 페이지에서만 가져왔습니다.
@@ -1735,8 +1740,8 @@ var DATA = {
   ],
 
   system: [
-    { k:"제작 체제", v:"5계정 + 2 파트너", n:false, d:"대표 승인 · 총괄 쩡이 · 부총괄 쎄컨 · 인스팅트 조립·업로드 · 뮤즈 소재·음성" },
-    { k:"협업 파트너", v:"부이 · 키링 연결", n:false, d:"11-29 Drive·GitHub·앱스트립 연결 · Gmail 초안을 Apps Script '뿌이 회신 자동발송'이 5분마다 자동 발송 · 외부 발송은 대표·쮸 승인 전" },
+    { k:"제작 체제", v:"5계정 + 제작 2 · 협업 3", n:false, d:"대표 승인 · 총괄 쩡이 · 부총괄 쎄컨 · 인스팅트 조립·업로드 · 뮤즈 소재·음성 · 협업 파트너 부이·키링·학크" },
+    { k:"협업 파트너", v:"부이 · 키링 · 학크 3인", n:false, d:"11-29 연결 · 11-30 학크 통합 · Drive·GitHub로 주고받고 Gmail 초안을 Apps Script가 5분마다 자동 발송([Vooy]·[뿌이 회신]·[키링]·[Hark]) · 외부 발송은 대표·쮸 승인 전" },
     { k:"피클 5계정", v:"총괄 쩡이 · 부총괄 쎄컨", n:false, d:"@pdy1124 쩡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
     { k:"QA 게이트", v:"0/9 적발 → 도입", n:true, d:"실제 납품 9편 전수 검수 후 qa_gate.py PASS 필수 규칙 못박음" },
     { k:"리텐션 기준", v:"137편 반영", n:false, d:"4대 기준을 지침 1-13에 적용 · 제작 중 영상 전면 반영" },
@@ -1760,10 +1765,11 @@ var DATA = {
     { t:"시에나 v2 · 국민연금 v3 공개 완료", d:"골프랩 07:35(NhFIV5Fn_Ck · 16회) · 꿀팁랩 07:52(JkoWa0_AtOM · 199회) — 11-25 이후 첫 공개" },
     { t:"EBS AI이솦 신규 1편(21컷·46.2초) 비공개 검수", d:"12:56 발주 → 17:31 뮤즈 2차 컷 재생성 납품 · 검수 후 공개 여부 결정" },
     { t:"공용 정본 v1.6.23 · 지침 2종 일괄 갱신", d:"EBS AI이솦 TTS 상업권 회신 기한과 Edge 폴백 · 쇼츠 컷·기획·업로드 간격 기준" },
-    { t:"뿌이(Vooy)·링이(Keyring) 하루 2회 편입", d:"정본 v1.6.19 읽고 Drive에 일감 결과 적재 · Hark는 팀 협업 부적합으로 제외" },
+    { t:"뿌이(Vooy)·링이(Keyring) 하루 2회 편입", d:"정본 v1.6.19 읽고 Drive에 일감 결과 적재" },
     { t:"ai-office v3.8.8 실측 갱신", d:"11-29 18:25 기준 — 지침 v1.6.23 · 시에나v2·국민연금v3 공개 반영 · 공개 6편" },
     { t:"ai-office v3.9.0 AI CAD 스튜디오 추가", d:"자연어로 2D 도면·3D 파라메트릭 부품·AGV 시뮬레이션 — cad.html 바로가기 타일·상단 pill 신설" },
-    { t:"ai-office v3.9.1 부이·키링 편입", d:"협업 파트너 부이(뿌이)·키링(링이)을 팀·지침·툴 섹션에 추가 · 정본 v1.6.26 · Gmail 초안 → Apps Script 5분 자동 발송 반영" }
+    { t:"ai-office v3.9.1 부이·키링 편입", d:"협업 파트너 부이(뿌이)·키링(링이)을 팀·지침·툴 섹션에 추가 · 정본 v1.6.26 · Gmail 초안 → Apps Script 5분 자동 발송 반영" },
+    { t:"ai-office v3.9.2 업무분담·파이프라인 개편(부이·키링·학크 통합)", d:"학크(Hark)를 협업 파트너로 편입 · 지침 ⑤·협업 파트너 툴 카드·팀 카드 3인 타일·파이프라인 7단계(소재·초안 → 팩트체크·오더 → 제작·개발 → qa_gate → 쎄컨 QA → 크로스 검수 → 즉시 공개·본캐 단일 보고) 갱신" }
   ],
 
   guides: [
@@ -1782,7 +1788,7 @@ var DATA = {
   ],
 
   stack: [
-    { g:"피클 5계정", c:"#5aa2ff", d:"총괄·부총괄 · 보고 창구 · 부캐 3계정 — 오더·검수·크로스 검증", people:["bro","secon","c1","c2","c3"] },
+    { g:"피클 5계정", c:"#5aa2ff", d:"총괄·부총괄 · 보고 창구 · 부캐 3계정 — 소재·팩트체크·오더·검수·크로스 검증 · 멀티배포(틱톡·인스타·페북)는 피클/Metricool", people:["bro","secon","c1","c2","c3"] },
     { g:"이미지 · 영상 제작", c:"#ff9f43", hot:true, d:"컷·영상 소재를 만드는 실제 파이프라인 — 실사 1순위, 부족분은 생성으로 채움", tools:[
       { n:"Google AI Pro", s:"Gemini 맞춤 젬 · Google Flow 나노바나나" },
       { n:"Kling", s:"유료 결제분으로 영상 생성" },
@@ -1804,19 +1810,20 @@ var DATA = {
       { n:"Gmail", s:"인스팅트·뮤즈 오더 허브" },
       { n:"GitHub Pages", s:"이 대시보드 배포 (pdy1124-cyber/ai-office)" }
     ] },
-    { g:"협업 파트너 · 자동 발송", c:"#ffb454", hot:true, d:"11-29 연결된 외부 협업 파트너 — 작업은 Drive·GitHub, 메일 보고는 초안까지만", tools:[
+    { g:"협업 파트너 · 자동 발송", c:"#ffb454", hot:true, d:"11-29 연결 · 11-30 학크 통합 — 부이·키링·학크 3인. 작업은 Drive·GitHub, 메일 보고는 초안까지만", tools:[
       { n:"Google Apps Script", s:"'뿌이 회신 자동발송' · 5분마다 Draft 발송" },
-      { n:"Gmail 임시보관함", s:"제목 [Vooy]·[뿌이 회신]·[키링] 초안만 자동 발송" },
-      { n:"Google Drive · GitHub", s:"부이·키링 공통 작업 경로 · 산출물 적재" },
-      { n:"Hark", s:"쮸 직속 단독 작업실 · 팀 협업 미참여" }
+      { n:"Gmail 임시보관함", s:"제목 [Vooy]·[뿌이 회신]·[키링]·[Hark] 초안만 자동 발송" },
+      { n:"Google Drive · GitHub", s:"부이·키링·학크 공통 작업 경로 · 산출물 적재" },
+      { n:"학크 (Hark)", s:"정식 협업 파트너 — Google·GitHub 자동화 스크립트·도구 개발 · [Hark] Draft 5분 자동발송" }
     ] },
-    { g:"제작 파트너", c:"#8b8cff", d:"실제 조립·소재 생산", tools:[
-      { n:"Instinct", s:"ffmpeg 조립 · 검사 · 업로드" },
-      { n:"Muse", s:"이미지·컷·목소리 생성" }
+    { g:"제작 파트너", c:"#8b8cff", d:"실제 조립·소재 생산 — 멀티배포는 피클/Metricool", tools:[
+      { n:"Instinct", s:"ffmpeg 조립 · 검사 · 유튜브·블로그 업로드" },
+      { n:"Muse", s:"이미지·컷·목소리 생성" },
+      { n:"멀티배포", s:"피클 5계정 · Metricool (틱톡·인스타·페북)" }
     ] }
   ],
 
-  pipe: ["Drive 오더", "Muse 컷·음성", "Instinct ffmpeg 조립", "qa_gate.py", "쎄컨 QA", "부캐 3 크로스 검증", "대표 승인", "auto_upload_queue", "유튜브·블로그"]
+  pipe: ["소재·초안 (부이·키링)", "피클 팩트체크·오더", "제작·개발 (Muse·Instinct·학크·피클)", "qa_gate.py", "쎄컨 QA", "부캐 3 크로스 검수", "즉시 공개 (1-10) · 본캐 단일 보고"]
 };
 
 /* =========================================================
@@ -1902,7 +1909,8 @@ var PEOPLE = {
     initials:"부", img:"assets/avatar_vooy.svg",
     rows:[["이름","부이 · 뿌이 (Vooy) — 외부 협업 파트너"],
           ["연결","11-29 연결 · Google Drive · GitHub · 앱스트립"],
-          ["일하는 법","일감은 Drive·GitHub에 적재 · 결과도 Drive에 남김"],
+          ["맡은 것","트렌드 조사 → 훅 → 35~45초 대본 초안"],
+          ["일하는 법","일감은 Drive·GitHub에 적재 · 초안과 결과도 Drive에 남김"],
           ["보고","메일은 직접 발송하지 않고 Gmail 임시보관함 초안까지"],
           ["발송","Apps Script '뿌이 회신 자동발송'이 5분마다 · 제목 [Vooy]·[뿌이 회신]만"],
           ["한도","외부 메일 발송·결제·예약·공개 업로드는 대표·쮸 승인 전 금지"]],
@@ -1913,13 +1921,27 @@ var PEOPLE = {
     initials:"링", img:"assets/avatar_keyring.svg",
     rows:[["이름","키링 · 링이 (Keyring) — 외부 협업 파트너"],
           ["연결","11-29 연결 · Google Drive · GitHub · 앱스트립"],
-          ["일하는 법","일감 기록·정리와 회신 초안 · Drive·GitHub에 쌓음"],
+          ["맡은 것","보조 이미지 · 대량 이미지·재입고 정기 모니터링 09:00·18:00"],
+          ["일하는 법","일감 기록·정리와 회신 초안 · 모니터링 결과는 Drive·GitHub에 쌓음"],
           ["보고","메일은 직접 발송하지 않고 Gmail 임시보관함 초안까지"],
           ["발송","Apps Script '뿌이 회신 자동발송'이 5분마다 · 제목 [키링]만"],
-          ["한도","외부 메일 발송·결제·예약·공개 업로드는 대표·쮸 승인 전 금지"],
-          ["참고","Hark는 쮸 직속 단독 작업실 — 팀 협업에 참여하지 않습니다"]],
+          ["한도","외부 메일 발송·결제·예약·공개 업로드는 대표·쮸 승인 전 금지"]],
     links:[["적용 지침","#guideList"],["사용 툴 · 계정","#stack"]],
-    say:["기록 정리해 뒀습니다","회신 초안 확인 부탁드립니다","변경점만 남겼습니다"] }
+    say:["기록 정리해 뒀습니다","회신 초안 확인 부탁드립니다","변경점만 남겼습니다"] },
+
+  /* v3.9.2 — 학크(Hark)를 쮸 직속 단독 작업실에서 팀 협업 파트너로 통합. */
+  hark:{ name:"학크", short:"학크", alt:"Hark", role:"협업 파트너 · 자동화·도구 개발", color:"#7ee787", kind:"partner", badge:"PARTNER",
+    initials:"학", img:"assets/avatar_hark.svg",
+    rows:[["이름","학크 (Hark) — 외부 협업 파트너"],
+          ["연결","Google 워크스페이스 · GitHub 연동 · Drive·저장소로 주고받음"],
+          ["맡은 것","자동화 스크립트·웹앱·도구 개발과 유지보수 (Google·GitHub 연동)"],
+          ["일하는 법","일감은 Drive·GitHub에 적재 · 결과물은 저장소 커밋·Drive에 남김"],
+          ["보고","메일은 직접 발송하지 않고 Gmail 임시보관함 초안까지"],
+          ["발송","Apps Script '뿌이 회신 자동발송'이 5분마다 · 제목 [Hark]만"],
+          ["첫 일감","OpenJarvis 기술 검토 — 제출본은 쎄컨 검증 후 피클 검수"],
+          ["한도","외부 메일 발송·결제·예약·공개 업로드는 대표·쮸 승인 전 금지"]],
+    links:[["적용 지침","#guideList"],["사용 툴 · 계정","#stack"]],
+    say:["스크립트 올렸습니다","GitHub에 커밋했습니다","자동화 붙여 두겠습니다"] }
 };
 
 var ZONES = {
@@ -1947,7 +1969,7 @@ var ZONES = {
 };
 
 var SCENE_ZONES = ["meet","lounge","tips","dict","sound","ssada","golf"];
-var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","instinct","muse","vooy","keyring","meet","lounge","tips","dict","sound","ssada","golf"];
+var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","instinct","muse","vooy","keyring","hark","meet","lounge","tips","dict","sound","ssada","golf"];
 
 /* 좌표: 장면 대비 % (바닥 기준점 · 캐릭터는 그 위에 서 있음) */
 var SPOT = {
@@ -2515,6 +2537,7 @@ function tileHTML(id){
     : id === "instinct" ? "검수대기 → 업로드 큐"
     : id === "secon" ? "작업요약_인수인계/"
     : id === "bro" ? "대표 보고 · 지시 전달"
+    : id === "hark" ? "GitHub 커밋 · Gmail 초안"
     : (id === "vooy" || id === "keyring") ? "Gmail 초안 → 5분 자동발송"
     : "메일 허브 · 변경점만";
   return '<button class="tm" data-id="'+id+'" style="--c:'+p.color+'" type="button">'+av+
@@ -2528,7 +2551,7 @@ function renderTeam(){
     { t:"최종 승인자", c:"#ffd166", ids:["ceo"], cls:"t5" },
     { t:"피클 5계정", c:"#5aa2ff", note:"총괄·부총괄 · 보고 창구 · 부캐 3계정", ids:["bro","secon","c1","c2","c3"], cls:"t5" },
     { t:"제작 파트너", c:"#8b8cff", ids:["instinct","muse"], cls:"t5" },
-    { t:"협업 파트너", c:"#ffb454", note:"부이(뿌이)·키링(링이) — Drive·GitHub 작업 · 메일은 초안까지 (5분 자동 발송)", ids:["vooy","keyring"], cls:"t2" }
+    { t:"협업 파트너", c:"#ffb454", note:"부이(뿌이)·키링(링이)·학크(Hark) — Drive·GitHub 작업 · 메일은 초안까지 (5분 자동 발송)", ids:["vooy","keyring","hark"], cls:"t3" }
   ];
   var html = "";
   for (var g=0;g<groups.length;g++){
@@ -2670,9 +2693,9 @@ function renderStack(){
     '<p>인스팅트 콘텐츠 통합지침 <code>1-13</code>·<code>1-14</code> · 뮤즈 작업지침서 <code>6-9</code> · 검수 체크리스트 <code>5-3</code></p>'+
     '<em>Drive 작업요약_인수인계/ · 검수대기_패키지/유튜브 · 11-29 기준 적용 중</em></div></div>';
   html += '<div class="gcard partner"><span class="gn">⑤</span><div>'+
-    '<b>협업 파트너 운영 — 부이(뿌이)·키링(링이)</b>'+
-    '<p>문서·정본·산출물은 Google Drive와 GitHub로 주고받고, 메일 보고는 직접 발송하지 않고 Gmail 임시보관함 초안까지만 저장합니다. 5분마다 도는 Apps Script가 제목이 <code>[Vooy]</code>·<code>[뿌이 회신]</code>·<code>[키링]</code>로 시작하는 초안만 자동 발송합니다.</p>'+
-    '<em>공용 정본 v1.6.24~v1.6.26 반영 · 11-29 연결 · Hark는 쮸 직속 단독 작업실로 팀 협업 미참여</em></div></div>';
+    '<b>협업 파트너 운영 — 부이(뿌이)·키링(링이)·학크(Hark)</b>'+
+    '<p><b>부이</b> = 트렌드·훅·35~45초 대본 초안 · <b>키링</b> = 보조 이미지·정기 모니터링 09:00·18:00 · <b>학크</b> = Google·GitHub 연동 자동화·스크립트·도구 개발·유지보수. 셋 다 문서·정본·산출물을 Google Drive와 GitHub로 주고받고, 메일 보고는 직접 발송하지 않고 Gmail 임시보관함 초안까지만 저장합니다. 5분마다 도는 Apps Script가 제목이 <code>[Vooy]</code>·<code>[뿌이 회신]</code>·<code>[키링]</code>·<code>[Hark]</code>로 시작하는 초안만 자동 발송합니다. 산출물은 피클 팩트체크·검수를 거쳐야 제작에 투입되고, 무단 결제·예약·외부 발송은 0건입니다.</p>'+
+    '<em>공용 정본 v1.6.24~v1.6.26 반영 · 11-29 연결 · 11-30 3인 통합(팀 협업 편입)</em></div></div>';
   g.innerHTML = html;
 
   var s = document.getElementById("stackList"), sh = "";
@@ -2704,7 +2727,7 @@ function renderStack(){
   var pf = document.getElementById("pipeFlow"), ph = "";
   for (var r=0;r<DATA.pipe.length;r++){
     var nm = DATA.pipe[r];
-    var cls = /qa_gate|쎄컨 QA/.test(nm) ? " gate" : /대표 승인/.test(nm) ? " own" : /auto_upload|유튜브/.test(nm) ? " up" : "";
+    var cls = /qa_gate|쎄컨 QA/.test(nm) ? " gate" : /즉시 공개|auto_upload|유튜브/.test(nm) ? " up" : "";
     if (r) ph += '<span class="parr">→</span>';
     ph += '<span class="pnode'+cls+'">'+nm+'</span>';
   }
