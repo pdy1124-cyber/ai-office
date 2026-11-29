@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="키링(Keyring) — 링이">
+  <defs>
+    <linearGradient id="kbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2a44"/>
+      <stop offset="1" stop-color="#080e18"/>
+    </linearGradient>
+    <linearGradient id="kring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f7ff"/>
+      <stop offset=".45" stop-color="#9fb6d2"/>
+      <stop offset=".7" stop-color="#e6f1ff"/>
+      <stop offset="1" stop-color="#7f95b3"/>
+    </linearGradient>
+    <linearGradient id="ktag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8e9ff"/>
+      <stop offset="1" stop-color="#4fb8e8"/>
+    </linearGradient>
+    <clipPath id="kclip"><rect width="128" height="128" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#kclip)">
+    <rect width="128" height="128" fill="url(#kbg)"/>
+    <circle cx="58" cy="52" r="42" fill="#8fd6ff" opacity=".1"/>
+    <circle cx="50" cy="46" r="21" fill="none" stroke="url(#kring)" stroke-width="7.5"/>
+    <path d="M36 33a21 21 0 0 1 20-6" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".65"/>
+    <g transform="rotate(17 78 82)">
+      <rect x="60" y="58" width="34" height="42" rx="9" fill="url(#ktag)"/>
+      <rect x="60" y="58" width="34" height="42" rx="9" fill="none" stroke="#0a2233" stroke-opacity=".18" stroke-width="1.6"/>
+      <circle cx="77" cy="66" r="3.6" fill="#0a1018"/>
+      <path d="M68 78h18M68 86h13" stroke="#0a3a52" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>
+    </g>
+    <path d="M96 34l1.6 4.6 4.6 1.6-4.6 1.6L96 46.4l-1.6-4.6L89.8 40.2l4.6-1.6z" fill="#ffffff" opacity=".8"/>
+    <path d="M28 94l1.1 3.2 3.2 1.1-3.2 1.1L28 102.6l-1.1-3.2-3.2-1.1 3.2-1.1z" fill="#ffffff" opacity=".45"/>
+  </g>
+</svg>
