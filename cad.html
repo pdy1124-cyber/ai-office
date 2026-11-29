@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>📐 AI CAD 스튜디오 · 2D 도면 · 3D 파라메트릭 · AGV 시뮬레이션 | PARK LAB AI OFFICE</title>
+<script>window.__errs=[];addEventListener("error",function(e){window.__errs.push((e.message||"error")+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno)});addEventListener("unhandledrejection",function(e){window.__errs.push("promise: "+((e.reason&&e.reason.message)||e.reason))});</script>
 <meta name="description" content="자연어 한 줄로 2D 평면도(DXF·SVG·PNG 내보내기), 3D 파라메트릭 부품(STL)과 정면·평면·측면 도면, 공정·AGV 라인 시뮬레이션까지 브라우저에서 실행하는 AI CAD 스튜디오">
 <meta name="theme-color" content="#070a10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Cpath d='M8 24V10l8 8 8-8v14' fill='none' stroke='%2337e0c6' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -729,10 +730,10 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
   function fit(){
     var b = modelBBox();
     if (!b || b.w <= 0 || b.h <= 0) { V.cx = 6000; V.cy = 5500; V.k = 0.055; draw(); return; }
-    var padX = 74, padY = 58;
-    V.k = Math.min((W - padX * 2) / b.w, (H - padY * 2) / b.h);
-    V.cx = (b.x1 + b.x2) / 2;
-    V.cy = (b.y1 + b.y2) / 2 - (8 / V.k) * 0;
+    var padL = 62, padR = 40, padT = 40, padB = 90;
+    V.k = Math.min((W - padL - padR) / b.w, (H - padT - padB) / b.h);
+    V.cx = b.x1 + (W / 2 - padL) / V.k;
+    V.cy = b.y1 + (H / 2 - padT) / V.k;
     draw();
   }
   function zoomAt(factor, px, py){
@@ -995,15 +996,31 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     ctx.save();
     ctx.lineCap = "butt";
     for (var i = 0; i < M.walls.length; i++) {
-      var w = M.walls[i], x1 = sx(w.x1), y1 = sy(w.y1), x2 = sx(w.x2), y2 = sy(w.y2);
-      if (Math.max(x1, x2) < -20 || Math.min(x1, x2) > W + 20 || Math.max(y1, y2) < -20 || Math.min(y1, y2) > H + 20) continue;
-      var tw = Math.max(2.2, w.t * V.k);
-      ctx.strokeStyle = w.t >= 200 ? "rgba(158,182,210,.85)" : "rgba(130,155,185,.7)";
-      ctx.lineWidth = tw + 1.6;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      ctx.strokeStyle = w.t >= 200 ? "#1d2b3d" : "#182434";
-      ctx.lineWidth = tw;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      var w = M.walls[i];
+      var info = wallSegs(w);
+      if (!info.L || !info.segs.length) continue;
+      var tw = Math.max(2.4, w.t * V.k);
+      var ux = info.ux, uy = info.uy;
+      var edge = w.t >= 200 ? "rgba(158,182,210,.78)" : "rgba(130,155,185,.62)";
+      var fill = w.t >= 200 ? "#1b2838" : "#16212f";
+      for (var s = 0; s < info.segs.length; s++) {
+        var a = info.segs[s][0], b2 = info.segs[s][1];
+        if (b2 - a < 6) continue;
+        var x1 = sx(w.x1 + ux * a), y1 = sy(w.y1 + uy * a);
+        var x2 = sx(w.x1 + ux * b2), y2 = sy(w.y1 + uy * b2);
+        if (Math.max(x1, x2) < -30 || Math.min(x1, x2) > W + 30 || Math.max(y1, y2) < -30 || Math.min(y1, y2) > H + 30) continue;
+        ctx.strokeStyle = edge; ctx.lineWidth = tw + 2;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.strokeStyle = fill; ctx.lineWidth = tw;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      // 벽 끝 마감
+      var caps = [0, info.L];
+      for (var c = 0; c < caps.length; c++) {
+        var cxw = w.x1 + ux * caps[c], cyw = w.y1 + uy * caps[c];
+        ctx.strokeStyle = edge; ctx.lineWidth = tw + 2;
+        ctx.beginPath(); ctx.moveTo(sx(cxw - uy * w.t / 2) , sy(cyw + ux * w.t / 2)); ctx.lineTo(sx(cxw + uy * w.t / 2), sy(cyw - ux * w.t / 2)); ctx.stroke();
+      }
     }
     ctx.restore();
   }
@@ -1015,13 +1032,10 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
       var cx = sx(d.x), cy = sy(d.y), len = d.w * V.k;
       if (len < 3) continue;
       if (cx < -60 || cx > W + 60 || cy < -60 || cy > H + 60) continue;
-      var rad = (d.rot || 0) * Math.PI / 180, tw = Math.max(3, 120 * V.k + 3);
+      var rad = (d.rot || 0) * Math.PI / 180;
       ctx.save();
       ctx.translate(cx, cy); ctx.rotate(rad);
-      // 벽을 지워 문 개구부
-      ctx.fillStyle = "#070b12";
-      ctx.fillRect(-len / 2, -tw, len, tw * 2);
-      // 문짝 + 스윙 아크
+      // 문짝 + 스윙 아크 (벽은 개구부만큼 분할해 그리므로 지우지 않는다)
       ctx.strokeStyle = "rgba(255,209,102,.9)";
       ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(-len / 2, 0); ctx.lineTo(-len / 2, -len * d.dir); ctx.stroke();
@@ -2075,3 +2089,1401 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
   };
 })();
 </script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   TAB 2 · 3D 파라메트릭 부품 + 정면·평면·우측면 도면 추출
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  "use strict";
+  var CAD = window.CAD;
+  var host = document.getElementById("view3d");
+  var sheet = document.getElementById("partSheet");
+  if (!host || !sheet) return;
+
+  var THREE = null, loading = null, scene, camera, renderer, mesh, edgeLines, grid;
+  var orbit = { theta: 0.72, phi: 1.05, dist: 320, target: [0, 0, 0] };
+  var geoCache = null;
+  var view = "iso";
+
+  var PARTS = {
+    bracket: {
+      label: "알루미늄 브라켓",
+      fields: [
+        { k: "W", label: "가로 W", def: 120, min: 40, max: 400 },
+        { k: "H", label: "세로 H", def: 60, min: 30, max: 300 },
+        { k: "T", label: "두께 T", def: 12, min: 4, max: 80 },
+        { k: "slotL", label: "센터 슬롯 길이", def: 46, min: 0, max: 320 },
+        { k: "slotW", label: "슬롯 폭", def: 16, min: 0, max: 100 },
+        { k: "holeD", label: "볼트홀 Ø", def: 8, min: 0, max: 40 },
+        { k: "holeOff", label: "볼트홀 오프셋", def: 14, min: 4, max: 80 },
+        { k: "fillet", label: "필렛 R", def: 6, min: 0, max: 30 }
+      ]
+    },
+    flange: {
+      label: "플랜지",
+      fields: [
+        { k: "W", label: "외경 Ø", def: 160, min: 40, max: 500 },
+        { k: "T", label: "두께 T", def: 14, min: 4, max: 80 },
+        { k: "bore", label: "보어 Ø", def: 60, min: 0, max: 400 },
+        { k: "pcd", label: "볼트홀 PCD", def: 120, min: 10, max: 480 },
+        { k: "holeD", label: "볼트홀 Ø", def: 12, min: 0, max: 40 },
+        { k: "n", label: "볼트홀 수", def: 6, min: 0, max: 12 }
+      ]
+    },
+    shaft: {
+      label: "샤프트 블록",
+      fields: [
+        { k: "W", label: "가로 W", def: 90, min: 30, max: 320 },
+        { k: "H", label: "세로 H", def: 90, min: 30, max: 320 },
+        { k: "L", label: "길이 L", def: 120, min: 20, max: 500 },
+        { k: "grooveW", label: "그루브 폭", def: 40, min: 0, max: 200 },
+        { k: "grooveD", label: "그루브 깊이", def: 26, min: 0, max: 160 },
+        { k: "holeD", label: "볼트홀 Ø", def: 10, min: 0, max: 40 },
+        { k: "holeOff", label: "볼트홀 오프셋", def: 18, min: 2, max: 80 },
+        { k: "fillet", label: "필렛 R", def: 4, min: 0, max: 30 }
+      ]
+    }
+  };
+  var P = { type: "bracket" };
+
+  function defaults(type){
+    var o = {};
+    PARTS[type].fields.forEach(function(f){ o[f.k] = f.def; });
+    return o;
+  }
+  function partDef(){ return PARTS[P.type] || PARTS.bracket; }
+  function clampParams(){
+    partDef().fields.forEach(function(f){
+      var v = Number(P[f.k]);
+      if (!isFinite(v)) v = f.def;
+      P[f.k] = CAD.clamp(v, f.min, f.max);
+    });
+    if (P.type === "bracket") {
+      P.slotW = Math.min(P.slotW, P.H - 2);
+      P.slotL = Math.min(P.slotL, P.W - 8);
+      if (P.slotW > 0 && P.slotL < P.slotW) P.slotL = P.slotW;
+      P.holeOff = Math.min(P.holeOff, P.W / 2 - P.holeD / 2 - 1, P.H / 2 - P.holeD / 2 - 1);
+    }
+    if (P.type === "shaft") {
+      P.grooveW = Math.min(P.grooveW, P.W - 4);
+      P.grooveD = Math.min(P.grooveD, P.H * 0.6);
+    }
+  }
+
+  /* ── three.js 로드 (CDN → fallback) ── */
+  function loadThree(){
+    if (loading) return loading;
+    var urls = [
+      "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js",
+      "https://unpkg.com/three@0.160.1/build/three.module.min.js",
+      "./assets/vendor/three.module.min.js"
+    ];
+    loading = (async function(){
+      for (var i = 0; i < urls.length; i++) {
+        try {
+          var mod = await import(urls[i]);
+          if (mod && mod.Scene) return mod;
+        } catch (e) { /* 다음 경로 */ }
+      }
+      throw new Error("3D 엔진을 불러오지 못했습니다");
+    })();
+    return loading;
+  }
+
+  function setStatus(txt, cls){
+    var el = CAD.$("#partStatus"); if (!el) return;
+    el.textContent = txt;
+    el.className = "pill " + (cls || "");
+  }
+
+  /* ── 지오메트리 ── */
+  function rrect(w, h, r){
+    var p = new THREE.Shape();
+    var x = -w / 2, y = -h / 2;
+    r = Math.max(0, Math.min(r, w / 2 - 0.01, h / 2 - 0.01));
+    if (r <= 0.01) {
+      p.moveTo(x, y); p.lineTo(x + w, y); p.lineTo(x + w, y + h); p.lineTo(x, y + h); p.lineTo(x, y);
+      return p;
+    }
+    p.moveTo(x + r, y);
+    p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r);
+    p.lineTo(x + w, y + h - r); p.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    p.lineTo(x + r, y + h); p.quadraticCurveTo(x, y + h, x, y + h - r);
+    p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y);
+    return p;
+  }
+  function circleHole(cx, cy, r){
+    var p = new THREE.Path();
+    p.absarc(cx, cy, r, 0, Math.PI * 2, true);
+    return p;
+  }
+  function stadiumHole(L, W){
+    var r = W / 2, hl = Math.max(0, (L - W) / 2);
+    var p = new THREE.Path();
+    p.absarc(hl, 0, r, -Math.PI / 2, Math.PI / 2, false);
+    p.absarc(-hl, 0, r, Math.PI / 2, Math.PI * 1.5, false);
+    p.lineTo(hl, -r);
+    return p;
+  }
+
+  function buildGeometry(){
+    clampParams();
+    var shape, depth, holes = [];
+    if (P.type === "bracket") {
+      shape = rrect(P.W, P.H, Number(P.fillet) || 0);
+      if (P.holeD > 0) {
+        var hx = P.W / 2 - P.holeOff, hy = P.H / 2 - P.holeOff;
+        holes.push(circleHole(-hx, -hy, P.holeD / 2), circleHole(hx, -hy, P.holeD / 2),
+                   circleHole(hx, hy, P.holeD / 2), circleHole(-hx, hy, P.holeD / 2));
+      }
+      if (P.slotW > 0 && P.slotL > 0) holes.push(stadiumHole(P.slotL, P.slotW));
+      depth = P.T;
+    } else if (P.type === "flange") {
+      shape = new THREE.Shape();
+      shape.absarc(0, 0, P.W / 2, 0, Math.PI * 2, false);
+      if (P.bore > 0) holes.push(circleHole(0, 0, P.bore / 2));
+      if (P.holeD > 0 && P.n > 0) {
+        var R = P.pcd / 2;
+        for (var i = 0; i < P.n; i++) {
+          var a = (Math.PI * 2 / P.n) * i;
+          holes.push(circleHole(Math.cos(a) * R, Math.sin(a) * R, P.holeD / 2));
+        }
+      }
+      depth = P.T;
+    } else {
+      var w = P.W, h = P.H, r = Number(P.fillet) || 0;
+      r = Math.min(r, w / 2 - 0.01, h / 2 - 0.01);
+      var gw = P.grooveW, gd = P.grooveD;
+      shape = new THREE.Shape();
+      var x0 = -w / 2, y0 = -h / 2;
+      shape.moveTo(x0 + r, y0);
+      shape.lineTo(x0 + w - r, y0);
+      if (r > 0) shape.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r); else shape.lineTo(x0 + w, y0);
+      shape.lineTo(x0 + w, y0 + h - r);
+      if (r > 0) shape.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h); else shape.lineTo(x0 + w, y0 + h);
+      if (gw > 0 && gd > 0) {
+        var gx1 = -gw / 2, gx2 = gw / 2, gyb = y0 + h - gd;
+        shape.lineTo(gx2, y0 + h);
+        shape.lineTo(gx2, gyb);
+        var rr = Math.min(gw / 2, gd / 2);
+        shape.quadraticCurveTo(gx2, gyb + 0, gx1, gyb + 0);
+        shape.lineTo(gx1, y0 + h);
+      } else {
+        shape.lineTo(x0 + r, y0 + h);
+      }
+      if (r > 0) shape.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r); else shape.lineTo(x0, y0 + h);
+      shape.lineTo(x0, y0 + r);
+      if (r > 0) shape.quadraticCurveTo(x0, y0, x0 + r, y0); else shape.lineTo(x0, y0);
+      if (P.holeD > 0) {
+        var hx2 = w / 2 - P.holeOff, hy2 = h / 2 - P.holeOff;
+        holes.push(circleHole(-hx2, -hy2, P.holeD / 2), circleHole(hx2, -hy2, P.holeD / 2));
+      }
+      depth = P.L;
+    }
+    shape.holes = holes;
+    var geo = new THREE.ExtrudeGeometry(shape, { depth: depth, bevelEnabled: false, curveSegments: 48, steps: 1 });
+    geo.computeVertexNormals();
+    geo.center();
+    return geo;
+  }
+
+  function volumeOf(geo){
+    var pos = geo.attributes.position.array, idx = geo.index ? geo.index.array : null;
+    var v = 0, i;
+    function tri(a, b, c){
+      v += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
+    }
+    function vert(k){ return [pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]]; }
+    if (idx) for (i = 0; i < idx.length; i += 3) tri(vert(idx[i]), vert(idx[i + 1]), vert(idx[i + 2]));
+    else for (i = 0; i < pos.length / 3; i += 3) tri(vert(i), vert(i + 1), vert(i + 2));
+    return Math.abs(v);
+  }
+
+  /* ── 씬 ── */
+  function initScene(){
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(42, 1, 0.5, 12000);
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    host.appendChild(renderer.domElement);
+    host.style.cursor = "grab";
+
+    var hemi = new THREE.HemisphereLight(0xcfe2ff, 0x0a1220, 1.05);
+    scene.add(hemi);
+    var d1 = new THREE.DirectionalLight(0xffffff, 2.4); d1.position.set(1.4, 2.2, 1.6); scene.add(d1);
+    var d2 = new THREE.DirectionalLight(0x8fb6ff, 1.1); d2.position.set(-1.6, 1.2, -1.2); scene.add(d2);
+    var d3 = new THREE.DirectionalLight(0x37e0c6, 0.5); d3.position.set(0, -1.5, 1); scene.add(d3);
+
+    grid = new THREE.GridHelper(600, 24, 0x2a3a52, 0x18243a);
+    grid.material.transparent = true; grid.material.opacity = 0.75;
+    scene.add(grid);
+
+    renderer.domElement.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
+    new ResizeObserver(resize3d).observe(host);
+    resize3d();
+    animate();
+  }
+
+  var drag = null;
+  function onDown(e){
+    drag = { x: e.clientX, y: e.clientY, theta: orbit.theta, phi: orbit.phi, pan: e.shiftKey || e.button === 1, tx: orbit.target[0], ty: orbit.target[1], tz: orbit.target[2] };
+    host.style.cursor = "grabbing";
+    e.preventDefault();
+  }
+  function onMove(e){
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (drag.pan) {
+      var per = orbit.dist * 0.0016;
+      orbit.target[0] = drag.tx - (dx * Math.cos(orbit.theta) - dy * Math.sin(orbit.theta) * 0.4) * per;
+      orbit.target[1] = drag.ty + dy * per;
+      orbit.target[2] = drag.tz - (dx * Math.sin(orbit.theta) + dy * Math.cos(orbit.theta) * 0.4) * per;
+    } else {
+      orbit.theta = drag.theta - dx * 0.0085;
+      orbit.phi = CAD.clamp(drag.phi - dy * 0.0075, 0.12, Math.PI - 0.12);
+    }
+    updateCamera();
+  }
+  function onUp(){ drag = null; host.style.cursor = "grab"; }
+  function onWheel(e){
+    e.preventDefault();
+    orbit.dist = CAD.clamp(orbit.dist * (1 + (e.deltaY > 0 ? 0.12 : -0.12)), 30, 4000);
+    updateCamera();
+  }
+  function updateCamera(){
+    var t = orbit.target, r = orbit.dist;
+    camera.position.set(
+      t[0] + r * Math.sin(orbit.phi) * Math.cos(orbit.theta),
+      t[1] + r * Math.cos(orbit.phi),
+      t[2] + r * Math.sin(orbit.phi) * Math.sin(orbit.theta)
+    );
+    camera.lookAt(t[0], t[1], t[2]);
+  }
+  function resize3d(){
+    if (!renderer) return;
+    var r = host.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / r.height;
+    camera.updateProjectionMatrix();
+  }
+  function animate(){
+    requestAnimationFrame(animate);
+    if (!renderer || !scene || !camera) return;
+    if (CAD.activeTab && CAD.activeTab() !== "part") return;
+    renderer.render(scene, camera);
+  }
+
+  function framePart(geo){
+    geo.computeBoundingBox();
+    var bb = geo.boundingBox, size = new THREE.Vector3();
+    bb.getSize(size);
+    var maxD = Math.max(size.x, size.y, size.z);
+    orbit.dist = maxD * 2.45;
+    orbit.target = [0, 0, 0];
+    camera.near = Math.max(0.1, maxD / 400);
+    camera.far = maxD * 40;
+    camera.updateProjectionMatrix();
+    if (grid) {
+      var gs = Math.max(200, Math.round(maxD * 5 / 50) * 50);
+      scene.remove(grid);
+      grid = new THREE.GridHelper(gs, Math.max(8, Math.round(gs / 25)), 0x2a3a52, 0x18243a);
+      grid.material.transparent = true; grid.material.opacity = 0.7;
+      grid.position.y = -size.y / 2 - 2;
+      scene.add(grid);
+    }
+    updateCamera();
+  }
+
+  function rebuild(silent){
+    if (!THREE || !scene) return;
+    var geo = buildGeometry();
+    var mat = new THREE.MeshStandardMaterial({ color: 0xa8bdd6, metalness: 0.82, roughness: 0.28 });
+    if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
+    mesh = new THREE.Mesh(geo, mat);
+    mesh.rotation.x = -Math.PI / 2;
+    scene.add(mesh);
+    if (edgeLines) {
+      scene.remove(edgeLines);
+      edgeLines.geometry.dispose(); edgeLines.material.dispose();
+      edgeLines = null;
+    }
+    var edgesOn = CAD.$("#chkEdges");
+    if (!edgesOn || edgesOn.checked) {
+      var eg = new THREE.EdgesGeometry(geo, 24);
+      edgeLines = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x37e0c6, transparent: true, opacity: 0.55 }));
+      edgeLines.rotation.x = -Math.PI / 2;
+      scene.add(edgeLines);
+    }
+    if (mesh) mesh.visible = !(CAD.$("#chkWire") && CAD.$("#chkWire").checked);
+    framePart(geo);
+    geoCache = geo;
+    // 통계
+    var vol = volumeOf(geo);
+    var tris = (geo.index ? geo.index.count : geo.attributes.position.count) / 3;
+    var bb = geo.boundingBox, s = new THREE.Vector3(); bb.getSize(s);
+    var massAl = vol / 1000 * 2.70;
+    var stats = CAD.$("#partStats");
+    if (stats) stats.textContent = "삼각형 " + CAD.comma(tris) + " · 체적 " + CAD.comma(vol / 1000, 1) + "cm³ · 알루미늄 " + CAD.comma(massAl, 0) + "g";
+    var hud = CAD.$("#hudPart"), hd = CAD.$("#hudDim");
+    if (hud) hud.textContent = partDef().label;
+    if (hd) hd.textContent = "X " + CAD.comma(s.x, 1) + " · Y " + CAD.comma(s.z, 1) + " · Z " + CAD.comma(s.y, 1) + " mm";
+    var pt = CAD.$("#partTag"); if (pt) pt.textContent = partDef().label;
+    drawSheet();
+    renderFeatureTree();
+    if (!silent) CAD.toast(partDef().label + " 재빌드 · " + CAD.comma(tris) + " 삼각형");
+  }
+
+  /* ── 2D 도면 시트 (정면·평면·우측면 + 치수) ── */
+  function sheetDims(){
+    var r = sheet.getBoundingClientRect();
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    return { w: r.width, h: r.height, dpr: dpr };
+  }
+  function L(ctx, x1, y1, x2, y2, w, color, dash){
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.lineWidth = w || 0.25; ctx.strokeStyle = color || "#111";
+    ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function dimH(ctx, x1, x2, y, txt){
+    L(ctx, x1, y, x2, y, 0.16, "#333");
+    L(ctx, x1 - 1.1, y + 1.1, x1 + 1.1, y - 1.1, 0.2, "#111");
+    L(ctx, x2 - 1.1, y + 1.1, x2 + 1.1, y - 1.1, 0.2, "#111");
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillStyle = "#111"; ctx.font = "600 2.5px 'Malgun Gothic', sans-serif";
+    ctx.fillText(txt, (x1 + x2) / 2, y + 1.3);
+  }
+  function dimV(ctx, y1, y2, x, txt){
+    L(ctx, x, y1, x, y2, 0.16, "#333");
+    L(ctx, x - 1.1, y1 + 1.1, x + 1.1, y1 - 1.1, 0.2, "#111");
+    L(ctx, x - 1.1, y2 + 1.1, x + 1.1, y2 - 1.1, 0.2, "#111");
+    ctx.save(); ctx.translate(x - 1.3, (y1 + y2) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillStyle = "#111";
+    ctx.font = "600 2.5px 'Malgun Gothic', sans-serif";
+    ctx.fillText(txt, 0, 0); ctx.restore();
+  }
+  function centerMarks(ctx, x, y, r){
+    L(ctx, x - r - 1.5, y, x + r + 1.5, y, 0.12, "#888", [2, 1, 0.5, 1]);
+    L(ctx, x, y - r - 1.5, x, y + r + 1.5, 0.12, "#888", [2, 1, 0.5, 1]);
+  }
+  function label(ctx, x, y, txt, size, color){
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillStyle = color || "#111"; ctx.font = "600 " + (size || 2.8) + "px 'Malgun Gothic', sans-serif";
+    ctx.fillText(txt, x, y);
+  }
+
+  function drawSheet(){
+    var d = sheetDims();
+    if (!d.w || !d.h) return;
+    if (sheet.width !== Math.round(d.w * d.dpr) || sheet.height !== Math.round(d.h * d.dpr)) {
+      sheet.width = Math.round(d.w * d.dpr); sheet.height = Math.round(d.h * d.dpr);
+    }
+    var ctx = sheet.getContext("2d");
+    ctx.setTransform(d.dpr, 0, 0, d.dpr, 0, 0);
+    ctx.fillStyle = "#f4f5f2"; ctx.fillRect(0, 0, d.w, d.h);
+    var sc = Math.min(d.w / 420, d.h / 297);
+    ctx.save();
+    ctx.translate((d.w - 420 * sc) / 2, (d.h - 297 * sc) / 2);
+    ctx.scale(sc, sc);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 420, 297);
+    // 프레임
+    ctx.strokeStyle = "#111"; ctx.lineWidth = 0.5; ctx.strokeRect(7, 7, 406, 283);
+    ctx.lineWidth = 0.2; ctx.strokeRect(9, 9, 402, 279);
+
+    var maxDim = P.type === "flange" ? P.W : P.type === "shaft" ? Math.max(P.W, P.H, P.L) : Math.max(P.W, P.H);
+    var scales = [2, 1.75, 1.5, 1.25, 1, 0.75, 0.5, 0.35, 0.25, 0.2];
+    var s = 0.25;
+    for (var si = 0; si < scales.length; si++) { if (maxDim * scales[si] <= 168) { s = scales[si]; break; } }
+
+    var CX1 = 118, CX2 = 268;
+    var topY = 88, botY = 196;
+
+    ctx.lineJoin = "round";
+    if (P.type === "bracket") drawBracketViews(ctx, CX1, topY, botY, CX2, s);
+    else if (P.type === "flange") drawFlangeViews(ctx, CX1, topY, botY, CX2, s);
+    else drawShaftViews(ctx, CX1, topY, botY, CX2, s);
+
+    // 표제란
+    var tb = { x: 292, y: 228, w: 118, h: 58 };
+    ctx.fillStyle = "#fff"; ctx.strokeStyle = "#111"; ctx.lineWidth = 0.4;
+    ctx.fillRect(tb.x, tb.y, tb.w, tb.h); ctx.strokeRect(tb.x, tb.y, tb.w, tb.h);
+    L(ctx, tb.x, tb.y + 14, tb.x + tb.w, tb.y + 14, 0.22);
+    L(ctx, tb.x, tb.y + 27, tb.x + tb.w, tb.y + 27, 0.22);
+    L(ctx, tb.x, tb.y + 40, tb.x + tb.w, tb.y + 40, 0.22);
+    L(ctx, tb.x + 76, tb.y + 27, tb.x + 76, tb.y + tb.h, 0.22);
+    ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillStyle = "#111";
+    ctx.font = "700 4px 'Malgun Gothic', sans-serif";
+    ctx.fillText(partDef().label, tb.x + 3, tb.y + 3.5);
+    ctx.font = "600 2.2px 'Malgun Gothic', sans-serif"; ctx.fillStyle = "#0a6b5c";
+    ctx.textAlign = "right"; ctx.fillText("PARK LAB · AI CAD", tb.x + tb.w - 3, tb.y + 4.5);
+    ctx.textAlign = "left"; ctx.fillStyle = "#111";
+    ctx.font = "600 2.4px 'Malgun Gothic', sans-serif";
+    ctx.fillText(paramSummary(), tb.x + 3, tb.y + 17.5);
+    ctx.fillText("축척 ×" + s + " · 단위 mm", tb.x + 3, tb.y + 30.5);
+    ctx.fillText("도번 CAD-P-01", tb.x + 3, tb.y + 43.5);
+    ctx.fillText(CAD.stamp(), tb.x + 79, tb.y + 30.5);
+    ctx.fillText("3D 파라메트릭", tb.x + 79, tb.y + 43.5);
+    ctx.font = "400 2px 'Malgun Gothic', sans-serif"; ctx.fillStyle = "#555";
+    ctx.fillText("AI CAD 스튜디오 · 3D 모델에서 자동 추출한 2D 정투영 도면", 11, 291);
+    ctx.restore();
+  }
+
+  function drawBracketViews(ctx, cx1, topY, botY, cx2, s){
+    var W = P.W * s, H = P.H * s, T = P.T * s;
+    ctx.strokeStyle = "#111"; ctx.fillStyle = "#fff";
+    // 평면도 (W×H)
+    ctx.lineWidth = 0.5; ctx.strokeRect(cx1 - W / 2, topY - H / 2, W, H);
+    if (P.slotW > 0 && P.slotL > 0) {
+      var sl = P.slotL * s / 2, sw = P.slotW * s / 2, hl = Math.max(0, sl - sw);
+      ctx.beginPath();
+      ctx.moveTo(cx1 - hl, topY - sw); ctx.lineTo(cx1 + hl, topY - sw);
+      ctx.arc(cx1 + hl, topY, sw, -Math.PI / 2, Math.PI / 2);
+      ctx.lineTo(cx1 - hl, topY + sw);
+      ctx.arc(cx1 - hl, topY, sw, Math.PI / 2, Math.PI * 1.5);
+      ctx.closePath(); ctx.lineWidth = 0.3; ctx.stroke();
+      centerMarks(ctx, cx1, topY, sw + 1);
+    }
+    if (P.holeD > 0) {
+      var hx = (P.W / 2 - P.holeOff) * s, hy = (P.H / 2 - P.holeOff) * s;
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function(q){
+        ctx.beginPath(); ctx.arc(cx1 + q[0] * hx, topY + q[1] * hy, P.holeD * s / 2, 0, Math.PI * 2);
+        ctx.lineWidth = 0.3; ctx.stroke();
+        centerMarks(ctx, cx1 + q[0] * hx, topY + q[1] * hy, P.holeD * s / 2 + 0.6);
+      });
+    }
+    dimH(ctx, cx1 - W / 2, cx1 + W / 2, topY + H / 2 + 8, CAD.comma(P.W));
+    dimV(ctx, topY - H / 2, topY + H / 2, cx1 + W / 2 + 10, CAD.comma(P.H));
+    label(ctx, cx1, topY + H / 2 + 14, "평면도");
+    // 정면도 (W×T)
+    ctx.lineWidth = 0.5; ctx.strokeRect(cx1 - W / 2, botY - T / 2, W, T);
+    centerMarks(ctx, cx1, botY, W / 2);
+    dimH(ctx, cx1 - W / 2, cx1 + W / 2, botY + T / 2 + 8, CAD.comma(P.W));
+    dimV(ctx, botY - T / 2, botY + T / 2, cx1 + W / 2 + 10, CAD.comma(P.T));
+    label(ctx, cx1, botY + T / 2 + 14, "정면도");
+    // 우측면도 (H×T)
+    ctx.lineWidth = 0.5; ctx.strokeRect(cx2 - H / 2, botY - T / 2, H, T);
+    centerMarks(ctx, cx2, botY, H / 2);
+    dimH(ctx, cx2 - H / 2, cx2 + H / 2, botY + T / 2 + 8, CAD.comma(P.H));
+    dimV(ctx, botY - T / 2, botY + T / 2, cx2 + H / 2 + 10, CAD.comma(P.T));
+    label(ctx, cx2, botY + T / 2 + 14, "우측면도");
+  }
+
+  function drawFlangeViews(ctx, cx1, topY, botY, cx2, s){
+    var D = P.W * s, T = P.T * s;
+    ctx.strokeStyle = "#111"; ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(cx1, topY, D / 2, 0, Math.PI * 2); ctx.lineWidth = 0.5; ctx.stroke();
+    if (P.pcd > 0 && P.holeD > 0 && P.n > 0) {
+      ctx.beginPath(); ctx.arc(cx1, topY, P.pcd * s / 2, 0, Math.PI * 2);
+      ctx.lineWidth = 0.18; ctx.setLineDash([2, 1.2]); ctx.stroke(); ctx.setLineDash([]);
+      for (var i = 0; i < P.n; i++) {
+        var a = Math.PI * 2 / P.n * i;
+        var hx = cx1 + Math.cos(a) * P.pcd * s / 2, hy = topY + Math.sin(a) * P.pcd * s / 2;
+        ctx.beginPath(); ctx.arc(hx, hy, P.holeD * s / 2, 0, Math.PI * 2); ctx.lineWidth = 0.3; ctx.stroke();
+        centerMarks(ctx, hx, hy, P.holeD * s / 2 + 0.6);
+      }
+    }
+    if (P.bore > 0) {
+      ctx.beginPath(); ctx.arc(cx1, topY, P.bore * s / 2, 0, Math.PI * 2); ctx.lineWidth = 0.4; ctx.stroke();
+    }
+    centerMarks(ctx, cx1, topY, D / 2 + 2);
+    dimH(ctx, cx1 - D / 2, cx1 + D / 2, topY + D / 2 + 8, "Ø" + CAD.comma(P.W));
+    if (P.bore > 0) label(ctx, cx1, topY - 3, "보어 Ø" + CAD.comma(P.bore) + " · PCD Ø" + CAD.comma(P.pcd), 2.3, "#0a6b5c");
+    label(ctx, cx1, topY + D / 2 + 14, "평면도");
+    // 정면도 / 우측면도 (D×T)
+    [cx1, cx2].forEach(function(cx, idx){
+      ctx.lineWidth = 0.5; ctx.strokeRect(cx - D / 2, botY - T / 2, D, T);
+      if (P.bore > 0) {
+        L(ctx, cx - P.bore * s / 2, botY - T / 2, cx - P.bore * s / 2, botY + T / 2, 0.16, "#777", [1.6, 1]);
+        L(ctx, cx + P.bore * s / 2, botY - T / 2, cx + P.bore * s / 2, botY + T / 2, 0.16, "#777", [1.6, 1]);
+      }
+      centerMarks(ctx, cx, botY, D / 2);
+      dimH(ctx, cx - D / 2, cx + D / 2, botY + T / 2 + 8, CAD.comma(P.W));
+      dimV(ctx, botY - T / 2, botY + T / 2, cx + D / 2 + 10, CAD.comma(P.T));
+      label(ctx, cx, botY + T / 2 + 14, idx ? "우측면도" : "정면도");
+    });
+  }
+
+  function drawShaftViews(ctx, cx1, topY, botY, cx2, s){
+    var W = P.W * s, H = P.H * s, Ln = P.L * s, GW = P.grooveW * s, GD = P.grooveD * s;
+    ctx.strokeStyle = "#111"; ctx.fillStyle = "#fff";
+    // 정면도 (W×H + 그루브)
+    ctx.beginPath();
+    ctx.moveTo(cx1 - W / 2, botY - H / 2);
+    ctx.lineTo(cx1 - GW / 2, botY - H / 2);
+    ctx.lineTo(cx1 - GW / 2, botY - H / 2 + GD);
+    ctx.lineTo(cx1 + GW / 2, botY - H / 2 + GD);
+    ctx.lineTo(cx1 + GW / 2, botY - H / 2);
+    ctx.lineTo(cx1 + W / 2, botY - H / 2);
+    ctx.lineTo(cx1 + W / 2, botY + H / 2);
+    ctx.lineTo(cx1 - W / 2, botY + H / 2);
+    ctx.closePath(); ctx.lineWidth = 0.5; ctx.stroke();
+    if (P.holeD > 0) {
+      var hx = (P.W / 2 - P.holeOff) * s, hy = (P.H / 2 - P.holeOff) * s;
+      [-1, 1].forEach(function(q){
+        ctx.beginPath(); ctx.arc(cx1 + q * hx, botY + hy, P.holeD * s / 2, 0, Math.PI * 2);
+        ctx.lineWidth = 0.16; ctx.setLineDash([1.4, 1]); ctx.stroke(); ctx.setLineDash([]);
+        centerMarks(ctx, cx1 + q * hx, botY + hy, P.holeD * s / 2 + 0.5);
+      });
+    }
+    dimH(ctx, cx1 - W / 2, cx1 + W / 2, botY + H / 2 + 8, CAD.comma(P.W));
+    dimV(ctx, botY - H / 2, botY + H / 2, cx1 + W / 2 + 10, CAD.comma(P.H));
+    dimH(ctx, cx1 - GW / 2, cx1 + GW / 2, botY - H / 2 - 6, CAD.comma(P.grooveW));
+    dimV(ctx, botY - H / 2, botY - H / 2 + GD, cx1 - W / 2 - 8, CAD.comma(P.grooveD));
+    label(ctx, cx1, botY + H / 2 + 14, "정면도");
+    // 평면도 (W×L)
+    ctx.lineWidth = 0.5; ctx.strokeRect(cx1 - W / 2, topY - Ln / 2, W, Ln);
+    L(ctx, cx1 - GW / 2, topY - Ln / 2, cx1 - GW / 2, topY + Ln / 2, 0.14, "#777", [1.6, 1]);
+    L(ctx, cx1 + GW / 2, topY - Ln / 2, cx1 + GW / 2, topY + Ln / 2, 0.14, "#777", [1.6, 1]);
+    dimH(ctx, cx1 - W / 2, cx1 + W / 2, topY + Ln / 2 + 8, CAD.comma(P.W));
+    dimV(ctx, topY - Ln / 2, topY + Ln / 2, cx1 + W / 2 + 10, CAD.comma(P.L));
+    label(ctx, cx1, topY + Ln / 2 + 14, "평면도");
+    // 우측면도 (H×L)
+    ctx.lineWidth = 0.5; ctx.strokeRect(cx2 - H / 2, botY - Ln / 2, H, Ln);
+    L(ctx, cx2 - H / 2, botY - Ln / 2 + GD, cx2 + H / 2, botY - Ln / 2 + GD, 0.14, "#777", [1.6, 1]);
+    dimH(ctx, cx2 - H / 2, cx2 + H / 2, botY + Ln / 2 + 8, CAD.comma(P.H));
+    dimV(ctx, botY - Ln / 2, botY + Ln / 2, cx2 + H / 2 + 10, CAD.comma(P.L));
+    label(ctx, cx2, botY + Ln / 2 + 14, "우측면도");
+  }
+
+  function paramSummary(){
+    if (P.type === "bracket") return P.W + "×" + P.H + "×" + P.T + " · 슬롯 " + P.slotL + "×" + P.slotW + " · Ø" + P.holeD;
+    if (P.type === "flange") return "Ø" + P.W + "×" + P.T + " · 보어 Ø" + P.bore + " · PCD Ø" + P.pcd;
+    return P.W + "×" + P.H + "×" + P.L + " · 그루브 " + P.grooveW + "×" + P.grooveD;
+  }
+
+  /* ── 피처 트리 · 파라미터 UI ── */
+  function renderFeatureTree(){
+    var host = CAD.$("#featureTree"); if (!host) return;
+    var rows = [];
+    if (P.type === "bracket") {
+      rows = [
+        ["1", "스케치 · 외곽", P.W + "×" + P.H + " · R" + P.fillet],
+        ["2", "돌출 · 두께", P.T + " mm"],
+        ["3", "센터 슬롯", P.slotL + "×" + P.slotW],
+        ["4", "볼트홀 ×4", "Ø" + P.holeD + " · 오프셋 " + P.holeOff]
+      ];
+    } else if (P.type === "flange") {
+      rows = [
+        ["1", "스케치 · 원형", "Ø" + P.W],
+        ["2", "돌출 · 두께", P.T + " mm"],
+        ["3", "센터 보어", "Ø" + P.bore],
+        ["4", "볼트홀 ×" + P.n, "Ø" + P.holeD + " · PCD Ø" + P.pcd]
+      ];
+    } else {
+      rows = [
+        ["1", "스케치 · 단면", P.W + "×" + P.H + " · R" + P.fillet],
+        ["2", "돌출 · 길이", P.L + " mm"],
+        ["3", "U 그루브", P.grooveW + "×" + P.grooveD],
+        ["4", "볼트홀 ×2", "Ø" + P.holeD + " · 오프셋 " + P.holeOff]
+      ];
+    }
+    host.innerHTML = rows.map(function(r){
+      return '<div class="fr"><i>' + r[0] + "</i>" + CAD.esc(r[1]) + "<em>" + CAD.esc(r[2]) + "</em></div>";
+    }).join("");
+    var tag = CAD.$("#featTag"); if (tag) tag.textContent = rows.length + " features";
+  }
+
+  function renderFields(){
+    var host = CAD.$("#partFields"); if (!host) return;
+    host.innerHTML = '<div class="grid2">' + partDef().fields.map(function(f){
+      return '<div class="field"><label for="pf_' + f.k + '">' + f.label + " (mm)</label>" +
+        '<input id="pf_' + f.k + '" type="number" data-p="' + f.k + '" min="' + f.min + '" max="' + f.max + '" step="1" value="' + Math.round(P[f.k]) + '"></div>';
+    }).join("") + "</div>";
+  }
+
+  var rbTimer = 0;
+  function scheduleRebuild(){
+    clearTimeout(rbTimer);
+    rbTimer = setTimeout(function(){ rebuild(true); }, 70);
+  }
+
+  /* ── STL · PNG ── */
+  function exportSTL(){
+    if (!geoCache || !THREE) { CAD.toast("3D 모델이 아직 준비되지 않았습니다.", true); return; }
+    var geo = geoCache.index ? geoCache.toNonIndexed() : geoCache.clone();
+    geo.computeVertexNormals();
+    var pos = geo.attributes.position.array;
+    var out = ["solid ai_cad_" + P.type];
+    function f(v){ return (Math.round(v * 10000) / 10000).toString(); }
+    for (var i = 0; i + 8 < pos.length; i += 9) {
+      var ax = pos[i], ay = pos[i + 1], az = pos[i + 2];
+      var bx = pos[i + 3], by = pos[i + 4], bz = pos[i + 5];
+      var cx = pos[i + 6], cy = pos[i + 7], cz = pos[i + 8];
+      var ux = bx - ax, uy = by - ay, uz = bz - az;
+      var vx = cx - ax, vy = cy - ay, vz = cz - az;
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      var len = Math.hypot(nx, ny, nz) || 1;
+      out.push(" facet normal " + f(nx / len) + " " + f(ny / len) + " " + f(nz / len));
+      out.push("  outer loop");
+      out.push("   vertex " + f(ax) + " " + f(ay) + " " + f(az));
+      out.push("   vertex " + f(bx) + " " + f(by) + " " + f(bz));
+      out.push("   vertex " + f(cx) + " " + f(cy) + " " + f(cz));
+      out.push("  endloop");
+      out.push(" endfacet");
+    }
+    out.push("endsolid ai_cad_" + P.type);
+    CAD.dl(new Blob([out.join("\n")], { type: "model/stl;charset=utf-8" }), "part_" + P.type + "_" + P.W + "x" + P.H + ".stl");
+    CAD.toast("ASCII STL을 내려받았습니다 · " + CAD.comma((out.length - 2) / 7) + " facets");
+  }
+
+  function exportPartPNG(){
+    try {
+      sheet.toBlob(function(b){
+        if (!b) { CAD.toast("도면 PNG 변환에 실패했습니다.", true); return; }
+        CAD.dl(b, "part_" + P.type + "_도면.png");
+        CAD.toast("도면 PNG를 내려받았습니다.");
+      }, "image/png");
+    } catch (e) { CAD.toast("PNG 변환 실패: " + e.message, true); }
+  }
+
+  function setView(v){
+    view = v;
+    if (v === "iso") { orbit.theta = 0.72; orbit.phi = 1.02; }
+    else if (v === "front") { orbit.theta = Math.PI / 2; orbit.phi = Math.PI / 2 - 0.02; }
+    else if (v === "top") { orbit.theta = Math.PI / 2; orbit.phi = 0.1; }
+    updateCamera();
+  }
+
+  /* ── 명령 파싱 ── */
+  function exec(text){
+    var t = String(text || "").replace(/\s+/g, " ").trim();
+    var type = null;
+    if (/플랜지|flange/i.test(t)) type = "flange";
+    else if (/샤프트|shaft|블록/i.test(t)) type = "shaft";
+    else if (/브라켓|bracket|브래킷/i.test(t)) type = "bracket";
+    if (type && type !== P.type) { P = defaults(type); P.type = type; }
+    if (!type && !P.type) P = defaults("bracket");
+
+    var hits = [];
+    function grab(keys, key, label){
+      for (var i = 0; i < keys.length; i++) {
+        var m = new RegExp("(?:" + keys[i] + ")\\s*(?:Ø|mm)?\\s*[:=]?\\s*(\\d+(?:\\.\\d+)?)", "i").exec(t);
+        if (m) { P[key] = Number(m[1]); hits.push(label + " " + m[1]); return true; }
+      }
+      return false;
+    }
+    if (P.type === "bracket") {
+      grab(["가로", "폭", "width"], "W", "가로");
+      grab(["세로", "높이", "height"], "H", "세로");
+      grab(["두께", "thickness"], "T", "두께");
+      grab(["슬롯\\s*길이", "slot\\s*length"], "slotL", "슬롯 길이");
+      grab(["슬롯\\s*폭", "slot\\s*width"], "slotW", "슬롯 폭");
+      grab(["볼트홀\\s*(?:지름|경|diameter)", "홀\\s*지름"], "holeD", "볼트홀");
+      if (!hits.some(function(h){ return h.indexOf("볼트홀") === 0; })) grab(["볼트홀\\s*Ø", "볼트홀"], "holeD", "볼트홀");
+      grab(["오프셋", "offset"], "holeOff", "오프셋");
+      grab(["필렛", "fillet", "라운드"], "fillet", "필렛");
+    } else if (P.type === "flange") {
+      grab(["외경", "직경", "diameter", "Ø"], "W", "외경");
+      grab(["두께", "thickness"], "T", "두께");
+      grab(["보어", "내경", "bore"], "bore", "보어");
+      grab(["pcd", "볼트홀\\s*pcd"], "pcd", "PCD");
+      grab(["볼트홀\\s*수", "홀\\s*수", "개수"], "n", "볼트홀 수");
+      grab(["볼트홀\\s*(?:지름|경)", "홀\\s*지름", "hole"], "holeD", "볼트홀");
+      if (!hits.some(function(h){ return h.indexOf("볼트홀 수") === 0; })) {
+        var mc = /볼트홀\s*(\d+)\s*(?:개)?/.exec(t);
+        if (mc && !/볼트홀\s*(?:지름|경|Ø)/.test(t)) { P.n = Number(mc[1]); hits.push("볼트홀 수 " + mc[1]); }
+      }
+    } else {
+      grab(["가로", "폭", "width"], "W", "가로");
+      grab(["세로", "높이", "height"], "H", "세로");
+      grab(["길이", "두께", "length"], "L", "길이");
+      grab(["그루브\\s*폭", "groove\\s*width"], "grooveW", "그루브 폭");
+      grab(["그루브\\s*깊이", "groove\\s*depth"], "grooveD", "그루브 깊이");
+      grab(["볼트홀\\s*(?:지름|경)", "홀\\s*지름"], "holeD", "볼트홀");
+      if (!hits.some(function(h){ return h.indexOf("볼트홀") === 0; })) grab(["볼트홀"], "holeD", "볼트홀");
+      grab(["오프셋", "offset"], "holeOff", "오프셋");
+      grab(["필렛", "fillet"], "fillet", "필렛");
+    }
+    clampParams(); renderFields(); rebuild(true);
+    var msg = partDef().label + (hits.length ? " · " + hits.join(" · ") : " 기본 형상") + " → 3D·도면 재빌드";
+    return { ok: true, msg: msg };
+  }
+
+  /* ── UI ── */
+  function bindUI(){
+    var sel = CAD.$("#partType");
+    if (sel) sel.addEventListener("change", function(){
+      P = defaults(sel.value); P.type = sel.value;
+      renderFields(); renderFeatureTree(); rebuild(true);
+      CAD.toast(partDef().label + " 기본 형상으로 재빌드");
+    });
+    var fields = CAD.$("#partFields");
+    if (fields) fields.addEventListener("input", function(e){
+      var k = e.target.getAttribute && e.target.getAttribute("data-p");
+      if (!k) return;
+      var v = Number(e.target.value);
+      if (!isFinite(v)) return;
+      P[k] = v; clampParams(); scheduleRebuild();
+    });
+    var fields2 = CAD.$("#partFields");
+    if (fields2) fields2.addEventListener("change", function(){ renderFeatureTree(); });
+    var rb = CAD.$("#btnRebuild");
+    if (rb) rb.addEventListener("click", function(){ renderFields(); rebuild(); });
+    var bd = CAD.$("#btnPartDefault");
+    if (bd) bd.addEventListener("click", function(){
+      var ty = P.type || "bracket";
+      P = defaults(ty); P.type = ty;
+      if (sel) sel.value = ty;
+      renderFields(); renderFeatureTree(); rebuild(); CAD.toast("기본값으로 되돌렸습니다.");
+    });
+    var ce = CAD.$("#chkEdges");
+    if (ce) ce.addEventListener("change", function(){ rebuild(true); });
+    var cg = CAD.$("#chkGrid");
+    if (cg) cg.addEventListener("change", function(){ if (grid) grid.visible = cg.checked; });
+    var cw = CAD.$("#chkWire");
+    if (cw) cw.addEventListener("change", function(){
+      if (mesh) mesh.material.wireframe = cw.checked;
+      if (edgeLines) edgeLines.visible = true;
+    });
+    var vi = CAD.$("#btnViewIso"); if (vi) vi.addEventListener("click", function(){ setView("iso"); });
+    var vf = CAD.$("#btnViewFront"); if (vf) vf.addEventListener("click", function(){ setView("front"); });
+    var vt = CAD.$("#btnViewTop"); if (vt) vt.addEventListener("click", function(){ setView("top"); });
+    var stl = CAD.$("#btnStl"); if (stl) stl.addEventListener("click", exportSTL);
+    var pp = CAD.$("#btnPartPng"); if (pp) pp.addEventListener("click", exportPartPNG);
+    window.addEventListener("resize", function(){ drawSheet(); });
+  }
+
+  /* ── 탭 활성화 · 3D 지연 로드 ── */
+  var started = false;
+  async function activate(){
+    drawSheet();
+    if (started) { resize3d(); return; }
+    started = true;
+    setStatus("3D 엔진 로드 중…", "");
+    try {
+      THREE = await loadThree();
+      initScene();
+      setStatus("3D 엔진 준비 · WebGL", "ok");
+      rebuild(true);
+      setView("iso");
+    } catch (e) {
+      setStatus("3D 로드 실패 — 2D 도면은 사용 가능", "bad");
+      var st = CAD.$("#partStatus");
+      if (st) st.title = e.message;
+    }
+  }
+
+  P = defaults("bracket"); P.type = "bracket";
+  renderFields(); renderFeatureTree(); bindUI();
+
+  CAD.part = {
+    exec: exec, activate: activate, rebuild: rebuild, drawSheet: drawSheet,
+    params: function(){ return P; },
+    stats: function(){
+      return { type: P.type, loaded: !!THREE, mesh: !!mesh, params: JSON.parse(JSON.stringify(P)) };
+    }
+  };
+})();
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   TAB 3 · 공정 · 물류(AGV) 라인 시뮬레이션
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  "use strict";
+  var CAD = window.CAD;
+  var canvas = document.getElementById("simCanvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var W = 900, H = 430;
+  var BASE = 20; // ×1 = 실시간 20배속
+
+  var CFG = { machines: 3, agvs: 2, cycle: 45, speed: 1.2, shift: 8, buffer: 2 };
+  var S;
+
+  var COL = {
+    idle: "#ffd166", run: "#4ade80", blocked: "#ff7a7a", agv: "#5aa2ff", part: "#b18cff",
+    floor: "#0a1220", line: "rgba(255,255,255,.07)"
+  };
+
+  function reset(){
+    S = {
+      running: false, t: 0, speed: S ? S.speed : 1,
+      produced: 0, cycleSum: 0, cycleN: 0, partsMade: 0,
+      machines: [], agvs: [], idSeq: 0,
+      lastFrame: 0, lastUi: 0, finishedList: [], dispatchT: 0,
+      ended: false
+    };
+    for (var i = 0; i < CFG.machines; i++) {
+      S.machines.push({
+        idx: i, x: machineX(i), state: "idle", tLeft: 0, prog: 0,
+        inBuf: [], outBuf: [], busy: 0, blocked: 0, idleT: 0, queueInt: 0, part: null
+      });
+    }
+    for (var a = 0; a < CFG.agvs; a++) {
+      S.agvs.push({
+        idx: a, x: 2.2 + a * 0.9, y: 6.4 + a * 0.75, state: "idle",
+        path: [], job: null, carrying: null, timer: 0, busy: 0, travel: 0, srcClaim: false
+      });
+    }
+    updateLabels(); updateKpi(); render();
+  }
+
+  function machineX(i){ return 5.2 + i * 2.85; }
+  function floorW(){ return 5.2 + CFG.machines * 2.85 + 3.6; }
+
+  /* ── 좌표 ── */
+  var V = { k: 30, ox: 0, oy: 0 };
+  function fitView(){
+    var fw = floorW(), fh = 11.5;
+    V.k = Math.min(W / (fw + 2), H / (fh + 2));
+    V.ox = (W - fw * V.k) / 2;
+    V.oy = (H - fh * V.k) / 2;
+  }
+  function px(x){ return V.ox + x * V.k; }
+  function py(y){ return V.oy + y * V.k; }
+
+  /* ── 경로·노드 ── */
+  function nodePoint(node){
+    if (node.kind === "source") return { x: 1.5, y: 4.2 };
+    if (node.kind === "finish") return { x: machineX(CFG.machines - 1) + 2.4, y: 4.2 };
+    var m = S.machines[node.idx];
+    return { x: m.x + (node.side === "out" ? 1.5 : -1.5), y: 4.2 };
+  }
+  function laneY(a){ return 6.6 + (a.idx % 4) * 0.7; }
+  function makePath(a, tx, ty){
+    var ly = laneY(a), pts = [];
+    if (Math.abs(a.y - ly) > 0.05) pts.push({ x: a.x, y: ly });
+    if (Math.abs(a.x - tx) > 0.05) pts.push({ x: tx, y: ly });
+    pts.push({ x: tx, y: ty });
+    return pts;
+  }
+
+  /* ── 작업 배정 ── */
+  function buildJobs(){
+    var jobs = [];
+    for (var i = 0; i < S.machines.length; i++) {
+      var m = S.machines[i];
+      for (var k = 0; k < m.outBuf.length; k++) {
+        var part = m.outBuf[k];
+        if (part.claimed) continue;
+        var to = i + 1 < S.machines.length ? { kind: "machine", idx: i + 1, side: "in" } : { kind: "finish" };
+        if (to.kind === "machine" && S.machines[i + 1].inBuf.length >= CFG.buffer) continue;
+        jobs.push({ from: { kind: "machine", idx: i, side: "out" }, to: to, part: part });
+        break;
+      }
+    }
+    if (S.machines[0].inBuf.length < CFG.buffer) {
+      var busySrc = S.agvs.some(function(a){ return a.state === "toPick" && a.job && a.job.from.kind === "source"; });
+      if (!busySrc) jobs.push({ from: { kind: "source" }, to: { kind: "machine", idx: 0, side: "in" }, part: null });
+    }
+    return jobs;
+  }
+
+  function startJob(a, job){
+    a.job = job;
+    a.state = "toPick";
+    if (job.part) job.part.claimed = true;
+    var p = nodePoint(job.from);
+    a.path = makePath(a, p.x, p.y);
+  }
+
+  function assign(){
+    var jobs = buildJobs();
+    for (var i = 0; i < S.agvs.length; i++) {
+      var a = S.agvs[i];
+      if (a.state !== "idle") continue;
+      var best = null, bestD = 1e9;
+      for (var j = 0; j < jobs.length; j++) {
+        var jb = jobs[j];
+        if (jb.taken) continue;
+        if (jb.part && jb.part.claimed) continue;
+        var p = nodePoint(jb.from);
+        var d = Math.hypot(a.x - p.x, a.y - p.y);
+        if (d < bestD) { bestD = d; best = jb; }
+      }
+      if (best) { best.taken = true; startJob(a, best); }
+    }
+  }
+
+  /* ── 시뮬레이션 스텝 ── */
+  function step(dt){
+    S.t += dt;
+    var i, a, m;
+
+    // 설비
+    for (i = 0; i < S.machines.length; i++) {
+      m = S.machines[i];
+      m.queueInt += m.inBuf.length * dt;
+      if (m.state === "blocked") m.blocked += dt;
+      else if (m.state === "run") m.busy += dt;
+      else m.idleT += dt;
+
+      if (m.state === "run") {
+        m.tLeft -= dt;
+        m.prog = 1 - Math.max(0, m.tLeft) / CFG.cycle;
+        if (m.tLeft <= 0) {
+          if (m.outBuf.length < CFG.buffer) {
+            m.outBuf.push(m.part); m.part = null; m.state = "idle"; m.prog = 0;
+          } else { m.state = "blocked"; m.prog = 1; }
+        }
+      }
+      if (m.state === "blocked") {
+        if (m.outBuf.length < CFG.buffer) {
+          m.outBuf.push(m.part); m.part = null; m.state = "idle"; m.prog = 0;
+        }
+      }
+      if (m.state === "idle" && m.inBuf.length > 0) {
+        m.part = m.inBuf.shift();
+        m.state = "run"; m.tLeft = CFG.cycle; m.prog = 0;
+      }
+    }
+
+    // AGV
+    for (i = 0; i < S.agvs.length; i++) {
+      a = S.agvs[i];
+      if (a.state === "idle") continue;
+      a.busy += dt;
+      if (a.state === "toPick" || a.state === "toDrop") {
+        var dist = CFG.speed * dt;
+        var guard = 0;
+        while (dist > 0 && a.path.length && guard++ < 40) {
+          var wp = a.path[0];
+          var dx = wp.x - a.x, dy = wp.y - a.y;
+          var d = Math.hypot(dx, dy);
+          if (d <= dist) { a.x = wp.x; a.y = wp.y; a.path.shift(); dist -= d; }
+          else { a.x += dx / d * dist; a.y += dy / d * dist; a.travel += dist; dist = 0; }
+        }
+        if (!a.path.length) {
+          if (a.state === "toPick") { a.state = "load"; a.timer = 1.5; }
+          else { a.state = "unload"; a.timer = 1.5; }
+        }
+      } else if (a.state === "load") {
+        a.timer -= dt;
+        if (a.timer <= 0) {
+          var job = a.job;
+          if (job.from.kind === "source") {
+            S.partsMade++;
+            a.carrying = { id: ++S.idSeq, createdAt: S.t, claimed: true };
+          } else {
+            var mm = S.machines[job.from.idx];
+            var idx = mm.outBuf.indexOf(job.part);
+            if (idx >= 0) mm.outBuf.splice(idx, 1);
+            a.carrying = job.part || null;
+          }
+          var tp = nodePoint(job.to);
+          a.path = makePath(a, tp.x, tp.y);
+          a.state = "toDrop";
+        }
+      } else if (a.state === "unload") {
+        a.timer -= dt;
+        if (a.timer <= 0) {
+          var jb = a.job;
+          var ok = true;
+          if (jb.to.kind === "machine") {
+            var tm = S.machines[jb.to.idx];
+            if (tm.inBuf.length < CFG.buffer) tm.inBuf.push(a.carrying);
+            else { ok = false; a.state = "waitDrop"; a.timer = 0.4; }
+          } else {
+            S.produced++;
+            S.cycleSum += Math.max(0, S.t - a.carrying.createdAt);
+            S.cycleN++;
+            S.finishedList.push({ id: a.carrying.id, at: S.t });
+            if (S.finishedList.length > 60) S.finishedList.shift();
+          }
+          if (ok) { a.carrying = null; a.job = null; a.state = "idle"; }
+        }
+      } else if (a.state === "waitDrop") {
+        a.timer -= dt;
+        if (a.timer <= 0) {
+          var jj = a.job;
+          if (jj.to.kind === "machine" && S.machines[jj.to.idx].inBuf.length < CFG.buffer) {
+            S.machines[jj.to.idx].inBuf.push(a.carrying);
+            a.carrying = null; a.job = null; a.state = "idle";
+          } else if (jj.to.kind === "finish") {
+            S.produced++; S.cycleSum += Math.max(0, S.t - a.carrying.createdAt); S.cycleN++;
+            a.carrying = null; a.job = null; a.state = "idle";
+          } else a.timer = 0.4;
+        }
+      }
+    }
+
+    // 배정 주기
+    S.dispatchT -= dt;
+    if (S.dispatchT <= 0) { S.dispatchT = 0.35; assign(); }
+
+    if (S.t >= CFG.shift * 3600) { S.t = CFG.shift * 3600; S.running = false; S.ended = true; updateLabels(); updateKpi(); }
+  }
+
+  /* ── 렌더 ── */
+  function roundRect(x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+
+  function render(){
+    if (!S) return;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#070b12"; ctx.fillRect(0, 0, W, H);
+    fitView();
+
+    var fw = floorW();
+    // 바닥
+    ctx.fillStyle = COL.floor;
+    roundRect(px(0.2), py(0.4), fw * V.k, 10.7 * V.k, 10);
+    ctx.fill();
+    ctx.strokeStyle = COL.line; ctx.lineWidth = 1; ctx.stroke();
+
+    // 격자
+    ctx.strokeStyle = "rgba(120,170,220,.05)"; ctx.lineWidth = 1;
+    for (var gx = 1; gx < fw; gx += 2) {
+      ctx.beginPath(); ctx.moveTo(px(gx), py(0.4)); ctx.lineTo(px(gx), py(11.1)); ctx.stroke();
+    }
+    for (var gy = 1; gy < 11; gy += 2) {
+      ctx.beginPath(); ctx.moveTo(px(0.2), py(gy)); ctx.lineTo(px(fw + 0.2), py(gy)); ctx.stroke();
+    }
+
+    // 존
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.font = "700 10px Pretendard, 'Malgun Gothic', sans-serif";
+    ctx.fillStyle = "rgba(195,207,226,.5)";
+    ctx.fillText("자재 입고", px(0.5), py(2.2));
+    ctx.fillText("출하", px(fw - 2.2), py(2.2));
+
+    // 입고 팔레트
+    ctx.fillStyle = "rgba(177,140,255,.14)"; ctx.strokeStyle = "rgba(177,140,255,.5)"; ctx.lineWidth = 1.2;
+    roundRect(px(0.7), py(3.5), 1.6 * V.k, 1.4 * V.k, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#cdb8ff"; ctx.font = "700 9px Pretendard, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("RAW", px(1.5), py(4.2));
+
+    // AGV 레인
+    ctx.setLineDash([5, 6]);
+    for (var l = 0; l < 4; l++) {
+      var ly = 6.6 + l * 0.7;
+      ctx.strokeStyle = l < CFG.agvs ? "rgba(90,162,255,.18)" : "rgba(255,255,255,.05)";
+      ctx.beginPath(); ctx.moveTo(px(0.8), py(ly)); ctx.lineTo(px(fw - 0.6), py(ly)); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // 설비
+    for (var i = 0; i < S.machines.length; i++) {
+      var m = S.machines[i];
+      var mx = px(m.x - 0.95), my = py(3.15), mw = 1.9 * V.k, mh = 2.1 * V.k;
+      var col = m.state === "run" ? COL.run : m.state === "blocked" ? COL.blocked : COL.idle;
+      ctx.fillStyle = "rgba(10,16,26,.9)";
+      roundRect(mx, my, mw, mh, 7); ctx.fill();
+      ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.12; roundRect(mx, my, mw, mh, 7); ctx.fill(); ctx.globalAlpha = 1;
+
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#eef3fb"; ctx.font = "750 10.5px Pretendard, sans-serif";
+      ctx.fillText("설비 " + (i + 1), m.x === 0 ? mx : px(m.x), py(3.75));
+      ctx.fillStyle = col; ctx.font = "600 8.5px ui-monospace, monospace";
+      ctx.fillText(m.state === "run" ? "가동 " + Math.round(m.prog * 100) + "%" : m.state === "blocked" ? "막힘" : "대기", px(m.x), py(4.35));
+
+      // 진행 바
+      var bw = mw - 14, bx = mx + 7, by = py(4.85);
+      ctx.fillStyle = "rgba(255,255,255,.09)"; ctx.fillRect(bx, by, bw, 3);
+      ctx.fillStyle = col; ctx.fillRect(bx, by, bw * (m.state === "run" ? m.prog : m.state === "blocked" ? 1 : 0), 3);
+
+      // 버퍼
+      drawBuffer(m.inBuf, px(m.x - 1.62), py(4.2), "in", CFG.buffer);
+      drawBuffer(m.outBuf, px(m.x + 1.62), py(4.2), "out", CFG.buffer);
+    }
+
+    // 출하 랙
+    var fx = px(fw - 2.0), fy = py(3.3);
+    ctx.fillStyle = "rgba(74,222,128,.1)"; ctx.strokeStyle = "rgba(74,222,128,.45)"; ctx.lineWidth = 1.2;
+    roundRect(fx, fy, 1.5 * V.k, 1.9 * V.k, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#a8f3c9"; ctx.font = "750 11px Pretendard, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(S.produced, fx + 0.75 * V.k, fy + 0.85 * V.k);
+    ctx.font = "600 8px Pretendard, sans-serif"; ctx.fillStyle = "rgba(168,243,201,.7)";
+    ctx.fillText("생산", fx + 0.75 * V.k, fy + 1.35 * V.k);
+
+    // AGV
+    for (var a = 0; a < S.agvs.length; a++) {
+      var ag = S.agvs[a];
+      var ax = px(ag.x), ay = py(ag.y), aw = 1.05 * V.k, ah = 0.62 * V.k;
+      ctx.save(); ctx.translate(ax, ay);
+      ctx.fillStyle = "rgba(90,162,255,.22)"; ctx.strokeStyle = COL.agv; ctx.lineWidth = 1.2;
+      roundRect(-aw / 2, -ah / 2, aw, ah, 4); ctx.fill(); ctx.stroke();
+      // 방향 표시
+      var dir = ag.path.length ? Math.atan2(ag.path[0].y - ag.y, ag.path[0].x - ag.x) : 0;
+      ctx.rotate(dir);
+      ctx.fillStyle = "#bcd8ff";
+      ctx.beginPath(); ctx.moveTo(aw / 2 - 3, 0); ctx.lineTo(aw / 2 - 7, -3); ctx.lineTo(aw / 2 - 7, 3); ctx.closePath(); ctx.fill();
+      if (ag.carrying) {
+        ctx.rotate(-dir);
+        ctx.fillStyle = COL.part; ctx.globalAlpha = .95;
+        roundRect(-3.5, -ah / 2 - 5, 7, 5, 1.5); ctx.fill(); ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+      ctx.fillStyle = "rgba(188,216,255,.85)"; ctx.font = "700 8px ui-monospace, monospace"; ctx.textAlign = "center";
+      ctx.fillText("A" + (a + 1), ax, ay + ah / 2 + 9);
+    }
+
+    // 시계
+    ctx.textAlign = "right"; ctx.textBaseline = "top";
+    ctx.fillStyle = "rgba(195,207,226,.75)"; ctx.font = "700 10px ui-monospace, monospace";
+    ctx.fillText(hms(S.t) + " / " + hms(CFG.shift * 3600), W - 12, 10);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(133,149,173,.8)"; ctx.font = "600 9px Pretendard, sans-serif";
+    ctx.fillText("×" + S.speed + " · 설비 " + CFG.machines + " · AGV " + CFG.agvs + " · CT " + CFG.cycle + "s", 12, 10);
+
+    if (S.ended) {
+      ctx.fillStyle = "rgba(6,10,18,.72)"; ctx.fillRect(0, 0, W, H);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#37e0c6"; ctx.font = "800 20px Pretendard, sans-serif";
+      ctx.fillText("교대 종료 — 생산 " + S.produced + "대", W / 2, H / 2 - 10);
+      ctx.fillStyle = "rgba(195,207,226,.85)"; ctx.font = "600 11px Pretendard, sans-serif";
+      ctx.fillText("리셋을 누르면 같은 조건으로 다시 시작합니다", W / 2, H / 2 + 16);
+    }
+  }
+
+  function drawBuffer(buf, x, y, side, cap){
+    var n = Math.max(cap, 3), s = 6, gap = 3;
+    var totalH = n * s + (n - 1) * gap;
+    var top = y - totalH / 2;
+    for (var i = 0; i < n; i++) {
+      var yy = top + i * (s + gap);
+      var filled = i < buf.length;
+      ctx.fillStyle = filled ? (side === "in" ? "rgba(177,140,255,.85)" : "rgba(74,222,128,.85)") : "rgba(255,255,255,.07)";
+      ctx.fillRect(x - s / 2, yy, s, s);
+    }
+    ctx.fillStyle = "rgba(133,149,173,.7)"; ctx.font = "600 7.5px Pretendard, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText(side === "in" ? "IN" : "OUT", x, top - 10);
+  }
+
+  function hms(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    function p(n){ return (n < 10 ? "0" : "") + n; }
+    return p(h) + ":" + p(m) + ":" + p(s);
+  }
+
+  /* ── KPI ── */
+  function utilization(m){ return S.t > 0 ? m.busy / S.t * 100 : 0; }
+
+  function updateKpi(){
+    if (!S) return;
+    var t = S.t || 1;
+    var out = CAD.$("#kpiOut"), tph = CAD.$("#kpiTph"), cyc = CAD.$("#kpiCycle"), ut = CAD.$("#kpiUtil");
+    if (out) out.innerHTML = S.produced + "<i>대</i>";
+    if (tph) tph.innerHTML = CAD.comma(S.produced / (t / 3600), 1) + "<i>대/h</i>";
+    if (cyc) cyc.innerHTML = S.cycleN ? hms(S.cycleSum / S.cycleN) : "—";
+    var avgU = 0;
+    S.machines.forEach(function(m){ avgU += utilization(m); });
+    avgU = S.machines.length ? avgU / S.machines.length : 0;
+    if (ut) ut.innerHTML = CAD.comma(avgU, 1) + "<i>%</i>";
+
+    // 병목
+    var bn = null, score = -1;
+    S.machines.forEach(function(m){
+      var q = S.t > 0 ? m.queueInt / S.t : 0;
+      var sc = q * 2 + m.blocked / t * 100 + utilization(m) * 0.6;
+      if (sc > score) { score = sc; bn = m; }
+    });
+    var box = CAD.$("#simBottleneck");
+    if (box) {
+      if (!S.t || S.produced === 0 && S.t < 60) {
+        box.className = "bottleneck ok";
+        box.textContent = "시뮬레이션을 시작하면 병목을 자동 진단합니다.";
+      } else if (bn && (bn.queueInt / t > 0.25 || bn.blocked / t > 0.08)) {
+        box.className = "bottleneck";
+        var qavg = bn.queueInt / Math.max(1, S.t);
+        box.innerHTML = "병목 <b>설비 " + (bn.idx + 1) + "</b> — 평균 대기 " + CAD.comma(qavg, 2) + "대 · 막힘 " +
+          CAD.comma(bn.blocked / t * 100, 1) + "% · 가동률 " + CAD.comma(utilization(bn), 1) + "%";
+      } else {
+        box.className = "bottleneck ok";
+        box.innerHTML = "병목 없음 — 설비 간 적체가 임계 이하입니다 (평균 가동률 " + CAD.comma(avgU, 1) + "%)";
+      }
+    }
+
+    var table = CAD.$("#simUtilTable");
+    if (table) {
+      var rows = S.machines.map(function(m){
+        var u = utilization(m);
+        return '<div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink2);padding:2px 0">' +
+          "<span style='width:38px;color:var(--mute)'>설비" + (m.idx + 1) + "</span>" +
+          '<span style="flex:1 1 auto;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden">' +
+          '<span style="display:block;height:100%;width:' + CAD.clamp(u, 0, 100) + '%;background:' +
+          (u > 85 ? "#4ade80" : u > 55 ? "#37e0c6" : "#ffd166") + '"></span></span>' +
+          "<b style='width:38px;text-align:right;font-variant-numeric:tabular-nums'>" + CAD.comma(u, 1) + "%</b></div>";
+      }).join("");
+      table.innerHTML = rows;
+    }
+    var clk = CAD.$("#simClock"); if (clk) clk.textContent = hms(S.t);
+    var pr = CAD.$("#simProgress"); if (pr) pr.style.width = CAD.clamp(S.t / (CFG.shift * 3600) * 100, 0, 100) + "%";
+    var ap = CAD.$("#simAgvPill");
+    if (ap) {
+      var busy = S.agvs.filter(function(a){ return a.state !== "idle"; }).length;
+      ap.textContent = "AGV " + busy + "/" + CFG.agvs + " 작업 중";
+    }
+  }
+
+  function updateLabels(){
+    var p = CAD.$("#simLayoutPill");
+    if (p) p.textContent = "설비 " + CFG.machines + " · AGV " + CFG.agvs + " · " + CFG.shift + "h · CT " + CFG.cycle + "s";
+    var st = CAD.$("#simState");
+    if (st) st.textContent = S && S.ended ? "교대 종료" : S && S.running ? "실행 중" : "대기";
+    var btn = CAD.$("#btnSimPlay");
+    if (btn) btn.textContent = S && S.running ? "⏸ 일시정지" : "▶ 재생";
+  }
+
+  /* ── UI ── */
+  function setInputs(){
+    var map = { simMachines: CFG.machines, simAgvs: CFG.agvs, simCycle: CFG.cycle, simAgvSpeed: CFG.speed, simShift: CFG.shift, simBuffer: CFG.buffer };
+    Object.keys(map).forEach(function(id){
+      var el = CAD.$("#" + id);
+      if (el && el.value !== String(map[id])) el.value = map[id];
+    });
+  }
+
+  function applyCfg(silent){
+    var g = function(id, def){
+      var el = CAD.$("#" + id), v = el ? Number(el.value) : def;
+      return isFinite(v) ? v : def;
+    };
+    CFG.machines = Math.round(CAD.clamp(g("simMachines", 3), 1, 6));
+    CFG.agvs = Math.round(CAD.clamp(g("simAgvs", 2), 1, 4));
+    CFG.cycle = Math.round(CAD.clamp(g("simCycle", 45), 5, 300));
+    CFG.speed = CAD.clamp(g("simAgvSpeed", 1.2), 0.2, 4);
+    CFG.shift = CAD.clamp(g("simShift", 8), 1, 24);
+    CFG.buffer = Math.round(CAD.clamp(g("simBuffer", 2), 1, 6));
+    setInputs();
+    reset();
+    resize();
+    updateLabels();
+    updateKpi();
+    if (!silent) CAD.toast("적용 · 설비 " + CFG.machines + "대 · AGV " + CFG.agvs + "대 · " + CFG.shift + "시간");
+    return { machines: CFG.machines, agvs: CFG.agvs, cycle: CFG.cycle, shift: CFG.shift };
+  }
+
+  function play(){
+    if (!S) reset();
+    if (S.ended) { reset(); S.ended = false; }
+    S.running = !S.running;
+    S.lastFrame = 0;
+    updateLabels();
+    var st = CAD.$("#simState");
+    if (st) st.textContent = S.running ? "실행 중" : "일시정지";
+    render();
+  }
+
+  function bindUI(){
+    var ap = CAD.$("#btnSimApply");
+    if (ap) ap.addEventListener("click", function(){ applyCfg(false); });
+    var pl = CAD.$("#btnSimPlay");
+    if (pl) pl.addEventListener("click", play);
+    var rs = CAD.$("#btnSimReset");
+    if (rs) rs.addEventListener("click", function(){ reset(); updateLabels(); CAD.toast("시뮬레이션을 초기화했습니다."); });
+    var sp = CAD.$("#simSpeed");
+    if (sp) sp.addEventListener("input", function(){
+      S.speed = CAD.clamp(Number(sp.value) || 1, 1, 10);
+      var v = CAD.$("#simSpeedVal"); if (v) v.textContent = "×" + S.speed;
+      render();
+    });
+    ["simMachines", "simAgvs", "simCycle", "simAgvSpeed", "simShift", "simBuffer"].forEach(function(id){
+      var el = CAD.$("#" + id);
+      if (el) el.addEventListener("change", function(){ if (S && S.running) { S.running = false; updateLabels(); } });
+    });
+    window.addEventListener("resize", resize);
+  }
+
+  function resize(){
+    var hostc = canvas.parentElement;
+    var w = Math.max(320, Math.floor(hostc.getBoundingClientRect().width));
+    var h = Math.round(CAD.clamp(w * 0.46, 260, 580));
+    W = w; H = h;
+    canvas.style.height = H + "px";
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    render();
+  }
+
+  var rafId = 0;
+  function frame(ts){
+    rafId = requestAnimationFrame(frame);
+    if (!S) return;
+    var now = ts || performance.now();
+    if (!S.lastFrame) S.lastFrame = now;
+    var dtReal = Math.min(0.12, (now - S.lastFrame) / 1000);
+    S.lastFrame = now;
+    if (S.running && !S.ended) {
+      var simDt = dtReal * S.speed * BASE;
+      var steps = Math.max(1, Math.ceil(simDt / 0.25));
+      for (var i = 0; i < steps; i++) step(simDt / steps);
+    }
+    var active = CAD.activeTab ? CAD.activeTab() === "sim" : true;
+    if (active) render();
+    if (now - S.lastUi > 160) { S.lastUi = now; if (active) updateKpi(); }
+  }
+
+  /* ── 명령 파싱 ── */
+  function exec(text){
+    var t = String(text || "").replace(/\s+/g, " ").trim();
+    var hits = [];
+    function num(re){
+      var m = re.exec(t);
+      return m ? Number(m[1]) : null;
+    }
+    var mc = num(/설비\s*(\d+)\s*대/i) ?? num(/(\d+)\s*(?:대의?\s*)?설비/i);
+    var ag = num(/agv\s*(\d+)\s*대/i) ?? num(/(\d+)\s*대\s*agv/i);
+    var cy = num(/사이클\s*(\d+(?:\.\d+)?)\s*초/i) ?? num(/cycle\s*(\d+(?:\.\d+)?)/i);
+    var sh = num(/(\d+(?:\.\d+)?)\s*시간/i) ?? num(/(\d+(?:\.\d+)?)\s*hours?/i);
+    var bu = num(/버퍼\s*(\d+)/i);
+    var sp = num(/(\d+(?:\.\d+)?)\s*m\/s/i);
+
+    if (mc != null) { CFG.machines = Math.round(CAD.clamp(mc, 1, 6)); hits.push("설비 " + CFG.machines + "대"); }
+    if (ag != null) { CFG.agvs = Math.round(CAD.clamp(ag, 1, 4)); hits.push("AGV " + CFG.agvs + "대"); }
+    if (cy != null) { CFG.cycle = Math.round(CAD.clamp(cy, 5, 300)); hits.push("사이클 " + CFG.cycle + "초"); }
+    if (sh != null) { CFG.shift = CAD.clamp(sh, 1, 24); hits.push("교대 " + CFG.shift + "시간"); }
+    if (bu != null) { CFG.buffer = Math.round(CAD.clamp(bu, 1, 6)); hits.push("버퍼 " + CFG.buffer); }
+    if (sp != null) { CFG.speed = CAD.clamp(sp, 0.2, 4); hits.push("AGV " + CFG.speed + "m/s"); }
+
+    var diagnosis = /병목|bottleneck/.test(t);
+    if (!hits.length && !diagnosis) {
+      return { ok: false, msg: '공정 명령을 이해하지 못했습니다 — 예: "설비 3대 AGV 2대 8시간 시뮬레이션"' };
+    }
+    setInputs();
+    reset();
+    resize();
+    updateLabels();
+    S.running = true;
+    S.lastFrame = 0;
+    updateKpi();
+    if (diagnosis) {
+      return { ok: true, msg: "설비 " + CFG.machines + " · AGV " + CFG.agvs + "로 시뮬레이션 시작 — 병목은 KPI 패널에서 실시간 진단" };
+    }
+    return { ok: true, msg: (hits.join(" · ") || "현재 조건") + " — 시뮬레이션 시작" };
+  }
+
+  function activate(){
+    resize();
+    if (!S) reset();
+    render();
+    updateKpi();
+  }
+
+  bindUI();
+  reset();
+  resize();
+  requestAnimationFrame(frame);
+
+  CAD.sim = {
+    exec: exec, activate: activate, reset: reset, play: play, apply: applyCfg,
+    cfg: function(){ return JSON.parse(JSON.stringify(CFG)); },
+    stats: function(){
+      return {
+        running: S.running, t: Math.round(S.t), produced: S.produced,
+        machines: CFG.machines, agvs: CFG.agvs,
+        util: S.machines.map(function(m){ return Math.round(m.busy / Math.max(1, S.t) * 100); })
+      };
+    }
+  };
+})();
+</script>
+</body>
+</html>
