@@ -2493,24 +2493,28 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     ctx.strokeStyle = "#111"; ctx.lineWidth = 0.5; ctx.strokeRect(6, 6, 285, 198);
     ctx.lineWidth = 0.2; ctx.strokeRect(8, 8, 281, 194);
 
-    var maxW = P.type === "flange" ? P.W : P.type === "shaft" ? P.W : Math.max(P.W, P.H);
-    var maxH = P.type === "flange" ? P.W : P.type === "shaft" ? P.L : P.H;
+    var cap = P.type === "flange"
+      ? { wa: P.W, ha: P.W, wb: P.W, hb: P.T, wc: P.W, hc: P.T }
+      : P.type === "shaft"
+      ? { wa: P.W, ha: P.L, wb: P.W, hb: P.H, wc: P.H, hc: P.L }
+      : { wa: P.W, ha: P.H, wb: P.W, hb: P.T, wc: P.H, hc: P.T };
     var scales = [2, 1.75, 1.5, 1.25, 1, 0.75, 0.5, 0.35, 0.25, 0.2, 0.15, 0.1];
     var s = 0.1;
     for (var si = 0; si < scales.length; si++) {
-      if (maxW * scales[si] <= 148 && maxH * scales[si] <= 88) { s = scales[si]; break; }
+      var k = scales[si];
+      if (cap.wa * k <= 150 && cap.ha * k <= 88 && cap.wb * k <= 150 && cap.hb * k <= 50 &&
+          cap.wc * k <= 88 && cap.hc * k <= 100) { s = k; break; }
     }
 
-    var CX1 = 98, CX2 = 232;
-    var topY = 56, botY = 142;
+    var layout = { A: [95, 54], B: [95, 150], C: [232, 86] };
 
     ctx.lineJoin = "round";
-    if (P.type === "bracket") drawBracketViews(ctx, CX1, topY, botY, CX2, s);
-    else if (P.type === "flange") drawFlangeViews(ctx, CX1, topY, botY, CX2, s);
-    else drawShaftViews(ctx, CX1, topY, botY, CX2, s);
+    if (P.type === "bracket") drawBracketViews(ctx, layout, s);
+    else if (P.type === "flange") drawFlangeViews(ctx, layout, s);
+    else drawShaftViews(ctx, layout, s);
 
     // 표제란
-    var tb = { x: 186, y: 160, w: 102, h: 42 };
+    var tb = { x: 186, y: 162, w: 102, h: 40 };
     ctx.fillStyle = "#fff"; ctx.strokeStyle = "#111"; ctx.lineWidth = 0.4;
     ctx.fillRect(tb.x, tb.y, tb.w, tb.h); ctx.strokeRect(tb.x, tb.y, tb.w, tb.h);
     L(ctx, tb.x, tb.y + 12, tb.x + tb.w, tb.y + 12, 0.22);
@@ -2534,121 +2538,121 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     ctx.restore();
   }
 
-  function drawBracketViews(ctx, cx1, topY, botY, cx2, s){
-    var W = P.W * s, H = P.H * s, T = P.T * s;
+  function drawBracketViews(ctx, L, s){
+    var W = P.W * s, H = P.H * s, T = P.T * s, A = L.A, B = L.B, C = L.C;
     ctx.strokeStyle = "#111"; ctx.fillStyle = "#fff";
     // 평면도 (W×H)
-    ctx.lineWidth = 0.5; ctx.strokeRect(cx1 - W / 2, topY - H / 2, W, H);
+    ctx.lineWidth = 0.5; ctx.strokeRect(A[0] - W / 2, A[1] - H / 2, W, H);
     if (P.slotW > 0 && P.slotL > 0) {
       var sl = P.slotL * s / 2, sw = P.slotW * s / 2, hl = Math.max(0, sl - sw);
       ctx.beginPath();
-      ctx.moveTo(cx1 - hl, topY - sw); ctx.lineTo(cx1 + hl, topY - sw);
-      ctx.arc(cx1 + hl, topY, sw, -Math.PI / 2, Math.PI / 2);
-      ctx.lineTo(cx1 - hl, topY + sw);
-      ctx.arc(cx1 - hl, topY, sw, Math.PI / 2, Math.PI * 1.5);
+      ctx.moveTo(A[0] - hl, A[1] - sw); ctx.lineTo(A[0] + hl, A[1] - sw);
+      ctx.arc(A[0] + hl, A[1], sw, -Math.PI / 2, Math.PI / 2);
+      ctx.lineTo(A[0] - hl, A[1] + sw);
+      ctx.arc(A[0] - hl, A[1], sw, Math.PI / 2, Math.PI * 1.5);
       ctx.closePath(); ctx.lineWidth = 0.3; ctx.stroke();
-      centerMarks(ctx, cx1, topY, sw + 1);
+      centerMarks(ctx, A[0], A[1], sw + 1);
     }
     if (P.holeD > 0) {
       var hx = (P.W / 2 - P.holeOff) * s, hy = (P.H / 2 - P.holeOff) * s;
       [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function(q){
-        ctx.beginPath(); ctx.arc(cx1 + q[0] * hx, topY + q[1] * hy, P.holeD * s / 2, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(A[0] + q[0] * hx, A[1] + q[1] * hy, P.holeD * s / 2, 0, Math.PI * 2);
         ctx.lineWidth = 0.3; ctx.stroke();
-        centerMarks(ctx, cx1 + q[0] * hx, topY + q[1] * hy, P.holeD * s / 2 + 0.6);
+        centerMarks(ctx, A[0] + q[0] * hx, A[1] + q[1] * hy, P.holeD * s / 2 + 0.6);
       });
     }
-    dimH(ctx, cx1 - W / 2, cx1 + W / 2, topY + H / 2 + 8, CAD.comma(P.W));
-    dimV(ctx, topY - H / 2, topY + H / 2, cx1 + W / 2 + 10, CAD.comma(P.H));
-    label(ctx, cx1, topY + H / 2 + 14, "평면도");
+    dimH(ctx, A[0] - W / 2, A[0] + W / 2, A[1] + H / 2 + 8, CAD.comma(P.W));
+    dimV(ctx, A[1] - H / 2, A[1] + H / 2, A[0] + W / 2 + 10, CAD.comma(P.H));
+    label(ctx, A[0], A[1] + H / 2 + 14, "평면도");
     // 정면도 (W×T)
-    ctx.lineWidth = 0.5; ctx.strokeRect(cx1 - W / 2, botY - T / 2, W, T);
-    centerMarks(ctx, cx1, botY, W / 2);
-    dimH(ctx, cx1 - W / 2, cx1 + W / 2, botY + T / 2 + 8, CAD.comma(P.W));
-    dimV(ctx, botY - T / 2, botY + T / 2, cx1 + W / 2 + 10, CAD.comma(P.T));
-    label(ctx, cx1, botY + T / 2 + 14, "정면도");
+    ctx.lineWidth = 0.5; ctx.strokeRect(B[0] - W / 2, B[1] - T / 2, W, T);
+    centerMarks(ctx, B[0], B[1], W / 2);
+    dimH(ctx, B[0] - W / 2, B[0] + W / 2, B[1] + T / 2 + 8, CAD.comma(P.W));
+    dimV(ctx, B[1] - T / 2, B[1] + T / 2, B[0] + W / 2 + 10, CAD.comma(P.T));
+    label(ctx, B[0], B[1] + T / 2 + 14, "정면도");
     // 우측면도 (H×T)
-    ctx.lineWidth = 0.5; ctx.strokeRect(cx2 - H / 2, botY - T / 2, H, T);
-    centerMarks(ctx, cx2, botY, H / 2);
-    dimH(ctx, cx2 - H / 2, cx2 + H / 2, botY + T / 2 + 8, CAD.comma(P.H));
-    dimV(ctx, botY - T / 2, botY + T / 2, cx2 + H / 2 + 10, CAD.comma(P.T));
-    label(ctx, cx2, botY + T / 2 + 14, "우측면도");
+    ctx.lineWidth = 0.5; ctx.strokeRect(C[0] - H / 2, C[1] - T / 2, H, T);
+    centerMarks(ctx, C[0], C[1], H / 2);
+    dimH(ctx, C[0] - H / 2, C[0] + H / 2, C[1] + T / 2 + 8, CAD.comma(P.H));
+    dimV(ctx, C[1] - T / 2, C[1] + T / 2, C[0] + H / 2 + 10, CAD.comma(P.T));
+    label(ctx, C[0], C[1] + T / 2 + 14, "우측면도");
   }
 
-  function drawFlangeViews(ctx, cx1, topY, botY, cx2, s){
-    var D = P.W * s, T = P.T * s;
+  function drawFlangeViews(ctx, L, s){
+    var D = P.W * s, T = P.T * s, A = L.A, B = L.B, C = L.C;
     ctx.strokeStyle = "#111"; ctx.fillStyle = "#fff";
-    ctx.beginPath(); ctx.arc(cx1, topY, D / 2, 0, Math.PI * 2); ctx.lineWidth = 0.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(A[0], A[1], D / 2, 0, Math.PI * 2); ctx.lineWidth = 0.5; ctx.stroke();
     if (P.pcd > 0 && P.holeD > 0 && P.n > 0) {
-      ctx.beginPath(); ctx.arc(cx1, topY, P.pcd * s / 2, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(A[0], A[1], P.pcd * s / 2, 0, Math.PI * 2);
       ctx.lineWidth = 0.18; ctx.setLineDash([2, 1.2]); ctx.stroke(); ctx.setLineDash([]);
       for (var i = 0; i < P.n; i++) {
         var a = Math.PI * 2 / P.n * i;
-        var hx = cx1 + Math.cos(a) * P.pcd * s / 2, hy = topY + Math.sin(a) * P.pcd * s / 2;
+        var hx = A[0] + Math.cos(a) * P.pcd * s / 2, hy = A[1] + Math.sin(a) * P.pcd * s / 2;
         ctx.beginPath(); ctx.arc(hx, hy, P.holeD * s / 2, 0, Math.PI * 2); ctx.lineWidth = 0.3; ctx.stroke();
         centerMarks(ctx, hx, hy, P.holeD * s / 2 + 0.6);
       }
     }
-    if (P.bore > 0) {
-      ctx.beginPath(); ctx.arc(cx1, topY, P.bore * s / 2, 0, Math.PI * 2); ctx.lineWidth = 0.4; ctx.stroke();
-    }
-    centerMarks(ctx, cx1, topY, D / 2 + 2);
-    dimH(ctx, cx1 - D / 2, cx1 + D / 2, topY + D / 2 + 8, "Ø" + CAD.comma(P.W));
-    if (P.bore > 0) label(ctx, cx1, topY - 3, "보어 Ø" + CAD.comma(P.bore) + " · PCD Ø" + CAD.comma(P.pcd), 2.3, "#0a6b5c");
-    label(ctx, cx1, topY + D / 2 + 14, "평면도");
+    if (P.bore > 0) { ctx.beginPath(); ctx.arc(A[0], A[1], P.bore * s / 2, 0, Math.PI * 2); ctx.lineWidth = 0.4; ctx.stroke(); }
+    centerMarks(ctx, A[0], A[1], D / 2 + 2);
+    dimH(ctx, A[0] - D / 2, A[0] + D / 2, A[1] + D / 2 + 8, "Ø" + CAD.comma(P.W));
+    label(ctx, A[0], A[1] + D / 2 + 14, "평면도");
+    label(ctx, A[0], A[1] - D / 2 - 7, "보어 Ø" + CAD.comma(P.bore) + " · PCD Ø" + CAD.comma(P.pcd) + " · 볼트홀 " + P.n + "×Ø" + CAD.comma(P.holeD), 2.6, "#0a6b5c");
     // 정면도 / 우측면도 (D×T)
-    [cx1, cx2].forEach(function(cx, idx){
-      ctx.lineWidth = 0.5; ctx.strokeRect(cx - D / 2, botY - T / 2, D, T);
+    [[B, "정면도"], [C, "우측면도"]].forEach(function(pair){
+      var pos = pair[0];
+      ctx.lineWidth = 0.5; ctx.strokeRect(pos[0] - D / 2, pos[1] - T / 2, D, T);
       if (P.bore > 0) {
-        L(ctx, cx - P.bore * s / 2, botY - T / 2, cx - P.bore * s / 2, botY + T / 2, 0.16, "#777", [1.6, 1]);
-        L(ctx, cx + P.bore * s / 2, botY - T / 2, cx + P.bore * s / 2, botY + T / 2, 0.16, "#777", [1.6, 1]);
+        L(ctx, pos[0] - P.bore * s / 2, pos[1] - T / 2, pos[0] - P.bore * s / 2, pos[1] + T / 2, 0.16, "#777", [1.6, 1]);
+        L(ctx, pos[0] + P.bore * s / 2, pos[1] - T / 2, pos[0] + P.bore * s / 2, pos[1] + T / 2, 0.16, "#777", [1.6, 1]);
       }
-      centerMarks(ctx, cx, botY, D / 2);
-      dimH(ctx, cx - D / 2, cx + D / 2, botY + T / 2 + 8, CAD.comma(P.W));
-      dimV(ctx, botY - T / 2, botY + T / 2, cx + D / 2 + 10, CAD.comma(P.T));
-      label(ctx, cx, botY + T / 2 + 14, idx ? "우측면도" : "정면도");
+      centerMarks(ctx, pos[0], pos[1], D / 2 + 1);
+      dimH(ctx, pos[0] - D / 2, pos[0] + D / 2, pos[1] + T / 2 + 8, CAD.comma(P.W));
+      dimV(ctx, pos[1] - T / 2, pos[1] + T / 2, pos[0] + D / 2 + 10, CAD.comma(P.T));
+      label(ctx, pos[0], pos[1] + T / 2 + 14, pair[1]);
     });
   }
 
-  function drawShaftViews(ctx, cx1, topY, botY, cx2, s){
+  function drawShaftViews(ctx, L, s){
     var W = P.W * s, H = P.H * s, Ln = P.L * s, GW = P.grooveW * s, GD = P.grooveD * s;
+    var A = L.A, B = L.B, C = L.C;
     ctx.strokeStyle = "#111"; ctx.fillStyle = "#fff";
-    // 정면도 (W×H + 그루브)
+    // 평면도 (W×L)
+    ctx.lineWidth = 0.5; ctx.strokeRect(A[0] - W / 2, A[1] - Ln / 2, W, Ln);
+    L(ctx, A[0] - GW / 2, A[1] - Ln / 2, A[0] - GW / 2, A[1] + Ln / 2, 0.14, "#777", [1.6, 1]);
+    L(ctx, A[0] + GW / 2, A[1] - Ln / 2, A[0] + GW / 2, A[1] + Ln / 2, 0.14, "#777", [1.6, 1]);
+    dimH(ctx, A[0] - W / 2, A[0] + W / 2, A[1] + Ln / 2 + 8, CAD.comma(P.W));
+    dimV(ctx, A[1] - Ln / 2, A[1] + Ln / 2, A[0] + W / 2 + 10, CAD.comma(P.L));
+    label(ctx, A[0], A[1] + Ln / 2 + 14, "평면도");
+    // 정면도 (W×H + U 그루브)
     ctx.beginPath();
-    ctx.moveTo(cx1 - W / 2, botY - H / 2);
-    ctx.lineTo(cx1 - GW / 2, botY - H / 2);
-    ctx.lineTo(cx1 - GW / 2, botY - H / 2 + GD);
-    ctx.lineTo(cx1 + GW / 2, botY - H / 2 + GD);
-    ctx.lineTo(cx1 + GW / 2, botY - H / 2);
-    ctx.lineTo(cx1 + W / 2, botY - H / 2);
-    ctx.lineTo(cx1 + W / 2, botY + H / 2);
-    ctx.lineTo(cx1 - W / 2, botY + H / 2);
+    ctx.moveTo(B[0] - W / 2, B[1] - H / 2);
+    ctx.lineTo(B[0] - GW / 2, B[1] - H / 2);
+    ctx.lineTo(B[0] - GW / 2, B[1] - H / 2 + GD);
+    ctx.lineTo(B[0] + GW / 2, B[1] - H / 2 + GD);
+    ctx.lineTo(B[0] + GW / 2, B[1] - H / 2);
+    ctx.lineTo(B[0] + W / 2, B[1] - H / 2);
+    ctx.lineTo(B[0] + W / 2, B[1] + H / 2);
+    ctx.lineTo(B[0] - W / 2, B[1] + H / 2);
     ctx.closePath(); ctx.lineWidth = 0.5; ctx.stroke();
     if (P.holeD > 0) {
       var hx = (P.W / 2 - P.holeOff) * s, hy = (P.H / 2 - P.holeOff) * s;
       [-1, 1].forEach(function(q){
-        ctx.beginPath(); ctx.arc(cx1 + q * hx, botY + hy, P.holeD * s / 2, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(B[0] + q * hx, B[1] + hy, P.holeD * s / 2, 0, Math.PI * 2);
         ctx.lineWidth = 0.16; ctx.setLineDash([1.4, 1]); ctx.stroke(); ctx.setLineDash([]);
-        centerMarks(ctx, cx1 + q * hx, botY + hy, P.holeD * s / 2 + 0.5);
+        centerMarks(ctx, B[0] + q * hx, B[1] + hy, P.holeD * s / 2 + 0.5);
       });
     }
-    dimH(ctx, cx1 - W / 2, cx1 + W / 2, botY + H / 2 + 8, CAD.comma(P.W));
-    dimV(ctx, botY - H / 2, botY + H / 2, cx1 + W / 2 + 10, CAD.comma(P.H));
-    dimH(ctx, cx1 - GW / 2, cx1 + GW / 2, botY - H / 2 - 6, CAD.comma(P.grooveW));
-    dimV(ctx, botY - H / 2, botY - H / 2 + GD, cx1 - W / 2 - 8, CAD.comma(P.grooveD));
-    label(ctx, cx1, botY + H / 2 + 14, "정면도");
-    // 평면도 (W×L)
-    ctx.lineWidth = 0.5; ctx.strokeRect(cx1 - W / 2, topY - Ln / 2, W, Ln);
-    L(ctx, cx1 - GW / 2, topY - Ln / 2, cx1 - GW / 2, topY + Ln / 2, 0.14, "#777", [1.6, 1]);
-    L(ctx, cx1 + GW / 2, topY - Ln / 2, cx1 + GW / 2, topY + Ln / 2, 0.14, "#777", [1.6, 1]);
-    dimH(ctx, cx1 - W / 2, cx1 + W / 2, topY + Ln / 2 + 8, CAD.comma(P.W));
-    dimV(ctx, topY - Ln / 2, topY + Ln / 2, cx1 + W / 2 + 10, CAD.comma(P.L));
-    label(ctx, cx1, topY + Ln / 2 + 14, "평면도");
+    dimH(ctx, B[0] - W / 2, B[0] + W / 2, B[1] + H / 2 + 8, CAD.comma(P.W));
+    dimV(ctx, B[1] - H / 2, B[1] + H / 2, B[0] + W / 2 + 10, CAD.comma(P.H));
+    dimH(ctx, B[0] - GW / 2, B[0] + GW / 2, B[1] - H / 2 - 6, CAD.comma(P.grooveW));
+    dimV(ctx, B[1] - H / 2, B[1] - H / 2 + GD, B[0] - W / 2 - 8, CAD.comma(P.grooveD));
+    label(ctx, B[0], B[1] + H / 2 + 14, "정면도");
     // 우측면도 (H×L)
-    ctx.lineWidth = 0.5; ctx.strokeRect(cx2 - H / 2, botY - Ln / 2, H, Ln);
-    L(ctx, cx2 - H / 2, botY - Ln / 2 + GD, cx2 + H / 2, botY - Ln / 2 + GD, 0.14, "#777", [1.6, 1]);
-    dimH(ctx, cx2 - H / 2, cx2 + H / 2, botY + Ln / 2 + 8, CAD.comma(P.H));
-    dimV(ctx, botY - Ln / 2, botY + Ln / 2, cx2 + H / 2 + 10, CAD.comma(P.L));
-    label(ctx, cx2, botY + Ln / 2 + 14, "우측면도");
+    ctx.lineWidth = 0.5; ctx.strokeRect(C[0] - H / 2, C[1] - Ln / 2, H, Ln);
+    L(ctx, C[0] - H / 2, C[1] - Ln / 2 + GD, C[0] + H / 2, C[1] - Ln / 2 + GD, 0.14, "#777", [1.6, 1]);
+    dimH(ctx, C[0] - H / 2, C[0] + H / 2, C[1] + Ln / 2 + 8, CAD.comma(P.H));
+    dimV(ctx, C[1] - Ln / 2, C[1] + Ln / 2, C[0] + H / 2 + 10, CAD.comma(P.L));
+    label(ctx, C[0], C[1] + Ln / 2 + 14, "우측면도");
   }
 
   function paramSummary(){
