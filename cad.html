@@ -744,13 +744,16 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     draw();
   }
 
-  function scaleModel(f){
-    function sr(r){ r.x *= f; r.y *= f; r.w *= f; r.h *= f; }
-    M.rooms.forEach(sr); M.equip.forEach(sr);
-    M.walls.forEach(function(w){ w.x1 *= f; w.y1 *= f; w.x2 *= f; w.y2 *= f; w.t *= f; });
-    M.doors.forEach(function(d){ d.x *= f; d.y *= f; d.w *= f; });
-    M.pipes.forEach(function(p){ p.pts = p.pts.map(function(pt){ return [pt[0] * f, pt[1] * f]; }); });
-    M.elec.forEach(function(e){ e.x *= f; e.y *= f; });
+  function scaleModel(f, step){
+    step = step || 1;
+    function q(v){ return step > 1 ? Math.round(v * f / step) * step : v * f; }
+    function qf(v){ return step > 1 ? Math.max(step, Math.round(v * f / step) * step) : v * f; }
+    M.rooms.forEach(function(r){ var x2 = q(r.x + r.w), y2 = q(r.y + r.h); r.x = q(r.x); r.y = q(r.y); r.w = qf(x2 - r.x); r.h = qf(y2 - r.y); });
+    M.equip.forEach(function(r){ var x2 = q(r.x + r.w), y2 = q(r.y + r.h); r.x = q(r.x); r.y = q(r.y); r.w = qf(x2 - r.x); r.h = qf(y2 - r.y); });
+    M.walls.forEach(function(w){ w.x1 = q(w.x1); w.y1 = q(w.y1); w.x2 = q(w.x2); w.y2 = q(w.y2); w.t = step > 1 ? Math.round(w.t * f / 10) * 10 : w.t * f; });
+    M.doors.forEach(function(d){ d.x = q(d.x); d.y = q(d.y); d.w = step > 1 ? Math.round(d.w * f / 50) * 50 : d.w * f; });
+    M.pipes.forEach(function(p){ p.pts = p.pts.map(function(pt){ return [q(pt[0]), q(pt[1])]; }); });
+    M.elec.forEach(function(e){ e.x = q(e.x); e.y = q(e.y); });
   }
 
   /* ── 프리셋 ── */
@@ -806,7 +809,10 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     var areaMM = 0;
     M.rooms.forEach(function(r){ areaMM += r.w * r.h; });
     var target = (pyeong ? pyeong : 40) * 3.305785 * 1e6;
-    if (areaMM > 0) scaleModel(Math.sqrt(target / areaMM));
+    if (areaMM > 0) {
+      var f = Math.sqrt(target / areaMM);
+      if (Math.abs(f - 1) > 0.02) scaleModel(f, 50);
+    }
     return "전원주택 " + (pyeong || 40) + "평 · 방 " + (beds || 3) + " · 욕실 " + (baths || 2);
   }
 
@@ -2127,7 +2133,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
         { k: "bore", label: "보어 Ø", def: 60, min: 0, max: 400 },
         { k: "pcd", label: "볼트홀 PCD", def: 120, min: 10, max: 480 },
         { k: "holeD", label: "볼트홀 Ø", def: 12, min: 0, max: 40 },
-        { k: "n", label: "볼트홀 수", def: 6, min: 0, max: 12 }
+        { k: "n", label: "볼트홀 수", def: 6, min: 0, max: 12, unit: "개" }
       ]
     },
     shaft: {
@@ -2538,8 +2544,8 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     ctx.restore();
   }
 
-  function drawBracketViews(ctx, L, s){
-    var W = P.W * s, H = P.H * s, T = P.T * s, A = L.A, B = L.B, C = L.C;
+  function drawBracketViews(ctx, LY, s){
+    var W = P.W * s, H = P.H * s, T = P.T * s, A = LY.A, B = LY.B, C = LY.C;
     ctx.strokeStyle = "#111"; ctx.fillStyle = "#fff";
     // 평면도 (W×H)
     ctx.lineWidth = 0.5; ctx.strokeRect(A[0] - W / 2, A[1] - H / 2, W, H);
@@ -2578,8 +2584,8 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     label(ctx, C[0], C[1] + T / 2 + 14, "우측면도");
   }
 
-  function drawFlangeViews(ctx, L, s){
-    var D = P.W * s, T = P.T * s, A = L.A, B = L.B, C = L.C;
+  function drawFlangeViews(ctx, LY, s){
+    var D = P.W * s, T = P.T * s, A = LY.A, B = LY.B, C = LY.C;
     ctx.strokeStyle = "#111"; ctx.fillStyle = "#fff";
     ctx.beginPath(); ctx.arc(A[0], A[1], D / 2, 0, Math.PI * 2); ctx.lineWidth = 0.5; ctx.stroke();
     if (P.pcd > 0 && P.holeD > 0 && P.n > 0) {
@@ -2612,9 +2618,9 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     });
   }
 
-  function drawShaftViews(ctx, L, s){
+  function drawShaftViews(ctx, LY, s){
     var W = P.W * s, H = P.H * s, Ln = P.L * s, GW = P.grooveW * s, GD = P.grooveD * s;
-    var A = L.A, B = L.B, C = L.C;
+    var A = LY.A, B = LY.B, C = LY.C;
     ctx.strokeStyle = "#111"; ctx.fillStyle = "#fff";
     // 평면도 (W×L)
     ctx.lineWidth = 0.5; ctx.strokeRect(A[0] - W / 2, A[1] - Ln / 2, W, Ln);
@@ -2696,7 +2702,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
   function renderFields(){
     var host = CAD.$("#partFields"); if (!host) return;
     host.innerHTML = '<div class="grid2">' + partDef().fields.map(function(f){
-      return '<div class="field"><label for="pf_' + f.k + '">' + f.label + " (mm)</label>" +
+      return '<div class="field"><label for="pf_' + f.k + '">' + f.label + " (" + (f.unit === undefined ? "mm" : f.unit) + ")</label>" +
         '<input id="pf_' + f.k + '" type="number" data-p="' + f.k + '" min="' + f.min + '" max="' + f.max + '" step="1" value="' + Math.round(P[f.k]) + '"></div>';
     }).join("") + "</div>";
   }
