@@ -423,7 +423,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
             <button class="btn" id="btnSimReset" type="button">리셋</button>
           </div>
           <div class="field" style="margin-top:9px">
-            <label for="simSpeed">속도 <b id="simSpeedVal" style="color:var(--teal)">×1</b> <span style="color:var(--mute2);font-weight:600">(×1 ≈ 10배속 시뮬레이션)</span></label>
+            <label for="simSpeed">속도 <b id="simSpeedVal" style="color:var(--teal)">×1</b> <span style="color:var(--mute2);font-weight:600">(×1 ≈ 실시간 20배속)</span></label>
             <input id="simSpeed" type="range" min="1" max="10" step="1" value="1">
           </div>
           <div class="kv" style="margin-top:4px"><span>시뮬레이션 시계</span><b id="simClock">00:00:00</b></div>
@@ -2453,7 +2453,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     L(ctx, x1 - 1.1, y + 1.1, x1 + 1.1, y - 1.1, 0.2, "#111");
     L(ctx, x2 - 1.1, y + 1.1, x2 + 1.1, y - 1.1, 0.2, "#111");
     ctx.textAlign = "center"; ctx.textBaseline = "top";
-    ctx.fillStyle = "#111"; ctx.font = "600 2.5px 'Malgun Gothic', sans-serif";
+    ctx.fillStyle = "#111"; ctx.font = "600 3px 'Malgun Gothic', sans-serif";
     ctx.fillText(txt, (x1 + x2) / 2, y + 1.3);
   }
   function dimV(ctx, y1, y2, x, txt){
@@ -2462,7 +2462,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     L(ctx, x - 1.1, y2 + 1.1, x + 1.1, y2 - 1.1, 0.2, "#111");
     ctx.save(); ctx.translate(x - 1.3, (y1 + y2) / 2); ctx.rotate(-Math.PI / 2);
     ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillStyle = "#111";
-    ctx.font = "600 2.5px 'Malgun Gothic', sans-serif";
+    ctx.font = "600 3px 'Malgun Gothic', sans-serif";
     ctx.fillText(txt, 0, 0); ctx.restore();
   }
   function centerMarks(ctx, x, y, r){
@@ -2471,7 +2471,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
   }
   function label(ctx, x, y, txt, size, color){
     ctx.textAlign = "center"; ctx.textBaseline = "top";
-    ctx.fillStyle = color || "#111"; ctx.font = "600 " + (size || 2.8) + "px 'Malgun Gothic', sans-serif";
+    ctx.fillStyle = color || "#111"; ctx.font = "700 " + (size || 3.2) + "px 'Malgun Gothic', sans-serif";
     ctx.fillText(txt, x, y);
   }
 
@@ -2484,22 +2484,25 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     var ctx = sheet.getContext("2d");
     ctx.setTransform(d.dpr, 0, 0, d.dpr, 0, 0);
     ctx.fillStyle = "#f4f5f2"; ctx.fillRect(0, 0, d.w, d.h);
-    var sc = Math.min(d.w / 420, d.h / 297);
+    var sc = Math.min(d.w / 297, d.h / 210);
     ctx.save();
-    ctx.translate((d.w - 420 * sc) / 2, (d.h - 297 * sc) / 2);
+    ctx.translate((d.w - 297 * sc) / 2, (d.h - 210 * sc) / 2);
     ctx.scale(sc, sc);
-    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 420, 297);
-    // 프레임
-    ctx.strokeStyle = "#111"; ctx.lineWidth = 0.5; ctx.strokeRect(7, 7, 406, 283);
-    ctx.lineWidth = 0.2; ctx.strokeRect(9, 9, 402, 279);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 297, 210);
+    // 프레임 (A4 가로)
+    ctx.strokeStyle = "#111"; ctx.lineWidth = 0.5; ctx.strokeRect(6, 6, 285, 198);
+    ctx.lineWidth = 0.2; ctx.strokeRect(8, 8, 281, 194);
 
-    var maxDim = P.type === "flange" ? P.W : P.type === "shaft" ? Math.max(P.W, P.H, P.L) : Math.max(P.W, P.H);
-    var scales = [2, 1.75, 1.5, 1.25, 1, 0.75, 0.5, 0.35, 0.25, 0.2];
-    var s = 0.25;
-    for (var si = 0; si < scales.length; si++) { if (maxDim * scales[si] <= 168) { s = scales[si]; break; } }
+    var maxW = P.type === "flange" ? P.W : P.type === "shaft" ? P.W : Math.max(P.W, P.H);
+    var maxH = P.type === "flange" ? P.W : P.type === "shaft" ? P.L : P.H;
+    var scales = [2, 1.75, 1.5, 1.25, 1, 0.75, 0.5, 0.35, 0.25, 0.2, 0.15, 0.1];
+    var s = 0.1;
+    for (var si = 0; si < scales.length; si++) {
+      if (maxW * scales[si] <= 148 && maxH * scales[si] <= 88) { s = scales[si]; break; }
+    }
 
-    var CX1 = 118, CX2 = 268;
-    var topY = 88, botY = 196;
+    var CX1 = 98, CX2 = 232;
+    var topY = 56, botY = 142;
 
     ctx.lineJoin = "round";
     if (P.type === "bracket") drawBracketViews(ctx, CX1, topY, botY, CX2, s);
@@ -2507,27 +2510,27 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     else drawShaftViews(ctx, CX1, topY, botY, CX2, s);
 
     // 표제란
-    var tb = { x: 292, y: 228, w: 118, h: 58 };
+    var tb = { x: 186, y: 160, w: 102, h: 42 };
     ctx.fillStyle = "#fff"; ctx.strokeStyle = "#111"; ctx.lineWidth = 0.4;
     ctx.fillRect(tb.x, tb.y, tb.w, tb.h); ctx.strokeRect(tb.x, tb.y, tb.w, tb.h);
-    L(ctx, tb.x, tb.y + 14, tb.x + tb.w, tb.y + 14, 0.22);
-    L(ctx, tb.x, tb.y + 27, tb.x + tb.w, tb.y + 27, 0.22);
-    L(ctx, tb.x, tb.y + 40, tb.x + tb.w, tb.y + 40, 0.22);
-    L(ctx, tb.x + 76, tb.y + 27, tb.x + 76, tb.y + tb.h, 0.22);
+    L(ctx, tb.x, tb.y + 12, tb.x + tb.w, tb.y + 12, 0.22);
+    L(ctx, tb.x, tb.y + 22, tb.x + tb.w, tb.y + 22, 0.22);
+    L(ctx, tb.x, tb.y + 32, tb.x + tb.w, tb.y + 32, 0.22);
+    L(ctx, tb.x + 62, tb.y + 22, tb.x + 62, tb.y + tb.h, 0.22);
     ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillStyle = "#111";
-    ctx.font = "700 4px 'Malgun Gothic', sans-serif";
-    ctx.fillText(partDef().label, tb.x + 3, tb.y + 3.5);
-    ctx.font = "600 2.2px 'Malgun Gothic', sans-serif"; ctx.fillStyle = "#0a6b5c";
-    ctx.textAlign = "right"; ctx.fillText("PARK LAB · AI CAD", tb.x + tb.w - 3, tb.y + 4.5);
+    ctx.font = "700 4.4px 'Malgun Gothic', sans-serif";
+    ctx.fillText(partDef().label, tb.x + 3, tb.y + 3.2);
+    ctx.font = "600 2.1px 'Malgun Gothic', sans-serif"; ctx.fillStyle = "#0a6b5c";
+    ctx.textAlign = "right"; ctx.fillText("PARK LAB · AI CAD", tb.x + tb.w - 3, tb.y + 4.2);
     ctx.textAlign = "left"; ctx.fillStyle = "#111";
-    ctx.font = "600 2.4px 'Malgun Gothic', sans-serif";
-    ctx.fillText(paramSummary(), tb.x + 3, tb.y + 17.5);
-    ctx.fillText("축척 ×" + s + " · 단위 mm", tb.x + 3, tb.y + 30.5);
-    ctx.fillText("도번 CAD-P-01", tb.x + 3, tb.y + 43.5);
-    ctx.fillText(CAD.stamp(), tb.x + 79, tb.y + 30.5);
-    ctx.fillText("3D 파라메트릭", tb.x + 79, tb.y + 43.5);
+    ctx.font = "600 2.3px 'Malgun Gothic', sans-serif";
+    ctx.fillText(paramSummary(), tb.x + 3, tb.y + 14.2);
+    ctx.fillText("축척 ×" + s + " · 단위 mm", tb.x + 3, tb.y + 24.2);
+    ctx.fillText("도번 CAD-P-01", tb.x + 3, tb.y + 34.2);
+    ctx.fillText(CAD.stamp(), tb.x + 65, tb.y + 24.2);
+    ctx.fillText("3D 파라메트릭", tb.x + 65, tb.y + 34.2);
     ctx.font = "400 2px 'Malgun Gothic', sans-serif"; ctx.fillStyle = "#555";
-    ctx.fillText("AI CAD 스튜디오 · 3D 모델에서 자동 추출한 2D 정투영 도면", 11, 291);
+    ctx.fillText("AI CAD 스튜디오 · 3D 모델에서 자동 추출한 2D 정투영 도면 · 단위 mm", 10, 201);
     ctx.restore();
   }
 
@@ -3077,7 +3080,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
           var ok = true;
           if (jb.to.kind === "machine") {
             var tm = S.machines[jb.to.idx];
-            if (tm.inBuf.length < CFG.buffer) tm.inBuf.push(a.carrying);
+            if (tm.inBuf.length < CFG.buffer) { a.carrying.claimed = false; tm.inBuf.push(a.carrying); }
             else { ok = false; a.state = "waitDrop"; a.timer = 0.4; }
           } else {
             S.produced++;
@@ -3093,6 +3096,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
         if (a.timer <= 0) {
           var jj = a.job;
           if (jj.to.kind === "machine" && S.machines[jj.to.idx].inBuf.length < CFG.buffer) {
+            a.carrying.claimed = false;
             S.machines[jj.to.idx].inBuf.push(a.carrying);
             a.carrying = null; a.job = null; a.state = "idle";
           } else if (jj.to.kind === "finish") {
@@ -3480,6 +3484,13 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
         running: S.running, t: Math.round(S.t), produced: S.produced,
         machines: CFG.machines, agvs: CFG.agvs,
         util: S.machines.map(function(m){ return Math.round(m.busy / Math.max(1, S.t) * 100); })
+      };
+    },
+    debug: function(){
+      return {
+        t: Math.round(S.t), produced: S.produced,
+        machines: S.machines.map(function(m){ return { st: m.state, inB: m.inBuf.length, outB: m.outBuf.length, busy: Math.round(m.busy) }; }),
+        agvs: S.agvs.map(function(a){ return { st: a.state, x: +a.x.toFixed(2), y: +a.y.toFixed(2), path: a.path.length, carry: a.carrying ? a.carrying.id : 0, job: a.job ? (a.job.from.kind + "->" + a.job.to.kind + (a.job.to.idx != null ? a.job.to.idx : "")) : null }; })
       };
     }
   };
