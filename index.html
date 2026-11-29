@@ -763,6 +763,7 @@ footer code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10
 .tgroup-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px;row-gap:3px;margin:0 0 8px;font-size:10.5px;font-weight:750;letter-spacing:.06em;color:var(--mute2)}
 .tgroup-h i{width:5px;height:5px;border-radius:50%;background:var(--tc,#5aa2ff);box-shadow:0 0 7px var(--tc,#5aa2ff);font-style:normal}
 .tgroup-h .note{font-weight:600;letter-spacing:0;color:var(--mute2);opacity:.95}
+.tgroup-t{white-space:nowrap}
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tgrid.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tgrid.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -2558,7 +2559,7 @@ function renderTeam(){
     var G = groups[g], tiles = "";
     for (var i=0;i<G.ids.length;i++) tiles += tileHTML(G.ids[i]);
     html += '<div class="tgroup">'+
-      '<h4 class="tgroup-h" style="--tc:'+G.c+'"><i></i>'+G.t+
+      '<h4 class="tgroup-h" style="--tc:'+G.c+'"><i></i><span class="tgroup-t">'+G.t+'</span>'+
         (G.note ? ' <span class="note">· '+G.note+'</span>' : '')+'</h4>'+
       '<div class="tgrid'+(G.cls ? " " + G.cls : "")+'">'+tiles+'</div></div>';
   }
