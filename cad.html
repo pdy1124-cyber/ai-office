@@ -985,6 +985,8 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
       ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
 
       if (b.w > 54 && b.h > 34) {
+        ctx.save();
+        ctx.beginPath(); ctx.rect(b.x + 2, b.y + 2, b.w - 4, b.h - 4); ctx.clip();
         var cx = b.x + b.w / 2, cy = b.y + b.h / 2;
         var f1 = Math.min(14, Math.max(9.5, r.h * V.k / 9));
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -998,6 +1000,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
           ctx.fillStyle = "rgba(55,224,198,.9)";
           ctx.fillText(CAD.comma(roomAreaM2(r), 1) + "㎡ · " + CAD.comma(roomAreaM2(r) / 3.305785, 1) + "평", cx, cy + 15);
         }
+        ctx.restore();
       }
     }
   }
@@ -2576,13 +2579,13 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     label(ctx, A[0], A[1] + H / 2 + 14, "평면도");
     // 정면도 (W×T)
     ctx.lineWidth = 0.5; ctx.strokeRect(B[0] - W / 2, B[1] - T / 2, W, T);
-    centerMarks(ctx, B[0], B[1], W / 2);
+    centerMarks(ctx, B[0], B[1], Math.min(W / 2, Math.max(T * 1.6, 6)));
     dimH(ctx, B[0] - W / 2, B[0] + W / 2, B[1] + T / 2 + 8, CAD.comma(P.W));
     dimV(ctx, B[1] - T / 2, B[1] + T / 2, B[0] + W / 2 + 10, CAD.comma(P.T));
     label(ctx, B[0], B[1] + T / 2 + 14, "정면도");
     // 우측면도 (H×T)
     ctx.lineWidth = 0.5; ctx.strokeRect(C[0] - H / 2, C[1] - T / 2, H, T);
-    centerMarks(ctx, C[0], C[1], H / 2);
+    centerMarks(ctx, C[0], C[1], Math.min(H / 2, Math.max(T * 1.6, 6)));
     dimH(ctx, C[0] - H / 2, C[0] + H / 2, C[1] + T / 2 + 8, CAD.comma(P.H));
     dimV(ctx, C[1] - T / 2, C[1] + T / 2, C[0] + H / 2 + 10, CAD.comma(P.T));
     label(ctx, C[0], C[1] + T / 2 + 14, "우측면도");
