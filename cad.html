@@ -2602,7 +2602,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     centerMarks(ctx, A[0], A[1], D / 2 + 2);
     dimH(ctx, A[0] - D / 2, A[0] + D / 2, A[1] + D / 2 + 8, "Ø" + CAD.comma(P.W));
     label(ctx, A[0], A[1] + D / 2 + 14, "평면도");
-    label(ctx, A[0], A[1] - D / 2 - 7, "보어 Ø" + CAD.comma(P.bore) + " · PCD Ø" + CAD.comma(P.pcd) + " · 볼트홀 " + P.n + "×Ø" + CAD.comma(P.holeD), 2.6, "#0a6b5c");
+    label(ctx, A[0], A[1] + D / 2 + 19.5, "보어 Ø" + CAD.comma(P.bore) + " · PCD Ø" + CAD.comma(P.pcd) + " · 볼트홀 " + P.n + "×Ø" + CAD.comma(P.holeD), 2.6, "#0a6b5c");
     // 정면도 / 우측면도 (D×T)
     [[B, "정면도"], [C, "우측면도"]].forEach(function(pair){
       var pos = pair[0];
@@ -2767,7 +2767,11 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
     if (/플랜지|flange/i.test(t)) type = "flange";
     else if (/샤프트|shaft|블록/i.test(t)) type = "shaft";
     else if (/브라켓|bracket|브래킷/i.test(t)) type = "bracket";
-    if (type && type !== P.type) { P = defaults(type); P.type = type; }
+    if (type && type !== P.type) {
+      P = defaults(type); P.type = type;
+      var selEl = CAD.$("#partType");
+      if (selEl) selEl.value = type;
+    }
     if (!type && !P.type) P = defaults("bracket");
 
     var hits = [];
@@ -2943,8 +2947,8 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
   /* ── 좌표 ── */
   var V = { k: 30, ox: 0, oy: 0 };
   function fitView(){
-    var fw = floorW(), fh = 11.5;
-    V.k = Math.min(W / (fw + 2), H / (fh + 2));
+    var fw = floorW(), fh = 11.2;
+    V.k = Math.min(W / (fw + 1.6), H / (fh + 0.4));
     V.ox = (W - fw * V.k) / 2;
     V.oy = (H - fh * V.k) / 2;
   }
@@ -3265,9 +3269,11 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
       ctx.fillStyle = filled ? (side === "in" ? "rgba(177,140,255,.85)" : "rgba(74,222,128,.85)") : "rgba(255,255,255,.07)";
       ctx.fillRect(x - s / 2, yy, s, s);
     }
-    ctx.fillStyle = "rgba(133,149,173,.7)"; ctx.font = "600 7.5px Pretendard, sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "top";
-    ctx.fillText(side === "in" ? "IN" : "OUT", x, top - 10);
+    if (V.k > 42) {
+      ctx.fillStyle = "rgba(133,149,173,.6)"; ctx.font = "600 6.5px Pretendard, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(side === "in" ? "IN" : "OUT", x, top - 9);
+    }
   }
 
   function hms(sec){
@@ -3409,7 +3415,7 @@ table.mini tr.tot td{color:#fff;font-weight:780;border-top:1px solid var(--line2
   function resize(){
     var hostc = canvas.parentElement;
     var w = Math.max(320, Math.floor(hostc.getBoundingClientRect().width));
-    var h = Math.round(CAD.clamp(w * 0.46, 260, 580));
+    var h = Math.round(CAD.clamp(w * 0.56, 300, 620));
     W = w; H = h;
     canvas.style.height = H + "px";
     canvas.width = Math.round(W * DPR);
