@@ -292,6 +292,7 @@ T('UI — 클립 목록(순서·길이·✕)·총 길이·라벨', function(){
   has(document.getElementById('videoMultiInfo').innerHTML, '총 8.5초', '안내 총 길이');
   eq(document.getElementById('clipEndLabel').textContent, '총 목표 길이 (초 · 클립 하이라이트 합계)', '라벨');
   ok(beatTimes().len > 8, '비트시트 총 길이 = 타임라인');
+  has(document.getElementById('beatSheet').innerHTML, '총 8.5초', '비트시트도 총 길이로 갱신');
 
   resetVideo();
   eq(box.style.display, 'none', '클립 없으면 패널 숨김');
