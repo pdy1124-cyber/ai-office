@@ -1388,8 +1388,11 @@ function updatePhotoInfo() {
   const len = Math.max(0, ce - cs);
   const replaced = photos.filter(p => p.video && p.video.el).length;
   const split = photos.filter(p => p.video && p.video.split).length;
+  const per = is3D()
+    ? `컷당 5초(사진 1은 제목·① 10초)`
+    : `컷당 약 ${(len / n).toFixed(1)}초`;      // v3.9.21: 3D는 제목 1컷이 더 붙는다
   info.textContent = n
-    ? `${n}장 · 컷당 약 ${(len / n).toFixed(1)}초 · 총 ${len.toFixed(1)}초 · Flow로 바꿀 컷 ${replaced}개` +
+    ? `${n}장 · ${per} · 총 ${len.toFixed(1)}초 · Flow로 바꿀 컷 ${replaced}개` +
       (split ? ` · 🎬 통영상 분할 ${split}컷` : '') +
       (n > PHOTO_AI_MAX ? ` · AI에는 앞 ${PHOTO_AI_MAX}장만 넘김` : '') +
       (aiAnalyzed ? ' · ✅ AI 분석 완료' : ' · 아직 AI 분석 전(프롬프트 기본값)')
@@ -3263,6 +3266,13 @@ async function analyzeVideo() {
       ce = multiTotal();
     }
     if (mode === 'photo') ce = cs + photoFlowLen(Math.max(1, photos.length));   // v3.9.21: 3D는 제목 1컷 + 유형 N컷 = (N+1)×5초
+    // v3.9.21: 3D 사진 모드는 슬롯이 5초로 고정 — 개수(N+1)가 맞으면 AI가 준 시간을 슬롯 경계에 딱 맞춰 자막↔사진 밀림을 막는다
+    if (mode === 'photo' && is3D() && Array.isArray(captionList) && captionList.length === slot3DN(photos.length)) {
+      const step = (ce - cs) / slot3DN(photos.length);
+      captionList = captionList.map((c, i) => Object.assign({}, c, {
+        start: +(cs + i * step).toFixed(1), end: +(cs + (i + 1) * step).toFixed(1)
+      }));
+    }
     else if (!isMultiVideo() && ce - cs > 42) ce = cs + 42;            // 영상은 42초 상한 강제 (기존 35~45초 압축 유지)
     document.getElementById('clipStart').value = cs.toFixed(1);
     document.getElementById('clipEnd').value = ce.toFixed(1);

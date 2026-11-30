@@ -253,6 +253,7 @@ chk('drawCommentBar3D 가 slot3DN 사용', re.search(r'function drawCommentBar3D
 chk('currentCutAspect 가 slot3DAt 사용', 'const { idx } = is3D() ? slot3DAt(t, photos.length, len) : cutIndexAt' in src)
 chk('sync3DCaptions 슬롯 수 = N+1', 'const want = (cnt || CUT3D_CUTS) + 1;' in src)
 chk('buildPrompt3D 슬롯 = N+1 · 유형 = N', 'const slots = n + 1;' in src and 'const types = n;' in src)
+chk('AI 자막 시간을 5초 슬롯 경계로 정렬', 'captionList.length === slot3DN(photos.length)' in src)
 chk('사진 라벨 [3D] k번 사진 = captions[k]', '[3D] ${idx + 1}번 사진 = captions[${idx + 1}]' in src)
 chk('사진 라벨 — 1번 사진은 표지에도 나옴', '[3D] 1번 사진 = captions[1]' in src and '표지 captions[0](영상 전체 제목, 번호 금지)에도 나옴' in src)
 chk('사용설명서 v3.9.21 항목', 'v3.9.21 1컷 제목 + 사진 전부 ①~N' in html)

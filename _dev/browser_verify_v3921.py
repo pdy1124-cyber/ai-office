@@ -16,10 +16,13 @@ from playwright.sync_api import sync_playwright
 
 TARGET = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath('shorts.html')
 URL = TARGET if TARGET.startswith('http') else 'file://' + TARGET
-OUT = '_dev/_verify_v3921'
+LIVE = TARGET.startswith('http')
+OUT = '_dev/_verify_v3921/live' if LIVE else '_dev/_verify_v3921'
 os.makedirs(OUT, exist_ok=True)
 PHOTOS = [os.path.abspath(f'_dev/_verify_v3921/photo{i}.jpg') for i in (1, 2, 3, 4)]
-INDEX = os.path.abspath('index.html')
+_ix = sys.argv[2] if len(sys.argv) > 2 else 'index.html'
+INDEX = _ix if _ix.startswith('http') else os.path.abspath(_ix)
+INDEX_URL = INDEX if INDEX.startswith('http') else 'file://' + INDEX
 
 report = []
 
@@ -139,7 +142,7 @@ with sync_playwright() as pw:
     errs2 = []
     page2.on('pageerror', lambda e: errs2.append(str(e)))
     page2.on('console', lambda m: errs2.append('console:' + m.text) if m.type == 'error' else None)
-    page2.goto('file://' + INDEX)
+    page2.goto(INDEX_URL)
     page2.wait_for_timeout(900)
     top = page2.evaluate("""() => {
       const direct = [];
