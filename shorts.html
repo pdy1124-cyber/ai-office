@@ -53,6 +53,21 @@
   .beat { font-size:12px; font-weight:700; color:var(--sub); background:#f1f5f9; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap; }
   .beat.twist { background:#fef3c7; border-color:#fcd34d; color:#92400e; }
   .hint { font-size:12px; color:var(--sub); line-height:1.5; font-weight:600; }
+  /* ── v3.9.22: AI 주제·제목 명령어 칸(선택 · 비우면 자동) — 영상·사진 모드 공통, ✨ AI 버튼 바로 위 ──
+     폰에서 타자 부담이 없도록 라벨 1줄 + 입력 1칸 + 퀵 칩 1~2줄(11px)로만 차지한다. */
+  .aihint { margin-bottom:10px; }
+  .aihint label { margin-bottom:5px; }
+  .aihint label .opt { font-size:11.5px; font-weight:600; color:#94a3b8; }
+  .aihint input { font-size:15px; padding:10px 11px; }
+  .aihint input::placeholder { font-size:12.5px; color:#94a3b8; }
+  .topicchips { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .topicchip {
+    border:1px solid #bfdbfe; background:#eff6ff; color:#1e3a8a; border-radius:999px;
+    padding:4px 8px; font-size:11px; font-weight:700; line-height:1.2; cursor:pointer; white-space:nowrap;
+  }
+  .topicchip.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .aihint-note { margin:6px 0 0; font-size:11px; line-height:1.4; }
+  .aihint-note.on { color:#166534; }
   .seg { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
   .seg button {
     border:1px solid var(--line); background:#f8fafc; color:var(--sub);
@@ -314,6 +329,22 @@
           <option value="3d">3D 공감·유형 — 상단 흰+노랑 굵은 테두리</option>
         </select>
       </div>
+      <!-- v3.9.22: AI 주제·제목 명령어(선택) — 영상 모드·사진 모드 공통으로 ✨ AI 버튼 바로 위.
+           비워두면 사진 전체를 훑어 공통 주제를 잡는 기본 규칙이 프롬프트에 들어가고,
+           적으면 그 문장이 프롬프트 최상단 [대표/사용자 직접 지정 주제·명령어 — 최우선 반영]으로 박힌다. -->
+      <div class="field aihint">
+        <label for="aiTopicHint">💬 AI에게 줄 주제 · 제목 명령어 <span class="opt">(선택 · 비우면 자동)</span></label>
+        <input id="aiTopicHint" type="text" maxlength="120" autocomplete="off" enterkeyhint="done"
+               placeholder="예: 요즘 릴스 핫한 여친룩 7가지 / 반전 매력 모음 (비우면 사진 보고 자동)"
+               oninput="onTopicHintInput()">
+        <div class="topicchips" id="topicChips" role="group" aria-label="주제 명령어 빠른 입력">
+          <button type="button" class="topicchip" onclick="fillTopicHint(this)">예쁜 코디·분위기 모음</button>
+          <button type="button" class="topicchip" onclick="fillTopicHint(this)">반전 매력 비교</button>
+          <button type="button" class="topicchip" onclick="fillTopicHint(this)">초보자 실수 모음</button>
+          <button type="button" class="topicchip" onclick="fillTopicHint(this)">일상 브이로그 무드</button>
+        </div>
+        <div class="hint aihint-note" id="topicHintNote">비워두셔도 됩니다 — 사진을 <b>전부</b> 훑어 공통 주제로 뽑고, <b>한 장(헬스장 등)만 보고 제목을 정하지 않습니다.</b></div>
+      </div>
       <button type="button" class="btn" id="aiBtn" onclick="analyzeVideo()">✨ AI로 하이라이트·훅·자막 자동 생성</button>
       <div class="status" id="aiStatus">영상이나 사진을 선택하고 버튼을 눌러 주세요</div>
     </div>
@@ -459,6 +490,7 @@
           <li><b>쇼츠 만들기</b> — 2번 탭에서 미리보기로 확인하고 <b>⬇ 영상 저장</b>. 22초 반전·36~42초 마무리·9:16이 한 번에 구워집니다.</li>
         </ol>
         <ul style="padding-left:18px;margin:12px 0 0;">
+          <li>💬 <b>AI 주제·제목 명령어 칸(v3.9.22)</b> — ✨ AI 버튼 <b>바로 위</b>의 <b>💬 AI에게 줄 주제 · 제목 명령어(선택 · 비우면 자동)</b>에 원하는 주제·제목·톤을 적으면, 그 문장이 프롬프트 <b>맨 앞</b> <code>[대표/사용자 직접 지정 주제·명령어 — 최우선 반영]</code>으로 들어가 <b>제목·훅·컷별 자막(①~N)</b>이 전부 그 방향으로 나옵니다(예: "요즘 릴스 핫한 여친룩 7가지"). <b>비워두면 자동</b> — 사진을 <b>전부 먼저 훑어</b> 모든 사진에 어울리는 <b>상위 공통 주제</b>를 잡고, <b>헬스장 사진 한 장만 보고 제목을 정하지 않습니다</b>. 카페·한옥·헬스장·패션쇼처럼 서로 다른 사진이면 "상황별 반전 매력 6가지"·"분위기 180도 다른 스타일 6선"처럼 넓은 제목을 씁니다. 퀵 칩 4개(예쁜 코디·분위기 모음 / 반전 매력 비교 / 초보자 실수 모음 / 일상 브이로그 무드)를 누르면 바로 채워지고, <b>같은 칩을 다시 누르면 비워집니다</b>.</li>
           <li>⚙️ API 키는 이 폰 브라우저에만 저장됩니다(1회 입력). <b>🔗 API 키 연결 테스트</b>로 확인해 두세요. 키가 없거나 한도를 보고 싶으면 <b>⚙️ API 키</b> 창의 <b>🔑 API 키 확인·발급</b>(aistudio.google.com/apikey) · <b>📊 무료 사용량·한도 보기</b>(aistudio.google.com/usage) 바로가기를 누르면 됩니다(v3.9.15).</li>
           <li>⏱ AI 분석은 상태줄에 <b>경과 시간</b>이 표시되고, 무응답이면 에러로 끊지 않고 <code>gemini-3.8-flash → 3.5-flash-lite → 3.6-flash</code>로 <b>자동 전환</b>해 다시 시도합니다. <b>사진 모드·재동기화는 모델당 25초</b>라 3개 모델을 <b>75초 안에</b> 다 시도하고(전체 90초), <b>큰 동영상 파일 분석만 1회 최대 120초</b>(전체 4분)입니다(v3.9.16). 응답은 <code>maxOutputTokens 2048</code>로 잘라 장문·추론 지연을 막습니다.</li>
           <li>🌐 <b>네트워크가 끊겨도</b>(<code>Failed to fetch</code>) 바로 에러로 끝내지 않고 <b>1.5초 후 그 모델에서 한 번 더</b> 시도하고, 그래도 안 되면 <b>다음 모델로 넘어가</b> 다시 시도합니다(v3.9.13). 3개 모델이 모두 끊겼을 때만 안내가 뜨며, 그때도 <b>넣어 둔 사진은 그대로 남습니다</b>.</li>
@@ -1828,7 +1860,9 @@ function buildRetimePrompt(cs, ce, frameCount) {
   const n = Math.max(1, photos.length);
   const allVideo = nVideo >= n;
   const len = ce - cs;
-  return `당신은 유튜브 쇼츠 편집자입니다. 첨부한 프레임은 이미 완성된 세로 영상(9:16)의 실제 장면입니다. JSON으로만 답하세요.
+  // v3.9.22: 2차 재동기화에서도 적어 둔 주제·명령어의 톤을 유지한다(타이밍만 실제 장면에 맞춤).
+  const hintHead = topicHintBlock('[2차 재동기화 — 명령어 유지] 제목·흰 줄·노랑 줄·자막의 주제·톤은 위 명령어를 그대로 유지하고, 실제 장면에 맞춰 타이밍(start/end·반전 시점)만 고치세요.');
+  return `${hintHead}당신은 유튜브 쇼츠 편집자입니다. 첨부한 프레임은 이미 완성된 세로 영상(9:16)의 실제 장면입니다. JSON으로만 답하세요.
 [작업] 1차 결과의 주제·훅·말투는 그대로 유지하고, **실제 영상 장면의 전환·동작·피사체에 맞춰 자막 타이밍과 반전 시점만** 정확히 다시 맞추세요.
 [영상 구성] ${n}컷 타임라인 ${cs.toFixed(1)}~${ce.toFixed(1)}초(총 ${len.toFixed(1)}초) · 영상으로 교체된 컷 ${nVideo}개${allVideo ? ' (통영상 1개를 컷 수만큼 균등 분할한 경우 포함)' : ''} · 컷당 약 ${(len / n).toFixed(1)}초 · 프레임 ${frameCount}장을 시간순("t=절대초")으로 보냅니다.
 [채널] ${channel}
@@ -2390,7 +2424,9 @@ function buildPromptMulti(clips, total) {
   const clipList = list.map((c, i) => `클립 ${i + 1}: ${c.name || ('clip' + (i + 1))} · 원본 ${(Number(c.dur) || 0).toFixed(1)}초`).join(' / ');
   const sumDur = list.reduce((a, c) => a + (Number(c.dur) || 0), 0);
   const per = +Math.min(MULTI_CLIP_MAX, Math.max(MULTI_CLIP_MIN, (Number(total) || 0) / n)).toFixed(1);
-  return `당신은 유튜브 쇼츠 편집자입니다. 첨부한 영상 클립 ${n}개의 장면(클립마다 균등 간격 프레임)을 보고 JSON으로만 답하세요.
+  // v3.9.22: 주제·명령어를 적었으면 멀티 클립 분석에도 같은 문장을 최우선으로 넣는다.
+  const hintHead = topicHintBlock('[명령어 우선 — 클립 전체] 클립마다 고르는 하이라이트 구간과 cues(자막)도 이 주제·톤에 맞춰 고르고, 클립 1 → 마지막 클립이 하나의 주제로 이어지게 하세요.');
+  return `${hintHead}당신은 유튜브 쇼츠 편집자입니다. 첨부한 영상 클립 ${n}개의 장면(클립마다 균등 간격 프레임)을 보고 JSON으로만 답하세요.
 [채널] ${channel} — ${preset.guide}
 [훅 문형] ${formRule}${sampleRule}
 [클립] ${clipList} — 원본 합계 ${sumDur.toFixed(1)}초
@@ -3066,6 +3102,79 @@ async function photoParts(max, st) {
   return parts;
 }
 
+/* ───────── v3.9.22: AI 주제·제목 명령어 (선택) ─────────
+   대표 요청: "사진 6~7장(카페·산타·한옥·헬스장·패션쇼)을 넣었더니 헬스장 사진 한 장만 보고
+   '혼자 운동할 때 꼭 있는 유형 7가지'라는 엉뚱한 제목을 뽑았다. 제목을 잘 몰라 자동으로 돌리는 경우가 많다."
+   → ① 입력칸이 비어 있으면 : 사진을 전부 먼저 훑고 '모든 사진에 어울리는 상위 공통 주제'를 잡는 규칙(주제 도출 금지·체크리스트)을 프롬프트에 박는다.
+     ② 입력칸에 적으면 : 그 문장을 프롬프트 최상단 [대표/사용자 직접 지정 주제·명령어 — 최우선 반영]으로 넣어 제목·훅·자막을 강제한다. */
+const TOPIC_HINT_MAX = 120;
+
+// 입력한 명령어(공백 정리 · 120자 상한) — 비어 있으면 ''
+function topicHintText() {
+  const el = document.getElementById('aiTopicHint');
+  if (!el) return '';
+  return String(el.value || '').replace(/\s+/g, ' ').trim().slice(0, TOPIC_HINT_MAX);
+}
+
+// 입력값이 있을 때만 프롬프트 최상단에 박는 블록 — title·hook1·hook2·captions[0]·①~N 전부 이 명령어를 따른다
+function topicHintBlock(extra) {
+  const hint = topicHintText();
+  if (!hint) return '';
+  return `[대표/사용자 직접 지정 주제·명령어 — 최우선 반영]: "${hint}"
+이 한 줄이 아래의 모든 규칙·예시·기본값보다 우선합니다. 제목(title = hook1·hook2 = captions[0])과 각 컷·유형 멘트(①~N)는 반드시 이 주제·제목·톤을 그대로 따르고, 사진·영상은 이 주제에 맞는 소재로만 씁니다. 사진에서 보이는 것과 명령어가 어긋나면 명령어를 따르세요(사진을 버리지 않고, 명령어에 없는 사물·장소·숫자는 지어내지 않습니다).${extra ? '\n' + extra : ''}
+`;
+}
+
+// 입력값이 없을 때 — 사진을 전부 훑고 공통 주제를 잡게 강제한다(한 장만 보고 제목 뽑는 사고 방지)
+function topicThemeRule(photoCount, is3D) {
+  const n = Math.max(1, photoCount || 1);
+  const d3 = is3D
+    ? `\n[3D 표지] captions[0]은 한 장이 아니라 [사진 1]~[사진 ${n}] 전체에 어울리는 제목이어야 합니다. 노랑 줄은 "꼭 있는 유형 ${n}가지" 형식을 유지해도 되고, 사진이 서로 다른 컨셉이면 "상황별 반전 매력 ${n}가지"·"시선 강탈 룩 ${n}가지"처럼 전체를 아우르는 표현으로 바꿔도 됩니다 — 숫자만 사진 수(${n})와 맞추세요. 어느 사진에도 안 어울리는 장소 단어는 제목에서 빼세요.`
+    : '';
+  return `[주제 도출 — 사진 ${n}장을 전부 먼저 훑는다] 제목·자막을 쓰기 전에 [사진 1]부터 [사진 ${n}]까지 인물·의상·배경·분위기를 한 장씩 나열한 다음, 그다음 제목을 정하세요.
+[절대 금지 — 한두 장만 보고 제목 정하기] 사진 1~2장(예: 헬스장 1장)만 보고 전체 제목을 정하지 마세요. 한 장의 장소·상황을 그대로 제목에 올리면 나머지 사진이 전부 어색해집니다.
+[공통 주제] 모든 사진이 하나도 어색하지 않게 들어맞는 상위 공통 주제(분위기·스타일·매력·일상·코디·여행 무드 등)를 잡으세요.
+[이질적 사진 조합] 카페·한옥·코스프레·헬스장·패션쇼처럼 서로 다른 장소·컨셉이 섞여 있으면 '헬스장 유형' 같은 좁은 주제를 쓰지 말고 "상황별 반전 매력 ${n}가지" · "분위기 180도 다른 스타일 ${n}선" · "시선 강탈 룩 ${n}가지"처럼 전체 사진이 다 어울리는 넓은 상위 제목을 쓰세요.
+[출력 전 체크리스트 — 스스로 검수] ① 제목(title = captions[0])이 [사진 1]부터 [사진 ${n}]까지 모든 사진에 공통으로 적용되는가? ② 제목에 한 사진만 가리키는 단어(헬스장·카페 등)가 들어가 다른 사진과 어긋나지 않는가? ③ 각 컷 자막은 그 컷 사진에 실제로 보이는 장면인가? — 셋 다 '예'일 때만 출력하세요.${d3}`;
+}
+
+// 칩 클릭 — 입력칸에 바로 채우고, 같은 칩을 다시 누르면 비운다(자동으로 되돌리기).
+function chipLabel(btn) {
+  if (!btn) return '';
+  const t = String(btn.textContent || (btn.dataset && btn.dataset.hint) || '').replace(/\s+/g, ' ').trim();
+  return t;
+}
+function fillTopicHint(btn) {
+  const el = document.getElementById('aiTopicHint');
+  if (!el) return;
+  const t = chipLabel(btn);
+  if (!t) return;
+  el.value = (topicHintText() === t) ? '' : t;
+  syncTopicChips();
+  if (typeof el.focus === 'function') { try { el.focus(); } catch (e) {} }
+}
+
+// 칩 활성 표시 + 안내 문구(직접 입력했을 때는 칩을 끄고 안내만 초록으로)
+function topicChipOn(text) { return !!text && topicHintText() === text; }
+function topicChipClass(text) { return 'topicchip' + (topicChipOn(text) ? ' on' : ''); }
+function syncTopicChips() {
+  const cur = topicHintText();
+  const wrap = document.getElementById('topicChips');
+  if (wrap && typeof wrap.querySelectorAll === 'function') {
+    wrap.querySelectorAll('.topicchip').forEach(function (b) {
+      if (b.classList && typeof b.classList.toggle === 'function') b.classList.toggle('on', topicChipOn(chipLabel(b)));
+    });
+  }
+  const note = document.getElementById('topicHintNote');
+  if (note) {
+    if (note.classList && typeof note.classList.toggle === 'function') note.classList.toggle('on', !!cur);
+    note.innerHTML = cur
+      ? '✅ 이 명령어가 제목·훅·컷별 자막(<b>①~N</b>)에 <b>최우선</b>으로 들어갑니다 — 사진은 이 주제에 맞는 소재로만 씁니다.'
+      : '비워두셔도 됩니다 — 사진을 <b>전부</b> 훑어 공통 주제로 뽑고, <b>한 장(헬스장 등)만 보고 제목을 정하지 않습니다.</b>';
+  }
+}
+function onTopicHintInput() { syncTopicChips(); }
+
 // 프롬프트는 buildPrompt() 한 곳에서 만든다 (화면 값 · 채널 프리셋 · 훅 문형 · 비트 규칙)
 function buildPrompt(dur, photoCount) {
   if (is3D()) return buildPrompt3D(dur, photoCount);
@@ -3097,9 +3206,16 @@ function buildPrompt(dur, photoCount) {
     ? `영상 총 길이는 ${dur.toFixed(1)}초입니다. 가장 흥미로운 38~42초 구간 하나를 골라 clip_start·clip_end(초)에 넣고, captions의 start/end도 반드시 clip_start~clip_end 안의 원본 절대 시간으로 맞추세요.`
     : `영상 총 길이는 ${dur.toFixed(1)}초입니다. clip_start는 0, clip_end는 ${Math.min(dur, 42).toFixed(1)}로 두고(최대 42초), 0초부터 끝까지 2~4초 단위로 captions를 나누세요.`);
 
-  const prompt = `당신은 유튜브 쇼츠 편집자입니다. 첨부한 ${isPhoto ? '사진들을 보고' : '영상을 보고(음성 포함)'} JSON으로만 답하세요.
+  // v3.9.22: 명령어가 있으면 프롬프트 최상단에 최우선 반영, 없으면 사진 전체를 훑어 공통 주제를 잡는 규칙을 넣는다.
+  const hintHead = topicHintBlock();
+  const themeRule = (isPhoto && !hintHead) ? `\n${topicThemeRule(photoCount, false)}` : '';
+  const hintEcho = hintHead
+    ? '\n[명령어 우선 — 글자 그대로] 제목·훅·자막·cuts 는 위 [대표/사용자 직접 지정 주제·명령어]를 따르고, 각 컷 자막은 그 컷 사진에 실제로 보이는 장면으로 씁니다. 명령어에 쓴 숫자·키워드·말투는 바꾸지 마세요.'
+    : '';
+
+  const prompt = `${hintHead}당신은 유튜브 쇼츠 편집자입니다. 첨부한 ${isPhoto ? '사진들을 보고' : '영상을 보고(음성 포함)'} JSON으로만 답하세요.
 [채널] ${channel} — ${preset.guide}
-[훅 문형] ${formRule}${sampleRule}
+[훅 문형] ${formRule}${sampleRule}${themeRule}${hintEcho}
 [비트] 0~3초 훅 / 3~22초 통념·오해 / 22초 "그런데" 반전 / 23~31초 반전 해법 / 31~36초 집에서 실행 / 36~39초 단정 / 39~42초 질문(읽지 않고 자막만)
 {
   "clip_start": 0.0,
@@ -3152,15 +3268,19 @@ function buildPrompt3D(dur, photoCount) {
       : `    · captions[${k}] = ${st}~${en}초 = [사진 ${k}] → ${mark(k - 1)} 유형 — [사진 ${k}]에 실제로 보이는 장면만`);
   }
   const cutMapTxt = cutMap.join('\n');
-  const prompt = `당신은 유튜브 쇼츠 편집자입니다. 첨부한 ${isPhoto ? '사진들을 보고' : '영상을 보고'} JSON으로만 답하세요.
+  // v3.9.22: 칸에 적은 주제·명령어가 있으면 프롬프트 최상단에서 최우선으로 박고,
+  //          비어 있으면 사진 전체를 훑어 공통 주제를 잡는 규칙(한 장만 보고 제목 금지)을 같이 박는다.
+  const hintHead = topicHintBlock(`[3D 명령어 준수] 표지 제목(captions[0].lines)·흰 줄·노랑 줄과 각 유형 멘트(${mark(0)}~${mark(n - 1)})는 위 명령어의 주제·톤을 그대로 따르되, 컷 구성(제목 1컷 + 사진 1~${n}의 ${mark(0)}~${mark(n - 1)})과 사진 1:1 규칙은 그대로 유지하세요.`);
+  const themeRule = (isPhoto && !hintHead) ? `\n${topicThemeRule(n, true)}` : '';
+  const prompt = `${hintHead}당신은 유튜브 쇼츠 편집자입니다. 첨부한 ${isPhoto ? '사진들을 보고' : '영상을 보고'} JSON으로만 답하세요.
 [채널] 3D 공감·유형 — 픽사(Pixar) 3D 일러스트 "공감 유형 ${types}가지" 개그 포맷. 같은 캐릭터가 컷마다 계속 나옵니다.
-[구성] 사진 ${n}장을 1장도 버리지 않습니다 — 1컷 = 표지(영상 전체 제목 훅) + 2~${slots}컷 = 사진 1~${n}의 ${mark(0)}~${mark(n - 1)} 유형 ${types}개. 합계 ${slots}컷 × ${slot}초 = ${dur.toFixed(1)}초. clip_start는 0, clip_end는 ${dur.toFixed(1)}입니다.${sampleNote}
+[구성] 사진 ${n}장을 1장도 버리지 않습니다 — 1컷 = 표지(영상 전체 제목 훅) + 2~${slots}컷 = 사진 1~${n}의 ${mark(0)}~${mark(n - 1)} 유형 ${types}개. 합계 ${slots}컷 × ${slot}초 = ${dur.toFixed(1)}초. clip_start는 0, clip_end는 ${dur.toFixed(1)}입니다.${sampleNote}${themeRule}
 [1:1 엄수 — 1칸 밀림 금지] 사진 k번째 = captions[k](k = 1 … ${n})입니다. 사진 1은 제목 captions[0]과 ${mark(0)} captions[1] 두 컷에 나옵니다. 각 유형 자막은 오직 [사진 k] 화면에 실제로 보이는 장면·동작·장소·옷차림만 묘사하세요! 절대 앞 사진의 내용을 다음 유형 자막에 쓰지 마세요(예: [사진 1] 내용을 captions[2] ${mark(1)}에 쓰면 1칸 밀림).
-  · [1컷 = 표지] captions[0]은 [사진 1] 위에 얹는 영상 전체 제목입니다. 상황 한 줄 + "꼭 있는 유형 ${types}가지"만 쓰고 ${mark(0)}·${mark(1)} 같은 번호를 붙이지 마세요. [사진 1]의 장면은 ${mark(0)}(captions[1])에서 설명합니다 — 표지에 넣으면 그 순간부터 1칸씩 밀립니다. (예: 사진 1이 헬스장 거울 셀카면 captions[0] = "혼자 운동할 때 / 꼭 있는 유형 ${types}가지 🏋️" 제목, captions[1] = "${mark(0)} 헬스장 거울 셀카")
+  · [1컷 = 표지] captions[0]은 [사진 1] 위에 얹는 영상 전체 제목입니다 — [사진 1] 한 장이 아니라 [사진 1]~[사진 ${n}] 전체에 어울리는 제목이어야 합니다. 상황 한 줄 + "꼭 있는 유형 ${types}가지"만 쓰고 ${mark(0)}·${mark(1)} 같은 번호를 붙이지 마세요. [사진 1]의 장면은 ${mark(0)}(captions[1])에서 설명합니다 — 표지에 넣으면 그 순간부터 1칸씩 밀립니다. (예: 사진이 카페·한옥·헬스장으로 서로 다르면 captions[0] = "하루 종일 다른 분위기 / 상황별 반전 매력 ${types}가지"처럼 전체를 아우르는 제목, captions[1] = "${mark(0)} 카페 창가에서") — '헬스장'처럼 한 장만 가리키는 단어를 제목에 넣으면 나머지 사진이 어색해지니 쓰지 마세요.
   · [2컷부터 = 본 훅] captions[1] = ${mark(0)} [사진 1], captions[2] = ${mark(1)} [사진 2], captions[3] = ${mark(2)} [사진 3] … captions[${n}] = ${mark(n - 1)} [사진 ${n}]. 번호와 사진은 1:1 고정 — ${mark(0)} = [사진 1], ${mark(1)} = [사진 2], ${mark(n - 1)} = [사진 ${n}]. 사진을 한 장도 건너뛰지 않고 앞 사진 내용을 다음 유형에 가져오지 않습니다.
   · [컷 고정표 — 이 표대로만 씁니다]
 ${cutMapTxt}
-  · 예) [사진 1]이 헬스장 거울 셀카, [사진 2]가 침대 요가 브릿지라면 → captions[0](1컷) = "혼자 운동할 때 / 꼭 있는 유형 2가지 🏋️"(제목, 번호 없음), captions[1](2컷) = "${mark(0)} 헬스장 거울 셀카"(=[사진 1]), captions[2](3컷) = "${mark(1)} 침대 요가 브릿지"(=[사진 2]). captions[1]에 침대 브릿지를 쓰면 오답입니다(1칸 밀림).
+  · 예) [사진 1]이 헬스장 거울 셀카, [사진 2]가 침대 요가 브릿지라면 → captions[0](1컷) = "운동과 휴식 사이 / 상황별 반전 매력 2가지"(두 사진에 다 어울리는 넓은 제목, 번호 없음), captions[1](2컷) = "${mark(0)} 헬스장 거울 셀카"(=[사진 1]), captions[2](3컷) = "${mark(1)} 침대 요가 브릿지"(=[사진 2]). captions[1]에 침대 브릿지를 쓰면 오답입니다(1칸 밀림).
   · 사진 라벨의 '[사진 k/${n} · 3D captions[k]' 번호를 그대로 따르세요. 한 사진 설명을 두 컷에 반복하지 마세요.
   · 쓰기 전에 captions[k]가 [사진 k]에 실제로 보이는지, captions[0]에 번호(${mark(0)})가 섞이지 않았는지 확인하세요.
 [자막] captions는 정확히 ${slots}개(${n}장 + 제목 1), start/end는 ${slot}초 간격으로 딱 맞추고 lines는 정확히 2개짜리로:
