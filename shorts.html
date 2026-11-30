@@ -44,10 +44,15 @@
     padding:16px; margin-bottom:12px; box-shadow:0 1px 3px rgba(15,23,42,0.04);
   }
   label { display:block; font-size:13px; font-weight:700; color:var(--sub); margin-bottom:6px; }
-  input[type=text], input[type=number], input[type=password], textarea {
+  input[type=text], input[type=number], input[type=password], textarea, select {
     width:100%; background:#f8fafc; color:var(--txt); border:1px solid var(--line);
     border-radius:10px; padding:12px; font-size:16px; line-height:1.4;
   }
+  select { appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%); background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px; background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:34px; }
+  .beats { display:flex; flex-wrap:wrap; gap:6px; }
+  .beat { font-size:12px; font-weight:700; color:var(--sub); background:#f1f5f9; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap; }
+  .beat.twist { background:#fef3c7; border-color:#fcd34d; color:#92400e; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; font-weight:600; }
   textarea { min-height:110px; resize:vertical; font-size:14px; }
   .field { margin-bottom:14px; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -99,6 +104,20 @@
         <label>🎬 원본 영상 선택 (짧은 클립 · 10분 긴 영상 모두 가능)</label>
         <input id="videoInput" type="file" accept="video/*">
       </div>
+      <div class="grid2 field">
+        <div>
+          <label>📺 채널 프리셋</label>
+          <select id="channel" onchange="applyChannel()">
+            <option>공통</option><option>골프랩</option><option>꿀팁랩</option><option>1분용어사전</option>
+          </select>
+        </div>
+        <div>
+          <label>🪝 훅 문형</label>
+          <select id="hookForm">
+            <option>자동</option><option>질문형</option><option>단정형</option><option>수치형</option><option>금지형</option>
+          </select>
+        </div>
+      </div>
       <button type="button" class="btn" id="aiBtn" onclick="analyzeVideo()">✨ AI로 하이라이트·훅·자막 자동 생성</button>
       <div class="status" id="aiStatus">영상을 선택하고 버튼을 눌러 주세요</div>
     </div>
@@ -128,6 +147,39 @@
         <input id="hook2" type="text" placeholder="예: 한 번에 [잡는 법]">
       </div>
       <div class="field">
+        <label>🪝 훅 샘플 (고르면 2줄 자동 입력)</label>
+        <select id="hookSample" onchange="applySample(this.value)">
+          <option value="">— 채널 샘플 —</option>
+        </select>
+      </div>
+      <div class="grid2 field">
+        <div>
+          <label>🔁 반전 시점 (클립 시작 기준 초)</label>
+          <input id="twistAt" type="number" step="0.5" min="0" value="22">
+        </div>
+        <div>
+          <label>🔁 반전 한 마디</label>
+          <input id="twist" type="text" value="그런데" placeholder="예: 그런데">
+        </div>
+      </div>
+      <div class="field">
+        <label>🎯 반전 해법 1줄 (23~31초 · 영상 위에 띄웁니다)</label>
+        <input id="twistLine" type="text" placeholder="예: 프로들은 두 손 V자를 같은 방향으로 맞춥니다">
+      </div>
+      <div class="field">
+        <label>🎯 마무리 단정 1줄 (36~39초)</label>
+        <input id="closing" type="text" placeholder="예: 오른쪽 미스는 스윙이 아니라 그립입니다">
+      </div>
+      <div class="field">
+        <label>💬 고정댓글 질문 (39~42초 자막과 같은 문구)</label>
+        <input id="pinnedComment" type="text" placeholder="예: 지금 그립, V자는 어디를 보고 있나요?">
+        <button type="button" class="btn sec" onclick="copyPinned()" style="margin-top:8px;padding:9px;font-size:13px;">📋 고정댓글 복사</button>
+      </div>
+      <div class="field">
+        <label>🎬 비트시트 (자동 계산 · 0~3 훅 / 22 반전 / 36 단정 / 39 질문)</label>
+        <div class="beats" id="beatSheet"></div>
+      </div>
+      <div class="field">
         <label>하단 라벨 (화자/주제)</label>
         <input id="speaker" type="text" placeholder="예: 골프 스윙 포인트">
       </div>
@@ -147,7 +199,9 @@
         <li>오른쪽 위 <b>⚙️ API 키</b>를 눌러 Gemini API 키(`AIza...`)를 1번만 저장해 둡니다. (이 폰 브라우저에만 비밀 저장되며 화면엔 안 보입니다)</li>
         <li>키를 넣은 뒤 <b>🔗 API 키 연결 테스트</b>를 한 번 눌러 두면, 실제로 쓸 수 있는 모델까지 바로 확인됩니다.</li>
         <li>원본 영상을 고르고 <b>✨ AI로 하이라이트·훅·자막 자동 생성</b>을 누릅니다.</li>
-        <li><b>1분 이내 쇼츠</b>는 전체 구간이 자동 작업되고, <b>10분 등 긴 영상</b>은 Gemini가 가장 재밌는 <b>30~50초 하이라이트 구간</b>만 자동으로 골라 잘라 줍니다.</li>
+        <li><b>1분 이내 쇼츠</b>는 전체 구간이 자동 작업되고, <b>10분 등 긴 영상</b>은 Gemini가 가장 재밌는 <b>38~42초 하이라이트 구간</b>만 자동으로 골라 잘라 줍니다.</li>
+        <li><b>훅은 2줄 각 10~14자</b>로, 질문형·단정형·수치형·금지형 중 1개로 시작합니다. 인사말·"오늘은 ~"·번역투("당신의", "~에 대해")는 쓰지 않습니다.</li>
+        <li><b>22초 "그런데" 반전</b>이 4~22초의 통념을 뒤집고, 36~39초 단정 → 39~42초 <b>질문(읽지 않고 자막만)</b> → 같은 문구를 <b>고정댓글</b>로 답니다. 25초 미만 짧은 클립은 같은 비율로 자동 압축됩니다.</li>
         <li><b>2. 미리보기 · 저장</b> 탭에서 재생 확인 후 <b>⬇ 영상 저장</b>을 누르면 해당 구간만 9:16 쇼츠로 저장됩니다. (저장 시간은 쇼츠 길이만큼만 걸려요!)</li>
       </ol>
     </div>
@@ -192,6 +246,52 @@ const MODEL_PRIMARY = 'gemini-3.8-flash';
 const MODEL_FALLBACK = 'gemini-2.5-flash';
 const API_TIMEOUT_MS = 45000;       // Gemini 생성 호출 최대 대기 (계획서 지정)
 const TEST_TIMEOUT_MS = 20000;      // 키 연결 테스트 최대 대기
+
+/* ───────────── 바이럴 훅 · 22초 반전 규격 ─────────────
+   11-30 PDF 2종(1,000 Viral Hooks · 숏폼 대박 패턴 20)에서 뽑은 요소 중
+   기존 강점(실사·사실 기반, 35~45초 압축, 수치+단정, '안녕하세요' 폐기)을
+   훼손하지 않는 것만 얹었다. */
+const HOOK_FORMS = {
+  '자동': '',
+  '질문형': '질문형 — 1줄은 의문문, 2줄은 조건·정답 암시 ("OB에서 그냥 다시 치면? / 벌타가 몇 개인지 아세요")',
+  '단정형': '단정형 — 금지·단정 + 결과 ("그립 그렇게 잡으면 / 공이 오른쪽으로 갑니다")',
+  '수치형': '수치형 — 확인된 숫자를 맨 앞에 ("3주만 지나도 / 전기요금이 먼저 아파집니다"). 숫자가 없으면 지어내지 말고 다른 문형으로 바꾼다',
+  '금지형': '금지형 — "~하지 마세요"로 시작 ("식세기, 이건 넣지 마세요")'
+};
+
+const CHANNEL_PRESETS = {
+  '공통': {
+    guide: '채널 무관 공통 톤. 시청자 1명(40대 직장인)만 상정하고 한국 구어체로 쓴다.',
+    samples: []
+  },
+  '골프랩': {
+    guide: '스윙·그립·비거리·룰·장비. 클럽은 영상과 100% 일치, 일반 남성 스톡 금지, 볼스피드는 m/s만.',
+    samples: [
+      ['그립, 그렇게 잡으면', '공이 오른쪽으로 갑니다'],
+      ['"힘 빼고 치세요"라는 말', '절반만 맞습니다'],
+      ['OB에서 그냥 다시 치면?', '벌타가 몇 개인지 아세요'],
+      ['퍼터 이렇게 잡으면', '3미터는 무조건 밀립니다']
+    ]
+  },
+  '꿀팁랩': {
+    guide: '살림·가전·생활비·지원금. 제조사 매뉴얼·지자체 공고 원문 근거만 쓰고, 확인 안 되면 그 문장은 뺀다.',
+    samples: [
+      ['에어컨 필터, 3주 안 씻으면', '전기요금이 먼저 아파집니다'],
+      ['식세기, 이건 넣지 마세요', '세척이 아니라 부식입니다'],
+      ['세탁기에 넣으면 안 되는 것 5개', '3번은 다들 넣습니다'],
+      ['미뤄둔 집안일 5개', '점심시간 30분이면 끝납니다']
+    ]
+  },
+  '1분용어사전': {
+    guide: '영어 회화 표현 1개. 3문장·45초 이내, 인사·자기소개로 시작하지 않는다.',
+    samples: [
+      ['"I\'m fine" 대신', '이 한 문장을 씁니다'],
+      ['영어 못하는 게 아닙니다', '이 3문장을 배운 적이 없을 뿐'],
+      ['영어 이메일, "Sorry"부터', '쓰면 안 됩니다'],
+      ['영어 자기소개', '사실 제일 쉽습니다']
+    ]
+  }
+};
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
 const vid = document.getElementById('srcVid');
@@ -351,6 +451,70 @@ async function testKey() {
   }
 }
 
+/* ───────────── 채널 프리셋 · 훅 샘플 ───────────── */
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function applyChannel() {
+  const ch = document.getElementById('channel').value;
+  const list = (CHANNEL_PRESETS[ch] || {}).samples || [];
+  const sel = document.getElementById('hookSample');
+  sel.innerHTML = '<option value="">' + (list.length ? `— ${ch} 샘플 ${list.length}개 —` : '— 채널 샘플 없음 —') + '</option>' +
+    list.map((s, i) => `<option value="${i}">${esc(s[0])} / ${esc(s[1])}</option>`).join('');
+}
+function applySample(v) {
+  if (v === '') return;
+  const ch = document.getElementById('channel').value;
+  const s = ((CHANNEL_PRESETS[ch] || {}).samples || [])[Number(v)];
+  if (!s) return;
+  document.getElementById('hook1').value = s[0];
+  document.getElementById('hook2').value = s[1];
+  const st = document.getElementById('aiStatus');
+  st.textContent = '🪝 훅 샘플을 넣었습니다 — 강조할 단어 1개를 [단어]로 감싸면 노랑/빨강으로 나옵니다.';
+}
+
+/* ───────────── 비트시트 (0~3 훅 / 22 반전 / 36 단정 / 39 질문) ───────────── */
+function beatTimes() {
+  const [cs, ce] = getClipRange();
+  const hasVid = !!videoFile && isFinite(vid.duration) && vid.duration > 0;
+  const len = hasVid ? Math.max(1, ce - cs) : 40;   // 영상 없을 땐 40초 표준을 보여 준다
+  const full = len >= 30;                         // 30초 이상이면 40초 표준 비트 그대로
+  const defTwist = full ? 22 : +(len * 0.55).toFixed(1);
+  let twist = parseFloat(document.getElementById('twistAt').value);
+  if (!isFinite(twist)) twist = defTwist;
+  twist = Math.min(Math.max(0.5, twist), Math.max(0.6, len - 0.5));
+  const close = full ? Math.min(36, Math.max(twist + 1, len - 3)) : +(len * 0.86).toFixed(1);
+  const question = full ? Math.max(close + 1, Math.min(39, len - 0.5))
+                        : Math.max(close + 0.8, +(len - Math.min(3, len * 0.12)).toFixed(1));
+  return { cs, ce, len, full, twist, twistEnd: Math.min(len, twist + 1.5), close, question };
+}
+function renderBeats() {
+  const el = document.getElementById('beatSheet');
+  if (!el) return;
+  const b = beatTimes();
+  const chips = [
+    ['훅 0~3s', ''],
+    ['오해 3~' + b.twist.toFixed(0) + 's', ''],
+    ['반전 ' + b.twist.toFixed(1) + 's', 'twist'],
+    ['해법 ~' + b.close.toFixed(0) + 's', ''],
+    ['단정 ' + b.close.toFixed(0) + '~' + b.question.toFixed(0) + 's', ''],
+    ['질문 ' + b.question.toFixed(0) + 's~', '']
+  ];
+  el.innerHTML = chips.map(([t, cls]) => `<span class="beat ${cls}">${esc(t)}</span>`).join('') +
+    `<span class="hint" style="flex-basis:100%;">총 ${b.len.toFixed(1)}초 · 나레이션 약 ${Math.round(b.len * 6.8)}자(6.8자/초) · 상단 훅은 0.2초에 바로 읽힙니다</span>`;
+}
+function copyPinned() {
+  const q = (document.getElementById('pinnedComment').value || '').trim();
+  if (!q) return alert('고정댓글 질문을 먼저 적어 주세요.');
+  const done = () => { document.getElementById('aiStatus').textContent = '📋 고정댓글 문구를 복사했습니다.'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(q).then(done).catch(() => alert(q));
+  } else {
+    alert(q);
+  }
+}
+
 /* ───────────── 탭 · 영상 ───────────── */
 function goTab(idx, btn) {
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
@@ -441,6 +605,53 @@ async function extractKeyframes(dur, count, onProgress) {
 }
 
 /* ───────────── AI 분석 ───────────── */
+// 프롬프트는 buildPrompt() 한 곳에서 만든다 (화면 값 · 채널 프리셋 · 훅 문형 · 비트 규칙)
+function buildPrompt(dur) {
+  const channel = document.getElementById('channel').value;
+  const preset = CHANNEL_PRESETS[channel] || CHANNEL_PRESETS['공통'];
+  const hookForm = document.getElementById('hookForm').value;
+  const formRule = HOOK_FORMS[hookForm]
+    ? HOOK_FORMS[hookForm]
+    : '질문형·단정형·수치형·금지형 중 주제에 가장 맞는 1개를 골라 hook_type에 적는다';
+
+  const sampleRule = (preset.samples || []).length
+    ? `\n[훅 톤 예시 — 그대로 복사하지 말고 같은 결로] ${preset.samples.map(s => s[0] + ' / ' + s[1]).join(' · ')}`
+    : '';
+
+  const rangeRule = dur > 42
+    ? `영상 총 길이는 ${dur.toFixed(1)}초입니다. 가장 흥미로운 38~42초 구간 하나를 골라 clip_start·clip_end(초)에 넣고, captions의 start/end도 반드시 clip_start~clip_end 안의 원본 절대 시간으로 맞추세요.`
+    : `영상 총 길이는 ${dur.toFixed(1)}초입니다. clip_start는 0, clip_end는 ${Math.min(dur, 42).toFixed(1)}로 두고(최대 42초), 0초부터 끝까지 2~4초 단위로 captions를 나누세요.`;
+
+  const prompt = `당신은 유튜브 쇼츠 편집자입니다. 첨부 영상을 보고(음성 포함) JSON으로만 답하세요.
+[채널] ${channel} — ${preset.guide}
+[훅 문형] ${formRule}${sampleRule}
+[비트] 0~3초 훅 / 3~22초 통념·오해 / 22초 "그런데" 반전 / 23~31초 반전 해법 / 31~36초 집에서 실행 / 36~39초 단정 / 39~42초 질문(읽지 않고 자막만)
+{
+  "clip_start": 0.0,
+  "clip_end": ${Math.min(dur, 42).toFixed(1)},
+  "badge": "상단 노란 배지 짧은 문구 (20자 이내)",
+  "hook_type": "질문형|단정형|수치형|금지형 중 하나",
+  "hook1": "1번째 줄 (강조 단어 1개만 [단어]로 감싸기, 10~14자)",
+  "hook2": "2번째 줄 (강조 단어 1개만 [단어]로 감싸기, 10~14자)",
+  "twist_at": "반전 시작 초 — clip_start + 22 (클립이 30초 미만이면 클립 길이의 55% 지점)",
+  "twist": "반전 전환 한 마디 (10자 이내, 예: 그런데)",
+  "twist_line": "반전 해법 1줄 (24자 이내)",
+  "speaker": "하단 화자 또는 주제 라벨 (22자 이내)",
+  "source": "출처 문구",
+  "closing": "결론 단정 1줄 (18~22자, 손해/이득/규칙으로 닫기)",
+  "pinned_comment": "질문형 고정댓글 1개 (마지막 자막과 같은 문구)",
+  "captions": [{"start": 0.0, "end": 3.0, "lines": ["첫째 줄(14자 이내)", "둘째 줄(14자 이내)"]}]
+}
+규칙:
+- ${rangeRule}
+- 0.2초에 첫 문장이 읽힙니다. '안녕하세요'·자기소개·"오늘은 ~"·"~에 대해 알아볼게요"로 시작하지 마세요.
+- 번역투 금지: "당신의", "~하는 방법에 대해", "다음과 같습니다", "~할 수 있습니다" 남발을 쓰지 말고 한국인이 말하듯 씁니다.
+- 4~22초에 다들 믿는 통념 1개를 세우고 22초에 뒤집습니다. 반전 신호는 늦어도 26초 전에 줍니다.
+- 마지막 질문은 본문에서 읽지 않고 자막으로만 3초 띄우고, 같은 문구를 pinned_comment에 넣습니다.
+- 과장·영상에 없는 사실·확인 안 된 숫자는 쓰지 마세요. 숫자를 모르면 [수치]로 남깁니다.`;
+  return prompt;
+}
+
 async function analyzeVideo() {
   const key = (localStorage.getItem(STORAGE_KEY) || '').trim();
   if (!key) { openKeyModal(); return alert('먼저 Gemini API 키를 저장해 주세요.'); }
@@ -457,27 +668,12 @@ async function analyzeVideo() {
   }
 
   const dur = vid.duration || 10;
-  st.textContent = dur > 60 ? '긴 영상에서 하이라이트 구간 찾는 중...' : 'Gemini가 영상을 보고 훅·자막을 짜는 중...';
+  st.textContent = dur > 42 ? '긴 영상에서 하이라이트 구간 찾는 중...' : 'Gemini가 영상을 보고 훅·자막을 짜는 중...';
 
-  const rangeRule = dur > 60
-    ? `영상 총 길이는 ${dur.toFixed(1)}초입니다. 가장 흥미로운 30~50초 하이라이트 구간 하나를 골라 clip_start, clip_end(초)에 넣고, captions의 start/end도 반드시 clip_start~clip_end 범위의 원본 절대 시간으로 맞추세요.`
-    : `영상 총 길이는 ${dur.toFixed(1)}초입니다. clip_start는 0, clip_end는 ${dur.toFixed(1)}로 두고, 0초부터 끝까지 2~4초 단위로 captions를 나누세요.`;
-
-  const prompt = `당신은 유튜브 쇼츠 편집자입니다. 첨부 영상을 보고(음성 포함) JSON으로만 답하세요.
-{
-  "clip_start": 0.0,
-  "clip_end": ${Math.min(dur, 50).toFixed(1)},
-  "badge": "상단 노란 배지 짧은 문구 (20자 이내)",
-  "hook1": "1번째 줄 (강조 단어 1개만 [단어]로 감싸기, 전체 10자 이내)",
-  "hook2": "2번째 줄 (강조 단어 1개만 [단어]로 감싸기, 전체 10자 이내)",
-  "speaker": "하단 화자 또는 주제 라벨 (22자 이내)",
-  "source": "출처 문구",
-  "captions": [{"start": 0.0, "end": 3.0, "lines": ["첫째 줄(14자 이내)", "둘째 줄(14자 이내)"]}]
-}
-규칙: ${rangeRule} 과장이나 영상에 없는 사실은 쓰지 마세요.`;
+  const prompt = buildPrompt(dur);
 
   try {
-    const frames = await extractKeyframes(dur, dur > 60 ? 10 : 6, (i, n) => {
+    const frames = await extractKeyframes(dur, dur > 42 ? 10 : 6, (i, n) => {
       st.textContent = `영상 장면 뽑는 중... (${i}/${n})`;
     });
     const parts = [...frames, { text: prompt }];
@@ -505,7 +701,8 @@ async function analyzeVideo() {
     const parsed = parseJsonLoose(txt);
 
     const cs = Math.max(0, Number(parsed.clip_start ?? 0));
-    const ce = Math.min(dur, Math.max(cs + 1, Number(parsed.clip_end ?? Math.min(dur, 60))));
+    let ce = Math.min(dur, Math.max(cs + 1, Number(parsed.clip_end ?? Math.min(dur, 42))));
+    if (ce - cs > 42) ce = cs + 42;                 // 42초 상한 강제 (기존 35~45초 압축 유지)
     document.getElementById('clipStart').value = cs.toFixed(1);
     document.getElementById('clipEnd').value = ce.toFixed(1);
     document.getElementById('badge').value = parsed.badge || '';
@@ -514,7 +711,26 @@ async function analyzeVideo() {
     document.getElementById('speaker').value = parsed.speaker || '';
     document.getElementById('source').value = parsed.source || '';
     document.getElementById('captionsJson').value = JSON.stringify(parsed.captions || [], null, 2);
-    st.textContent = `✅ 완료! (${cs.toFixed(1)}초 ~ ${ce.toFixed(1)}초 구간 · ${model}) 2번 탭에서 확인·저장하세요.`;
+
+    // 훅 문형: 사용자가 '자동'으로 두었으면 AI가 고른 4대 문형을 그대로 보여 준다
+    const picked = ['질문형', '단정형', '수치형', '금지형'].find(f => String(parsed.hook_type || '').includes(f));
+    if (picked && document.getElementById('hookForm').value === '자동') {
+      document.getElementById('hookForm').value = picked;
+    }
+
+    // 반전 시점은 '클립 시작 기준 초'로 바꿔 넣는다 (AI는 원본 절대 시간으로 준다)
+    const len = ce - cs;
+    const tAbs = Number(parsed.twist_at);
+    const relTwist = isFinite(tAbs) ? (tAbs - cs) : (len >= 30 ? 22 : len * 0.55);
+    document.getElementById('twistAt').value =
+      Math.max(0.5, Math.min(relTwist, Math.max(0.6, len - 0.5))).toFixed(1);
+    document.getElementById('twist').value = parsed.twist || '그런데';
+    document.getElementById('twistLine').value = parsed.twist_line || '';
+    document.getElementById('closing').value = parsed.closing || '';
+    document.getElementById('pinnedComment').value = parsed.pinned_comment || '';
+
+    renderBeats();
+    st.textContent = `✅ 완료! (${cs.toFixed(1)}~${ce.toFixed(1)}초 · ${len.toFixed(1)}초 · 훅 ${picked || document.getElementById('hookForm').value} · 반전 ${document.getElementById('twistAt').value}초 · ${model}) 2번 탭에서 확인·저장하세요.`;
     drawFrame(cs);
   } catch (err) {
     st.textContent = '❌ ' + ((err && err.message) || err);
@@ -525,13 +741,20 @@ async function analyzeVideo() {
 
 /* ───────────── 9:16 렌더 ───────────── */
 function drawHighlightedText(text, x, y, accentColor) {
-  ctx.font = 'bold 48px sans-serif';
+  const raw = String(text || '');
+  if (!raw) return;
+  const plain = raw.replace(/\[/g, '').replace(/\]/g, '');
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
-  const m = text.match(/^(.*?)\[(.*?)\](.*)$/);
+  let size = 48;
+  for (; size > 24; size -= 2) {            // 2줄 훅이 화면 밖으로 넘치지 않게 자동 축소
+    ctx.font = 'bold ' + size + 'px sans-serif';
+    if (ctx.measureText(plain).width <= 720 - x * 2) break;
+  }
+  const m = raw.match(/^(.*?)\[(.*?)\](.*)$/);
   if (!m) {
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(text, x, y);
+    ctx.fillText(raw, x, y);
     return;
   }
   let cx = x;
@@ -540,6 +763,46 @@ function drawHighlightedText(text, x, y, accentColor) {
     ctx.fillStyle = col;
     ctx.fillText(part, cx, y);
     cx += ctx.measureText(part).width;
+  }
+}
+
+// 22초 반전 비트: 0.5초 줌 전환 → 반전 한 마디 → 반전 해법 1줄
+function drawTwistBeat(t) {
+  const b = beatTimes();
+  const rel = t - b.cs;
+  const word = (document.getElementById('twist').value || '그런데').trim();
+  const line = (document.getElementById('twistLine').value || '').trim();
+
+  if (rel >= b.twist && rel < b.twistEnd) {
+    const prog = (rel - b.twist) / Math.max(0.2, b.twistEnd - b.twist);
+    ctx.save();
+    ctx.fillStyle = 'rgba(5,8,15,' + (0.62 * Math.min(1, prog * 6)).toFixed(3) + ')';
+    ctx.fillRect(0, 300, 720, 480);
+    const sc = 1.3 - 0.3 * Math.min(1, prog * 2.2);
+    ctx.translate(360, 522);
+    ctx.scale(sc, sc);
+    ctx.font = 'bold 92px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#facc15';
+    ctx.fillText(word, 0, 0, 560);
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(-58, 78, 116, 5);
+    ctx.restore();
+    return;
+  }
+
+  const lineEnd = Math.min(b.close, b.twistEnd + 7);
+  if (line && rel >= b.twistEnd && rel < lineEnd) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(5,8,15,0.72)';
+    ctx.fillRect(0, 664, 720, 106);
+    ctx.font = 'bold 30px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#facc15';
+    ctx.fillText(line, 360, 717, 640);
+    ctx.restore();
   }
 }
 
@@ -553,6 +816,18 @@ function getClipRange() {
   const s = Math.max(0, Math.min(d, parseFloat(document.getElementById('clipStart').value) || 0));
   const e = Math.max(s + 0.5, Math.min(d, parseFloat(document.getElementById('clipEnd').value) || d));
   return [s, e];
+}
+
+// 자막 박스(580px)를 넘으면 두 줄로 나누고, 나눌 자리가 없으면 한 줄로 둔다
+function wrapTwo(text, size) {
+  const t = String(text || '').trim();
+  ctx.font = 'bold ' + (size || 34) + 'px sans-serif';
+  if (ctx.measureText(t).width <= 580) return [t];
+  const mid = Math.ceil(t.length / 2);
+  let cut = t.lastIndexOf(' ', mid);
+  if (cut < 4) cut = t.indexOf(' ', mid);
+  if (cut <= 0) return [t];
+  return [t.slice(0, cut).trim(), t.slice(cut + 1).trim()];
 }
 
 function drawFrame(t) {
@@ -585,6 +860,8 @@ function drawFrame(t) {
     ctx.drawImage(vid, 0, 0, vid.videoWidth, vid.videoHeight, dx, dy, dw, dh);
   }
 
+  drawTwistBeat(t);
+
   ctx.fillStyle = '#eab308'; ctx.fillRect(46, 822, 6, 34);
   ctx.fillStyle = '#f1f5f9'; ctx.font = 'bold 24px sans-serif'; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
   ctx.fillText(document.getElementById('speaker').value || '', 66, 826);
@@ -598,7 +875,19 @@ function drawFrame(t) {
   for (const c of caps) {
     if (t >= c.start && t < c.end) { lines = c.lines || []; break; }
   }
-  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center';
+
+  // 36~39초 단정 → 39~42초 질문(읽지 않고 자막만) : 나레이션 자막 대신 마무리 비트를 올린다
+  const bt = beatTimes();
+  const rel = t - bt.cs;
+  const closing = (document.getElementById('closing').value || '').trim();
+  const question = (document.getElementById('pinnedComment').value || '').trim();
+  let color = '#ffffff', fsize = 34;
+  if (question && rel >= bt.question) {
+    lines = wrapTwo(question, 32); color = '#facc15'; fsize = 32;
+  } else if (closing && rel >= bt.close) {
+    lines = wrapTwo(closing, 34); color = '#facc15';
+  }
+  ctx.fillStyle = color; ctx.font = 'bold ' + fsize + 'px sans-serif'; ctx.textAlign = 'center';
   lines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 360, 922 + i * 52, 580));
 
   const src = document.getElementById('source').value.trim();
@@ -673,6 +962,12 @@ async function exportVideo() {
 /* ───────────── 시작 ───────────── */
 (function boot() {
   refreshKeyUI();
+  applyChannel();
+  renderBeats();
+  ['clipStart', 'clipEnd', 'twistAt'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', renderBeats);
+  });
   drawFrame(0);
   // content:// · file:// 에서 열면 브라우저가 외부 API 호출을 막아 무한 대기처럼 보인다 → 바로 안내
   const proto = location.protocol;
