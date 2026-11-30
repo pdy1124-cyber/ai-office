@@ -1935,9 +1935,9 @@ function watchDynamicBanner() {
   if (!frames.length) { box.classList.add('nofill'); return; }
   const check = () => {
     const loaded = window.__dynLoaded || 0;                       // iframe onload 인라인 카운터
+    box.classList.remove('nofill');                               // 우리 CSS가 프레임을 숨긴 상태를 먼저 풀고 재기
     const shown = frames.filter(f => f.offsetParent !== null && f.getBoundingClientRect().height > 40);
     if (!shown.length || loaded === 0) box.classList.add('nofill');   // 높이 0·로드 실패 → 추천 카드
-    else box.classList.remove('nofill');
     fitDyn();
   };
   setTimeout(check, 2500);
