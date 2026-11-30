@@ -132,14 +132,18 @@ globalThis.__done = false;
     } finally { globalThis.setTimeout = real; }
   });
 
-  await run('AI 분석 완료 → 2. 미리보기 · 저장 탭 자동 전환 + ✅ 토스트', async function(){
+  // v3.9.12: 사진 모드는 2번 탭으로 튕기지 않고 1번 탭 안 STEP 2로 스크롤 / 영상 모드는 기존 자동 탭 전환 유지
+  await run('AI 분석 완료(사진 모드) → 2번 탭으로 튕기지 않고 1번 탭에서 STEP 2로 스크롤 + 완료 토스트', async function(){
     mode = 'photo';
+    aiAnalyzed = false;
     photos = [];
     photos.push({ img:{ naturalWidth:900, naturalHeight:1200 }, dir:1, dir2:-1, url:'blob:1', promptEn:'p', video:null });
     localStorage.setItem('pickle_gemini_api_key', 'KEY');
     __tabs.forEach(t => t.on = false);
     __panels.forEach(p => p.on = false);
     __calls = [];
+    globalThis.__scrolled = [];
+    document.getElementById('photoFlowArea').scrollIntoView = function(o){ globalThis.__scrolled.push(['photoFlowArea', o && o.behavior]); };
     globalThis.__fetchImpl = function(){
       return Promise.resolve(okResp({
         clip_start:0, clip_end:8, badge:'B', hook1:'[a]b', hook2:'c', speaker:'s', source:'x',
@@ -150,15 +154,43 @@ globalThis.__done = false;
     document.getElementById('aiStatus').textContent = '';
     document.getElementById('recStatus').textContent = '';
     await analyzeVideo();
-    eq(__tabs[1].on, true, '2번 탭 활성');
-    eq(__panels[1].on, true, 'p1 패널 표시');
-    has(document.getElementById('toast').textContent, '✅ AI 분석 완료!', '완료 토스트');
-    has(document.getElementById('toast').textContent, '2. 미리보기 · 저장', '토스트 안내 탭');
+    eq(__tabs[1].on, false, '사진 모드는 2번 탭으로 자동 전환하지 않음');
+    has(document.getElementById('toast').textContent, '✅ 프롬프트·훅 생성 완료!', '완료 토스트');
+    has(document.getElementById('toast').textContent, '[2. 미리보기·저장]', '토스트에서 미리보기 안내');
+    has(document.getElementById('toast').textContent, 'Flow로 영상을 바꾸거나', '토스트에서 Flow 안내');
+    eq(globalThis.__scrolled.length > 0 && globalThis.__scrolled[0][0], 'photoFlowArea', 'STEP 2 로 스크롤');
+    eq(globalThis.__scrolled[0] ? globalThis.__scrolled[0][1] : null, 'smooth', '부드러운 스크롤');
     has(document.getElementById('recStatus').textContent, 'AI 분석 완료', '미리보기 상태줄');
     has(document.getElementById('aiStatus').textContent, '✅ 완료!', '1번 탭 상태줄 유지');
     has(document.getElementById('photoCuts').innerHTML, 'Video Frames', '컷 카드 Flow 안내');
     has(document.getElementById('photoCuts').innerHTML, 'Add start frame', '컷 카드 사진 첨부 안내');
+    eq(aiAnalyzed, true, '분석 완료 → Flow 복사 잠금 해제');
     eq(__calls.length, 1, 'API 호출 1회');
+  });
+
+  await run('AI 분석 완료(영상 모드) → 2. 미리보기 · 저장 탭 자동 전환 유지 (v3.9.10 동작)', async function(){
+    mode = 'video';
+    videoFile = { name:'clip.mp4' };
+    const v = document.getElementById('srcVid');
+    v.duration = 12;
+    extractKeyframes = function(){ return Promise.resolve([{ text:'[장면 1]' }]); };
+    localStorage.setItem('pickle_gemini_api_key', 'KEY');
+    __tabs.forEach(t => t.on = false);
+    __panels.forEach(p => p.on = false);
+    __calls = [];
+    globalThis.__fetchImpl = function(){
+      return Promise.resolve(okResp({
+        clip_start:0, clip_end:12, badge:'B', hook1:'[a]b', hook2:'c', speaker:'s', source:'x',
+        hook_type:'질문형', captions:[{ start:0, end:12, lines:['1','2'] }]
+      }));
+    };
+    document.getElementById('toast').textContent = '';
+    document.getElementById('aiStatus').textContent = '';
+    await analyzeVideo();
+    eq(__tabs[1].on, true, '영상 모드는 2번 탭 활성');
+    eq(__panels[1].on, true, 'p1 패널 표시');
+    has(document.getElementById('toast').textContent, '✅ AI 분석 완료!', '완료 토스트');
+    has(document.getElementById('toast').textContent, '2. 미리보기 · 저장', '토스트 안내 탭');
   });
 
   await run('AI 분석 실패 시에는 탭을 바꾸지 않고 에러만 표시', async function(){
@@ -244,7 +276,7 @@ checks = [
     ('Flow 공식 주소 상수', "const FLOW_URL = 'https://flow.google.com/';" in html),
     ('옛 주소 링크 제거', 'href="https://labs.google/fx/tools/flow"' not in html),
     ('전체 복사 & Flow 링크', 'href="https://flow.google.com/" target="_blank" rel="noopener noreferrer" onclick="copyAllCutPromptsAndFlow(event)"' in html),
-    ('컷 카드 Flow 링크', 'href="https://flow.google.com/" target="_blank" rel="noopener noreferrer" onclick="copyCutPrompt(${i})"' in cutcard),
+    ('컷 카드 Flow 링크', 'href="https://flow.google.com/" target="_blank" rel="noopener noreferrer" onclick="return copyCutPrompt(${i})"' in cutcard),
     ('3단계 안내에 공식 순서', 'class="flowhow"' in steps and '모델명 클릭 → Video → Video Frames → + Add start frame에 사진 넣고 → Ctrl+V 붙여넣기' in steps),
     ('3단계 안내 기본 이미지 모드', 'Nano Banana Pro' in steps),
     ('일괄 바 안내 블록', 'id="flowHowTo"' in html and '모델명 클릭 → Video → Video Frames' in html),

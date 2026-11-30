@@ -90,6 +90,7 @@ const SIX = [
 ];
 function sixPhotos(){
   photos = [];
+  aiAnalyzed = true;                  // v3.9.12: 복사 게이트는 AI 분석 후에 열린다 (게이트 자체는 test_shorts_v3912.py)
   for (let i = 0; i < SIX.length; i++) {
     photos.push({ img:{ naturalWidth:900, naturalHeight:1200 }, dir: i%2?-1:1, dir2: i%3===2?1:-1,
                   url:'blob:p'+i, promptEn: SIX[i], video:null });

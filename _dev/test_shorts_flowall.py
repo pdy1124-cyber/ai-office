@@ -44,6 +44,7 @@ T('전체 복사 & Flow 열기 — 3컷 프롬프트를 한 번에 복사 + 토�
   photo(0, 'cut one prompt');
   photo(1, 'cut two prompt');
   photo(2, 'cut three prompt');
+  aiAnalyzed = true;                  // v3.9.12: AI 분석 완료 후에만 Flow 복사가 열린다
   __copied = null; resetToast();
   const ret = copyAllCutPromptsAndFlow({});
   eq(ret, true, 'a 기본 동작 유지(true 반환)');
@@ -70,6 +71,7 @@ T('전체 복사 & Flow 열기 — 사진 없으면 복사 없이 안내만', fu
 
 T('전체 복사 & Flow 열기 — 복사 실패 시 조용히 넘어가지 않음', function(){
   photos = []; photo(0, 'p');
+  aiAnalyzed = true;                  // v3.9.12 게이트
   globalThis.copyText = function(t){ return { then(cb){ cb(false); return this; } }; };
   resetToast();
   copyAllCutPromptsAndFlow({});
@@ -80,6 +82,7 @@ T('전체 복사 & Flow 열기 — 복사 실패 시 조용히 넘어가지 않�
 
 T('기존 전체 복사 버튼 동작 유지', function(){
   photos = []; photo(0, 'a'); photo(1, 'b');
+  aiAnalyzed = true;                  // v3.9.12 게이트
   __copied = null; resetToast();
   copyAllCutPrompts();
   has(__copied, '[컷 2] b', '전체 복사');
@@ -90,6 +93,7 @@ T('Flow 링크 파라미터 — window.open 없이 <a> 기본 동작', function(
   let opened = 0;
   globalThis.window.open = function(){ opened++; return null; };
   photos = []; photo(0, 'p');
+  aiAnalyzed = true;                  // v3.9.12 게이트
   copyAllCutPromptsAndFlow({});
   eq(opened, 0, 'window.open 호출 없음(팝업 차단 회피)');
 });
@@ -124,8 +128,8 @@ print(f'-- {pass_n} PASS / {len(fail_n)} FAIL')
 # ── 마크업 검증 (HTML 소스 그대로) ──
 bar = re.search(r'<div class="flowbar">(.*?)</div>', html, re.S).group(1)
 checks = [
-    ('📋 전체 복사 버튼', '<button type="button" class="mini act" onclick="copyAllCutPrompts()" title="1~N컷' in bar),
-    ('🎬 전체 복사 & Flow 열기 링크', 'class="mini flow" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer" onclick="copyAllCutPromptsAndFlow(event)"' in bar),
+    ('📋 전체 복사 버튼', 'id="copyAllBtn"' in bar and 'onclick="copyAllCutPrompts()"' in bar),
+    ('🎬 전체 복사 & Flow 열기 링크', 'id="copyAllFlowBtn"' in bar and 'href="https://flow.google.com/" target="_blank" rel="noopener noreferrer" onclick="copyAllCutPromptsAndFlow(event)"' in bar),
     ('전체 복사 &amp; Flow 열기 라벨', '🎬 전체 복사 &amp; Flow 열기' in bar),
     ('영상 일괄 넣기는 아래 한 줄', 'class="mini act span2"' in bar),
     ('옛 라벨 제거', '전체 프롬프트 한 번에 복사' not in html),

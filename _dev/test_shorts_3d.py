@@ -264,6 +264,7 @@ T('Flow 일괄 — 전체 프롬프트 한 번에 복사 (번호 붙임)', funct
   document.getElementById('capStyle').value = '3d';
   photos = []; for (let i = 0; i < 4; i++) photo(i);
   photos.forEach((p, i) => { p.promptEn = 'PROMPT-' + (i + 1); });
+  aiAnalyzed = true;                  // v3.9.12: AI 분석 완료 후에만 Flow 복사가 열린다
   renderPhotos();
   const t = allCutPromptsText();
   has(t, '[컷 1] PROMPT-1', '컷1');
