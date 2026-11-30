@@ -194,9 +194,10 @@
     .aff-dyn .dyn-m-wrap { display:none; }
     .aff-dyn .dyn-pc { display:block; }
   }
-  /* 특가 3칩 → 모바일 390px에서 스크롤 없이 1줄 (v3.9.20: 5칩 가로스크롤 → 3칩 · 부연설명 제거 · 패딩 축소) */
+  /* 특가 4칩 → 모바일 390px에서 2×2 두 줄 · 560px 이상 한 줄 (v3.9.23: 링크프라이스 아고다 숙소특가 1칸 추가 · v3.9.20: 5칩 가로스크롤 → 3칩 1줄) */
   .aff-tiles { display:flex; flex-wrap:wrap; gap:5px; padding:0; }
-  .aff-tile { flex:1 0 auto; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; border:1px solid var(--line); border-radius:999px; padding:4px 8px; text-decoration:none; color:var(--txt); background:#f8fafc; }
+  .aff-tile { flex:1 1 calc(50% - 3px); min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; border:1px solid var(--line); border-radius:999px; padding:4px 8px; text-decoration:none; color:var(--txt); background:#f8fafc; }
+  @media (min-width:560px) { .aff-tile { flex:1 1 0; } }
   .aff-tile:active { background:#eef2f7; }
   .aff-tile b { font-size:11px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; }
   .aff-note { margin:5px 0 0; font-size:9.5px; color:var(--sub); line-height:1.35; }
@@ -351,12 +352,12 @@
 
     <!-- ══ 수익 영역 (v3.9.16) — STEP 1(AI 분석 버튼)과 STEP 2 사이의 얇은 띠.
          쿠팡 다이나믹 배너는 fitDyn() 이 높이 78px 안에 맞춰 축소하고(모바일 320×100 → 약 250×78 · 데스크톱 680×140 → 약 379×78),
-         특가 칩은 v3.9.20부터 3개(쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵)를 부연설명 없이 11px·4px 8px 로 줄여
-         모바일 390px에서도 가로 스크롤 없이 한 줄에 다 보이게 했다(5칩 nowrap·overflow-x:auto → 3칩 flex-wrap). 링크·배너 ID·대가성 문구는 그대로. -->
+         특가 칩은 부연설명 없이 11px·4px 8px 이름만으로 유지하고, v3.9.23에서 링크프라이스 아고다 숙소특가 1칸을 더해
+         4칩을 모바일 390px에서 2×2 두 줄(560px 이상 한 줄)로 배치했다 — 옆으로 밀 필요 없고 가로 스크롤도 없다. 링크·배너 ID·대가성 문구는 그대로. -->
     <div class="aff" id="affBox">
       <div class="aff-head">
         <b>🛒 오늘의 특가 바로가기</b>
-        <span>쿠팡 · 네이버 · 알리 · 광고</span>
+        <span>쿠팡 · 네이버 · 알리 · 아고다 · 광고</span>
       </div>
       <div class="aff-dyn" id="affDyn">
         <div class="dyn-m-wrap">
@@ -373,8 +374,9 @@
         <a class="aff-tile" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener noreferrer"><b>🟠 쿠팡 골드박스</b></a>
         <a class="aff-tile" href="https://cshop.naver.com/gaekkul_shop" target="_blank" rel="noopener noreferrer"><b>🟢 네이버 개꿀쇼핑</b></a>
         <a class="aff-tile" href="https://s.click.aliexpress.com/e/_c4UG8Nfr" target="_blank" rel="noopener noreferrer"><b>🟧 알리 천원샵</b></a>
+        <a class="aff-tile" href="https://click.linkprice.com/click.php?m=agoda&amp;a=A100709794&amp;l=0000" target="_blank" rel="noopener noreferrer"><b>🛏 아고다 숙소특가</b></a>
       </div>
-      <p class="aff-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 알리익스프레스·네이버 쇼핑커넥트 링크도 같은 방식으로 수수료를 받습니다.</p>
+      <p class="aff-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 알리익스프레스·네이버 쇼핑커넥트 링크도 같은 방식으로 수수료를 받습니다. 아고다 링크는 링크프라이스 제휴마케팅이 포함된 광고로 커미션을 지급받습니다.</p>
     </div>
 
     <!-- ══ 사진 모드 STEP 2 (v3.9.12) — AI 분석 버튼'아래'에 배치 ══
@@ -507,7 +509,7 @@
           <li><b>📄 전체 프롬프트 펼쳐서 보기</b> — 일괄 작업 바 아래 버튼을 누르면 1~N컷 프롬프트 전체가 <b>읽기 전용 박스</b>로 펼쳐집니다(칸을 누르면 자동 전체 선택). 자동 복사가 막히는 인앱 브라우저에서도 여기서 <b>길게 눌러 전체 선택 → 복사</b>하면 됩니다. 복사가 실패하면 이 박스가 자동으로 펼쳐집니다. (v3.9.11)</li>
           <li><b>🎬 통영상 1개로 전 컷 채우기(v3.9.15)</b> — <b>🎬 전체 복사 &amp; Flow 열기</b>로 6컷 프롬프트를 한 번에 Flow에 넣어 <b>15초짜리 통영상 MP4 1개</b>를 받았을 때, STEP 2의 <b>🎬 통영상 1개로 전 컷 채우기</b>에서 그 파일 하나를 고르면(또는 <b>📥 영상 여러 개 한 번에 넣기</b>에 <b>딱 1개</b>만 넣어도) 영상 길이를 컷 수로 나눠 <b>컷 1~N에 서로 다른 구간</b>이 배정됩니다. 예: 15.0초 통영상 → 6컷에 2.5초씩, 1컷 0~2.5초 · 6컷 12.5~15.0초. 컷이 길면 늘어난 만큼 <b>배속을 낮춰</b> 이어 붙이고, 미리보기·저장 모두 그 구간만 나옵니다. 상태줄·토스트에 <b>🎬 통영상 1개(15.0초)를 6컷에 2.5초씩 나눠 적용했습니다</b>로 안내합니다. <b>1번 컷만 바꾸고 싶으면</b> 그 컷 카드의 <b>🔄 영상으로 교체</b>를 쓰세요.</li>
           <li><b>📋 전체 복사 · 🎬 전체 복사 &amp; Flow 열기 · 📥 영상 한 번에 넣기</b> — <b>AI 분석 버튼 아래 STEP 2</b>의 버튼으로 1~N컷 영문 프롬프트를 <code>[컷 1] [컷 2] …</code> 번호와 함께 한 번에 복사하고, <b>🎬 전체 복사 &amp; Flow 열기</b>는 복사와 동시에 Google Flow(<code>https://flow.google.com/</code>, 리다이렉트 없는 공식 주소)를 새 탭으로 엽니다. 열린 Flow에서 <b>모델명 클릭 → Video → Video Frames → + Add start frame에 사진 넣고 → Ctrl+V 붙여넣기</b>. MP4 여러 개를 고르거나 점선 영역에 떨어뜨리면 <b>파일명 순(1, 2, 10…)</b>으로 1컷부터 차례로 교체됩니다. 파일이 컷 수보다 많으면 앞 N개만 넣고 안내합니다.</li>
-          <li><b>🛒 특가 바로가기 띠(v3.9.20)</b> — 쿠팡 추천 배너 아래 <b>특가 3칩(쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵)</b>이 <b>STEP 1(AI 분석 버튼)과 STEP 2 사이</b>에 <b>얇은 띠</b> 하나로 들어갑니다 — 배너는 높이 78px 안에 맞춰 줄고, 칩은 부연설명 없이 <b>이름만</b>(11px · 여백 4px 8px)이라 <b>휴대폰 390px 화면에서도 옆으로 밀지 않아도 3개가 한 줄에 다 보입니다</b>(예전 5칩은 가로 스크롤에 가려 네이버가 안 보였습니다). 띠가 화면을 가리지 않으니 그냥 지나가셔도 됩니다.</li>
+          <li><b>🛒 특가 바로가기 띠(v3.9.23)</b> — 쿠팡 추천 배너 아래 <b>특가 4칩(쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵 · 아고다 숙소특가)</b>이 <b>STEP 1(AI 분석 버튼)과 STEP 2 사이</b>에 <b>얇은 띠</b> 하나로 들어갑니다 — 배너는 높이 78px 안에 맞춰 줄고, 칩은 부연설명 없이 <b>이름만</b>(11px · 여백 4px 8px)입니다. 4칩은 <b>휴대폰 390px 화면에서 2×2 두 줄</b>로 다 보이고(옆으로 밀지 않아도 되고 가로 스크롤도 없습니다), 화면이 넓으면(560px 이상) <b>한 줄</b>로 펴집니다. 띠가 화면을 가리지 않으니 그냥 지나가셔도 됩니다.</li>
           <li><b>✨ 교체된 영상에 맞춰 자막·훅 다시 따기(v3.9.15)</b> — Flow에서 받은 <b>통영상(또는 컷별 MP4)</b>를 넣은 뒤 STEP 2의 <b>✨ 교체된 영상에 맞춰 자막·훅 다시 따기</b>를 누르면, 지금 타임라인에 실제로 들어간 장면을 <b>6~8장</b> 뽑아(<code>[t=0.0s · 컷 1]</code> 처럼 시간·컷 표시) Gemini에 보내고 <b>실제 장면 전환에 맞춰 훅·자막(start/end)·반전 시점만</b> 다시 맞춥니다. 1차에 뽑은 <b>제목·훅·반전·기존 자막 문구를 함께 컨텍스트로</b> 보내 주제와 말투는 유지하고 타이밍만 고칩니다(<b>Flow 프롬프트 cuts 는 건드리지 않음</b>). 영상이 들어간 컷이 있을 때만 활성되고, 완료되면 <b>✅ 영상 장면에 맞춰 자막·훅을 다시 맞췄습니다!</b> 토스트와 함께 <b>2. 미리보기·저장</b> 탭으로 넘어갑니다.</li>
         </ul>
       </details>

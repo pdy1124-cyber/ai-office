@@ -41,10 +41,10 @@ check('[마크업] 데스크톱 배너 680×140 id=1060863',
       'id=1060863' in block and 'width="680" height="140"' in block)
 check('[마크업] 모바일 배너 래퍼(.dyn-m-wrap) 있음', 'class="dyn-m-wrap"' in block)
 check('[마크업] 1줄 폴백 배너(.dyn-fb) 있음', 'class="dyn-fb"' in block and 'dynFb' in block)
-check('[마크업] 특가 타일 3개(v3.9.20 — 쿠팡·네이버·알리)', block.count('class="aff-tile"') == 3, block.count('class="aff-tile"'))
+check('[마크업] 특가 타일 4개(v3.9.23 — 쿠팡·네이버·알리·아고다)', block.count('class="aff-tile"') == 4, block.count('class="aff-tile"'))
 tiles_html = block[block.index('class="aff-tiles"'): block.index('class="aff-note"')]
-check('[마크업] 부연설명(<small>) 없이 이름만', '<small>' not in tiles_html and tiles_html.count('<b>') == 3, tiles_html.count('<small>'))
-check('[마크업] 헤더 한 줄(제목 + 쿠팡·네이버·알리·광고)',
+check('[마크업] 부연설명(<small>) 없이 이름만', '<small>' not in tiles_html and tiles_html.count('<b>') == 4, tiles_html.count('<small>'))
+check('[마크업] 헤더 한 줄(제목 + 쿠팡·네이버·알리·아고다·광고)',
       '🛒 오늘의 특가 바로가기' in block and '쿠팡 · 네이버 · 알리' in block)
 check('[마크업] 대가성 문구 원문 보존',
       '이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. '
@@ -68,7 +68,7 @@ tiles_css = re.search(r'\.aff-tiles \{([^}]*)\}', css).group(1)
 check('[CSS] 특가 = grid 아님(1줄 flex · flex-wrap)', 'grid-template-columns' not in tiles_css and 'display:flex' in tiles_css and 'flex-wrap:wrap' in tiles_css)
 check('[CSS] 스크롤로 숨기지 않음(overflow-x:auto · nowrap 없음)', 'overflow-x' not in tiles_css and 'nowrap' not in tiles_css)
 tile_css = re.search(r'\.aff-tile \{([^}]*)\}', css).group(1)
-check('[CSS] 칩 = 한 줄 유지(flex:1 0 auto · nowrap)', 'flex:1 0 auto' in tile_css and 'white-space:nowrap' in tile_css)
+check('[CSS] 칩 = 390px 2×2(flex:1 1 calc(50% - 3px) · nowrap)', 'flex:1 1 calc(50% - 3px)' in tile_css and 'white-space:nowrap' in tile_css)
 check('[CSS] 칩 높이 슬림(padding 4px 8px · 11px)', 'padding:4px 8px' in tile_css and 'font-size:11px' in re.search(r'\.aff-tile b \{([^}]*)\}', css).group(1))
 note_css = re.search(r'\.aff-note \{([^}]*)\}', css).group(1)
 check('[CSS] 대가성 문구 = 얇은 9.5px 1블록', 'font-size:9.5px' in note_css and 'margin:5px 0 0' in note_css)
@@ -177,7 +177,7 @@ check('[보존] resize 시 재계산', "addEventListener('resize', fitDyn)" in s
 check('[보존] STEP 2 잠금·복사 기능 손대지 않음',
       'function flowGateOpen' in src and 'function copyAllCutPrompts' in src and 'function blockFlowCopy' in src)
 check('[보존] 통영상 분할(v3.9.15) 유지', 'function splitRate' in src and 'function applySplitFromDuration' in src)
-check('[버전] 사용설명서에 특가 띠 안내(v3.9.16 → v3.9.20 3칩 갱신)', '특가 바로가기 띠(v3.9.20)' in html and '특가 3칩(쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵)' in html and 'STEP 1(AI 분석 버튼)과 STEP 2 사이' in html)
+check('[버전] 사용설명서에 특가 띠 안내(v3.9.16 → v3.9.23 4칩 갱신)', '특가 바로가기 띠(v3.9.23)' in html and '특가 4칩(쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵 · 아고다 숙소특가)' in html and 'STEP 1(AI 분석 버튼)과 STEP 2 사이' in html)
 
 fail = [x for x in log if x.startswith('FAIL')]
 for line in log:

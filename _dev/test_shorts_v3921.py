@@ -261,11 +261,11 @@ chk('사용설명서 — 사진 1은 제목·① 두 컷', '사진 1은 <b>제�
 chk('사용설명서 — 총 (N+1)×5초', '총 (N+1)×5초' in html)
 chk('옛 문구 제거(1번 사진을 ① 유형으로 세지 않습니다)', '1번 사진을 ① 유형으로 세지 않습니다' not in html)
 chk('프리셋 안내 — 사진 1은 제목·① 두 컷', '사진 1은 제목·① 두 컷(10초), 나머지는 5초씩 = (N+1)×5초' in html)
-chk('index.html v3.9.21 이상', 'Park Lab AI Office v3.9.21' in index_html or 'Park Lab AI Office v3.9.22' in index_html)
+chk('index.html v3.9.21 이상', 'Park Lab AI Office v3.9.21' in index_html or ('Park Lab AI Office v3.9.22' in index_html or 'Park Lab AI Office v3.9.23' in index_html))
 chk('index.html 업데이트 내역 v3.9.21', 'ai-office v3.9.21 쇼츠 3D — 1컷 제목 + 사진 1~N 전부 ①~N' in index_html)
-chk('index.html 결재라인 v3.9.21', ('v3.9.21 · AI 자동 쇼츠' in index_html or 'v3.9.22 · AI 자동 쇼츠' in index_html))
+chk('index.html 결재라인 v3.9.21', ('v3.9.21 · AI 자동 쇼츠' in index_html or ('v3.9.22 · AI 자동 쇼츠' in index_html or 'v3.9.23 · AI 자동 쇼츠' in index_html)))
 chk('README.md v3.9.21 섹션', '## v3.9.21 3D 공감·유형' in readme)
-chk('README.md 현행 버전 표기(v3.9.21 · 피클 5계정)', ('v3.9.21 · 피클 5계정' in readme or 'v3.9.22 · 피클 5계정' in readme))
+chk('README.md 현행 버전 표기(v3.9.21 · 피클 5계정)', ('v3.9.21 · 피클 5계정' in readme or ('v3.9.22 · 피클 5계정' in readme or 'v3.9.23 · 피클 5계정' in readme)))
 
 # index.html 상단 meta 안전 — 속성값에 이스케이프 안 된 '<'·'>' 가 없어야 한다
 head = index_html[:index_html.index('</head>')]
