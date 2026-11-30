@@ -140,6 +140,18 @@
   .aff-tile small { font-size:10.5px; color:var(--sub); font-weight:600; line-height:1.35; }
   .aff-tile.wide { grid-column:1 / -1; }
   .aff-note { margin:9px 0 0; font-size:10.5px; color:var(--sub); line-height:1.5; }
+  /* ── Flow 일괄 작업 (전체 프롬프트 복사 · 영상 여러 개 한 번에) ── */
+  .flowbar { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 8px; }
+  .flowbar .mini { justify-content:center; padding:9px 8px; font-size:12px; line-height:1.35; text-align:center; }
+  .mini.act { background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a; }
+  .dropzone {
+    border:2px dashed #bfdbfe; border-radius:12px; background:#f8fbff;
+    padding:10px; margin:0 0 10px; text-align:center; font-size:12px; font-weight:700;
+    color:#3b5b8a; line-height:1.5; transition:background .15s, border-color .15s;
+  }
+  .dropzone.on { background:#dbeafe; border-color:var(--acc); }
+  .dropzone b { display:block; font-size:12.5px; margin-bottom:2px; }
+  .dropzone small { font-weight:600; color:var(--sub); font-size:11px; }
 </style>
 </head>
 <body>
@@ -178,6 +190,14 @@
           <input id="photoInput" type="file" accept="image/*" multiple>
         </div>
         <div class="hint" id="photoInfo" style="margin:8px 0;">사진을 고르면 컷 목록이 생깁니다. 컷마다 🎬 Flow 프롬프트가 자동으로 붙고, 원하는 컷만 Flow 영상(MP4)으로 바꿔 끼울 수 있습니다.</div>
+        <div class="flowbar">
+          <button type="button" class="mini act" onclick="copyAllCutPrompts()">📋 전체 프롬프트 한 번에 복사</button>
+          <label class="mini act" style="cursor:pointer;">📥 영상 여러 개 한 번에 넣기<input type="file" id="batchVideoInput" accept="video/*" multiple hidden onchange="onBatchVideoPick(this)"></label>
+        </div>
+        <div class="dropzone" id="batchDrop" ondragover="onBatchDragOver(event)" ondragleave="onBatchDragLeave(event)" ondrop="onBatchDrop(event)">
+          <b>📥 MP4 여러 개를 여기에 떨어뜨리면 1컷부터 차례로 교체됩니다</b>
+          <small>파일명 순(1, 2, 10 …) 정렬 · 컷 수보다 많으면 앞 N개만 · 컷 카드에 여러 개를 떨어뜨려도 그 컷부터 들어갑니다</small>
+        </div>
         <div class="cutlist" id="photoCuts"></div>
         <button type="button" class="btn sec" onclick="clearPhotos()" style="margin-top:10px;padding:9px;font-size:13px;">🧹 전체 비우기</button>
       </div>
@@ -317,6 +337,7 @@
           <li>Flow 영상이 없는 컷은 Ken Burns 줌·패닝 + 0.25초 크로스페이드, 영상 컷은 그 자리만 MP4(음소거)로 이어 붙습니다.</li>
           <li>22초 "그런데" 반전 → 36~39초 단정 → 39~42초 질문(자막만) → 같은 문구를 고정댓글로. 8초 미만 클립은 비트를 건너뜁니다.</li>
           <li><b>🎬 3D 공감·유형 프리셋</b> — 픽사풍 3D 일러스트 4장을 넣으면 5초씩 20초, 1컷 제목 훅 + ①②③ 유형. 화면을 꽉 채우고 상단 1/3에 흰 1줄 + 노랑 1줄(굵은 검은 테두리·끝 이모지), 마지막 컷 하단에 고정댓글 문구가 반투명 댓글 유도 바로 나옵니다. AI 분석을 누르면 <code>Pixar 3D animation style, consistent character in green cap and polo shirt</code>로 시작하는 컷별 영문 프롬프트가 자동으로 채워집니다.</li>
+          <li><b>📋 전체 프롬프트 복사 · 📥 영상 한 번에 넣기</b> — 컷 목록 위 버튼으로 1~N컷 영문 프롬프트를 <code>[컷 1] [컷 2] …</code> 번호와 함께 한 번에 복사하고, MP4 여러 개를 고르거나 점선 영역에 떨어뜨리면 <b>파일명 순(1, 2, 10…)</b>으로 1컷부터 차례로 교체됩니다. 파일이 컷 수보다 많으면 앞 N개만 넣고 안내합니다.</li>
         </ul>
       </details>
     </div>
@@ -933,6 +954,77 @@ function copyCutPrompt(i) {
       : `⚠️ 컷 ${i + 1} 자동 복사가 막혔습니다 — 프롬프트 칸을 길게 눌러 직접 복사해 주세요.`;
   });
 }
+// 1컷~N컷 영문 프롬프트를 번호 붙여 한 번에 복사
+function allCutPromptsText() {
+  return photos.map((p, i) => `[컷 ${i + 1}] ${((p && p.promptEn) || defaultCutPrompt(i)).trim()}`).join('\n\n');
+}
+function copyAllCutPrompts() {
+  if (!photos.length) return alert('먼저 사진을 선택해 주세요.');
+  const text = allCutPromptsText();
+  const st = document.getElementById('aiStatus');
+  copyText(text).then(ok => {
+    toast(ok ? `📋 ${photos.length}컷 프롬프트를 한 번에 복사했습니다` : '복사가 막혔어요 — 컷 프롬프트 칸을 길게 눌러 복사하세요');
+    st.textContent = ok
+      ? `📋 1~${photos.length}컷 영문 프롬프트를 번호와 함께 복사했습니다 — Flow에 컷 순서대로 붙여넣고 4초 MP4를 뽑아 오세요.`
+      : '⚠️ 자동 복사가 막혔습니다 — 컷 프롬프트 칸을 길게 눌러 직접 복사해 주세요.';
+  });
+}
+
+/* ── 영상 여러 개 한 번에 넣기 (파일명 자연 정렬 → 1컷부터 차례로) ── */
+// localeCompare(ICU) 없이도 동작하는 자연 정렬: 숫자 구간을 12자리로 채워 비교 (1 < 2 < 10)
+function naturalKey(name) {
+  return String(name == null ? '' : name).split(/(\d+)/).map(s =>
+    /^\d+$/.test(s) ? String(Number(s)).padStart(12, '0') : s.toLowerCase()
+  );
+}
+function sortByFileName(a, b) {
+  const ka = naturalKey(a && a.name), kb = naturalKey(b && b.name);
+  const n = Math.max(ka.length, kb.length);
+  for (let i = 0; i < n; i++) {
+    const x = ka[i] == null ? '' : ka[i];
+    const y = kb[i] == null ? '' : kb[i];
+    if (x < y) return -1;
+    if (x > y) return 1;
+  }
+  return 0;
+}
+function batchReplaceVideos(fileList, startIdx) {
+  const files = Array.from(fileList || []).filter(f => f && /^video\//.test(f.type || ''));
+  if (!files.length) return alert('MP4 같은 영상 파일을 골라 주세요.');
+  if (!photos.length) return alert('먼저 사진을 넣어 컷을 만들어 주세요.');
+  const start = Math.max(0, Math.min(photos.length - 1, Number(startIdx) || 0));
+  const room = photos.length - start;
+  const ordered = files.slice().sort(sortByFileName);
+  const use = ordered.slice(0, room);
+  use.forEach((f, k) => replaceCutVideo(start + k, f, true));
+  renderPhotos();
+  drawFrame(getClipRange()[0]);
+  const extra = ordered.length - use.length;
+  let msg = `📥 영상 ${use.length}개를 컷 ${start + 1}~${start + use.length}에 차례로 넣었습니다`;
+  if (extra > 0) msg += ` · 파일이 ${extra}개 많아 앞 ${use.length}개만 넣었습니다`;
+  if (use.length < room) msg += ` · 남은 ${room - use.length}컷은 사진 그대로`;
+  toast(msg);
+  document.getElementById('aiStatus').textContent = msg + ' (파일명 순 정렬 · 컷별 MP4 배지·↩ 사진으로 상태 갱신)';
+}
+function onBatchVideoPick(input) {
+  const fl = input && input.files;
+  if (fl && fl.length) batchReplaceVideos(fl, 0);
+  try { input.value = ''; } catch (e) {}      // 같은 파일을 다시 고를 수 있게
+}
+function onBatchDragOver(e) {
+  e.preventDefault();
+  const el = document.getElementById('batchDrop');
+  if (el) el.classList.add('on');
+}
+function onBatchDragLeave(e) {
+  const el = document.getElementById('batchDrop');
+  if (el) el.classList.remove('on');
+}
+function onBatchDrop(e) {
+  e.preventDefault();
+  onBatchDragLeave(e);
+  batchReplaceVideos(e.dataTransfer && e.dataTransfer.files, 0);
+}
 // 직접 새 창을 여는 경로가 필요할 때 (팝업이 열리면 복사까지 한 번에)
 function copyAndOpenFlow(i) {
   const w = window.open(FLOW_URL, '_blank');
@@ -941,7 +1033,7 @@ function copyAndOpenFlow(i) {
 }
 
 /* ── 컷 영상 교체 (Flow에서 받은 MP4) ── */
-function replaceCutVideo(i, file) {
+function replaceCutVideo(i, file, silent) {
   if (!file) return;
   const item = photos[i];
   if (!item) return;
@@ -959,6 +1051,7 @@ function replaceCutVideo(i, file) {
   v.preload = 'auto';
   v.setAttribute('playsinline', '');
   item.video = { url, el: v, name: file.name };
+  if (silent) return;                       // 일괄 교체는 마지막에 한 번만 다시 그린다
   renderPhotos();
   document.getElementById('aiStatus').textContent = `🔄 컷 ${i + 1}을(를) 영상으로 바꿨습니다 · 나머지 컷은 사진 그대로 이어집니다`;
   drawFrame(getClipRange()[0]);
@@ -974,8 +1067,10 @@ function revertCutVideo(i) {
 }
 function dropCut(e, i) {
   e.preventDefault();
-  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-  if (f) replaceCutVideo(i, f);
+  const fl = e.dataTransfer && e.dataTransfer.files;
+  if (!fl || !fl.length) return;
+  if (fl.length > 1) { batchReplaceVideos(fl, i); return; }   // 여러 개 → 그 컷부터 차례로
+  replaceCutVideo(i, fl[0]);
 }
 
 /* ── 렌더 ── */

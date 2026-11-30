@@ -12,6 +12,7 @@ globalThis.__els = {};
 globalThis.__log = [];
 globalThis.__draw = [];
 globalThis.print = function(x){ __log.push(String(x)); };
+globalThis.__print = globalThis.print;
 
 function __ctx() {
   const rec = function(op, a){ __draw.push({ op: op, a: a }); };
@@ -59,7 +60,7 @@ globalThis.window = globalThis;
 globalThis.localStorage = { _d:{}, getItem(k){ return this._d[k] || null; }, setItem(k,v){ this._d[k]=String(v); }, removeItem(k){ delete this._d[k]; } };
 globalThis.location = { protocol:'https:', href:'https://pdy1124-cyber.github.io/ai-office/shorts.html' };
 globalThis.navigator = { clipboard:{ writeText(){ return Promise.resolve(); } } };
-globalThis.alert = function(m){ __print('[alert] ' + m); };
+globalThis.alert = function(m){ __log.push('[alert] ' + m); };
 globalThis.URL = { createObjectURL(){ return 'blob:test'; }, revokeObjectURL(){} };
 globalThis.window.open = function(){ return null; };
 document.execCommand = function(){ return true; };
@@ -257,6 +258,101 @@ T('기존 기능 상수 유지', function(){
   eq(typeof exportPhotos, 'function', 'exportPhotos');
   eq(typeof copyCutPrompt, 'function', 'copyCutPrompt');
   eq(typeof replaceCutVideo, 'function', 'replaceCutVideo');
+});
+T('Flow 일괄 — 전체 프롬프트 한 번에 복사 (번호 붙임)', function(){
+  document.getElementById('channel').value = '3D유형';
+  document.getElementById('capStyle').value = '3d';
+  photos = []; for (let i = 0; i < 4; i++) photo(i);
+  photos.forEach((p, i) => { p.promptEn = 'PROMPT-' + (i + 1); });
+  renderPhotos();
+  const t = allCutPromptsText();
+  has(t, '[컷 1] PROMPT-1', '컷1');
+  has(t, '[컷 4] PROMPT-4', '컷4');
+  eq(t.split('[컷 ').length - 1, 4, '번호 개수');
+  // 복사 인자를 가로채 확인 (then 콜백은 microtask라 이 시점에 실행되지 않음)
+  const __origCopy = copyText;
+  let __copied = null;
+  copyText = function(t){ __copied = t; return Promise.resolve(true); };
+  copyAllCutPrompts();
+  eq(__copied, t, '복사된 문자열');
+  photos = [];
+  copyAllCutPrompts();     // 사진 없으면 alert만
+  has(__log.join('\n'), '먼저 사진을 선택해 주세요', '빈 목록 안내');
+  copyText = __origCopy;
+});
+
+T('Flow 일괄 — 영상 여러 개 파일명 자연 정렬로 1컷부터', function(){
+  photos = [];
+  for (let i = 0; i < 4; i++) photo(i);
+  photos.forEach((p, i) => { p.promptEn = 'P' + i; });
+  renderPhotos();
+  const files = [
+    { type:'video/mp4', name:'cut10.mp4' },
+    { type:'video/mp4', name:'cut2.mp4'  },
+    { type:'video/mp4', name:'cut1.mp4'  },
+    { type:'video/mp4', name:'cut4.mp4'  }
+  ];
+  batchReplaceVideos(files, 0);
+  eq(photos.length, 4, '컷 수');
+  eq(photos[0].video.name, 'cut1.mp4', '컷1');
+  eq(photos[1].video.name, 'cut2.mp4', '컷2');
+  eq(photos[2].video.name, 'cut4.mp4', '컷3');
+  eq(photos[3].video.name, 'cut10.mp4', '컷4 (10은 1 뒤)');
+  const h = document.getElementById('photoCuts').innerHTML;
+  has(h, 'MP4', 'MP4 배지');
+  has(h, '사진으로', '되돌리기 버튼');
+  has(document.getElementById('aiStatus').textContent, '영상 4개를 컷 1~4', '안내');
+  const img = imgs().filter(a => a && a[2] >= 719);
+  if (!img.length) throw new Error('영상 컷 렌더 없음');
+});
+
+T('Flow 일괄 — 파일이 컷보다 많으면 앞 N개만 · 적으면 나머지 사진 유지', function(){
+  photos = []; for (let i = 0; i < 3; i++) photo(i);
+  renderPhotos();
+  const many = [1,2,3,4,5].map(n => ({ type:'video/mp4', name:'v' + n + '.mp4' }));
+  batchReplaceVideos(many, 0);
+  eq(photos.length, 3, '컷 수 유지');
+  eq(photos[0].video.name, 'v1.mp4', 'v1');
+  eq(photos[2].video.name, 'v3.mp4', 'v3');
+  has(document.getElementById('aiStatus').textContent, '파일이 2개 많아', '초과 안내');
+
+  photos = []; for (let i = 0; i < 4; i++) photo(i);
+  renderPhotos();
+  batchReplaceVideos([{ type:'video/mp4', name:'a.mp4' }, { type:'video/mp4', name:'b.mp4' }], 1);
+  if (photos[0].video) throw new Error('컷1은 사진이어야 함');
+  eq(photos[1].video.name, 'a.mp4', '컷2');
+  eq(photos[2].video.name, 'b.mp4', '컷3');
+  if (photos[3].video) throw new Error('컷4는 사진이어야 함');
+  has(document.getElementById('aiStatus').textContent, '남은 1컷은 사진 그대로', '잔여 안내');
+});
+
+T('Flow 일괄 — 영상 아닌 파일은 걸러냄 · MP4 배지 안 붙음', function(){
+  photos = []; for (let i = 0; i < 2; i++) photo(i);
+  renderPhotos();
+  batchReplaceVideos([{ type:'image/png', name:'x.png' }], 0);
+  if (photos[0].video) throw new Error('이미지가 영상으로 들어감');
+  const h = document.getElementById('photoCuts').innerHTML;
+  no(h, 'MP4', '영상 없는 컷에 MP4 배지');
+});
+
+T('Flow 일괄 — 컷 카드에 여러 개 드롭 시 그 컷부터', function(){
+  photos = []; for (let i = 0; i < 4; i++) photo(i);
+  renderPhotos();
+  const ev = { preventDefault(){}, dataTransfer:{ files:[{ type:'video/mp4', name:'b.mp4' }, { type:'video/mp4', name:'a.mp4' }] } };
+  dropCut(ev, 2);
+  eq(photos[2].video.name, 'a.mp4', '컷3');
+  eq(photos[3].video.name, 'b.mp4', '컷4');
+  if (photos[0].video || photos[1].video) throw new Error('앞 컷은 그대로여야 함');
+});
+
+T('기존 단일 컷 교체 동작 유지', function(){
+  photos = []; for (let i = 0; i < 2; i++) photo(i);
+  renderPhotos();
+  replaceCutVideo(0, { type:'video/mp4', name:'one.mp4' });
+  eq(photos[0].video.name, 'one.mp4', '단일 교체');
+  has(document.getElementById('aiStatus').textContent, '컷 1을(를) 영상으로', '단일 안내');
+  revertCutVideo(0);
+  if (photos[0].video) throw new Error('되돌리기 실패');
 });
 print('=== TEST END ===');
 '''
