@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>AI 자동 쇼츠 제작기 (Gemini)</title>
+<meta name="theme-color" content="#f4f6fb">
+<meta name="description" content="원본 영상을 넣으면 Gemini가 하이라이트 구간·상단 훅·자막을 자동으로 만들고, 9:16 쇼츠(720x1280)로 저장합니다. API 키는 이 브라우저에만 저장됩니다.">
+<style>
+  :root {
+    --bg:#f4f6fb; --card:#ffffff; --line:#e2e8f0; --txt:#0f172a; --sub:#64748b;
+    --acc:#2563eb; --ok:#16a34a; --del:#ef4444;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--bg); color:var(--txt); padding-bottom:48px;
+  }
+  header {
+    position:sticky; top:0; z-index:20; background:var(--card);
+    border-bottom:1px solid var(--line); padding:12px 16px;
+  }
+  .top-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; }
+  .top-bar h1 { font-size:17px; margin:0; }
+  .top-bar h1 a { text-decoration:none; color:var(--sub); font-weight:700; margin-right:6px; }
+  .top-bar h1 a:hover { color:var(--acc); }
+  .key-pill {
+    border:1px solid var(--line); background:#f8fafc; color:var(--txt);
+    border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer;
+    white-space:nowrap;
+  }
+  .key-pill.ok { background:#dcfce7; border-color:#86efac; color:#166534; }
+  .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .tab {
+    border:1px solid var(--line); background:#f8fafc; color:var(--sub);
+    border-radius:10px; padding:10px; font-size:15px; font-weight:700; cursor:pointer;
+  }
+  .tab.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  main { max-width:640px; margin:0 auto; padding:14px; }
+  .panel { display:none; }
+  .panel.on { display:block; }
+  .card {
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px; margin-bottom:12px; box-shadow:0 1px 3px rgba(15,23,42,0.04);
+  }
+  label { display:block; font-size:13px; font-weight:700; color:var(--sub); margin-bottom:6px; }
+  input[type=text], input[type=number], input[type=password], textarea {
+    width:100%; background:#f8fafc; color:var(--txt); border:1px solid var(--line);
+    border-radius:10px; padding:12px; font-size:16px; line-height:1.4;
+  }
+  textarea { min-height:110px; resize:vertical; font-size:14px; }
+  .field { margin-bottom:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .btn {
+    width:100%; border:0; border-radius:12px; padding:14px; font-size:16px; font-weight:700;
+    background:var(--acc); color:#fff; cursor:pointer;
+  }
+  .btn:disabled { opacity:0.5; cursor:not-allowed; }
+  .btn.ok { background:var(--ok); }
+  .btn.sec { background:#e2e8f0; color:var(--txt); }
+  .btn.del { background:#fee2e2; color:var(--del); }
+  canvas {
+    width:100%; max-width:320px; aspect-ratio:9/16; background:#0e121c;
+    border-radius:14px; display:block; margin:0 auto 12px; border:1px solid var(--line);
+  }
+  .btn-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .status { text-align:center; font-size:14px; color:var(--sub); margin-top:10px; font-weight:600; min-height:20px; line-height:1.45; }
+  .guide li { margin-bottom:8px; font-size:14px; line-height:1.5; }
+  .modal-bg {
+    display:none; position:fixed; inset:0; z-index:50; background:rgba(15,23,42,0.55);
+    align-items:center; justify-content:center; padding:16px;
+  }
+  .modal-bg.open { display:flex; }
+  .modal {
+    width:100%; max-width:420px; background:var(--card); border-radius:16px;
+    padding:18px; box-shadow:0 12px 32px rgba(0,0,0,0.25);
+  }
+  .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .modal-head h2 { font-size:17px; margin:0; }
+  .x-btn { border:0; background:transparent; font-size:20px; cursor:pointer; color:var(--sub); }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <h1><a href="./index.html" title="AI OFFICE로 돌아가기">←</a>✨ AI 자동 쇼츠 제작기</h1>
+    <button type="button" class="key-pill" id="keyBadge" onclick="openKeyModal()">⚙️ API 키</button>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="goTab(0,this)">1. 영상 · AI 생성</button>
+    <button class="tab" onclick="goTab(1,this)">2. 미리보기 · 저장</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel on" id="p0">
+    <div class="card">
+      <div class="field">
+        <label>🎬 원본 영상 선택 (짧은 클립 · 10분 긴 영상 모두 가능)</label>
+        <input id="videoInput" type="file" accept="video/*">
+      </div>
+      <button type="button" class="btn" id="aiBtn" onclick="analyzeVideo()">✨ AI로 하이라이트·훅·자막 자동 생성</button>
+      <div class="status" id="aiStatus">영상을 선택하고 버튼을 눌러 주세요</div>
+    </div>
+
+    <div class="card">
+      <label>📝 생성된 결과 (원하면 직접 수정 가능)</label>
+      <div class="grid2 field">
+        <div>
+          <label>하이라이트 시작 (초)</label>
+          <input id="clipStart" type="number" step="0.5" min="0" value="0">
+        </div>
+        <div>
+          <label>하이라이트 끝 (초)</label>
+          <input id="clipEnd" type="number" step="0.5" min="1" value="10">
+        </div>
+      </div>
+      <div class="field">
+        <label>상단 배지</label>
+        <input id="badge" type="text" placeholder="예: GOLF SWING · 10s CLIP">
+      </div>
+      <div class="field">
+        <label>상단 훅 1줄 (강조 단어: [단어]로 감싸면 노랑)</label>
+        <input id="hook1" type="text" placeholder="예: 스윙 하나로 [리듬]">
+      </div>
+      <div class="field">
+        <label>상단 훅 2줄 (강조 단어: [단어]로 감싸면 빨강)</label>
+        <input id="hook2" type="text" placeholder="예: 한 번에 [잡는 법]">
+      </div>
+      <div class="field">
+        <label>하단 라벨 (화자/주제)</label>
+        <input id="speaker" type="text" placeholder="예: 골프 스윙 포인트">
+      </div>
+      <div class="field">
+        <label>하단 출처</label>
+        <input id="source" type="text" placeholder="예: 출처 · 테스트 클립">
+      </div>
+      <div>
+        <label>시간대별 자막 (JSON, 영상 절대 시간 기준)</label>
+        <textarea id="captionsJson" placeholder='[{"start":0,"end":3,"lines":["첫째 줄","둘째 줄"]}]'></textarea>
+      </div>
+    </div>
+
+    <div class="card guide">
+      <label>📖 사용설명서</label>
+      <ol style="padding-left:18px;margin:6px 0 0;">
+        <li>오른쪽 위 <b>⚙️ API 키</b>를 눌러 Gemini API 키(`AIza...`)를 1번만 저장해 둡니다. (이 폰 브라우저에만 비밀 저장되며 화면엔 안 보입니다)</li>
+        <li>키를 넣은 뒤 <b>🔗 API 키 연결 테스트</b>를 한 번 눌러 두면, 실제로 쓸 수 있는 모델까지 바로 확인됩니다.</li>
+        <li>원본 영상을 고르고 <b>✨ AI로 하이라이트·훅·자막 자동 생성</b>을 누릅니다.</li>
+        <li><b>1분 이내 쇼츠</b>는 전체 구간이 자동 작업되고, <b>10분 등 긴 영상</b>은 Gemini가 가장 재밌는 <b>30~50초 하이라이트 구간</b>만 자동으로 골라 잘라 줍니다.</li>
+        <li><b>2. 미리보기 · 저장</b> 탭에서 재생 확인 후 <b>⬇ 영상 저장</b>을 누르면 해당 구간만 9:16 쇼츠로 저장됩니다. (저장 시간은 쇼츠 길이만큼만 걸려요!)</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel" id="p1">
+    <div class="card">
+      <canvas id="cv" width="720" height="1280"></canvas>
+      <div class="btn-row">
+        <button type="button" class="btn sec" onclick="togglePlay()" id="playBtn">▶ 미리보기</button>
+        <button type="button" class="btn ok" onclick="exportVideo()" id="recBtn">⬇ 영상 저장</button>
+      </div>
+      <div class="status" id="recStatus">준비 완료</div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-bg" id="keyModal" onclick="if(event.target===this)closeKeyModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>🔑 Gemini API 키 설정</h2>
+      <button type="button" class="x-btn" onclick="closeKeyModal()">✕</button>
+    </div>
+    <div class="field">
+      <label>API 키 (이 폰 브라우저에만 비밀 저장)</label>
+      <input id="apiKey" type="password" placeholder="AIza... 키 입력">
+    </div>
+    <button type="button" class="btn sec" id="keyTestBtn" onclick="testKey()" style="margin-bottom:10px;">🔗 API 키 연결 테스트</button>
+    <div class="btn-row">
+      <button type="button" class="btn del" onclick="clearKey()">삭제</button>
+      <button type="button" class="btn" onclick="saveKey()">저장</button>
+    </div>
+    <div id="keyMsg" style="font-size:12px;color:var(--sub);margin-top:8px;text-align:center;line-height:1.5;"></div>
+  </div>
+</div>
+
+<video id="srcVid" playsinline muted style="display:none;"></video>
+
+<script>
+const STORAGE_KEY = 'pickle_gemini_api_key';
+const MODEL_PRIMARY = 'gemini-3.8-flash';
+const MODEL_FALLBACK = 'gemini-2.5-flash';
+const API_TIMEOUT_MS = 45000;       // Gemini 생성 호출 최대 대기 (계획서 지정)
+const TEST_TIMEOUT_MS = 20000;      // 키 연결 테스트 최대 대기
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const vid = document.getElementById('srcVid');
+let videoFile = null, playing = false, rafId = null;
+
+/* ───────────── API 키 ───────────── */
+function refreshKeyUI() {
+  const k = localStorage.getItem(STORAGE_KEY) || '';
+  document.getElementById('apiKey').value = k;
+  const badge = document.getElementById('keyBadge');
+  badge.textContent = k ? '🔑 키 저장됨' : '⚙️ API 키';
+  badge.classList.toggle('ok', !!k);
+  document.getElementById('keyMsg').textContent = k ? '이 브라우저에만 안전하게 저장되어 있습니다' : '저장된 키가 없습니다 (aistudio.google.com/apikey)';
+}
+function openKeyModal() { refreshKeyUI(); document.getElementById('keyModal').classList.add('open'); }
+function closeKeyModal() { document.getElementById('keyModal').classList.remove('open'); }
+function saveKey() {
+  const k = document.getElementById('apiKey').value.trim();
+  if (!k) return alert('API 키를 입력해 주세요.');
+  localStorage.setItem(STORAGE_KEY, k);
+  refreshKeyUI();
+  closeKeyModal();
+}
+function clearKey() {
+  localStorage.removeItem(STORAGE_KEY);
+  refreshKeyUI();
+}
+
+/* ───────────── Gemini 호출 (타임아웃 · 상태코드 · 모델 폴백) ───────────── */
+function apiUrl(model, key) {
+  return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+}
+
+// {timeoutMs, json} 옵션. 성공 시 응답 JSON, 실패 시 status/modelUnavailable/kind 를 담은 Error
+async function requestGemini(key, model, parts, opts) {
+  opts = opts || {};
+  const timeoutMs = opts.timeoutMs || API_TIMEOUT_MS;
+  const wantJson = opts.json !== false;
+  const ctrl = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, timeoutMs);
+
+  const body = { contents: [{ parts: parts }] };
+  if (wantJson) body.generationConfig = { responseMimeType: 'application/json' };
+
+  let res = null, raw = '';
+  try {
+    res = await fetch(apiUrl(model, key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: ctrl.signal,
+      cache: 'no-store'
+    });
+    raw = await res.text();   // 본문도 타임아웃 안에서 읽는다 (본문에서 멈추는 경우 차단)
+  } catch (err) {
+    clearTimeout(timer);
+    if (timedOut || (err && err.name === 'AbortError')) {
+      const e = new Error(`⏱ ${Math.round(timeoutMs / 1000)}초 안에 응답이 없어 중단했습니다. 인터넷 연결을 확인하고, 페이지를 https 주소(깃허브 페이지)로 열어 다시 시도해 주세요.`);
+      e.kind = 'timeout';
+      throw e;
+    }
+    const e = new Error(`🌐 네트워크 요청이 막혔습니다 (${(err && err.message) || err}). 인터넷 연결과 페이지 주소를 확인해 주세요. content:// · file:// 로 연 경우엔 API 호출이 차단됩니다.`);
+    e.kind = 'network';
+    throw e;
+  }
+  clearTimeout(timer);
+
+  if (!res.ok) {
+    let apiMsg = '';
+    try { apiMsg = (JSON.parse(raw) || {}).error?.message || ''; } catch (e) {}
+    const e = new Error(`API 오류 (HTTP ${res.status}${res.statusText ? ' ' + res.statusText : ''})${apiMsg ? ' — ' + apiMsg : ''}`);
+    e.status = res.status;
+    e.kind = 'http';
+    e.modelUnavailable = res.status === 404 ||
+      (/not found|not supported|unsupported|does not exist|is not available/i.test(apiMsg));
+    throw e;
+  }
+
+  let data;
+  try { data = JSON.parse(raw); }
+  catch (e) {
+    const e2 = new Error('API 응답을 해석하지 못했습니다 (JSON 형식이 아님). 잠시 후 다시 시도해 주세요.');
+    e2.kind = 'parse';
+    throw e2;
+  }
+  if (data && data.error) {
+    const emsg = data.error.message || '알 수 없는 오류';
+    const e = new Error(`API 오류${data.error.code ? ' (HTTP ' + data.error.code + ')' : ''} — ${emsg}`);
+    e.status = data.error.code;
+    e.kind = 'http';
+    e.modelUnavailable = /not found|not supported|unsupported|does not exist|is not available/i.test(emsg);
+    throw e;
+  }
+  return data;
+}
+
+function extractText(data) {
+  const cand = data && data.candidates && data.candidates[0];
+  if (!cand) {
+    const block = data && data.promptFeedback && data.promptFeedback.blockReason;
+    if (block) throw new Error(`Gemini가 요청을 차단했습니다 (${block}). 영상 장면 일부가 안전 정책에 걸렸을 수 있습니다.`);
+    throw new Error('Gemini 응답에 결과가 없습니다. 다시 눌러 주세요.');
+  }
+  return ((cand.content && cand.content.parts) || []).map(p => p.text || '').join('');
+}
+
+// ```json ... ``` 코드펜스 제거 + 앞뒤 잡음이 있으면 {...} 구간만 잘라 파싱
+function parseJsonLoose(raw) {
+  let t = String(raw || '').trim();
+  if (!t) throw new Error('Gemini가 빈 응답을 보냈습니다. 다시 눌러 주세요.');
+  t = t.replace(/^```[a-zA-Z]*[ \t]*\r?\n?/, '').replace(/\r?\n?```[ \t]*$/, '').trim();
+  try { return JSON.parse(t); } catch (e) {}
+  const s = t.indexOf('{'), e2 = t.lastIndexOf('}');
+  if (s >= 0 && e2 > s) {
+    try { return JSON.parse(t.slice(s, e2 + 1)); } catch (e) {}
+  }
+  throw new Error('Gemini 응답을 JSON으로 해석하지 못했습니다. 다시 눌러 주세요.');
+}
+
+async function testKey() {
+  const input = document.getElementById('apiKey');
+  const k = (input.value || localStorage.getItem(STORAGE_KEY) || '').trim();
+  const msg = document.getElementById('keyMsg');
+  const btn = document.getElementById('keyTestBtn');
+  if (!k) { msg.style.color = 'var(--del)'; msg.textContent = 'API 키를 먼저 입력해 주세요.'; return; }
+  btn.disabled = true;
+  msg.style.color = 'var(--sub)';
+  msg.textContent = `테스트 중... (${MODEL_PRIMARY})`;
+
+  const ping = [{ text: '연결 테스트입니다. "OK" 라고만 답하세요.' }];
+  const opts = { timeoutMs: TEST_TIMEOUT_MS, json: false };
+  try {
+    const d = await requestGemini(k, MODEL_PRIMARY, ping, opts);
+    const txt = (extractText(d) || '').trim().slice(0, 40) || 'OK';
+    msg.style.color = 'var(--ok)';
+    msg.textContent = `✅ 연결 정상 · ${MODEL_PRIMARY} 사용 가능 (응답: ${txt})`;
+  } catch (e1) {
+    if (e1.modelUnavailable) {
+      msg.textContent = `${MODEL_PRIMARY} 사용 불가 → ${MODEL_FALLBACK} 확인 중...`;
+      try {
+        const d2 = await requestGemini(k, MODEL_FALLBACK, ping, opts);
+        const txt = (extractText(d2) || '').trim().slice(0, 40) || 'OK';
+        msg.style.color = 'var(--ok)';
+        msg.textContent = `✅ 연결 정상 · ${MODEL_PRIMARY} 없음 → ${MODEL_FALLBACK} 자동 사용 (응답: ${txt})`;
+        return;
+      } catch (e2) {
+        msg.style.color = 'var(--del)';
+        msg.textContent = '❌ ' + (e2.message || e2);
+        return;
+      }
+    }
+    msg.style.color = 'var(--del)';
+    msg.textContent = '❌ ' + (e1.message || e1);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ───────────── 탭 · 영상 ───────────── */
+function goTab(idx, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('p' + idx).classList.add('on');
+  if (idx === 1 && !playing) {
+    const s = parseFloat(document.getElementById('clipStart').value) || 0;
+    if (vid.src && isFinite(vid.duration)) {
+      try { vid.currentTime = Math.min(s, Math.max(0, vid.duration - 0.1)); } catch (e) {}
+    }
+    setTimeout(() => drawFrame(s), 150);
+  }
+}
+
+document.getElementById('videoInput').addEventListener('change', (e) => {
+  videoFile = e.target.files[0];
+  if (!videoFile) return;
+  vid.src = URL.createObjectURL(videoFile);
+  vid.onloadedmetadata = () => {
+    const d = vid.duration || 10;
+    document.getElementById('clipStart').value = 0;
+    document.getElementById('clipEnd').value = Math.min(d, 60).toFixed(1);
+    document.getElementById('aiStatus').textContent = `영상 준비됨 (${vid.videoWidth}x${vid.videoHeight}, 총 ${d.toFixed(1)}초)`;
+    drawFrame(0);
+  };
+});
+
+function fileToBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+/* ───────────── 키프레임 추출 (seeked 리스너 정리 · 진행률) ───────────── */
+function seekTo(t, timeoutMs) {
+  timeoutMs = timeoutMs || 1500;
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (ok) => {
+      if (done) return;
+      done = true;
+      vid.removeEventListener('seeked', onSeeked);
+      vid.removeEventListener('error', onError);
+      clearTimeout(timer);
+      resolve(ok);
+    };
+    const onSeeked = () => finish(true);
+    const onError = () => finish(false);
+    const timer = setTimeout(() => finish(false), timeoutMs);
+    vid.addEventListener('seeked', onSeeked);
+    vid.addEventListener('error', onError);
+    try {
+      vid.currentTime = t;
+    } catch (err) {
+      finish(false);
+    }
+  });
+}
+
+async function extractKeyframes(dur, count, onProgress) {
+  count = count || 8;
+  const tmpCv = document.createElement('canvas');
+  tmpCv.width = 480;
+  tmpCv.height = Math.max(270, Math.round(480 * (vid.videoHeight || 720) / (vid.videoWidth || 1280)));
+  const tctx = tmpCv.getContext('2d');
+  const parts = [];
+  let seekFails = 0;
+  for (let i = 0; i < count; i++) {
+    const t = (dur * (i + 0.5)) / count;
+    if (onProgress) onProgress(i + 1, count);
+    const ok = await seekTo(t, 1500);
+    if (!ok) seekFails++;
+    try { tctx.drawImage(vid, 0, 0, tmpCv.width, tmpCv.height); } catch (e) {}
+    const dataUrl = tmpCv.toDataURL('image/jpeg', 0.75);
+    parts.push({ text: `[장면 ${t.toFixed(1)}초]` });
+    parts.push({ inline_data: { mime_type: 'image/jpeg', data: dataUrl.split(',')[1] } });
+  }
+  if (seekFails >= count) {
+    const e = new Error('영상 장면을 하나도 읽지 못했습니다. 이 브라우저에서 영상 코덱을 지원하지 않거나 파일이 손상됐을 수 있습니다. mp4(H.264) 파일로 다시 시도해 주세요.');
+    e.kind = 'seek';
+    throw e;
+  }
+  return parts;
+}
+
+/* ───────────── AI 분석 ───────────── */
+async function analyzeVideo() {
+  const key = (localStorage.getItem(STORAGE_KEY) || '').trim();
+  if (!key) { openKeyModal(); return alert('먼저 Gemini API 키를 저장해 주세요.'); }
+  if (!videoFile) return alert('먼저 원본 영상을 선택해 주세요.');
+
+  const btn = document.getElementById('aiBtn');
+  const st = document.getElementById('aiStatus');
+  btn.disabled = true;
+
+  if (!isFinite(vid.duration)) {
+    st.textContent = '❌ 영상 정보를 아직 읽지 못했습니다. 영상을 다시 선택한 뒤 눌러 주세요.';
+    btn.disabled = false;
+    return;
+  }
+
+  const dur = vid.duration || 10;
+  st.textContent = dur > 60 ? '긴 영상에서 하이라이트 구간 찾는 중...' : 'Gemini가 영상을 보고 훅·자막을 짜는 중...';
+
+  const rangeRule = dur > 60
+    ? `영상 총 길이는 ${dur.toFixed(1)}초입니다. 가장 흥미로운 30~50초 하이라이트 구간 하나를 골라 clip_start, clip_end(초)에 넣고, captions의 start/end도 반드시 clip_start~clip_end 범위의 원본 절대 시간으로 맞추세요.`
+    : `영상 총 길이는 ${dur.toFixed(1)}초입니다. clip_start는 0, clip_end는 ${dur.toFixed(1)}로 두고, 0초부터 끝까지 2~4초 단위로 captions를 나누세요.`;
+
+  const prompt = `당신은 유튜브 쇼츠 편집자입니다. 첨부 영상을 보고(음성 포함) JSON으로만 답하세요.
+{
+  "clip_start": 0.0,
+  "clip_end": ${Math.min(dur, 50).toFixed(1)},
+  "badge": "상단 노란 배지 짧은 문구 (20자 이내)",
+  "hook1": "1번째 줄 (강조 단어 1개만 [단어]로 감싸기, 전체 10자 이내)",
+  "hook2": "2번째 줄 (강조 단어 1개만 [단어]로 감싸기, 전체 10자 이내)",
+  "speaker": "하단 화자 또는 주제 라벨 (22자 이내)",
+  "source": "출처 문구",
+  "captions": [{"start": 0.0, "end": 3.0, "lines": ["첫째 줄(14자 이내)", "둘째 줄(14자 이내)"]}]
+}
+규칙: ${rangeRule} 과장이나 영상에 없는 사실은 쓰지 마세요.`;
+
+  try {
+    const frames = await extractKeyframes(dur, dur > 60 ? 10 : 6, (i, n) => {
+      st.textContent = `영상 장면 뽑는 중... (${i}/${n})`;
+    });
+    const parts = [...frames, { text: prompt }];
+
+    let model = MODEL_PRIMARY;
+    let data = null;
+    st.textContent = `${model}가 훅·자막 생성 중... (2~5초)`;
+    try {
+      data = await requestGemini(key, model, parts, { timeoutMs: API_TIMEOUT_MS, json: true });
+    } catch (err) {
+      if (err.modelUnavailable && model !== MODEL_FALLBACK) {
+        st.textContent = `${model} 사용 불가 (${err.status || '모델 없음'}) → ${MODEL_FALLBACK}로 자동 재시도 중...`;
+        model = MODEL_FALLBACK;
+        data = await requestGemini(key, model, parts, { timeoutMs: API_TIMEOUT_MS, json: true });
+      } else {
+        throw err;
+      }
+    }
+
+    const txt = extractText(data);
+    if (!txt.trim()) {
+      const fr = (data.candidates && data.candidates[0] && data.candidates[0].finishReason) || '-';
+      throw new Error(`Gemini(${model})가 빈 응답을 보냈습니다 (finishReason: ${fr}). 다시 눌러 주세요.`);
+    }
+    const parsed = parseJsonLoose(txt);
+
+    const cs = Math.max(0, Number(parsed.clip_start ?? 0));
+    const ce = Math.min(dur, Math.max(cs + 1, Number(parsed.clip_end ?? Math.min(dur, 60))));
+    document.getElementById('clipStart').value = cs.toFixed(1);
+    document.getElementById('clipEnd').value = ce.toFixed(1);
+    document.getElementById('badge').value = parsed.badge || '';
+    document.getElementById('hook1').value = parsed.hook1 || '';
+    document.getElementById('hook2').value = parsed.hook2 || '';
+    document.getElementById('speaker').value = parsed.speaker || '';
+    document.getElementById('source').value = parsed.source || '';
+    document.getElementById('captionsJson').value = JSON.stringify(parsed.captions || [], null, 2);
+    st.textContent = `✅ 완료! (${cs.toFixed(1)}초 ~ ${ce.toFixed(1)}초 구간 · ${model}) 2번 탭에서 확인·저장하세요.`;
+    drawFrame(cs);
+  } catch (err) {
+    st.textContent = '❌ ' + ((err && err.message) || err);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ───────────── 9:16 렌더 ───────────── */
+function drawHighlightedText(text, x, y, accentColor) {
+  ctx.font = 'bold 48px sans-serif';
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  const m = text.match(/^(.*?)\[(.*?)\](.*)$/);
+  if (!m) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(text, x, y);
+    return;
+  }
+  let cx = x;
+  for (const [part, col] of [[m[1], '#ffffff'], [m[2], accentColor], [m[3], '#ffffff']]) {
+    if (!part) continue;
+    ctx.fillStyle = col;
+    ctx.fillText(part, cx, y);
+    cx += ctx.measureText(part).width;
+  }
+}
+
+function getCaptions() {
+  try { return JSON.parse(document.getElementById('captionsJson').value || '[]'); }
+  catch { return []; }
+}
+
+function getClipRange() {
+  const d = vid.duration || 10;
+  const s = Math.max(0, Math.min(d, parseFloat(document.getElementById('clipStart').value) || 0));
+  const e = Math.max(s + 0.5, Math.min(d, parseFloat(document.getElementById('clipEnd').value) || d));
+  return [s, e];
+}
+
+function drawFrame(t) {
+  ctx.fillStyle = '#0e121c';
+  ctx.fillRect(0, 0, 720, 1280);
+
+  const badge = document.getElementById('badge').value.trim();
+  if (badge) {
+    ctx.font = 'bold 21px sans-serif';
+    const bw = Math.max(200, ctx.measureText(badge).width + 44);
+    ctx.fillStyle = '#eab308';
+    ctx.beginPath(); ctx.roundRect(46, 56, bw, 40, 20); ctx.fill();
+    ctx.fillStyle = '#0f172a'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillText(badge, 68, 76);
+  }
+
+  drawHighlightedText(document.getElementById('hook1').value || '', 46, 124, '#facc15');
+  drawHighlightedText(document.getElementById('hook2').value || '', 46, 190, '#f87171');
+
+  ctx.fillStyle = '#d9a928';
+  ctx.fillRect(0, 298, 720, 2);
+  ctx.fillRect(0, 782, 720, 2);
+
+  if (vid.readyState >= 2) {
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 300, 720, 480);
+    const scale = Math.min(720 / vid.videoWidth, 480 / vid.videoHeight);
+    const dw = vid.videoWidth * scale, dh = vid.videoHeight * scale;
+    const dx = (720 - dw) / 2, dy = 300 + (480 - dh) / 2;
+    ctx.drawImage(vid, 0, 0, vid.videoWidth, vid.videoHeight, dx, dy, dw, dh);
+  }
+
+  ctx.fillStyle = '#eab308'; ctx.fillRect(46, 822, 6, 34);
+  ctx.fillStyle = '#f1f5f9'; ctx.font = 'bold 24px sans-serif'; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+  ctx.fillText(document.getElementById('speaker').value || '', 66, 826);
+  ctx.fillStyle = '#d9a928'; ctx.fillRect(46, 872, 628, 2);
+
+  ctx.fillStyle = '#05080f';
+  ctx.beginPath(); ctx.roundRect(46, 892, 628, 158, 18); ctx.fill();
+
+  const caps = getCaptions();
+  let lines = caps[0]?.lines || [];
+  for (const c of caps) {
+    if (t >= c.start && t < c.end) { lines = c.lines || []; break; }
+  }
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center';
+  lines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 360, 922 + i * 52, 580));
+
+  const src = document.getElementById('source').value.trim();
+  if (src) {
+    ctx.fillStyle = '#475569'; ctx.fillRect(250, 1086, 220, 1);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '20px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(src, 360, 1106, 640);
+  }
+}
+
+function togglePlay() {
+  const btn = document.getElementById('playBtn');
+  if (!videoFile) return alert('1번 탭에서 영상을 먼저 선택해 주세요.');
+  if (playing) {
+    playing = false; vid.pause(); cancelAnimationFrame(rafId); btn.textContent = '▶ 미리보기'; return;
+  }
+  const [cs, ce] = getClipRange();
+  playing = true; btn.textContent = '■ 정지';
+  vid.muted = false; vid.loop = false; vid.currentTime = cs; vid.play();
+  const loop = () => {
+    if (!playing) return;
+    if (vid.currentTime >= ce || vid.ended) vid.currentTime = cs;
+    drawFrame(vid.currentTime);
+    rafId = requestAnimationFrame(loop);
+  };
+  rafId = requestAnimationFrame(loop);
+}
+
+async function exportVideo() {
+  if (!videoFile) return alert('1번 탭에서 영상을 먼저 선택해 주세요.');
+  if (typeof MediaRecorder === 'undefined') return alert('이 브라우저는 영상 저장을 지원하지 않습니다.');
+  const btn = document.getElementById('recBtn');
+  const st = document.getElementById('recStatus');
+  btn.disabled = true; btn.textContent = '저장 중...';
+  if (playing) togglePlay();
+
+  const [cs, ce] = getClipRange();
+  vid.loop = false; vid.muted = false;
+  await seekTo(cs, 2000);
+
+  const stream = cv.captureStream(30);
+  try {
+    const vStream = vid.captureStream ? vid.captureStream() : (vid.mozCaptureStream ? vid.mozCaptureStream() : null);
+    if (vStream) vStream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+  } catch {}
+
+  const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 });
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    vid.pause();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(chunks, { type: mime }));
+    a.download = `ai_shorts_${Date.now()}.${mime.includes('mp4') ? 'mp4' : 'webm'}`;
+    a.click();
+    btn.disabled = false; btn.textContent = '⬇ 영상 저장';
+    st.textContent = '✅ 저장 완료!';
+  };
+
+  rec.start();
+  await vid.play();
+  st.textContent = `녹화 중... (${(ce - cs).toFixed(1)}초 구간)`;
+  const tick = () => {
+    drawFrame(vid.currentTime);
+    if (vid.ended || vid.currentTime >= ce) { rec.stop(); return; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ───────────── 시작 ───────────── */
+(function boot() {
+  refreshKeyUI();
+  drawFrame(0);
+  // content:// · file:// 에서 열면 브라우저가 외부 API 호출을 막아 무한 대기처럼 보인다 → 바로 안내
+  const proto = location.protocol;
+  if (proto !== 'https:' && proto !== 'http:') {
+    document.getElementById('aiStatus').textContent =
+      '⚠️ 이 주소(' + proto.replace(':', '') + ':)에서는 Gemini 호출이 차단될 수 있습니다. https://pdy1124-cyber.github.io/ai-office/shorts.html 로 열어 주세요.';
+  }
+})();
+</script>
+</body>
+</html>

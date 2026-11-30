@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v3.9.2 · 부이·키링·학크 협업 · 4대 요약 카드 · 제작물 미리보기</title>
-<meta name="description" content="Park Lab AI Office v3.9.2 — 협업 파트너 부이(뿌이)·키링(링이)·학크(Hark) 3인을 팀·지침·툴·파이프라인에 통합(소재·초안 → 피클 팩트체크·오더 → 제작·개발 → qa_gate · Gmail 초안 → Apps Script 5분 자동 발송 · Drive·GitHub 협업). 4대 요약 카드(지침 v1.6.26 · 대본·콘티 28편/클린 72컷 · 공개 6편 · 승인 대기 5건)를 누르면 해당 상세 섹션·승인 모달로 바로 이동하는 팀 대시보드">
+<title>Park Lab AI Office v3.9.3 · AI 자동 쇼츠 제작기 · 부이·키링·학크 협업 · 4대 요약 카드</title>
+<meta name="description" content="Park Lab AI Office v3.9.3 — AI 자동 쇼츠 제작기(shorts.html · Gemini 하이라이트·훅·자막 자동) 신설. 협업 파트너 부이(뿌이)·키링(링이)·학크(Hark) 3인을 팀·지침·툴·파이프라인에 통합(소재·초안 → 피클 팩트체크·오더 → 제작·개발 → qa_gate · Gmail 초안 → Apps Script 5분 자동 발송 · Drive·GitHub 협업). 4대 요약 카드(지침 v1.6.26 · 대본·콘티 28편/클린 72컷 · 공개 6편 · 승인 대기 5건)를 누르면 해당 상세 섹션·승인 모달로 바로 이동하는 팀 대시보드">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v3.9.2 · 부이·키링·학크 협업 · 4대 요약 카드">
-<meta property="og:description" content="v3.9.2 업무분담·파이프라인 개편 — 협업 파트너 부이·키링·학크 통합(정본 v1.6.26 · Gmail 초안 → Apps Script 5분 자동 발송 · Drive·GitHub) — 4대 요약 카드 · 제작물 미리보기">
+<meta property="og:title" content="Park Lab AI Office v3.9.3 · AI 자동 쇼츠 제작기 · 부이·키링·학크 협업 · 4대 요약 카드">
+<meta property="og:description" content="v3.9.3 AI 자동 쇼츠 제작기 추가(shorts.html — Gemini 하이라이트·훅·자막 → 9:16 저장) · v3.9.2 업무분담·파이프라인 개편 — 협업 파트너 부이·키링·학크 통합(정본 v1.6.26 · Gmail 초안 → Apps Script 5분 자동 발송 · Drive·GitHub) — 4대 요약 카드 · 제작물 미리보기">
 <meta property="og:image" content="assets/golf_bg_v36.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/golf_bg_v36.webp" type="image/webp">
@@ -74,6 +74,8 @@ body{
 .pill.drive b{color:#dcebff;font-weight:650}
 .pill.cad-pill{text-decoration:none;color:#a7f6ea;border-color:rgba(55,224,198,.34);background:rgba(14,46,42,.46);font-weight:700}
 .pill.cad-pill:hover{color:#06251f;background:var(--teal);border-color:var(--teal)}
+.pill.shorts-pill{text-decoration:none;color:#e2d2ff;border-color:rgba(177,140,255,.36);background:rgba(38,26,58,.5);font-weight:700}
+.pill.shorts-pill:hover{color:#190b2c;background:var(--purple);border-color:var(--purple)}
 .pill.partner-pill{text-decoration:none;color:#ffdcb0;border-color:rgba(255,180,84,.32);background:rgba(50,33,14,.5);font-weight:700}
 .pill.partner-pill b{color:#ffe6c4;font-weight:700}
 .pill.partner-pill:hover{color:#2a1400;background:var(--yellow);border-color:var(--yellow)}
@@ -1299,6 +1301,10 @@ body.still .walker .w-fig{animation:none !important}
 .ceo .ceo-cue{font-size:8px;margin-top:0}
 
 
+/* v3.9.3 자체 도구 3타일 (CAD · AGV · 쇼츠) */
+#quickTools{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){#quickTools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* v3.7d */
 .ceo .ceo-plate{max-width:186px}
 
@@ -1329,11 +1335,12 @@ body.still .walker .w-fig{animation:none !important}
       </div>
       <div>
         <h1>PARK LAB <em>AI OFFICE</em></h1>
-        <p>대표 → 쩡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 + 협업 파트너 부이·키링·학크 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.9.2 · 부이·키링·학크 통합</b></p>
+        <p>대표 → 쩡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 + 협업 파트너 부이·키링·학크 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.9.3 · AI 자동 쇼츠 + 부이·키링·학크 협업</b></p>
       </div>
     </div>
     <div class="topbar-r">
       <a class="pill cad-pill" href="./cad.html" title="AI CAD 스튜디오 — 2D 도면 · 3D 파라메트릭 · AGV 시뮬레이션">📐 AI CAD 스튜디오</a>
+      <a class="pill shorts-pill" href="./shorts.html" title="AI 자동 쇼츠 제작기 — Gemini가 하이라이트 구간·상단 훅·자막 자동 생성 · 9:16(720×1280) 저장">✨ AI 자동 쇼츠</a>
       <button class="pill appr-pill" id="apprPill" type="button" aria-haspopup="dialog" aria-controls="apprModal">✅ 승인 대기 <b id="apprPillN">5</b></button>
       <div class="pill live"><i></i>LIVE</div>
       <div class="pill clock"><b id="clock">--:--:--</b><span class="day" id="today">—</span></div>
@@ -1384,14 +1391,14 @@ body.still .walker .w-fig{animation:none !important}
 
   <nav class="chips" id="chips" aria-label="멤버·워크스테이션 바로가기"></nav>
 
-  <section class="quick" id="quick" aria-label="유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · AI CAD 스튜디오 바로가기">
+  <section class="quick" id="quick" aria-label="유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · AI CAD 스튜디오 · AI 자동 쇼츠 제작기 바로가기">
     <div class="quick-h">
-      <h2>바로가기 <span class="tag">유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · 📐 CAD</span></h2>
-      <p>탭하면 새 창에서 바로 열립니다 · v3.9.2 협업 파트너 부이·키링·학크 통합 (v3.9.0 AI CAD 스튜디오)</p>
+      <h2>바로가기 <span class="tag">유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · 📐 CAD · ✨ 쇼츠</span></h2>
+      <p>탭하면 새 창에서 바로 열립니다 · v3.9.3 AI 자동 쇼츠 제작기 추가 (v3.9.2 협업 파트너 부이·키링·학크 통합)</p>
     </div>
     <div class="qg">
       <div class="qg-h"><b>📐</b> 자체 도구</div>
-      <div class="qrows" id="quickTools" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="qrows" id="quickTools">
         <a class="ql" href="./cad.html" style="--qc:#37e0c6" title="AI CAD 스튜디오 · 2D 도면(DXF·SVG·PNG) · 3D 파라메트릭(STL) · 공정 AGV 시뮬레이션">
           <span class="ico" aria-hidden="true">📐</span>
           <span class="tx"><b>AI CAD 스튜디오</b><em>자연어로 2D 도면 · 3D 부품 · AGV 시뮬레이션</em></span>
@@ -1400,6 +1407,11 @@ body.still .walker .w-fig{animation:none !important}
         <a class="ql" href="./cad.html#sim" style="--qc:#5aa2ff" title="공정 · AGV 라인 시뮬레이션 바로 열기">
           <span class="ico" aria-hidden="true">🏭</span>
           <span class="tx"><b>공정·AGV 시뮬레이터</b><em>설비·AGV·사이클 타임 → 생산량·병목 진단</em></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="ql" href="./shorts.html" style="--qc:#b18cff" title="AI 자동 쇼츠 제작기 · Gemini가 하이라이트 구간·훅·자막 자동 생성 · 9:16 720×1280 저장">
+          <span class="ico" aria-hidden="true">✨</span>
+          <span class="tx"><b>AI 자동 쇼츠 제작기</b><em>영상 넣으면 하이라이트·훅·자막 → 9:16 저장</em></span>
           <span class="go" aria-hidden="true">↗</span>
         </a>
       </div>
@@ -1770,6 +1782,7 @@ var DATA = {
     { t:"ai-office v3.8.8 실측 갱신", d:"11-29 18:25 기준 — 지침 v1.6.23 · 시에나v2·국민연금v3 공개 반영 · 공개 6편" },
     { t:"ai-office v3.9.0 AI CAD 스튜디오 추가", d:"자연어로 2D 도면·3D 파라메트릭 부품·AGV 시뮬레이션 — cad.html 바로가기 타일·상단 pill 신설" },
     { t:"ai-office v3.9.1 부이·키링 편입", d:"협업 파트너 부이(뿌이)·키링(링이)을 팀·지침·툴 섹션에 추가 · 정본 v1.6.26 · Gmail 초안 → Apps Script 5분 자동 발송 반영" },
+    { t:"ai-office v3.9.3 AI 자동 쇼츠 제작기 추가", d:"shorts.html 신설 — Gemini가 원본 영상에서 하이라이트 구간·상단 훅·자막 자동 생성 후 9:16(720×1280) 저장 · gemini-3.8-flash → gemini-2.5-flash 자동 폴백 · 45초 타임아웃 · 코드펜스 제거 · API 키 연결 테스트 · 상단 pill·자체 도구 타일 연결" },
     { t:"ai-office v3.9.2 업무분담·파이프라인 개편(부이·키링·학크 통합)", d:"학크(Hark)를 협업 파트너로 편입 · 지침 ⑤·협업 파트너 툴 카드·팀 카드 3인 타일·파이프라인 7단계(소재·초안 → 팩트체크·오더 → 제작·개발 → qa_gate → 쎄컨 QA → 크로스 검수 → 즉시 공개·본캐 단일 보고) 갱신" }
   ],
 
