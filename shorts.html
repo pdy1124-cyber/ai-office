@@ -1336,6 +1336,10 @@ function removePhoto(i) {
   renderPhotos();
   renderBeats();
   drawFrame(getClipRange()[0]);
+  const st = document.getElementById('aiStatus');       // v3.9.18: 컷 수가 바뀌면 상태줄도 지금 장수로
+  if (st) st.textContent = photos.length
+    ? `사진 ${photos.length}장 · ${photos.length}컷 · 총 ${len.toFixed(1)}초(1장 = 5초) — 사진을 뺀 만큼 컷 수·길이를 다시 맞췄습니다`
+    : '사진을 모두 뺐습니다. 다시 선택해 주세요.';
 }
 
 function setPrompt(i, v) {
