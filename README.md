@@ -19,7 +19,7 @@
 | ⑤ 자동 추천 | 넣은 사진/영상 비율 `aspect > 0.75`(1:1·4:3·16:9)면 **💡 가로/정사각 이미지가 감지됐습니다 — '원본 안 잘리게(검정 여백)'을 켜면 글자가 안 잘립니다** 안내 + 한 번에 켜는 버튼. **자동 전환은 하지 않아** 3D 프리셋 기본 동작(cover)은 그대로입니다 |
 | ⑥ 적용 범위 | 3D 풀캔버스(720×1280) · 표준 템플릿 3:2 중간 창(사진·영상 컷 포함) · 영상 모드 미리보기 창까지 같은 토글을 따릅니다 |
 | ⑦ 검증 | **신규 `_dev/test_shorts_v3917.py` 45건 PASS** — quickjs 15건(기본 cover 불변 · 1:1=720×720/중앙 · 4:5=720×900 · 16:9=720×405 · contain 그리기 사각형이 캔버스 밖으로 안 넘음 · 위 여백 자막 y · 배지 아래 시작 · 아래 여백 댓글 바 · 영상 contain/cover · 표준 창 480×480 중앙 · 추천 판정 · 토글 상태 · 전 구간 무예외) + 마크업 30건(자리·라벨·팁·CSS·함수·버전) |
-| ⑧ 검증(회귀) | 기존 회귀 9종 전수 PASS — `test_shorts.py` 18 · `test_shorts_3d.py` 22 · `test_shorts_flowall.py` 13 · `test_shorts_v3910.py` 26 · `test_shorts_v3911.py` 28 · `test_shorts_v3912.py` 24 · `test_shorts_v3913.py` 20 · `test_shorts_v3914.py` 20 · `test_shorts_v3915.py` 40 · `test_shorts_v3916.py` 54 (버전 표기 검사는 v3.9.17 허용으로 갱신) |
+| ⑧ 검증(회귀) | 기존 회귀 10종 전수 PASS — `test_shorts.py` 18 · `test_shorts_3d.py` 22 · `test_shorts_flowall.py` 13 · `test_shorts_v3910.py` 26 · `test_shorts_v3911.py` 28 · `test_shorts_v3912.py` 24 · `test_shorts_v3913.py` 20 · `test_shorts_v3914.py` 20 · `test_shorts_v3915.py` 40 · `test_shorts_v3916.py` 54 (버전 표기 검사는 v3.9.17 허용으로 갱신) |
 | ⑨ 라이브 확인 | 라이브 `shorts.html` 에 1:1 카드뉴스 이미지를 넣고 **원본 안 잘리게** 모드로 미리보기 스크린샷 — 양옆 잘림 0 · 위아래 검정 여백 · 상단 자막이 여백 안 |
 
 ## v3.9.16 특가 슬림 광고 띠(STEP 1~2 사이 · 크기 압축) + 사진 모드 AI 타임아웃 25초 — `shorts.html` (2026-11-30)
