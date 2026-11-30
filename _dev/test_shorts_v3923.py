@@ -1,12 +1,13 @@
 """v3.9.23 검증 — 특가 4칩(링크프라이스 아고다 숙소특가 추가) · 390px 2×2
 
-대표 지시: "다 점검해줘" (링크프라이스 A100709794 수익 동선 복구 + shorts.html 반영)
+대표 지시: "다 점검해줘" (링크프라이스 수익 동선 복구 + shorts.html 반영)
 - 링크프라이스 승인완료 머천트에서 정식 링크를 실제 생성·클릭 리다이렉트 검증
-  · 아고다 https://click.linkprice.com/click.php?m=agoda&a=A100709794&l=0000
-    → agoda.com/ko-kr/?pcs=1&cid=1729890&tag=… (PC·모바일·앱 전부 실적인정 · 최대 4.9%)
+  · 아고다 https://click.linkprice.com/click.php?m=agoda&a=A100710839&l=0000
+    → agoda.com/partners/partnersearch.aspx?pcs=1&cid=1729890&tag=… (PC·모바일·앱 전부 실적인정 · 최대 4.9%)
+    (a= 값은 이 지면 전용 등록 사이트 코드 — https://pdy1124-cyber.github.io/ai-office/shorts.html · A100710839)
   · NOL(야놀자) https://click.linkprice.com/click.php?m=yanolja&a=A100709794&l=0000
-    → nol.yanolja.com/?clickid=A100709794|… (PC 실적 X · 모바일/앱만 · 최대 2.8%)
-  · G마켓 https://click.linkprice.com/click.php?m=gmarket&a=A100709794&l=0000 (0.6% · 광고효과인정 30분)
+    → nol.yanolja.com/?clickid=A100709794|… (PC 실적 X · 모바일/앱만 · 최대 2.8%) — 티스토리 사이트 코드로 확인만 한 링크(페이지 미적용)
+  · G마켓 https://click.linkprice.com/click.php?m=gmarket&a=A100709794&l=0000 (0.6% · 광고효과인정 30분) — 위와 동일
 - 특가 칩 3개 → 4개(🛏 아고다 숙소특가 추가), 순서 ① 쿠팡 ② 네이버 ③ 알리 ④ 아고다
 - .aff-tile = flex:1 1 calc(50% - 3px) → 390px에서 2×2 두 줄(가로 스크롤·잘림 없음)
   @media (min-width:560px) { .aff-tile { flex:1 1 0; } } → 넓은 화면 한 줄
@@ -25,7 +26,7 @@ index_html = open('index.html', encoding='utf-8').read()
 readme = open('README.md', encoding='utf-8').read()
 css = html[html.index('<style>'): html.index('</style>')]
 
-AGODA = 'https://click.linkprice.com/click.php?m=agoda&amp;a=A100709794&amp;l=0000'
+AGODA = 'https://click.linkprice.com/click.php?m=agoda&amp;a=A100710839&amp;l=0000'
 KEEP = {'🟠 쿠팡 골드박스': 'https://link.coupang.com/a/i5P7IOoDNk',
         '🟢 네이버 개꿀쇼핑': 'https://cshop.naver.com/gaekkul_shop',
         '🟧 알리 천원샵': 'https://s.click.aliexpress.com/e/_c4UG8Nfr'}
@@ -54,13 +55,13 @@ chk('[마크업] 칩 부연설명(<small>) 없음 · 이름 하나(<b>)만',
     '<small' not in tiles_box and all(len(re.findall(r'<b>', t)) == 1 for t in tiles))
 for label, url in KEEP.items():
     chk(f'[링크] 기존 3칩 유지 — {label}', any(url in t and label in t for t in tiles))
-chk('[링크] 아고다 = 링크프라이스 정식 링크(A100709794 포함)', AGODA in tiles_box)
-chk('[링크] 아고다 칩에 A100709794 · link.php?m=agoda', 'm=agoda' in tiles_box and 'a=A100709794' in tiles_box)
+chk('[링크] 아고다 = 링크프라이스 정식 링크(지면 코드 A100710839)', AGODA in tiles_box)
+chk('[링크] 아고다 칩에 A100710839 · link.php?m=agoda', 'm=agoda' in tiles_box and 'a=A100710839' in tiles_box)
 chk('[링크] 4칩 모두 target=_blank · rel=noopener noreferrer',
     all('target="_blank"' in t and 'rel="noopener noreferrer"' in t for t in tiles))
 chk('[마크업] 헤더 = 쿠팡 · 네이버 · 알리 · 아고다 · 광고', '쿠팡 · 네이버 · 알리 · 아고다 · 광고' in html)
 chk('[마크업] 링크프라이스 링크에 &amp; 이스케이프 사용(속성 깨짐 없음)',
-    'a=A100709794&amp;l=0000' in tiles_box and 'a=A100709794&l=0000' not in tiles_box)
+    'a=A100710839&amp;l=0000' in tiles_box and 'a=A100710839&l=0000' not in tiles_box)
 
 # ── ② CSS — 390px 2×2 · 560px 한 줄 · 스크롤 없음 ──
 tiles_css = re.search(r'\.aff-tiles \{([^}]*)\}', css).group(1)

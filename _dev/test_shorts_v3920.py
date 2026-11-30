@@ -1,7 +1,7 @@
 """특가 칩 규격 검증 — v3.9.20에 3칩으로 줄인 뒤 v3.9.23에서 아고다 1칸을 더해 4칩(2×2)
 
 v3.9.20 대표 지적: "특가 5개 칩에 네이버가 안 보임 / 크기를 줄여 / 알리를 1개만 넣던가 / 쿠팡네이버알리"
-- (v3.9.23 갱신) 칩 4개 — 쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵 + 링크프라이스 아고다 숙소특가(A100709794)
+- (v3.9.23 갱신) 칩 4개 — 쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵 + 링크프라이스 아고다 숙소특가(지면 전용 코드 A100710839)
 - 부연설명(<small>) 없이 11px · padding 4px 8px · .aff-tile = flex:1 1 calc(50% - 3px) → 390px 2×2(560px 이상 한 줄)
 - .aff-tiles = display:flex; flex-wrap:wrap; gap:5px (overflow-x:auto · nowrap · 스크롤바 숨김 없음)
 - 링크 3종(쿠팡 i5P7IOoDNk · 네이버 gaekkul_shop · 알리 _c4UG8Nfr) 보존, 알리 초이스/한국배송 제거
@@ -55,8 +55,8 @@ check('[링크] target=_blank · rel=noopener noreferrer 유지',
       all('target="_blank"' in t and 'rel="noopener noreferrer"' in t for t in tiles))
 check('[마크업] 헤더 = 쿠팡 · 네이버 · 알리 · 아고다 · 광고',
       '쿠팡 · 네이버 · 알리 · 아고다 · 광고' in html)
-check('[링크] 아고다 숙소특가 → 링크프라이스 A100709794',
-      any('click.linkprice.com/click.php?m=agoda&amp;a=A100709794&amp;l=0000' in t
+check('[링크] 아고다 숙소특가 → 링크프라이스 A100710839',
+      any('click.linkprice.com/click.php?m=agoda&amp;a=A100710839&amp;l=0000' in t
           and '아고다 숙소특가' in t for t in tiles))
 
 # ── ② 대가성 문구·배너 보존 ──

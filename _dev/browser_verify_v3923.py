@@ -4,7 +4,7 @@
 ② 390px — 칩 4개가 2×2 두 줄로 전부 보이고 가로 스크롤·잘림 없음(.aff 안에 들어옴)
 ③ 375/360/320px — 가로 스크롤 0 · 칩 4개 모두 보임(2×2)
 ④ 768px — 560px 이상이므로 4칩 한 줄
-⑤ 칩 링크 — 아고다 = click.linkprice.com/click.php?m=agoda&a=A100709794&l=0000
+⑤ 칩 링크 — 아고다 = click.linkprice.com/click.php?m=agoda&a=A100710839&l=0000 (shorts.html 지면 전용 코드)
 ⑥ 스크린샷 저장 (_dev/_verify_v3923 · 라이브는 live/)
 
 사용: python3 _dev/browser_verify_v3923.py [url|file] [index]
@@ -106,8 +106,8 @@ with sync_playwright() as pw:
     page.goto(URL)
     page.wait_for_timeout(500)
     hrefs = page.evaluate("() => [...document.querySelectorAll('.aff-tile')].map(a => a.getAttribute('href'))")
-    log('[링크] 아고다 = 링크프라이스 A100709794',
-        any(h == 'https://click.linkprice.com/click.php?m=agoda&a=A100709794&l=0000' for h in hrefs), hrefs)
+    log('[링크] 아고다 = 링크프라이스 지면 코드 A100710839',
+        any(h == 'https://click.linkprice.com/click.php?m=agoda&a=A100710839&l=0000' for h in hrefs), hrefs)
     log('[링크] 기존 3칩 유지',
         'https://link.coupang.com/a/i5P7IOoDNk' in hrefs and 'https://cshop.naver.com/geakul_shop' not in hrefs
         and 'https://cshop.naver.com/gaekkul_shop' in hrefs and 'https://s.click.aliexpress.com/e/_c4UG8Nfr' in hrefs, hrefs)
