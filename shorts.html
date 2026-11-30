@@ -133,36 +133,38 @@
   .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
   .modal-head h2 { font-size:17px; margin:0; }
   .x-btn { border:0; background:transparent; font-size:20px; cursor:pointer; color:var(--sub); }
-  /* ── 수익 영역 (실행 버튼 바로 아래) ── */
-  .aff { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:12px; box-shadow:0 1px 3px rgba(15,23,42,0.04); }
-  .aff-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px; }
-  .aff-head b { font-size:13px; color:var(--txt); }
-  .aff-head span { font-size:10.5px; color:var(--sub); font-weight:600; white-space:nowrap; }
-  .aff-dyn { display:flex; flex-direction:column; align-items:center; gap:6px; margin-bottom:10px; }
-  .aff-dyn .dyn-m { display:block; border:0; width:320px; height:100px; max-width:100%; }
-  .aff-dyn .dyn-pc { display:none; width:100%; overflow:hidden; }
-  .aff-dyn .dyn-pc iframe { display:block; border:0; width:680px; height:140px; }
-  /* 배너가 막히거나(광고 차단·인앱 브라우저) 빈 공간이 남을 때 대신 보이는 추천 카드 */
+  /* ── 수익 영역 (v3.9.16: STEP 1~2 사이 얇은 띠 — 배너 ≤78px · 특가 1줄 칩 · 대가성 문구 1블록) ── */
+  .aff { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 10px 7px; margin:0 0 10px; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
+  .aff-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 5px; line-height:1.2; }
+  .aff-head b { font-size:11.5px; color:var(--txt); }
+  .aff-head span { font-size:9.5px; color:var(--sub); font-weight:700; white-space:nowrap; }
+  .aff-dyn { display:flex; align-items:center; justify-content:center; gap:6px; margin:0 0 6px; }
+  .aff-dyn > div { overflow:hidden; flex:0 0 auto; max-width:100%; }
+  .aff-dyn .dyn-m { display:block; border:0; width:320px; height:100px; transform-origin:top left; }
+  .aff-dyn .dyn-pc { display:none; }
+  .aff-dyn .dyn-pc iframe { display:block; border:0; width:680px; height:140px; transform-origin:top left; }
+  /* 배너가 막히거나(광고 차단·인앱 브라우저) 빈 공간이 남을 때 대신 보이는 1줄 슬림 배너 */
   .dyn-fb {
     display:none; width:100%; align-items:center; justify-content:space-between; gap:8px;
-    border:1px solid #fcd34d; background:linear-gradient(135deg,#fffbeb,#fef3c7); border-radius:11px;
-    padding:10px 12px; text-decoration:none; color:#7c2d12;
+    border:1px solid #fcd34d; background:linear-gradient(135deg,#fffbeb,#fef3c7); border-radius:10px;
+    padding:6px 10px; text-decoration:none; color:#7c2d12; white-space:nowrap; overflow:hidden;
   }
-  .dyn-fb b { font-size:12.5px; }
-  .dyn-fb span { font-size:11.5px; font-weight:700; color:#92400e; }
+  .dyn-fb b { font-size:11.5px; flex:0 0 auto; }
+  .dyn-fb span { font-size:10.5px; font-weight:700; color:#92400e; overflow:hidden; text-overflow:ellipsis; }
   .aff-dyn.nofill .dyn-fb { display:flex; }
-  .aff-dyn.nofill .dyn-m, .aff-dyn.nofill .dyn-pc { display:none; }
+  .aff-dyn.nofill .dyn-m-wrap, .aff-dyn.nofill .dyn-pc { display:none; }
   @media (min-width:560px) {
-    .aff-dyn .dyn-m { display:none; }
+    .aff-dyn .dyn-m-wrap { display:none; }
     .aff-dyn .dyn-pc { display:block; }
   }
-  .aff-tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .aff-tile { display:flex; flex-direction:column; gap:2px; border:1px solid var(--line); border-radius:11px; padding:9px 10px; text-decoration:none; color:var(--txt); background:#f8fafc; }
+  /* 특가 5타일 → 가로 1줄 스크롤 칩 (v3.9.16) */
+  .aff-tiles { display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; white-space:nowrap; padding:0 0 2px; scrollbar-width:none; }
+  .aff-tiles::-webkit-scrollbar { display:none; }
+  .aff-tile { flex:0 0 auto; display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap; border:1px solid var(--line); border-radius:999px; padding:4px 9px; text-decoration:none; color:var(--txt); background:#f8fafc; }
   .aff-tile:active { background:#eef2f7; }
-  .aff-tile b { font-size:12.5px; line-height:1.3; }
-  .aff-tile small { font-size:10.5px; color:var(--sub); font-weight:600; line-height:1.35; }
-  .aff-tile.wide { grid-column:1 / -1; }
-  .aff-note { margin:9px 0 0; font-size:10.5px; color:var(--sub); line-height:1.5; }
+  .aff-tile b { font-size:11px; line-height:1.25; }
+  .aff-tile small { font-size:9.5px; color:var(--sub); font-weight:600; }
+  .aff-note { margin:5px 0 0; font-size:9.5px; color:var(--sub); line-height:1.35; }
   /* ── Flow 일괄 작업 (전체 프롬프트 복사 · 영상 여러 개 한 번에) ── */
   .flowbar { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 8px; }
   .flowbar .mini { justify-content:center; padding:9px 8px; font-size:12px; line-height:1.35; text-align:center; }
@@ -274,6 +276,35 @@
       <div class="status" id="aiStatus">영상이나 사진을 선택하고 버튼을 눌러 주세요</div>
     </div>
 
+    <!-- ══ 수익 영역 (v3.9.16) — STEP 1(AI 분석 버튼)과 STEP 2 사이의 얇은 띠.
+         쿠팡 다이나믹 배너는 fitDyn() 이 높이 78px 안에 맞춰 축소하고(모바일 320×100 → 약 250×78 · 데스크톱 680×140 → 약 379×78),
+         특가 5타일은 가로 1줄 스크롤 칩으로 접어 한눈에 들어오는 높이로 줄였다. 링크·배너 ID·대가성 문구는 그대로. -->
+    <div class="aff" id="affBox">
+      <div class="aff-head">
+        <b>🛒 오늘의 특가 바로가기</b>
+        <span>쿠팡 · 알리 · 네이버 · 광고</span>
+      </div>
+      <div class="aff-dyn" id="affDyn">
+        <div class="dyn-m-wrap">
+          <iframe class="dyn-m" id="dynM" onload="window.__dynLoaded=(window.__dynLoaded||0)+1" src="https://ads-partners.coupang.com/widgets.html?id=1060865&amp;template=carousel&amp;trackingCode=AF1210402&amp;subId=&amp;width=320&amp;height=100&amp;tsource=" width="320" height="100" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 추천 상품"></iframe>
+        </div>
+        <div class="dyn-pc">
+          <iframe id="dynP" onload="window.__dynLoaded=(window.__dynLoaded||0)+1" src="https://ads-partners.coupang.com/widgets.html?id=1060863&amp;template=carousel&amp;trackingCode=AF1210402&amp;subId=&amp;width=680&amp;height=140&amp;tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 추천 상품"></iframe>
+        </div>
+        <a class="dyn-fb" id="dynFb" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener noreferrer">
+          <b>🟠 쿠팡 오늘의 특가</b><span>지금 많이 담기는 상품 보러가기 →</span>
+        </a>
+      </div>
+      <div class="aff-tiles">
+        <a class="aff-tile" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener noreferrer"><b>🟠 쿠팡 골드박스</b><small>오늘의 특가 최대할인</small></a>
+        <a class="aff-tile" href="https://s.click.aliexpress.com/e/_c4UG8Nfr" target="_blank" rel="noopener noreferrer"><b>🟧 알리 천원샵</b><small>전 상품 1,000원부터</small></a>
+        <a class="aff-tile" href="https://s.click.aliexpress.com/e/_c4tN1lfn" target="_blank" rel="noopener noreferrer"><b>🛍️ 알리 초이스</b><small>초이스 골프 특가</small></a>
+        <a class="aff-tile" href="https://s.click.aliexpress.com/e/_c2wfApfX" target="_blank" rel="noopener noreferrer"><b>🚚 알리 한국배송</b><small>국내 발송 상품만</small></a>
+        <a class="aff-tile" href="https://cshop.naver.com/gaekkul_shop" target="_blank" rel="noopener noreferrer"><b>🟢 네이버 특가 · 개꿀쇼핑</b><small>크리에이터샵 최저가 모음</small></a>
+      </div>
+      <p class="aff-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 알리익스프레스·네이버 쇼핑커넥트 링크도 같은 방식으로 수수료를 받습니다.</p>
+    </div>
+
     <!-- ══ 사진 모드 STEP 2 (v3.9.12) — AI 분석 버튼'아래'에 배치 ══
          사진 올리기 → ✨ AI 분석(위 카드) → Flow 프롬프트 복사·영상 교체(이 카드) 순서로만 누르게 한다.
          AI 분석 전에는 복사·Flow 열기를 잠가 기본 문장으로 Flow 코인을 날리는 일을 막는다. -->
@@ -304,31 +335,6 @@
         <small>파일명 순(1, 2, 10 …) 정렬 · 컷 수보다 많으면 앞 N개만 · 컷 카드에 여러 개를 떨어뜨려도 그 컷부터 들어갑니다<br><b>1개만 떨어뜨리면</b> 그 영상 길이를 전 컷에 균등 분할해 넣습니다(예: 15초 통영상 → 6컷에 2.5초씩 · v3.9.15)</small>
       </div>
       <div class="cutlist" id="photoCuts"></div>
-    </div>
-
-    <!-- 수익 영역 · 실행(AI 생성) 버튼 바로 아래 -->
-    <div class="aff" id="affBox">
-      <div class="aff-head">
-        <b>🛒 오늘의 특가 바로가기</b>
-        <span>쿠팡 · 알리 · 네이버</span>
-      </div>
-      <div class="aff-dyn" id="affDyn">
-        <iframe class="dyn-m" id="dynM" onload="window.__dynLoaded=(window.__dynLoaded||0)+1" src="https://ads-partners.coupang.com/widgets.html?id=1060865&amp;template=carousel&amp;trackingCode=AF1210402&amp;subId=&amp;width=320&amp;height=100&amp;tsource=" width="320" height="100" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 추천 상품"></iframe>
-        <div class="dyn-pc">
-          <iframe id="dynP" onload="window.__dynLoaded=(window.__dynLoaded||0)+1" src="https://ads-partners.coupang.com/widgets.html?id=1060863&amp;template=carousel&amp;trackingCode=AF1210402&amp;subId=&amp;width=680&amp;height=140&amp;tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 추천 상품"></iframe>
-        </div>
-        <a class="dyn-fb" id="dynFb" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener noreferrer">
-          <b>🟠 쿠팡 오늘의 특가</b><span>지금 많이 담기는 상품 보러가기 →</span>
-        </a>
-      </div>
-      <div class="aff-tiles">
-        <a class="aff-tile" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener noreferrer"><b>🟠 쿠팡 골드박스</b><small>오늘의 특가 최대할인</small></a>
-        <a class="aff-tile" href="https://s.click.aliexpress.com/e/_c4UG8Nfr" target="_blank" rel="noopener noreferrer"><b>🟧 알리 천원샵</b><small>전 상품 1,000원부터</small></a>
-        <a class="aff-tile" href="https://s.click.aliexpress.com/e/_c4tN1lfn" target="_blank" rel="noopener noreferrer"><b>🛍️ 알리 초이스</b><small>초이스 골프 특가</small></a>
-        <a class="aff-tile" href="https://s.click.aliexpress.com/e/_c2wfApfX" target="_blank" rel="noopener noreferrer"><b>🚚 알리 한국배송</b><small>국내 발송 상품만</small></a>
-        <a class="aff-tile wide" href="https://cshop.naver.com/gaekkul_shop" target="_blank" rel="noopener noreferrer"><b>🟢 네이버 특가 · 개꿀쇼핑</b><small>크리에이터샵 최저가 모음</small></a>
-      </div>
-      <p class="aff-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 알리익스프레스·네이버 쇼핑커넥트 링크도 같은 방식으로 수수료를 받습니다.</p>
     </div>
 
     <div class="card">
@@ -425,6 +431,7 @@
           <li><b>📄 전체 프롬프트 펼쳐서 보기</b> — 일괄 작업 바 아래 버튼을 누르면 1~N컷 프롬프트 전체가 <b>읽기 전용 박스</b>로 펼쳐집니다(칸을 누르면 자동 전체 선택). 자동 복사가 막히는 인앱 브라우저에서도 여기서 <b>길게 눌러 전체 선택 → 복사</b>하면 됩니다. 복사가 실패하면 이 박스가 자동으로 펼쳐집니다. (v3.9.11)</li>
           <li><b>🎬 통영상 1개로 전 컷 채우기(v3.9.15)</b> — <b>🎬 전체 복사 &amp; Flow 열기</b>로 6컷 프롬프트를 한 번에 Flow에 넣어 <b>15초짜리 통영상 MP4 1개</b>를 받았을 때, STEP 2의 <b>🎬 통영상 1개로 전 컷 채우기</b>에서 그 파일 하나를 고르면(또는 <b>📥 영상 여러 개 한 번에 넣기</b>에 <b>딱 1개</b>만 넣어도) 영상 길이를 컷 수로 나눠 <b>컷 1~N에 서로 다른 구간</b>이 배정됩니다. 예: 15.0초 통영상 → 6컷에 2.5초씩, 1컷 0~2.5초 · 6컷 12.5~15.0초. 컷이 길면 늘어난 만큼 <b>배속을 낮춰</b> 이어 붙이고, 미리보기·저장 모두 그 구간만 나옵니다. 상태줄·토스트에 <b>🎬 통영상 1개(15.0초)를 6컷에 2.5초씩 나눠 적용했습니다</b>로 안내합니다. <b>1번 컷만 바꾸고 싶으면</b> 그 컷 카드의 <b>🔄 영상으로 교체</b>를 쓰세요.</li>
           <li><b>📋 전체 복사 · 🎬 전체 복사 &amp; Flow 열기 · 📥 영상 한 번에 넣기</b> — <b>AI 분석 버튼 아래 STEP 2</b>의 버튼으로 1~N컷 영문 프롬프트를 <code>[컷 1] [컷 2] …</code> 번호와 함께 한 번에 복사하고, <b>🎬 전체 복사 &amp; Flow 열기</b>는 복사와 동시에 Google Flow(<code>https://flow.google.com/</code>, 리다이렉트 없는 공식 주소)를 새 탭으로 엽니다. 열린 Flow에서 <b>모델명 클릭 → Video → Video Frames → + Add start frame에 사진 넣고 → Ctrl+V 붙여넣기</b>. MP4 여러 개를 고르거나 점선 영역에 떨어뜨리면 <b>파일명 순(1, 2, 10…)</b>으로 1컷부터 차례로 교체됩니다. 파일이 컷 수보다 많으면 앞 N개만 넣고 안내합니다.</li>
+          <li><b>🛒 특가 바로가기 띠(v3.9.16)</b> — 쿠팡 추천 배너와 특가 5곳(쿠팡 골드박스 · 알리 천원샵 · 알리 초이스 · 알리 한국배송 · 네이버 개꿀쇼핑)이 <b>STEP 1(AI 분석 버튼)과 STEP 2 사이</b>에 <b>얇은 띠</b> 하나로 들어갑니다 — 배너는 높이 78px 안에 맞춰 줄고, 특가 5곳은 <b>가로 1줄 칩</b>이라 <b>옆으로 밀면</b> 다 보입니다. 띠가 화면을 가리지 않으니 그냥 지나가셔도 됩니다.</li>
           <li><b>✨ 교체된 영상에 맞춰 자막·훅 다시 따기(v3.9.15)</b> — Flow에서 받은 <b>통영상(또는 컷별 MP4)</b>를 넣은 뒤 STEP 2의 <b>✨ 교체된 영상에 맞춰 자막·훅 다시 따기</b>를 누르면, 지금 타임라인에 실제로 들어간 장면을 <b>6~8장</b> 뽑아(<code>[t=0.0s · 컷 1]</code> 처럼 시간·컷 표시) Gemini에 보내고 <b>실제 장면 전환에 맞춰 훅·자막(start/end)·반전 시점만</b> 다시 맞춥니다. 1차에 뽑은 <b>제목·훅·반전·기존 자막 문구를 함께 컨텍스트로</b> 보내 주제와 말투는 유지하고 타이밍만 고칩니다(<b>Flow 프롬프트 cuts 는 건드리지 않음</b>). 영상이 들어간 컷이 있을 때만 활성되고, 완료되면 <b>✅ 영상 장면에 맞춰 자막·훅을 다시 맞췄습니다!</b> 토스트와 함께 <b>2. 미리보기·저장</b> 탭으로 넘어갑니다.</li>
         </ul>
       </details>
@@ -2662,18 +2669,24 @@ async function exportPhotos() {
   requestAnimationFrame(tick);
 }
 
-/* 다이나믹 배너(680px 위젯)를 카드 폭에 맞춰 축소 */
+/* 다이나믹 배너를 얇은 광고 띠(높이 78px) 안에 맞춰 축소 — 모바일 320×100 · 데스크톱 680×140 (v3.9.16) */
+const DYN_MAX_H = 78;                    // v3.9.16: STEP 1~2 사이 슬림 광고 띠의 배너 최대 높이
 function fitDyn() {
-  const w = document.querySelector('.aff-dyn .dyn-pc');
-  if (!w) return;
-  const f = w.querySelector('iframe');
-  if (!f) return;
-  const avail = w.clientWidth;
-  if (avail < 100) return;               // 모바일(숨김 상태)에서는 건너뜀
-  const s = Math.min(1, avail / 680);
-  f.style.transformOrigin = 'top left';
-  f.style.transform = 'scale(' + s + ')';
-  w.style.height = Math.round(140 * s) + 'px';
+  const box = document.getElementById('affDyn');
+  if (!box) return;
+  const avail = box.clientWidth;
+  if (avail < 100) return;               // 패널이 숨은 상태에서는 건너뜀
+  [['dynM', 320, 100], ['dynP', 680, 140]].forEach(function (p) {
+    const f = document.getElementById(p[0]);
+    if (!f) return;
+    const wrap = f.parentElement;                                 // .dyn-m-wrap · .dyn-pc
+    if (!wrap || f.offsetParent === null) return;                 // 숨은 프레임(모바일/데스크톱)은 건너뜀
+    const s = Math.min(1, (avail - 4) / p[1], DYN_MAX_H / p[2]);   // 폭과 78px 중 더 빡빡한 쪽에 맞춤
+    f.style.transformOrigin = 'top left';
+    f.style.transform = 'scale(' + s + ')';
+    wrap.style.width = Math.round(p[1] * s) + 'px';
+    wrap.style.height = Math.round(p[2] * s) + 'px';
+  });
 }
 
 /* 쿠팡 다이나믹 배너가 막히거나(광고 차단·인앱 브라우저) 빈 채로 뜨면 추천 카드로 대체 */

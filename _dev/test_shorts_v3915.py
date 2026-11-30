@@ -365,11 +365,11 @@ checks = [
     ('API 키 바로가기 — 사용량·한도', 'href="https://aistudio.google.com/usage" target="_blank" rel="noopener"' in html),
     ('API 키 바로가기 — 모달 안 2칸', 'class="keylinks"' in html and '📊 무료 사용량·한도 보기' in html),
     ('API 키 바로가기 — 사용설명서 병기', 'aistudio.google.com/apikey' in html and 'aistudio.google.com/usage' in html),
-    ('index.html v3.9.15', 'Park Lab AI Office v3.9.15' in index_html),
+    ('index.html v3.9.15 이상', ('Park Lab AI Office v3.9.15' in index_html) or ('Park Lab AI Office v3.9.16' in index_html)),
     ('index.html 업데이트 내역 v3.9.15', 'ai-office v3.9.15 쇼츠 통영상 1개로 전 컷 자동 분할' in index_html),
     ('index.html 통영상 문구', '통영상 1개로 전 컷 자동 분할' in index_html),
     ('README.md v3.9.15 섹션', '## v3.9.15 통영상 1개로 전 컷 자동 분할' in readme),
-    ('README.md 현행 버전 표기', 'v3.9.15' in readme.split('\n')[2]),
+    ('README.md 현행 버전 표기', ('v3.9.15' in readme.split('\n')[2]) or ('v3.9.16' in readme.split('\n')[2])),
 ]
 markup_fail = 0
 for name, ok in checks:

@@ -288,7 +288,8 @@ checks = [
     ('컷 카드(#photoCuts)가 AI 분석 버튼 아래', cut_idx > ai_idx),
     ('사진 썸네일 바가 AI 분석 버튼 위(사진 목록 안)', thumbs_idx < ai_idx),
     ('사진 목록(#photoBlock)에 Flow 일괄 바·컷 카드 없음', 'class="flowbar"' not in photo_block and 'id="photoCuts"' not in photo_block),
-    ('STEP 2 는 수익 영역(affBox) 위 = AI 버튼 바로 아래', flow_idx < aff_idx),
+    # v3.9.16: 광고 띠를 STEP 1(AI 분석 버튼)과 STEP 2 사이로 옮겼다 — AI 버튼 < 광고 < STEP 2
+    ('v3.9.16 광고(affBox)는 AI 분석 버튼과 STEP 2 사이', ai_idx < aff_idx < flow_idx),
     ('잠금 안내문 기본 문구', 'id="flowGateHint"' in html and 'AI로 Flow 프롬프트 · 훅 자동 생성' in html),
     ('STEP 2 오른쪽 [2. 미리보기·저장] 바로가기', 'onclick="switchTab(1)"' in html and '2. 미리보기·저장 →' in html),
     ('게이트 함수', 'function flowGateOpen' in html and 'function refreshFlowGate' in html and 'function blockFlowCopy' in html),

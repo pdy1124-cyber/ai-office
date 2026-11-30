@@ -240,7 +240,7 @@ checks = [
          for d in ('gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'))),
     ('사용설명서 v3.9.14 항목', '<b>모델 체인(v3.9.14)</b>' in html),
     ('사용설명서 구 체인 문구 없음', '2.5-flash → 2.5-flash-lite → 2.0-flash' not in html),
-    ('index.html v3.9.14 이상', ('Park Lab AI Office v3.9.14' in index_html) or ('Park Lab AI Office v3.9.15' in index_html)),
+    ('index.html v3.9.14 이상', ('Park Lab AI Office v3.9.14' in index_html) or ('Park Lab AI Office v3.9.15' in index_html) or ('Park Lab AI Office v3.9.16' in index_html)),
     ('index.html 업데이트 내역 v3.9.14', 'ai-office v3.9.14 쇼츠 모델 체인 교체' in index_html),
     ('index.html 구 체인 문구 없음', '2.5-flash → 2.5-flash-lite → 2.0-flash' not in index_html),
     ('README.md v3.9.14 섹션', '## v3.9.14 종료된 Gemini 폴백 모델 교체' in readme),
