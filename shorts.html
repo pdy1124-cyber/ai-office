@@ -652,7 +652,7 @@ async function requestGeminiSmart(key, parts, opts) {
       let prefix;
       if (a > 0) prefix = `⏳ 서버 혼잡(${lastErr && lastErr.status ? lastErr.status : 503}) — ${model} 재시도 ${a}/${maxTry - 1}`;
       else if (mi > 0) prefix = `🔁 ${chain[mi - 1]} 대신 ${model}(으)로 자동 전환 — ${label}`;
-      else prefix = `⏳ ${model} ${label} (최대 ${Math.round(timeoutMs / 60000)}분 소요)`;
+      else prefix = `⏳ ${model} ${label}`;
       const stop = startElapsed(st, prefix, timeoutMs);      // 경과 시간을 1초마다 표시
       try {
         const data = await requestGemini(key, model, parts, {
