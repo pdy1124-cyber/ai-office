@@ -950,7 +950,7 @@ function update3DUI() {
   const ch = document.getElementById('channel');
   if (h2 && is3D() && ch && ch.value === PRESET_3D) {
     const m = String(h2.value || '').match(/^(.*?유형\s*)(\d+)(\s*가지[\s\S]*)$/);
-    if (m && Number(m[2]) !== types) h2.value = m[1] + types + m[3];
+    if (m && types >= 2 && Number(m[2]) !== types) h2.value = m[1] + types + m[3];   // 1장(유형 없음)일 땐 문구 유지
   }
   return { n, cuts, len, types };
 }
@@ -1215,9 +1215,9 @@ async function loadPhotos(fileList) {
   document.getElementById('clipStart').value = 0;
   document.getElementById('clipEnd').value = len.toFixed(1);
   document.getElementById('twistAt').value = (len >= 30 ? 22 : Math.max(0.5, +(len * 0.55).toFixed(1))).toFixed(1);
+  update3DUI();                            // v3.9.18: 버튼·안내 라벨·훅 숫자를 먼저 지금 장수로
   // v3.9.18: 자막 개수가 지금 컷 수와 다르면(사진을 더했/뺐을 때) 샘플로 다시 맞춘다 — 직접 고친·AI 자막은 그대로
   sync3DCaptions(len, n);
-  update3DUI();                            // v3.9.18: 버튼·안내 라벨도 지금 장수로
   renderPhotos();
   renderBeats();
   st.textContent = is3D()
