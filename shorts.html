@@ -133,7 +133,8 @@
           <input id="photoInput" type="file" accept="image/*" multiple>
         </div>
         <div class="thumbs" id="photoThumbs"></div>
-        <div class="hint" id="photoInfo">사진을 고르면 순서·장수·컷당 초수가 여기 표시됩니다. 사진마다 Ken Burns 줌·패닝과 0.25초 크로스페이드가 자동으로 들어갑니다.</div>
+        <button type="button" class="btn sec" onclick="clearPhotos()" style="margin-top:2px;padding:9px;font-size:13px;">🧹 전체 비우기</button>
+        <div class="hint" id="photoInfo" style="margin-top:8px;">사진을 고르면 순서·장수·컷당 초수가 여기 표시됩니다. 사진마다 Ken Burns 줌·패닝과 0.25초 크로스페이드가 자동으로 들어갑니다.</div>
       </div>
       <div class="grid2 field" style="margin-top:14px;">
         <div>
@@ -233,6 +234,7 @@
         <li><b>1분 이내 쇼츠</b>는 전체 구간이 자동 작업되고, <b>10분 등 긴 영상</b>은 Gemini가 가장 재밌는 <b>38~42초 하이라이트 구간</b>만 자동으로 골라 잘라 줍니다.</li>
         <li><b>훅은 2줄 각 10~14자</b>로, 질문형·단정형·수치형·금지형 중 1개로 시작합니다. 인사말·"오늘은 ~"·번역투("당신의", "~에 대해")는 쓰지 않습니다.</li>
         <li><b>사진 여러 장 모드</b>는 8~12장이 가장 잘 맞습니다(1~20장). 사진마다 Ken Burns 줌·패닝 + 0.25초 크로스페이드가 들어가고, 22초 반전·36~42초 마무리는 영상 모드와 똑같이 적용됩니다. AI 분석은 앞 12장까지만 넘깁니다.</li>
+        <li>사진은 <b>여러 번에 나눠 골라도 더해집니다</b>(최대 20장). 빼려면 썸네일의 <b>✕</b>, 모두 빼려면 <b>🧹 전체 비우기</b>.</li>
         <li><b>22초 "그런데" 반전</b>이 4~22초의 통념을 뒤집고, 36~39초 단정 → 39~42초 <b>질문(읽지 않고 자막만)</b> → 같은 문구를 <b>고정댓글</b>로 답니다. 25초 미만 짧은 클립은 같은 비율로 자동 압축됩니다.</li>
         <li><b>2. 미리보기 · 저장</b> 탭에서 재생 확인 후 <b>⬇ 영상 저장</b>을 누르면 해당 구간만 9:16 쇼츠로 저장됩니다. (저장 시간은 쇼츠 길이만큼만 걸려요!)</li>
       </ol>
@@ -587,18 +589,22 @@ function loadImage(url) {
 async function loadPhotos(fileList) {
   let files = Array.from(fileList || []).filter(f => f && f.type && f.type.indexOf('image/') === 0);
   if (!files.length) return;
-  if (files.length > PHOTO_MAX) {
-    alert(`사진은 최대 ${PHOTO_MAX}장까지 사용합니다. 앞 ${PHOTO_MAX}장만 넣었습니다.`);
-    files = files.slice(0, PHOTO_MAX);
+  const room = PHOTO_MAX - photos.length;
+  if (room <= 0) {
+    alert(`사진은 최대 ${PHOTO_MAX}장까지입니다. 빼고 다시 넣어 주세요.`);
+    return;
   }
-  photos.forEach(p => { try { URL.revokeObjectURL(p.url); } catch (e) {} });
-  photos = [];
+  if (files.length > room) {
+    alert(`최대 ${PHOTO_MAX}장까지만 넣을 수 있어 앞 ${room}장만 추가했습니다.`);
+    files = files.slice(0, room);
+  }
   const st = document.getElementById('aiStatus');
   for (let i = 0; i < files.length; i++) {
     st.textContent = `사진 준비 중... (${i + 1}/${files.length})`;
     const url = URL.createObjectURL(files[i]);
     const img = await loadImage(url);
-    photos.push({ file: files[i], url, img, dir: i % 2 ? -1 : 1, dir2: i % 3 === 2 ? 1 : -1 });
+    const k = photos.length;
+    photos.push({ file: files[i], url, img, dir: k % 2 ? -1 : 1, dir2: k % 3 === 2 ? 1 : -1 });
   }
   const n = photos.length;
   const len = Math.min(42, n >= 8 ? 40 : Math.max(8, n * 5));   // 8장 이상이면 40초, 적으면 컷당 약 5초
@@ -609,6 +615,15 @@ async function loadPhotos(fileList) {
   renderBeats();
   st.textContent = `사진 ${n}장 준비됨 · 총 ${len.toFixed(1)}초 · 컷당 약 ${(len / n).toFixed(1)}초`;
   drawFrame(0);
+}
+
+function clearPhotos() {
+  photos.forEach(p => { try { URL.revokeObjectURL(p.url); } catch (e) {} });
+  photos = [];
+  renderPhotos();
+  renderBeats();
+  drawFrame(getClipRange()[0]);
+  document.getElementById('aiStatus').textContent = '사진을 모두 뺐습니다. 다시 선택해 주세요.';
 }
 
 function renderPhotos() {
