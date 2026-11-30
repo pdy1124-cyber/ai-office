@@ -198,6 +198,17 @@ function imgs(){ return (__draw || []).filter(d => d.op === 'drawImage').map(d =
     document.getElementById('capStyle').value = 'std';
   });
 
+  await run('⑩-2 썸네일도 컷 시작 지점(#t=)을 가리킨다', async function(){
+    mkPhotos(3);
+    applySplitFromDuration(15.04, { name:'full.mp4' }, 'blob:thumb');
+    eq(videoThumbSrc(photos[0]), 'blob:thumb', '1컷은 0초(프래그먼트 없음)');
+    eq(videoThumbSrc(photos[2]), 'blob:thumb#t=10.03', '3컷은 #t=10.03');
+    const h = document.getElementById('photoThumbs').innerHTML;
+    has(h, 'blob:thumb#t=10.03', '썸네일 video src 프래그먼트');
+    replaceCutVideo(0, { type:'video/mp4', name:'one.mp4' });
+    no(videoThumbSrc(photos[0]), '#t=', '개별 컷 영상은 프래그먼트 없음');
+  });
+
   await run('⑪ 2차 프롬프트 — 1차 훅·반전·자막을 컨텍스트로 넣고 cuts 는 금지', async function(){
     mkPhotos(6);
     applySplitFromDuration(15.04, { name:'full.mp4' }, 'blob:full3');

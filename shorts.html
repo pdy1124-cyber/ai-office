@@ -1143,13 +1143,19 @@ function cutRange(i) {
 }
 
 /* v3.9.12: 사진 목록은 '썸네일 · 순서 · 빼기'만 가볍게 (프롬프트·Flow 버튼은 AI 분석 버튼 아래 STEP 2 로) */
+// v3.9.15: 통영상 분할 컷은 썸네일도 그 컷의 시작 지점(#t=초)을 보여 준다 (미지원 브라우저는 첫 프레임)
+function videoThumbSrc(p) {
+  if (!p.video) return '';
+  const off = p.video.split && p.video.offset > 0 ? Number(p.video.offset).toFixed(2) : 0;
+  return p.video.url + (off ? '#t=' + off : '');
+}
 function renderPhotoThumbs() {
   const box = document.getElementById('photoThumbs');
   if (!box) return;
   box.innerHTML = photos.map((p, i) => {
     const hasV = !!(p.video && p.video.el);
     const thumb = hasV
-      ? `<video src="${p.video.url}" muted playsinline preload="metadata"></video>`
+      ? `<video src="${videoThumbSrc(p)}" muted playsinline preload="metadata"></video>`
       : `<img src="${p.url}" alt="사진 ${i + 1}">`;
     return `<div class="pt${hasV ? ' hasv' : ''}" title="컷 ${i + 1} 프롬프트로 이동" onclick="jumpToCut(${i})">
       ${thumb}<span class="n">${i + 1}</span>${hasV ? '<span class="vb">MP4</span>' : ''}
@@ -1169,7 +1175,7 @@ function renderPhotos() {
       ? ` · ✂ ${Number(p.video.offset || 0).toFixed(1)}~${(Number(p.video.offset || 0) + p.video.seg).toFixed(1)}s`
       : '';
     const thumb = hasV
-      ? `<video class="tv" src="${p.video.url}" muted playsinline preload="metadata"></video>`
+      ? `<video class="tv" src="${videoThumbSrc(p)}" muted playsinline preload="metadata"></video>`
       : `<img src="${p.url}" alt="사진 ${i + 1}">`;
     return `<div class="cut" ondragover="event.preventDefault()" ondrop="dropCut(event,${i})">
       <div class="thumb2">${thumb}<span class="num">${i + 1}</span>${hasV ? '<span class="vb">MP4</span>' : ''}</div>
