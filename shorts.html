@@ -159,6 +159,8 @@
   /* ── Flow 일괄 작업 (전체 프롬프트 복사 · 영상 여러 개 한 번에) ── */
   .flowbar { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 8px; }
   .flowbar .mini { justify-content:center; padding:9px 8px; font-size:12px; line-height:1.35; text-align:center; }
+  .flowbar .span2 { grid-column:1 / -1; }
+  .flowbar .mini.flow { font-weight:800; letter-spacing:-.2px; }
   .mini.act { background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a; }
   .dropzone {
     border:2px dashed #bfdbfe; border-radius:12px; background:#f8fbff;
@@ -207,8 +209,9 @@
         </div>
         <div class="hint" id="photoInfo" style="margin:8px 0;">사진을 고르면 컷 목록이 생깁니다. 컷마다 🎬 Flow 프롬프트가 자동으로 붙고, 원하는 컷만 Flow 영상(MP4)으로 바꿔 끼울 수 있습니다.</div>
         <div class="flowbar">
-          <button type="button" class="mini act" onclick="copyAllCutPrompts()">📋 전체 프롬프트 한 번에 복사</button>
-          <label class="mini act" style="cursor:pointer;">📥 영상 여러 개 한 번에 넣기<input type="file" id="batchVideoInput" accept="video/*" multiple hidden onchange="onBatchVideoPick(this)"></label>
+          <button type="button" class="mini act" onclick="copyAllCutPrompts()" title="1~N컷 영문 프롬프트를 번호와 함께 한 번에 클립보드로 복사">📋 전체 복사</button>
+          <a class="mini flow" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer" onclick="copyAllCutPromptsAndFlow(event)" title="전체 프롬프트를 복사하고 Google Flow를 새 탭으로 엽니다">🎬 전체 복사 &amp; Flow 열기</a>
+          <label class="mini act span2" style="cursor:pointer;">📥 영상 여러 개 한 번에 넣기<input type="file" id="batchVideoInput" accept="video/*" multiple hidden onchange="onBatchVideoPick(this)"></label>
         </div>
         <div class="dropzone" id="batchDrop" ondragover="onBatchDragOver(event)" ondragleave="onBatchDragLeave(event)" ondrop="onBatchDrop(event)">
           <b>📥 MP4 여러 개를 여기에 떨어뜨리면 1컷부터 차례로 교체됩니다</b>
@@ -356,7 +359,7 @@
           <li>Flow 영상이 없는 컷은 Ken Burns 줌·패닝 + 0.25초 크로스페이드, 영상 컷은 그 자리만 MP4(음소거)로 이어 붙습니다.</li>
           <li>22초 "그런데" 반전 → 36~39초 단정 → 39~42초 질문(자막만) → 같은 문구를 고정댓글로. 8초 미만 클립은 비트를 건너뜁니다.</li>
           <li><b>🎬 3D 공감·유형 프리셋</b> — 픽사풍 3D 일러스트 4장을 넣으면 5초씩 20초, 1컷 제목 훅 + ①②③ 유형. 화면을 꽉 채우고 상단 1/3에 흰 1줄 + 노랑 1줄(굵은 검은 테두리·끝 이모지), 마지막 컷 하단에 고정댓글 문구가 반투명 댓글 유도 바로 나옵니다. AI 분석을 누르면 <code>Pixar 3D animation style, consistent character in green cap and polo shirt</code>로 시작하는 컷별 영문 프롬프트가 자동으로 채워집니다.</li>
-          <li><b>📋 전체 프롬프트 복사 · 📥 영상 한 번에 넣기</b> — 컷 목록 위 버튼으로 1~N컷 영문 프롬프트를 <code>[컷 1] [컷 2] …</code> 번호와 함께 한 번에 복사하고, MP4 여러 개를 고르거나 점선 영역에 떨어뜨리면 <b>파일명 순(1, 2, 10…)</b>으로 1컷부터 차례로 교체됩니다. 파일이 컷 수보다 많으면 앞 N개만 넣고 안내합니다.</li>
+          <li><b>📋 전체 복사 · 🎬 전체 복사 &amp; Flow 열기 · 📥 영상 한 번에 넣기</b> — 컷 목록 위 버튼으로 1~N컷 영문 프롬프트를 <code>[컷 1] [컷 2] …</code> 번호와 함께 한 번에 복사하고, <b>🎬 전체 복사 &amp; Flow 열기</b>는 복사와 동시에 Google Flow를 새 탭으로 엽니다. MP4 여러 개를 고르거나 점선 영역에 떨어뜨리면 <b>파일명 순(1, 2, 10…)</b>으로 1컷부터 차례로 교체됩니다. 파일이 컷 수보다 많으면 앞 N개만 넣고 안내합니다.</li>
         </ul>
       </details>
     </div>
@@ -1011,6 +1014,24 @@ function copyCutPrompt(i) {
 // 1컷~N컷 영문 프롬프트를 번호 붙여 한 번에 복사
 function allCutPromptsText() {
   return photos.map((p, i) => `[컷 ${i + 1}] ${((p && p.promptEn) || defaultCutPrompt(i)).trim()}`).join('\n\n');
+}
+// 전체 복사 + Flow 새 탭. 버튼 자체가 <a href=Flow target=_blank> 라서
+// 새 탭은 브라우저가 직접 열고(팝업 차단 없음) 여기서는 복사·토스트만 한다.
+function copyAllCutPromptsAndFlow(ev) {
+  const st = document.getElementById('aiStatus');
+  if (!photos.length) {
+    toast('사진을 먼저 넣으면 전체 프롬프트가 복사됩니다');
+    if (st) st.textContent = '🎬 Flow가 새 탭에서 열립니다 — 사진을 넣고 AI 분석한 뒤 이 버튼을 다시 누르면 1~N컷 프롬프트가 한 번에 복사됩니다.';
+    return true;                      // <a> 기본 동작(새 탭) 유지
+  }
+  const n = photos.length;
+  copyText(allCutPromptsText()).then(ok => {
+    toast(ok ? '📋 전체 프롬프트 복사됨! Flow에 붙여넣으세요' : '복사가 막혔어요 — 컷 프롬프트 칸을 길게 눌러 복사하세요');
+    if (st) st.textContent = ok
+      ? `📋 1~${n}컷 프롬프트를 복사했습니다 · Flow가 새 탭에서 열립니다 — 붙여넣고 컷 순서대로 4초 MP4를 뽑아 오세요.`
+      : '⚠️ 자동 복사가 막혔습니다 — 컷 프롬프트 칸을 길게 눌러 직접 복사해 주세요.';
+  });
+  return true;                        // <a> 기본 동작(새 탭) 유지
 }
 function copyAllCutPrompts() {
   if (!photos.length) return alert('먼저 사진을 선택해 주세요.');
