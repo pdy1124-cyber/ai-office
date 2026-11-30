@@ -67,9 +67,9 @@ function imgs(){ return (__draw || []).filter(d => d.op === 'drawImage').map(d =
 
 (async function(){
   await run('① splitRate — 컷 길이 ÷ 구간, 0.5~3배속', async function(){
-    near(splitRate(5, 15.04 / 6), 1.995, 1e-9, '30초/6컷 · 2.5067초 구간');
-    eq(splitRate(1, 5), 0.5, '구간이 길면 하한 0.5배속');
-    eq(splitRate(100, 1), 3, '상한 3배속');
+    near(splitRate(5, 15.04 / 6), 0.501, 1e-9, '30초/6컷 · 2.5067초 구간 = 0.501배속');
+    eq(splitRate(1, 5), 3, '구간이 길면 빠르게 — 상한 3배속');
+    eq(splitRate(100, 1), 0.5, '구간이 짧으면 느리게 — 하한 0.5배속');
     eq(splitRate(2.5, 2.5), 1, '같은 길이면 1배속');
   });
 
@@ -91,10 +91,10 @@ function imgs(){ return (__draw || []).filter(d => d.op === 'drawImage').map(d =
     near(photos[4].video.offset, 10.027, 1e-9, '5컷 offset');
     near(photos[5].video.offset, 12.533, 1e-9, '6컷 offset');
     near(photos[5].video.offset + photos[5].video.seg, 15.04, 0.01, '마지막 컷 끝 = 영상 끝');
-    near(photos[0].video.rate, 1.995, 1e-9, '배속(5초 컷 ÷ 2.5067초 구간)');
+    near(photos[0].video.rate, 0.501, 1e-9, '배속(2.5067초 구간 ÷ 5초 컷)');
     eq(msg, '🎬 통영상 1개(15.0초)를 6컷에 2.5초씩 나눠 적용했습니다', '반환 문구');
     has(statusText(), '🎬 통영상 1개(15.0초)를 6컷에 2.5초씩 나눠 적용했습니다', '상태줄');
-    has(statusText(), '2배속', '상태줄 배속 안내');
+    has(statusText(), '0.5배속', '상태줄 배속 안내');
     has(toastText(), '🎬 통영상 1개(15.0초)를 6컷에 2.5초씩 나눠 적용했습니다', '토스트');
     has(statusText(), '1컷 0~2.5초', '상태줄 구간 안내');
     has(statusText(), '6컷 12.5~15.0초', '상태줄 마지막 구간');
@@ -111,9 +111,9 @@ function imgs(){ return (__draw || []).filter(d => d.op === 'drawImage').map(d =
     const v = item.video.el;
     v.duration = 15.04;
     near(videoTarget(v, item, 0), 5.013, 1e-9, '구간 시작');
-    near(videoTarget(v, item, 1), 5.013 + 1.995, 1e-6, '1초 재생 = 1.995초 이동');
-    near(videoTarget(v, item, 2.5), 5.013 + 2.5067 - 0.04, 1e-3, '구간 끝 = 마지막 프레임');
-    near(videoTarget(v, item, 99), 5.013 + 2.5067 - 0.04, 1e-3, '컷보다 길어도 구간 밖으로 안 나감');
+    near(videoTarget(v, item, 1), 5.013 + 0.501, 1e-3, '1초 재생 = 0.501초 이동(절반 속도)');
+    near(videoTarget(v, item, 5), 5.013 + 2.5067 - 0.04, 1e-3, '컷 길이(5초)에서 구간 끝 = 마지막 프레임');
+    near(videoTarget(v, item, 99), 5.013 + 2.5067 - 0.04, 1e-3, '구간 끝에서 마지막 프레임 유지');
   });
 
   await run('④ syncCutVideos — 정지 상태에서 활성 컷만 offset 으로 시킹, 나머지는 멈춤', async function(){
@@ -124,7 +124,7 @@ function imgs(){ return (__draw || []).filter(d => d.op === 'drawImage').map(d =
     eq(photos[0].video.el.paused, true, '1컷 정지');
     eq(photos[1].video.el.paused, true, '2컷 정지(미리보기 아닐 때)');
     syncCutVideos(3, 0.5);
-    near(photos[3].video.el.currentTime, 7.52 + 0.5 * 1.995, 1e-6, '4컷 진행');
+    near(photos[3].video.el.currentTime, 7.52 + 0.5 * 0.501, 1e-3, '4컷 진행');
   });
 
   await run('⑤ 공유 URL — 한 컷을 되돌려도 나머지는 유지, 마지막 참조가 사라질 때만 해제', async function(){

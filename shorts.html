@@ -1442,7 +1442,8 @@ function cutSlotLen(n) {
   return Math.max(0.5, ce - cs) / Math.max(1, n || 1);
 }
 function splitRate(slot, seg) {
-  return Math.max(0.5, Math.min(3, Math.round((slot / seg) * 1000) / 1000));   // v3.9.15: 0.5~3배속 안에서 컷 길이에 맞춤
+  // v3.9.15: 구간(seg)을 컷 길이(slot)에 맞추는 배속 — 구간이 짧으면 느리게, 길면 빠르게(0.5~3배속)
+  return Math.max(0.5, Math.min(3, Math.round((seg / slot) * 1000) / 1000));
 }
 // 같은 blob URL 을 아직 쓰는 컷이 있으면 해제하지 않는다(통영상 분할은 N컷이 한 URL 공유)
 function freeVideoUrl(url) {
