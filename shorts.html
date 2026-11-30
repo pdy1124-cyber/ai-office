@@ -71,7 +71,7 @@
   .cut .x2 { margin-left:auto; border:0; background:transparent; color:var(--sub); font-size:14px; cursor:pointer; padding:0 2px; }
   .cut input.prompt { font-size:12px; padding:8px; margin:6px 0; background:#fff; }
   .cut .acts { display:flex; flex-wrap:wrap; gap:6px; }
-  .mini { border:1px solid var(--line); background:#fff; color:var(--txt); border-radius:9px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+  .mini { display:inline-flex; align-items:center; border:1px solid var(--line); background:#fff; color:var(--txt); border-radius:9px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; }
   .mini.flow { background:var(--acc); color:#fff; border-color:var(--acc); }
   .steps { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:#1e3a8a; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px; margin-bottom:12px; line-height:1.45; }
   .steps b { display:inline-grid; place-items:center; width:16px; height:16px; border-radius:999px; background:var(--acc); color:#fff; font-size:10px; margin-right:3px; }
@@ -697,7 +697,7 @@ function renderPhotos() {
           <button type="button" class="x2" onclick="removePhoto(${i})" title="빼기">✕</button></div>
         <input class="prompt" value="${esc(p.promptEn || defaultCutPrompt(i))}" oninput="setPrompt(${i}, this.value)" placeholder="English Flow prompt">
         <div class="acts">
-          <button type="button" class="mini flow" onclick="copyAndOpenFlow(${i})">🎬 복사 &amp; Flow 열기</button>
+          <a class="mini flow" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer" onclick="copyCutPrompt(${i})">🎬 복사 &amp; Flow 열기</a>
           <label class="mini">🔄 영상으로 교체<input type="file" accept="video/*" onchange="replaceCutVideo(${i}, this.files[0])" hidden></label>
           ${hasV ? `<button type="button" class="mini" onclick="revertCutVideo(${i})">↩ 사진으로</button>` : ''}
         </div>
@@ -770,12 +770,19 @@ function toast(msg) {
   clearTimeout(toast._t);
   toast._t = setTimeout(() => el.classList.remove('on'), 2800);
 }
-function copyAndOpenFlow(i) {
+// 버튼은 <a href=Flow target=_blank> 라서 새 탭은 브라우저가 직접 연다.
+// 여기서는 복사 + 안내만 한다 (팝업 차단에 걸리지 않게).
+function copyCutPrompt(i) {
   const p = (photos[i] && photos[i].promptEn) || defaultCutPrompt(i);
-  window.open(FLOW_URL, '_blank');                 // 클릭 안에서 바로 열어야 팝업이 막히지 않는다
-  copyText(p);                                     // 그 다음 복사 (실패하면 execCommand 대체)
+  copyText(p);
   toast('복사됨! Flow에 Ctrl+V 하세요');
-  document.getElementById('aiStatus').textContent = `🎬 컷 ${i + 1} 프롬프트를 복사하고 Flow를 열었습니다 — 붙여넣고 4초 MP4를 뽑아 오세요.`;
+  document.getElementById('aiStatus').textContent = `🎬 컷 ${i + 1} 프롬프트를 복사했습니다 · Flow가 새 탭에서 열립니다 — 붙여넣고 4초 MP4를 뽑아 오세요.`;
+}
+// 직접 새 창을 여는 경로가 필요할 때 (팝업이 열리면 복사까지 한 번에)
+function copyAndOpenFlow(i) {
+  const w = window.open(FLOW_URL, '_blank');
+  copyCutPrompt(i);
+  return !!w;
 }
 
 /* ── 컷 영상 교체 (Flow에서 받은 MP4) ── */
