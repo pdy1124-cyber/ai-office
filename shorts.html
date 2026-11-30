@@ -404,7 +404,7 @@
         <ol style="padding-left:18px;margin:10px 0 0;">
           <li><b>사진(또는 영상) 올리기</b> — 사진은 8~12장이 가장 잘 맞습니다(1~20장). 나눠 골라도 더해집니다.</li>
           <li><b>AI 분석</b> — 상단 훅·22초 반전·자막·컷별 Flow 프롬프트가 자동으로 채워집니다. <b>사진 모드</b>는 분석이 끝나면 <b>1번 탭 안의 STEP 2(Flow 프롬프트·영상 교체)</b>로 부드럽게 내려가고 <b>✅ 프롬프트·훅 생성 완료!</b> 토스트가 뜨며, <b>영상 모드</b>는 <b>2번 탭으로 자동 전환</b>됩니다. 그다음 <b>원하는 컷만</b> <b>🎬 복사 &amp; Flow 열기</b> → Flow에서 <b>모델명 클릭 → Video → Video Frames → + Add start frame에 사진 넣고 → Ctrl+V 붙여넣기</b> → 4초 MP4 저장 → 그 컷의 <b>🔄 영상으로 교체</b>(파일 드래그도 됩니다).</li>
-          <li><b>사진 모드 순서(v3.9.12)</b> — ① 사진 올리기(위쪽은 썸네일·순서·✕만) → ② <b>✨ AI로 Flow 프롬프트 · 훅 자동 생성</b> → ③ 그 바로 아래 <b>STEP 2</b>에서 <b>📋 전체 복사 / 🎬 전체 복사 &amp; Flow 열기</b>로 4초 영상을 뽑아 <b>🔄 영상으로 교체</b> → ④ 다 됐으면 STEP 2 오른쪽 <b>2. 미리보기·저장 →</b>. <b>AI 분석 전에는 복사·Flow 열기 버튼이 잠깁니다</b>(기본 문장을 붙여넣어 Flow 코인을 날리는 걸 막기 위해) — 분석을 마치거나 컷 프롬프트를 직접 고치면 바로 풀립니다.</li>
+          <li><b>사진 모드 순서(v3.9.12)</b> — ① 사진 올리기(위쪽은 썸네일·순서·✕만) → ② <b>✨ AI로 Flow 프롬프트 · 훅 자동 생성</b> → ③ 그 바로 아래 <b>STEP 2</b>에서 <b>📋 전체 복사 / 🎬 전체 복사 &amp; Flow 열기</b>로 4초 영상을 뽑아 <b>🔄 영상으로 교체</b> → ④ 다 됐으면 STEP 2 오른쪽 <b>2. 미리보기·저장 →</b>. <b>AI 분석 전에는 복사·Flow 열기 버튼이 잠깁니다</b>(기본 문장을 붙여넣어 Flow 코인을 날리는 걸 막기 위해) — AI 분석을 마치면 전부 풀리고, 분석 전이라도 <b>직접 고친 그 컷</b>은 바로 복사·Flow 할 수 있습니다(일괄 복사는 전 컷을 직접 고쳤을 때만).</li>
           <li><b>쇼츠 만들기</b> — 2번 탭에서 미리보기로 확인하고 <b>⬇ 영상 저장</b>. 22초 반전·36~42초 마무리·9:16이 한 번에 구워집니다.</li>
         </ol>
         <ul style="padding-left:18px;margin:12px 0 0;">
@@ -487,6 +487,8 @@ let aiAnalyzed = false;             // 이 사진 묶음으로 AI 분석을 끝�
 const FLOW_GATE_MSG = "⚠️ 먼저 위에서 '✨ AI로 Flow 프롬프트 · 훅 자동 생성'을 눌러 내용에 맞는 프롬프트를 뽑아주세요";
 const FLOW_GATE_HTML = '🔒 AI 분석 전입니다 — 위의 <b>✨ AI로 Flow 프롬프트 · 훅 자동 생성</b>을 먼저 누르면 컷별 프롬프트가 채워지고 이 영역이 열립니다(지금 복사하면 기본 문장이라 Flow 코인만 낭비됩니다).';
 const FLOW_GATE_OK = '✅ AI 분석 완료 — 사진에 맞는 컷별 프롬프트가 채워졌습니다. <b>📋 전체 복사 → 🎬 Flow 열기</b>로 4초 영상을 뽑으세요.';
+const FLOW_GATE_EDIT = '✍️ 직접 고친 컷은 바로 복사·Flow 할 수 있습니다 — 아직 <b>AI 분석 전</b>이라 나머지 컷은 기본 문장 그대로입니다. 다른 컷도 쓰려면 위의 <b>✨ AI로 Flow 프롬프트 · 훅 자동 생성</b>을 눌러주세요.';
+const FLOW_GATE_TOAST = '🔒 AI 분석 전에는 Flow 복사가 잠깁니다 — 위의 ✨ AI로 Flow 프롬프트 · 훅 자동 생성을 먼저 누르세요';
 
 /* ───────────── 바이럴 훅 · 22초 반전 규격 ─────────────
    11-30 PDF 2종(1,000 Viral Hooks · 숏폼 대박 패턴 20)에서 뽑은 요소 중
@@ -953,7 +955,7 @@ function setMode(m, btn) {
 function flowGateOpen(i) {
   if (aiAnalyzed) return true;
   if (typeof i === 'number') return !!(photos[i] && photos[i].edited);        // 그 컷만 직접 수정했으면 그 컷만
-  return photos.length > 0 && photos.some(p => p && p.edited);               // 일괄 복사: 하나라도 직접 수정했으면 허용
+  return photos.length > 0 && photos.every(p => p && p.edited);              // 일괄 복사: 전부 직접 고쳤을 때만 (기본 문장 섞이면 잠금)
 }
 function setLocked(el, locked) {
   if (!el) return;
@@ -964,10 +966,11 @@ function refreshFlowGate() {
   const area = document.getElementById('photoFlowArea');
   if (area && area.style) area.style.display = mode === 'photo' ? '' : 'none';
   const open = flowGateOpen();
+  const edited = photos.some(p => p && p.edited);
   const hint = document.getElementById('flowGateHint');
   if (hint) {
-    try { if (open) hint.classList.add('open'); else hint.classList.remove('open'); } catch (e) {}
-    try { hint.innerHTML = open ? FLOW_GATE_OK : FLOW_GATE_HTML; } catch (e) {}
+    try { if (open || edited) hint.classList.add('open'); else hint.classList.remove('open'); } catch (e) {}
+    try { hint.innerHTML = aiAnalyzed ? FLOW_GATE_OK : (edited ? FLOW_GATE_EDIT : FLOW_GATE_HTML); } catch (e) {}
   }
   setLocked(document.getElementById('copyAllBtn'), !open);
   setLocked(document.getElementById('copyAllFlowBtn'), !open);
@@ -979,7 +982,7 @@ function refreshFlowGate() {
 function blockFlowCopy(i) {
   const st = document.getElementById('aiStatus');
   const who = (typeof i === 'number') ? `컷 ${i + 1} — ` : '';
-  toast('🔒 ' + FLOW_GATE_MSG, 5200);
+  toast(FLOW_GATE_TOAST, 5200);
   if (st) st.textContent = `🔒 ${who}${FLOW_GATE_MSG} (Flow는 열리지 않았습니다 · 코인 보호)`;
   refreshFlowGate();
   const el = document.getElementById('photoFlowArea');

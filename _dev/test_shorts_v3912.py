@@ -120,7 +120,7 @@ T('사진 목록(썸네일 바)은 썸네일·순서·빼기만 — 프롬프트
     copyAllCutPrompts();
     await __drain();
     eq(__clipped.length, 0, '클립보드 복사 없음');
-    has(document.getElementById('toast').textContent, '먼저 위에서', '안내 토스트');
+    has(document.getElementById('toast').textContent, 'AI 분석 전에는 Flow 복사가 잠깁니다', '안내 토스트');
     has(document.getElementById('toast').textContent, 'AI로 Flow 프롬프트', '먼저 누를 버튼');
     has(document.getElementById('aiStatus').textContent, 'Flow는 열리지 않았습니다', '상태줄 코인 보호 안내');
   });
@@ -134,7 +134,7 @@ T('사진 목록(썸네일 바)은 썸네일·순서·빼기만 — 프롬프트
     eq(prevented, 1, 'preventDefault 1회');
     eq(__clipped.length, 0, '복사 없음');
     eq(__opened, 0, 'window.open 없음');
-    has(document.getElementById('toast').textContent, '⚠️ 먼저 위에서', '잠금 토스트');
+    has(document.getElementById('toast').textContent, 'AI 분석 전에는 Flow 복사가 잠깁니다', '잠금 토스트');
   });
 
   await run('AI 분석 전 — 컷별 🎬 복사 & Flow 열기: 복사·새 탭 없이 그 컷 안내', async function(){
@@ -154,10 +154,14 @@ T('사진 목록(썸네일 바)은 썸네일·순서·빼기만 — 프롬프트
     await __drain();
     eq(ret, true, '수정한 컷은 복사 허용');
     eq(__clipped[0], 'hand edited prompt for cut 2', '수정한 문장이 그대로 복사');
+    eq(lockedOf('copyAllBtn'), true, '일부만 고쳤을 때 일괄 복사는 잠금 유지(기본 문장 섞임 방지)');
+    has(gateHint(), '직접 고친 컷은 바로 복사', '일부 수정 상태 안내문');
     resetSpy();
     eq(copyCutPrompt(0), false, '수정 안 한 컷은 여전히 잠금');
     await __drain();
     eq(__clipped.length, 0, '잠긴 컷은 복사 없음');
+    photos.forEach(p => p.edited = true); renderPhotos();
+    eq(lockedOf('copyAllBtn'), false, '전 컷을 직접 고치면 일괄 복사도 열림');
   });
 
   await run('AI 분석 완료(aiAnalyzed) — 세 버튼 모두 정상 복사·Flow 열기 + 잠금 해제 표시', async function(){
