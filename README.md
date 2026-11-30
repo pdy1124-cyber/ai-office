@@ -1,10 +1,24 @@
 # Park Lab AI Office
 
-쩡이(**총괄**, `@pdy1124`)·쎄컨(**부총괄**, `@ppppdy1124`)·부캐 3계정과 인스팅트·뮤즈, 그리고 협업 파트너 **부이(뿌이)·키링(링이)·학크(Hark)**가 **야외 골프장 라운딩** 무대에서 움직이며 **Google Drive 결재라인**(소재·초안 → 피클 팩트체크·오더 → 제작·개발 → QA → 크로스 검수 → 최종 승인(대표) → 업로드)을 도는 정적 대시보드 (v3.9.10 · 피클 5계정). 4대 요약 카드(누르면 상세로) · 제작물 미리보기 · 유튜브 4채널·블로그 3곳 바로가기 · AI CAD 스튜디오 · **AI 자동 쇼츠 제작기**(120초 타임아웃 폴백 · 완료 시 2번 탭 자동 전환 · Flow 공식 순서 안내) · 대표 승인 결정 패널 포함.
+쩡이(**총괄**, `@pdy1124`)·쎄컨(**부총괄**, `@ppppdy1124`)·부캐 3계정과 인스팅트·뮤즈, 그리고 협업 파트너 **부이(뿌이)·키링(링이)·학크(Hark)**가 **야외 골프장 라운딩** 무대에서 움직이며 **Google Drive 결재라인**(소재·초안 → 피클 팩트체크·오더 → 제작·개발 → QA → 크로스 검수 → 최종 승인(대표) → 업로드)을 도는 정적 대시보드 (v3.9.11 · 피클 5계정). 4대 요약 카드(누르면 상세로) · 제작물 미리보기 · 유튜브 4채널·블로그 3곳 바로가기 · AI CAD 스튜디오 · **AI 자동 쇼츠 제작기**(모바일 전체 프롬프트 복사 수정 · 120초 타임아웃 폴백 · 완료 시 2번 탭 자동 전환 · Flow 공식 순서 안내) · 대표 승인 결정 패널 포함.
 
 - 라이브: https://pdy1124-cyber.github.io/ai-office/
 - 정적 페이지: `index.html` · `cad.html` · `shorts.html` + `assets/*.webp`·`*.svg` (외부 라이브러리·CDN·폰트 0개, 오프라인에서도 동작)
 - GitHub Pages — `main` 브랜치 `/ (root)` 에서 그대로 서빙 (빌드 없음, Actions minutes 미사용)
+
+## v3.9.11 모바일 전체 프롬프트 복사 실패 수정 · 펼치기 박스 — `shorts.html` (2026-11-30)
+
+사진 6장을 넣고 `📋 전체 복사` / `🎬 전체 복사 & Flow 열기`를 눌렀는데 **모바일(삼성 인터넷·Android Chrome)에서 클립보드에 아무것도 안 들어가던** 문제를 고쳤습니다.
+
+| 항목 | 처리 |
+|---|---|
+| 원인 | `copyText`가 비동기 `navigator.clipboard.writeText`를 먼저 부르고, `🎬 전체 복사 & Flow 열기`는 `<a target="_blank">`라 클릭 즉시 새 탭으로 포커스가 넘어감 → 그 뒤 실행된 `writeText`가 `NotAllowedError(Document is not focused)`로 실패 → `.catch`의 `fallbackCopy`(`execCommand`)도 **이미 클릭 제스처가 끝나** 실패 |
+| ① 동기 복사 우선 | `copyText`가 클릭 제스처 안에서 **동기 `execCommand('copy')`(`fallbackCopy`)를 먼저** 실행하고, `true`면 바로 성공 처리 → `false`일 때만 `navigator.clipboard.writeText` 시도. 두 방식은 배타적이라 **중복 호출·충돌 없음**. 새 탭이 열리기 전에 이미 클립보드에 들어감 |
+| ① 모바일 대응 textarea | 화면 밖 `-9999px`·`opacity:0` 대신 **화면 안 2em 박스 + `opacity:0.01`** · `readonly`(키보드 안 올라옴) · **`font-size:16px`**(iOS 자동 줌 방지) · `focus({preventScroll:true})`(화면 안 튐) · `setSelectionRange(0, len)`(iOS) · 작업 후 **원래 포커스·선택 복원** |
+| ② 펼치기 박스 | 일괄 작업 바 아래 **`📄 전체 프롬프트 펼쳐서 보기`** 토글 + 읽기 전용 `<textarea>`(칸을 누르면 자동 전체 선택) — 어떤 인앱 브라우저에서도 1~N컷 프롬프트를 **보고 직접 복사**. 컷 프롬프트를 고치면 박스도 즉시 갱신 |
+| ② 자동 펼침 | 복사가 실패하면(`📋 전체 복사`·`🎬 전체 복사 & Flow 열기`·개별 컷 모두) 이 박스가 **자동으로 펼쳐지고** 토스트·상태줄이 “아래 📄 전체 프롬프트 박스에서 길게 눌러 복사”로 안내 |
+| 버전 | `index.html` v3.9.11(타이틀·설명·og·상단 버전줄·바로가기 문구·업데이트 내역) / `README.md` / `shorts.html` 동일 기능 |
+| 검증 | `_dev/test_shorts_v3911.py` 12건 + 마크업 16건 PASS(quickjs — 6컷 텍스트 무손실·동기 우선·중복 호출 0·실패 시 자동 펼침·토글·포커스 복원) + `_dev/test_shorts.py`·`_dev/test_shorts_3d.py`·`_dev/test_shorts_flowall.py`·`_dev/test_shorts_v3910.py` 회귀 PASS + 실브라우저(GitHub Pages) 사진 6장 검증 |
 
 ## v3.9.10 45초 타임아웃 해결 · 완료 시 자동 탭 전환 · Flow 공식 안내 — `shorts.html` (2026-11-30)
 
@@ -18,8 +32,10 @@ HD 영상(`rory mcilroy..._HD.mp4`)을 넣고 AI 분석을 눌렀을 때 `⏱ 45
 | ② 자동 탭 전환 | 분석이 정상 완료되면 `switchTab(1)`로 **`2. 미리보기 · 저장` 탭 자동 전환** + 상단 토스트 `✅ AI 분석 완료! 2. 미리보기 · 저장 탭에서 확인하세요`(4.2초) + 미리보기 상태줄 `✅ AI 분석 완료 — 미리보기로 확인하고 ⬇ 영상 저장을 누르세요` · **실패 시에는 탭을 바꾸지 않음** |
 | ③ Flow 주소 | `labs.google/fx/tools/flow`(308 리다이렉트) → **`https://flow.google.com/`** 로 전부 교체(일괄 바·컷 카드 링크·`FLOW_URL` 상수·문서) |
 | ③ Flow 안내 | 외부 URL 파라미터로 Video 모드를 고정할 수 없고 기본이 **Nano Banana Pro(이미지)** 라는 점을 명시하고, 공식 UI 순서 **`모델명 클릭 → Video → Video Frames → + Add start frame에 사진 넣고 → Ctrl+V 붙여넣기`** 를 3단계 안내(하단 줄)·일괄 바 안내 블록(`#flowHowTo`)·컷 카드 안내 줄·토스트·사용설명서에 그대로 적음 |
-| 버전 | `index.html` v3.9.10(타이틀·설명·og·상단 버전줄·바로가기 문구·업데이트 내역) / `README.md` / `shorts.html` 동일 기능 |
+| 버전 | `index.html` v3.9.11(타이틀·설명·og·상단 버전줄·바로가기 문구·업데이트 내역) / `README.md` / `shorts.html` 동일 기능 |
 | 검증 | `_dev/test_shorts_v3910.py` 9건 + 마크업 16건 PASS(quickjs — 타임아웃 폴백·401·503 분기·자동 탭 전환·실패 시 탭 유지·Flow 문구) + `_dev/test_shorts.py`·`_dev/test_shorts_3d.py`·`_dev/test_shorts_flowall.py` 회귀 PASS + 실브라우저(GitHub Pages) 검증 |
+
+> v3.9.11에서 `copyText`가 **동기 `execCommand` 우선**으로 바뀌어, 이 버전의 비동기 Clipboard API 단독 경로(모바일에서 `Document is not focused`로 실패하던 원인)는 제거되었습니다.
 
 ## v3.9.9 일괄 바에 「전체 복사 & Flow 열기」 — `shorts.html` (2026-11-30 15:05)
 
@@ -28,10 +44,10 @@ HD 영상(`rory mcilroy..._HD.mp4`)을 넣고 AI 분석을 눌렀을 때 `⏱ 45
 | 항목 | 처리 |
 |---|---|
 | 배치 | 일괄 작업 바 첫 줄 **`📋 전체 복사`** + **`🎬 전체 복사 & Flow 열기`** 나란히(2열) · `📥 영상 여러 개 한 번에 넣기`는 아래 한 줄 전체 폭 |
-| 🎬 전체 복사 & Flow 열기 | 실제 `<a href="https://flow.google.com/" target="_blank" rel="noopener noreferrer">` 링크(팝업 차단 없음 · v3.9.10에서 리다이렉트 없는 공식 주소로 교체) · 클릭 한 번에 1~N컷 영문 프롬프트(`[컷 1] … [컷 N]`)를 클립보드로 복사 + 토스트 `📋 1~N컷 전체 프롬프트 복사됨! Flow: 모델명 클릭 → Video → Video Frames → + Add start frame에 사진 → Ctrl+V` + 상태줄 안내 + Flow 새 탭 |
+| 🎬 전체 복사 & Flow 열기 | 실제 `<a href="https://flow.google.com/" target="_blank" rel="noopener noreferrer">` 링크(팝업 차단 없음 · v3.9.10에서 리다이렉트 없는 공식 주소로 교체 · v3.9.11에서 **새 탭이 열리기 전에 동기 복사 완료**) · 클릭 한 번에 1~N컷 영문 프롬프트(`[컷 1] … [컷 N]`)를 클립보드로 복사 + 토스트 `📋 1~N컷 전체 프롬프트 복사됨! Flow: 모델명 클릭 → Video → Video Frames → + Add start frame에 사진 → Ctrl+V` + 상태줄 안내 + Flow 새 탭 |
 | 📋 전체 복사 | 기존 전체 복사 그대로(라벨만 짧게) — 복사만 필요할 때 Flow 탭이 열리지 않음 |
 | 사진 없을 때 | 복사는 건너뛰고 `사진을 먼저 넣으면 전체 프롬프트가 복사됩니다` 토스트 — 링크라서 Flow는 정상적으로 열립니다 |
-| 복사 실패 | `execCommand` 대체 후에도 막히면 `복사가 막혔어요 — 컷 프롬프트 칸을 길게 눌러 복사하세요` 안내(조용히 실패하지 않음) |
+| 복사 실패 | `execCommand` 대체 후에도 막히면 `복사가 막혔어요 — 컷 프롬프트 칸을 길게 눌러 복사하세요` 안내(조용히 실패하지 않음) — v3.9.11부터는 `📄 전체 프롬프트` 박스가 자동으로 펼쳐집니다 |
 | 안내 | 사용설명서 항목을 `📋 전체 복사 · 🎬 전체 복사 & Flow 열기 · 📥 영상 한 번에 넣기`로 갱신 |
 | 버전 | `index.html` v3.9.9(타이틀·설명·og·상단 버전줄·바로가기 문구·업데이트 내역) / `shorts.html` 동일 기능 |
 | 검증 | `_dev/test_shorts_flowall.py` 8건 PASS(quickjs) + `_dev/test_shorts_3d.py` 22건·`_dev/test_shorts.py` 18건 회귀 PASS + 실브라우저(GitHub Pages) 클릭 검증 |
@@ -70,7 +86,7 @@ HD 영상(`rory mcilroy..._HD.mp4`)을 넣고 AI 분석을 눌렀을 때 `⏱ 45
 |---|---|
 | 컷 카드 | 사진마다 `컷 N · 0.0~10.0초 · 사진/영상` + **영문 Flow 프롬프트 입력칸**(수정 가능) |
 | 프롬프트 | AI 분석 전에도 `defaultCutPrompt()`가 컷마다 다른 카메라 무브로 기본값 제공. AI 분석 시 `cuts[].prompt_en`으로 사진 내용에 맞게 자동 교체(25단어·4초·실사·텍스트/로고 금지) |
-| 🎬 복사 & Flow 열기 | 클립보드 복사 + `🎬 복사됨! Flow: 모델명 클릭 → Video → Video Frames → + Add start frame에 사진 → Ctrl+V` 토스트 + `https://flow.google.com/`(v3.9.10) 새 탭. 팝업 차단을 피하려고 `window.open`을 클릭 안에서 먼저 호출하고 그 다음 복사(실패 시 `execCommand` 대체) |
+| 🎬 복사 & Flow 열기 | 클립보드 복사 + `🎬 복사됨! Flow: 모델명 클릭 → Video → Video Frames → + Add start frame에 사진 → Ctrl+V` 토스트 + `https://flow.google.com/`(v3.9.10) 새 탭. 팝업 차단을 피하려고 `window.open`을 클릭 안에서 먼저 호출하고 그 다음 복사(실패 시 `execCommand` 대체) — **v3.9.11부터는 순서를 뒤집어 동기 `execCommand` 복사를 먼저** 한다(새 탭 포커스 이동 뒤 비동기 복사가 막히던 모바일 문제) |
 | 🔄 영상으로 교체 | 컷별 파일 선택 또는 **드래그&드롭**. MP4는 음소거·루프로 그 컷 구간만 재생, `↩ 사진으로`로 되돌림 |
 | 렌더 | 교체된 컷은 MP4 프레임(cover 크롭, 미세 줌), 나머지는 Ken Burns. 컷 경계 0.25초 크로스페이드 유지, 22초 반전·36~42초 단정/질문 그대로 |
 | 미리보기·저장 | 재생 중에는 영상 컷을 실제 재생, 정지 상태에서는 해당 시점으로 seek. 저장은 실시간 녹화(무음) |
