@@ -15,7 +15,7 @@
 | ① 제휴 링크 실측 | `ac.linkprice.net` 승인완료 머천트에서 정식 링크를 실제 생성 후 클릭 리다이렉트 검증 — 아고다(최대 4.9%): `https://click.linkprice.com/click.php?m=agoda&a=A100709794&l=0000` → `agoda.com/ko-kr/?pcs=1&cid=1729890&tag=…` · NOL·야놀자(2.8%): `https://click.linkprice.com/click.php?m=yanolja&a=A100709794&l=0000` → `nol.yanolja.com/?clickid=A100709794|…` · G마켓(0.6% · 광고효과인정 30분): `https://click.linkprice.com/click.php?m=gmarket&a=A100709794&l=0000` |
 | ② 4번째 칩 | `🛏 아고다 숙소특가` — `https://click.linkprice.com/click.php?m=agoda&a=A100709794&l=0000` (PC·모바일·앱 전부 실적인정 · 글로벌) · 헤더 `쿠팡 · 네이버 · 알리 · 아고다 · 광고` |
 | ③ 레이아웃 | `.aff-tile` = `flex:1 1 calc(50% - 3px)` → 390px에서 **2×2 두 줄**(가로 스크롤 없음 · 잘림 없음) · `@media (min-width:560px)`에서 `flex:1 1 0` 한 줄 · 칩 높이·글자(11px) 그대로 |
-| ④ 대가성 문구 | 링크프라이스 필수 문구 반영 — `아고다 링크는 링크프라이스 제휴마케팅이 포함된 광고로 커미션을 지급받습니다.` (쿠팡 파트너스 문구 원문 유지) |
+| ④ 대가성 문구 | 링크프라이스 필수 문구를 그대로 넣음 — `아고다·링크프라이스 링크는 제휴마케팅이 포함된 광고로 커미션을 지급 받습니다.` (쿠팡 파트너스 문구 원문 유지) |
 | ⑤ 문서·테스트 | 사용설명서 항목·소스 주석 · `index.html` 버전·업데이트 내역 · 신규 `_dev/test_shorts_v3923.py` · **v3.9.20 칩 테스트를 v3.9.23 4칩 기준으로 갱신**(칩 5종 규칙·링크·CSS 검사 유지) |
 
 **검증**: `_dev/test_shorts_v3923.py` PASS · `_dev/test_shorts*.py` 전부 PASS · 라이브 GitHub Pages 390px 실측(4칩 2×2 · 가로 스크롤 0 · 콘솔 에러 0).
