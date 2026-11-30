@@ -256,9 +256,9 @@ chk('clipEnd 라벨 — 사진 1장 = 1컷 × 5초', '사진 1장 = 1컷 × 5초
 chk('사용설명서 — 장수 제한 없이', '사진은 <b>장수 제한 없이</b>' in html)
 chk('사용설명서 — N컷 × 5초', 'N컷 × 5초' in html)
 chk('사용설명서 — 42초 상한 없음', '42초 상한 없음' in html)
-chk('index.html v3.9.18', 'Park Lab AI Office v3.9.18' in index_html)
+chk('index.html v3.9.18 이상', 'Park Lab AI Office v3.9.18' in index_html or 'Park Lab AI Office v3.9.19' in index_html)
 chk('index.html 업데이트 내역 v3.9.18', 'ai-office v3.9.18' in index_html)
 chk('README.md v3.9.18 섹션', '## v3.9.18' in readme)
-chk('README.md 현행 버전 표기', 'v3.9.18' in readme.split('\n')[2])
+chk('README.md 현행 버전 표기', 'v3.9.18' in readme.split('\n')[2] or 'v3.9.19' in readme.split('\n')[2])
 
 sys.exit(0 if (not fail_n and fail_markup == 0) else 1)
