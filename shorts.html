@@ -61,6 +61,7 @@
   .seg button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
   /* ── 화면 맞춤 토글 (v3.9.17) — 꽉 채우기(cover) vs 원본 안 잘리게(contain · 검정 여백) ── */
   .fitbox { margin:0 0 12px; }
+  .fitlab { font-size:13px; font-weight:700; color:var(--sub); margin-bottom:6px; line-height:1.45; }
   .fitseg { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .fitseg button {
     border:1px solid var(--line); background:#f8fafc; color:var(--sub);
@@ -464,7 +465,7 @@
     <div class="card">
       <!-- ══ 화면 맞춤 (v3.9.17) — 1:1·4:5 카드뉴스는 '원본 안 잘리게'로 양옆 글자 잘림 0 · 위아래 검정 여백 ══ -->
       <div class="fitbox" id="fitBox">
-        <label for="fitCover">🖼️ 화면 맞춤 <span style="font-weight:600;color:var(--sub);">— 세로 인물·3D는 꽉 채우기, 카드뉴스·가로/정사각은 원본 안 잘리게</span></label>
+        <div class="fitlab">🖼️ 화면 맞춤 <span style="font-weight:600;color:var(--sub);">— 세로 인물·3D는 꽉 채우기, 카드뉴스·가로/정사각은 원본 안 잘리게</span></div>
         <div class="fitseg" id="fitSeg" role="group" aria-label="화면 맞춤 모드 — 꽉 채우기 또는 원본 안 잘리게(검정 여백)">
           <button type="button" class="on" id="fitCover" onclick="setFit('cover',this)" title="9:16 화면을 가득 채움 · 켄번스 줌·패닝 유지 (인물·3D·세로 실사 권장)">📱 꽉 채우기 (9:16)<small>인물 · 3D · 세로 실사</small></button>
           <button type="button" id="fitContain" onclick="setFit('contain',this)" title="비율 그대로 가운데 · 양옆·위아래 절대 안 잘림 · 배경 검정 · 켄번스 줌 끔 (카드뉴스·가로 영상 권장)">🖼️ 원본 안 잘리게<small>(검정 여백) · 카드뉴스</small></button>
