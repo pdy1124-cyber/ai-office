@@ -497,9 +497,9 @@ function renderBeats() {
     ['훅 0~3s', ''],
     ['오해 3~' + b.twist.toFixed(0) + 's', ''],
     ['반전 ' + b.twist.toFixed(1) + 's', 'twist'],
-    ['해법 ~' + b.close.toFixed(0) + 's', ''],
-    ['단정 ' + b.close.toFixed(0) + '~' + b.question.toFixed(0) + 's', ''],
-    ['질문 ' + b.question.toFixed(0) + 's~', '']
+    ['해법 ~' + b.close.toFixed(1) + 's', ''],
+    ['단정 ' + b.close.toFixed(1) + '~' + b.question.toFixed(1) + 's', ''],
+    ['질문 ' + b.question.toFixed(1) + 's~', '']
   ];
   el.innerHTML = chips.map(([t, cls]) => `<span class="beat ${cls}">${esc(t)}</span>`).join('') +
     `<span class="hint" style="flex-basis:100%;">총 ${b.len.toFixed(1)}초 · 나레이션 약 ${Math.round(b.len * 6.8)}자(6.8자/초) · 상단 훅은 0.2초에 바로 읽힙니다</span>`;
