@@ -536,8 +536,12 @@ document.getElementById('videoInput').addEventListener('change', (e) => {
   vid.src = URL.createObjectURL(videoFile);
   vid.onloadedmetadata = () => {
     const d = vid.duration || 10;
+    const len0 = Math.min(d, 42);                 // 쇼츠 상한 42초
     document.getElementById('clipStart').value = 0;
-    document.getElementById('clipEnd').value = Math.min(d, 60).toFixed(1);
+    document.getElementById('clipEnd').value = len0.toFixed(1);
+    // 반전 시점: 30초 이상이면 표준 22초, 짧은 클립은 같은 비율(55%)로
+    document.getElementById('twistAt').value = (len0 >= 30 ? 22 : Math.max(0.5, +(len0 * 0.55).toFixed(1))).toFixed(1);
+    renderBeats();
     document.getElementById('aiStatus').textContent = `영상 준비됨 (${vid.videoWidth}x${vid.videoHeight}, 총 ${d.toFixed(1)}초)`;
     drawFrame(0);
   };
