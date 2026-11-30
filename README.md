@@ -19,7 +19,7 @@
 | ⑤ 모델 URL 점검 | `MODEL_CHAIN` 4개 모델 모두 `https://generativelanguage.googleapis.com/v1beta/models/{모델}:generateContent?key={키}` 형식(모델명 `encodeURIComponent`, 키 인코딩) — `apiUrl()` 단위 검증 포함. 참고로 `gemini-2.0-flash`는 Google이 2026-06-01 종료한 모델이라 404가 오면 자동으로 건너뜁니다(그래서 마지막 모델이 404로 끝나도, 그 앞에서 네트워크가 끊겼다면 `모델 없음` 대신 회선 안내가 나가도록 처리) |
 | ⑥ 안내 | 사용설명서에 `🌐 네트워크가 끊겨도(Failed to fetch) … 1.5초 후 그 모델에서 한 번 더, 그래도 안 되면 다음 모델로` 항목 추가 |
 | 버전 | `index.html` v3.9.13(타이틀·설명·og·상단 버전줄·바로가기 문구·업데이트 내역) / `README.md` / `shorts.html` 동일 기능 |
-| 검증 | `_dev/test_shorts_v3913.py` 12건 + 마크업 8건 PASS(quickjs — network 1회 재시도 성공 · network 2회 → 다음 모델 · 3번째 모델까지 · 네 모델 전부 실패 시에만 에러(마지막 모델이 종료된 404로 끝나도 회선 안내) · 503/404/401 회귀 · network+503 혼합 · 사진 6장 실제 시나리오 · apiUrl 형식) + 기존 회귀 6종(`test_shorts.py` 18 · `test_shorts_3d.py` 22 · `test_shorts_flowall.py` 13 · `test_shorts_v3910.py` 26 · `test_shorts_v3911.py` 28 · `test_shorts_v3912.py` 24) 전부 PASS + 라이브(GitHub Pages) fetch 스텁 검증 |
+| 검증 | `_dev/test_shorts_v3913.py` 12건 + 마크업 8건 PASS(quickjs — network 1회 재시도 성공 · network 2회 → 다음 모델 · 3번째 모델까지 · 네 모델 전부 실패 시에만 에러(마지막 모델이 종료된 404로 끝나도 회선 안내) · 503/404/401 회귀 · network+503 혼합 · 사진 6장 실제 시나리오 · apiUrl 형식) + 기존 회귀 6종(`test_shorts.py` 18 · `test_shorts_3d.py` 22 · `test_shorts_flowall.py` 13 · `test_shorts_v3910.py` 26 · `test_shorts_v3911.py` 28 · `test_shorts_v3912.py` 24) 전부 PASS + 라이브(GitHub Pages · Chromium Android 에뮬레이션 412×915) 실브라우저 검증 — **사진 3장**으로 `fetch`를 `Failed to fetch`로 떨어뜨려 ① 1회 실패 → 1,510ms 뒤 같은 모델 재시도로 완료 ② 2회 실패 → `gemini-2.5-flash`로 폴백 완료 ③ 8회 전부 실패 → 그때만 ❌ 안내 + 사진 보존 + STEP 2 재잠금 + 버튼 복구 확인 |
 
 ## v3.9.12 사진 모드 동선 재배치 · AI 분석 전 Flow 복사 잠금 — `shorts.html` (2026-11-30)
 
