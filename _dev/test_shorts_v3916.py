@@ -8,6 +8,8 @@ import quickjs
 #   ③ CSS — 특가가 2열 그리드가 아니라 가로 1줄 스크롤(flex·nowrap·overflow-x:auto) 칩
 #   ④ fitDyn() — 폭과 78px 중 빡빡한 쪽으로 축소(모바일 350 → 250×78 · 데스크톱 600 → 379×78 · 숨은 프레임 건너뜀)
 #   ⑤ 보존 — 쿠팡 배너 ID 1060863/1060865 · 특가 URL 5종 · 대가성 문구 원문
+#   ⑥ 타임아웃 개선(추가 지시) — 사진 모드·재동기화 모델당 25초/전체 90초 · 큰 영상만 120초/4분 ·
+#      모델 체인 3.8-flash → 3.5-flash-lite → 3.6-flash · generationConfig maxOutputTokens 2048
 html_path = sys.argv[1] if len(sys.argv) > 1 else 'shorts.html'
 html = open(html_path, encoding='utf-8').read()
 src = re.findall(r'<script[^>]*>(.*?)</script>', html, re.S)[0]
@@ -129,6 +131,41 @@ globalThis.__out = [mobile, desktop, narrow];
     check('[fitDyn] 데스크톱 배율 = 78/140', desk['pS'] is not None and abs(desk['pS'] - 78 / 140) < 1e-9, desk['pS'])
     check('[fitDyn] 데스크톱 배너 폭 379px(=680×78/140)', desk['pW'] == '379px', desk['pW'])
     check('[fitDyn] 아주 좁으면(80px) 손대지 않음', nar['mT'] is None and nar['mH'] is None, nar)
+
+
+# ── ⑥ 타임아웃·체인 개선 (v3.9.16) ──
+def const_of(name):
+    m = re.search(r'const ' + name + r' = (\d+);', src)
+    return int(m.group(1)) if m else None
+
+check('[타임아웃] 사진 모드 상한 25초(API_TIMEOUT_SHORT_MS)', const_of('API_TIMEOUT_SHORT_MS') == 25000, const_of('API_TIMEOUT_SHORT_MS'))
+check('[타임아웃] 사진 모드 전체 예산 90초(AI_TOTAL_BUDGET_SHORT_MS)', const_of('AI_TOTAL_BUDGET_SHORT_MS') == 90000, const_of('AI_TOTAL_BUDGET_SHORT_MS'))
+check('[타임아웃] 큰 영상 분석은 120초 유지', const_of('API_TIMEOUT_MS') == 120000, const_of('API_TIMEOUT_MS'))
+check('[타임아웃] 영상 분석 전체 4분 유지', const_of('AI_TOTAL_BUDGET_MS') == 240000, const_of('AI_TOTAL_BUDGET_MS'))
+check('[타임아웃] 25초 × 3모델 = 75초 < 90초 예산', 25000 * 3 <= 90000)
+check('[타임아웃] 사진 모드는 shortMode 분기로 25초/90초',
+      "const shortMode = mode === 'photo';" in src
+      and 'timeoutMs: shortMode ? API_TIMEOUT_SHORT_MS : API_TIMEOUT_MS' in src
+      and 'budgetMs: shortMode ? AI_TOTAL_BUDGET_SHORT_MS : AI_TOTAL_BUDGET_MS' in src)
+check('[타임아웃] 2차 재동기화도 25초/90초',
+      'timeoutMs: API_TIMEOUT_SHORT_MS, budgetMs: AI_TOTAL_BUDGET_SHORT_MS' in src)
+check('[타임아웃] 상한 초과 시 같은 모델 재시도 없이 다음 모델로', "if (e.kind === 'timeout')" in src and '같은 모델 재시도 없이 다음 모델로' in src)
+check('[체인] 2순위 = gemini-3.5-flash-lite(초고속)',
+      re.search(r"const MODEL_CHAIN = \['gemini-3\.8-flash', 'gemini-3\.5-flash-lite', 'gemini-3\.6-flash'\]", src) is not None,
+      re.search(r'const MODEL_CHAIN = [^\n]*', src).group(0))
+check('[본문] generationConfig maxOutputTokens 2048', 'maxOutputTokens: 2048' in src)
+check('[안내] 25초·75초·maxOutputTokens 안내', '사진 모드·재동기화는 모델당 25초' in html and '75초 안에' in html and 'maxOutputTokens 2048' in html)
+
+# startElapsed — 짧은 상한은 초로 표기 (25초 → 최대 25초 소요, 120초 → 최대 2분 소요)
+se = re.search(r'(function startElapsed\(st, label, maxMs\) \{.*?\n\})', src, re.S)
+check('[경과] startElapsed 추출', bool(se))
+if se:
+    ctx2 = quickjs.Context()
+    ctx2.eval(se.group(1) + "\nfunction labelOf(maxMs) {\n  const stTmp = { textContent: '' };\n  const stop = startElapsed(stTmp, '사진 분석 중...', maxMs);\n  stop();\n  return stTmp.textContent;\n}\nglobalThis.__labels = [labelOf(25000), labelOf(120000), labelOf(90000)];\n")
+    labs = [ctx2.eval('globalThis.__labels[%d]' % i) for i in range(3)]
+    check('[경과] 25초 상한 = 최대 25초 소요', '최대 25초 소요' in labs[0], labs[0])
+    check('[경과] 120초 상한 = 최대 2분 소요', '최대 2분 소요' in labs[1], labs[1])
+    check('[경과] 형식 초 경과 (최대 유지', '초 경과 (최대' in labs[0], labs[0])
 
 # ── ⑤ 보존 · 버전 ──
 check('[보존] 광고 스크립트 watchDynamicBanner 유지', 'function watchDynamicBanner' in src and 'affDyn' in src)

@@ -2,7 +2,7 @@ import re, sys
 import quickjs
 
 # v3.9.14 검증 — 종료·deprecated Gemini 모델을 체인에서 빼고 '살아 있는 Flash 모델'만 남겼는지
-#   ① MODEL_CHAIN = gemini-3.8-flash → gemini-3.6-flash → gemini-3.5-flash-lite (순서 고정, 3개)
+#   ① MODEL_CHAIN = gemini-3.8-flash → gemini-3.5-flash-lite → gemini-3.6-flash (순서 고정, 3개 · v3.9.16)
 #   ② MODEL_CHAIN·MODEL_FALLBACK·MODEL_PRIMARY 어디에도 종료(2.0-flash)·자동 라우팅(2.5-flash)·
 #      기존 사용자 전용(2.5-flash-lite) 모델이 없음 (소스 전체 검사)
 #   ③ 모델마다 요청 URL 형식 정상 (v1beta/models/{모델}:generateContent?key=)
@@ -99,7 +99,7 @@ function sixPhotos(){
 /* ── ① 체인 상수: 살아 있는 Flash 3개, 순서 고정 ── */
 (function(){
   try {
-    const want = 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite';
+    const want = 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.6-flash';   // v3.9.16: 3.5-flash-lite가 2순위
     eq(MODEL_CHAIN.join(','), want, '체인 = 살아 있는 3개 모델(순서)');
     eq(MODEL_CHAIN.length, 3, '체인 길이 3');
     eq(MODEL_PRIMARY, 'gemini-3.8-flash', '1순위 = gemini-3.8-flash(GA 2026-09-02)');
@@ -129,28 +129,28 @@ function sixPhotos(){
     if (!err) throw new Error('에러가 나야 하는데 성공했습니다');
     eq(err.kind, 'network', '마지막 에러 = network');
     eq(__calls.length, 6, '3개 모델 × 2회');
-    eq(modelsCalled().join(','), 'gemini-3.8-flash,gemini-3.8-flash,gemini-3.6-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.5-flash-lite', '체인 순서대로 시도');
+    eq(modelsCalled().join(','), [MODEL_CHAIN[0], MODEL_CHAIN[0], MODEL_CHAIN[1], MODEL_CHAIN[1], MODEL_CHAIN[2], MODEL_CHAIN[2]].join(','), '체인 순서대로 시도');
     eq(__sleeps.length, 3, '모델마다 1.5초 대기 1회');
     eq(__sleeps.filter(x => x === 1500).length, 3, '대기 모두 1.5초');
-    has(err.message, 'gemini-3.8-flash · gemini-3.6-flash · gemini-3.5-flash-lite', '실패한 세 모델명 안내');
+    has(err.message, MODEL_CHAIN[0] + ' · ' + MODEL_CHAIN[1] + ' · ' + MODEL_CHAIN[2], '실패한 세 모델명 안내');
     no(err.message, '2.0-flash', '종료 모델명 안내 없음');
     has(st(), '❌', '상태줄 에러');
   });
 
-  await run('첫 모델 404(없는 모델) → gemini-3.6-flash 로 폴백 성공 (재시도 없음)', async function(){
+  await run('첫 모델 404(없는 모델) → 2순위 모델로 폴백 성공 (재시도 없음)', async function(){
     resetNet();
     __plan = [{ status:404, msg:'models/gemini-3.8-flash is not found for API version v1beta' }, planOk()];
     const got = await requestGeminiSmart('KEY', PING, { timeoutMs: 20000, json: false, status: document.getElementById('aiStatus'), label: '테스트' });
-    eq(got.model, 'gemini-3.6-flash', '두 번째 모델로 폴백');
-    eq(modelsCalled().join(','), 'gemini-3.8-flash,gemini-3.6-flash', '호출 2회');
+    eq(got.model, MODEL_CHAIN[1], '두 번째 모델로 폴백');
+    eq(modelsCalled().join(','), MODEL_CHAIN[0] + ',' + MODEL_CHAIN[1], '호출 2회');
     eq(__sleeps.length, 0, '404 는 대기 없이 다음 모델');
   });
 
-  await run('3.6-flash 가 503 → 1.5초·3초 재시도 후 같은 모델 성공 (회귀)', async function(){
+  await run('2순위 모델이 503 → 1.5초·3초 재시도 후 같은 모델 성공 (회귀)', async function(){
     resetNet();
     __plan = [{ status:404, msg:'not found' }, { status:503 }, { status:503 }, planOk()];
     const got = await requestGeminiSmart('KEY', PING, { timeoutMs: 20000, json: false, status: document.getElementById('aiStatus'), label: '테스트' });
-    eq(got.model, 'gemini-3.6-flash', '3.6-flash 에서 성공');
+    eq(got.model, MODEL_CHAIN[1], '2순위 모델에서 성공');
     eq(__sleeps.join(','), '1500,3000', '1.5초 → 3초');
     has(joined(), '잠시 서버 혼잡(503)', '혼잡 안내');
   });
@@ -163,7 +163,7 @@ function sixPhotos(){
     await testKey();
     const msg = document.getElementById('keyMsg').__realText;
     has(msg, '✅ 연결 정상', '연결 정상');
-    has(msg, 'gemini-3.8-flash 대신 gemini-3.6-flash 자동 사용', '대체 모델 표기');
+    has(msg, 'gemini-3.8-flash 대신 ' + MODEL_CHAIN[1] + ' 자동 사용', '대체 모델 표기');
   });
 
   await run('사진 6장 AI 분석 — 1순위 404 여도 다음 모델로 완료(사진 보존·잠금 해제)', async function(){
@@ -229,12 +229,12 @@ chain_line = [l for l in src.splitlines() if l.startswith('const MODEL_CHAIN')]
 checks = [
     ('MODEL_CHAIN 선언 1줄', len(chain_line) == 1),
     ('MODEL_CHAIN = 살아 있는 3개',
-     bool(chain_line) and "['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']" in chain_line[0]),
+     bool(chain_line) and "['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash']" in chain_line[0]),
     ('MODEL_CHAIN 에 종료 모델 없음',
      bool(chain_line) and all(d not in chain_line[0] for d in ('2.0-flash', '2.5-flash'))),
     ('MODEL_FALLBACK = 3.6-flash', "const MODEL_FALLBACK = 'gemini-3.6-flash'" in src),
     ('MODEL_PRIMARY = 3.8-flash', "const MODEL_PRIMARY = 'gemini-3.8-flash'" in src),
-    ('주석 체인 갱신(3.8 → 3.6 → 3.5-flash-lite)', 'gemini-3.8-flash → 3.6-flash → 3.5-flash-lite 순으로 내려가며' in src),
+    ('주석 체인 갱신(3.8 → 3.5-flash-lite → 3.6)', 'gemini-3.8-flash → 3.5-flash-lite → 3.6-flash 순으로 내려가며' in src),
     ('코드에 구 모델 문자열 없음(주석 설명 제외)',
      all(("'" + d + "'") not in src and ('"' + d + '"') not in src
          for d in ('gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'))),

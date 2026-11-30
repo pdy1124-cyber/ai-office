@@ -98,7 +98,7 @@ function sixPhotos(){
 
 /* ── 상수·URL 형식 (v3.9.14 — MODEL_CHAIN 3개 살아 있는 모델 주소 점검) ── */
 T('apiUrl — 3개 모델 모두 v1beta/models/{모델}:generateContent?key= 형식', function(){
-  eq(MODEL_CHAIN.join(','), 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite', '체인 순서');
+  eq(MODEL_CHAIN.join(','), 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.6-flash', '체인 순서(v3.9.16: 3.5-flash-lite 2순위)');
   eq(NET_RETRY_DELAY_MS, 1500, '네트워크 재시도 1.5초');
   eq(NET_RETRY_MAX, 1, '모델당 네트워크 재시도 1회');
   MODEL_CHAIN.forEach(function(m){
@@ -131,20 +131,20 @@ T('apiUrl — 3개 모델 모두 v1beta/models/{모델}:generateContent?key= 형
     resetNet();
     __plan = [{ net:true }, { net:true }, planOk()];
     const got = await requestGeminiSmart('KEY', PING, { timeoutMs: 20000, json: false, status: document.getElementById('aiStatus'), label: '테스트' });
-    eq(got.model, 'gemini-3.6-flash', '두 번째 모델로 성공');
-    eq(modelsCalled().join(','), 'gemini-3.8-flash,gemini-3.8-flash,gemini-3.6-flash', '3.8 두 번 → 2.5 한 번');
+    eq(got.model, MODEL_CHAIN[1], '두 번째 모델로 성공');
+    eq(modelsCalled().join(','), MODEL_CHAIN[0] + ',' + MODEL_CHAIN[0] + ',' + MODEL_CHAIN[1], '1순위 두 번 → 2순위 한 번');
     eq(__sleeps.length, 1, '3.8 에서만 재시도 대기(2.5 는 바로 성공)');
     eq(__sleeps[0], 1500, '1.5초');
     has(joined(), '🔁 다음 모델로 재시도', '상태줄 다음 모델 안내');
-    has(joined(), 'gemini-3.6-flash(으)로 넘어갑니다', '어느 모델로 넘어가는지');
+    has(joined(), MODEL_CHAIN[1] + '(으)로 넘어갑니다', '어느 모델로 넘어가는지');
   });
 
   await run('network 2회 → 2회 → 세 번째 모델(3.5-flash-lite)까지 내려가 성공', async function(){
     resetNet();
     __plan = [{ net:true }, { net:true }, { net:true }, { net:true }, planOk()];
     const got = await requestGeminiSmart('KEY', PING, { timeoutMs: 20000, json: false, status: document.getElementById('aiStatus'), label: '테스트' });
-    eq(got.model, 'gemini-3.5-flash-lite', '세 번째 모델로 성공');
-    eq(modelsCalled().join(','), 'gemini-3.8-flash,gemini-3.8-flash,gemini-3.6-flash,gemini-3.6-flash,gemini-3.5-flash-lite', '모델마다 2회씩');
+    eq(got.model, MODEL_CHAIN[2], '세 번째 모델로 성공');
+    eq(modelsCalled().join(','), [MODEL_CHAIN[0], MODEL_CHAIN[0], MODEL_CHAIN[1], MODEL_CHAIN[1], MODEL_CHAIN[2]].join(','), '모델마다 2회씩');
     eq(__sleeps.length, 2, '모델 2개에서만 재시도 대기');
     no(joined(), '❌', '끝까지 에러 없음');
   });
@@ -185,7 +185,7 @@ T('apiUrl — 3개 모델 모두 v1beta/models/{모델}:generateContent?key= 형
     resetNet();
     __plan = [{ status:404, msg:'models/gemini-3.8-flash is not found for API version v1beta' }, planOk()];
     const got = await requestGeminiSmart('KEY', PING, { timeoutMs: 20000, json: false, status: document.getElementById('aiStatus'), label: '테스트' });
-    eq(got.model, 'gemini-3.6-flash', '다음 모델로 폴백');
+    eq(got.model, MODEL_CHAIN[1], '다음 모델로 폴백');
     eq(__calls.length, 2, '호출 2회 (재시도 없음)');
     eq(__sleeps.length, 0, '대기 없음');
   });
@@ -217,7 +217,7 @@ T('apiUrl — 3개 모델 모두 v1beta/models/{모델}:generateContent?key= 형
     resetNet();
     __plan = [{ net:true }, { status:503 }, { status:503 }, planOk()];
     const got = await requestGeminiSmart('KEY', PING, { timeoutMs: 20000, json: false, status: document.getElementById('aiStatus'), label: '테스트' });
-    eq(got.model, 'gemini-3.6-flash', '다음 모델에서 성공');
+    eq(got.model, MODEL_CHAIN[1], '다음 모델에서 성공');
     eq(__calls.length, 4, '호출 4회 (3.8: network→재시도→503→503 / 3.6: 성공)');
   });
 
