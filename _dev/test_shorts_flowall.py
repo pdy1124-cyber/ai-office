@@ -51,10 +51,10 @@ T('전체 복사 & Flow 열기 — 3컷 프롬프트를 한 번에 복사 + 토�
   has(__copied, '[컷 2] cut two prompt', '2컷');
   has(__copied, '[컷 3] cut three prompt', '3컷');
   eq(__copied.split('[컷 ').length - 1, 3, '컷 수');
-  eq(toastText(), '📋 전체 프롬프트 복사됨! Flow에 붙여넣으세요', '토스트 문구');
+  eq(toastText(), '📋 1~3컷 전체 프롬프트 복사됨! Flow: 모델명 클릭 → Video → Video Frames → + Add start frame에 사진 → Ctrl+V', '토스트 문구');
   const st = document.getElementById('aiStatus').textContent;
   has(st, '1~3컷', '상태줄 컷 수');
-  has(st, 'Flow가 새 탭', '상태줄 새 탭 안내');
+  has(st, '가 새 탭', '상태줄 새 탭 안내');
 });
 
 T('전체 복사 & Flow 열기 — 사진 없으면 복사 없이 안내만', function(){
@@ -125,7 +125,7 @@ print(f'-- {pass_n} PASS / {len(fail_n)} FAIL')
 bar = re.search(r'<div class="flowbar">(.*?)</div>', html, re.S).group(1)
 checks = [
     ('📋 전체 복사 버튼', '<button type="button" class="mini act" onclick="copyAllCutPrompts()" title="1~N컷' in bar),
-    ('🎬 전체 복사 & Flow 열기 링크', 'class="mini flow" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer" onclick="copyAllCutPromptsAndFlow(event)"' in bar),
+    ('🎬 전체 복사 & Flow 열기 링크', 'class="mini flow" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer" onclick="copyAllCutPromptsAndFlow(event)"' in bar),
     ('전체 복사 &amp; Flow 열기 라벨', '🎬 전체 복사 &amp; Flow 열기' in bar),
     ('영상 일괄 넣기는 아래 한 줄', 'class="mini act span2"' in bar),
     ('옛 라벨 제거', '전체 프롬프트 한 번에 복사' not in html),
