@@ -288,6 +288,8 @@
         <button type="button" class="mini act" id="copyAllBtn" onclick="copyAllCutPrompts()" title="1~N컷 영문 프롬프트를 번호와 함께 한 번에 클립보드로 복사">📋 전체 복사</button>
         <a class="mini flow" id="copyAllFlowBtn" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer" onclick="copyAllCutPromptsAndFlow(event)" title="전체 프롬프트를 복사하고 Google Flow(flow.google.com)를 새 탭으로 엽니다">🎬 전체 복사 &amp; Flow 열기</a>
         <label class="mini act span2" style="cursor:pointer;">📥 영상 여러 개 한 번에 넣기<input type="file" id="batchVideoInput" accept="video/*" multiple hidden onchange="onBatchVideoPick(this)"></label>
+        <label class="mini act span2" style="cursor:pointer;" title="15초 통영상 1개를 컷 1~N에 균등 분할해 전 컷을 영상으로 채웁니다">🎬 통영상 1개로 전 컷 채우기<input type="file" id="splitVideoInput" accept="video/*" hidden onchange="onSplitVideoPick(this)"></label>
+        <button type="button" class="mini act span2 locked" id="retimeBtn" onclick="reanalyzeWithVideos()" title="지금 타임라인에 들어간 실제 영상(통영상 분할·컷별 MP4)에서 장면을 뽑아, 실제 장면 전환에 맞춰 훅·자막·반전 시점을 다시 맞춥니다(Flow 프롬프트 cuts 는 그대로)">✨ 교체된 영상에 맞춰 자막·훅 다시 따기</button>
         <button type="button" class="mini act span2" id="promptRevealBtn" onclick="togglePromptReveal()" aria-expanded="false" aria-controls="promptRevealBox" title="1~N컷 전체 프롬프트를 읽기 전용 박스로 펼칩니다 — 자동 복사가 막히는 앱 브라우저에서 길게 눌러 직접 복사">📄 전체 프롬프트 펼쳐서 보기</button>
       </div>
       <div class="revealbox" id="promptRevealBox" hidden>
@@ -297,7 +299,7 @@
       <div class="hint flowhow" id="flowHowTo">🎬 <b>Flow는 기본이 Nano Banana Pro(이미지) 모드</b>입니다 — 영상으로 바꾸려면 <b>모델명 클릭 → Video → Video Frames → + Add start frame에 그 컷 사진 넣고 → Ctrl+V 붙여넣기</b>. 외부 링크로 Video 모드를 미리 고정할 수는 없습니다(공식 주소 https://flow.google.com/).</div>
       <div class="dropzone" id="batchDrop" ondragover="onBatchDragOver(event)" ondragleave="onBatchDragLeave(event)" ondrop="onBatchDrop(event)">
         <b>📥 MP4 여러 개를 여기에 떨어뜨리면 1컷부터 차례로 교체됩니다</b>
-        <small>파일명 순(1, 2, 10 …) 정렬 · 컷 수보다 많으면 앞 N개만 · 컷 카드에 여러 개를 떨어뜨려도 그 컷부터 들어갑니다</small>
+        <small>파일명 순(1, 2, 10 …) 정렬 · 컷 수보다 많으면 앞 N개만 · 컷 카드에 여러 개를 떨어뜨려도 그 컷부터 들어갑니다<br><b>1개만 떨어뜨리면</b> 그 영상 길이를 전 컷에 균등 분할해 넣습니다(예: 15초 통영상 → 6컷에 2.5초씩 · v3.9.15)</small>
       </div>
       <div class="cutlist" id="photoCuts"></div>
     </div>
@@ -419,7 +421,9 @@
           <li>22초 "그런데" 반전 → 36~39초 단정 → 39~42초 질문(자막만) → 같은 문구를 고정댓글로. 8초 미만 클립은 비트를 건너뜁니다.</li>
           <li><b>🎬 3D 공감·유형 프리셋</b> — 픽사풍 3D 일러스트 4장을 넣으면 5초씩 20초, 1컷 제목 훅 + ①②③ 유형. 화면을 꽉 채우고 상단 1/3에 흰 1줄 + 노랑 1줄(굵은 검은 테두리·끝 이모지), 마지막 컷 하단에 고정댓글 문구가 반투명 댓글 유도 바로 나옵니다. AI 분석을 누르면 <code>Pixar 3D animation style, consistent character in green cap and polo shirt</code>로 시작하는 컷별 영문 프롬프트가 자동으로 채워집니다.</li>
           <li><b>📄 전체 프롬프트 펼쳐서 보기</b> — 일괄 작업 바 아래 버튼을 누르면 1~N컷 프롬프트 전체가 <b>읽기 전용 박스</b>로 펼쳐집니다(칸을 누르면 자동 전체 선택). 자동 복사가 막히는 인앱 브라우저에서도 여기서 <b>길게 눌러 전체 선택 → 복사</b>하면 됩니다. 복사가 실패하면 이 박스가 자동으로 펼쳐집니다. (v3.9.11)</li>
+          <li><b>🎬 통영상 1개로 전 컷 채우기(v3.9.15)</b> — <b>🎬 전체 복사 &amp; Flow 열기</b>로 6컷 프롬프트를 한 번에 Flow에 넣어 <b>15초짜리 통영상 MP4 1개</b>를 받았을 때, STEP 2의 <b>🎬 통영상 1개로 전 컷 채우기</b>에서 그 파일 하나를 고르면(또는 <b>📥 영상 여러 개 한 번에 넣기</b>에 <b>딱 1개</b>만 넣어도) 영상 길이를 컷 수로 나눠 <b>컷 1~N에 서로 다른 구간</b>이 배정됩니다. 예: 15.0초 통영상 → 6컷에 2.5초씩, 1컷 0~2.5초 · 6컷 12.5~15.0초. 컷이 길면 늘어난 만큼 <b>배속을 낮춰</b> 이어 붙이고, 미리보기·저장 모두 그 구간만 나옵니다. 상태줄·토스트에 <b>🎬 통영상 1개(15.0초)를 6컷에 2.5초씩 나눠 적용했습니다</b>로 안내합니다. <b>1번 컷만 바꾸고 싶으면</b> 그 컷 카드의 <b>🔄 영상으로 교체</b>를 쓰세요.</li>
           <li><b>📋 전체 복사 · 🎬 전체 복사 &amp; Flow 열기 · 📥 영상 한 번에 넣기</b> — <b>AI 분석 버튼 아래 STEP 2</b>의 버튼으로 1~N컷 영문 프롬프트를 <code>[컷 1] [컷 2] …</code> 번호와 함께 한 번에 복사하고, <b>🎬 전체 복사 &amp; Flow 열기</b>는 복사와 동시에 Google Flow(<code>https://flow.google.com/</code>, 리다이렉트 없는 공식 주소)를 새 탭으로 엽니다. 열린 Flow에서 <b>모델명 클릭 → Video → Video Frames → + Add start frame에 사진 넣고 → Ctrl+V 붙여넣기</b>. MP4 여러 개를 고르거나 점선 영역에 떨어뜨리면 <b>파일명 순(1, 2, 10…)</b>으로 1컷부터 차례로 교체됩니다. 파일이 컷 수보다 많으면 앞 N개만 넣고 안내합니다.</li>
+          <li><b>✨ 교체된 영상에 맞춰 자막·훅 다시 따기(v3.9.15)</b> — Flow에서 받은 <b>통영상(또는 컷별 MP4)</b>를 넣은 뒤 STEP 2의 <b>✨ 교체된 영상에 맞춰 자막·훅 다시 따기</b>를 누르면, 지금 타임라인에 실제로 들어간 장면을 <b>6~8장</b> 뽑아(<code>[t=0.0s · 컷 1]</code> 처럼 시간·컷 표시) Gemini에 보내고 <b>실제 장면 전환에 맞춰 훅·자막(start/end)·반전 시점만</b> 다시 맞춥니다. 1차에 뽑은 <b>제목·훅·반전·기존 자막 문구를 함께 컨텍스트로</b> 보내 주제와 말투는 유지하고 타이밍만 고칩니다(<b>Flow 프롬프트 cuts 는 건드리지 않음</b>). 영상이 들어간 컷이 있을 때만 활성되고, 완료되면 <b>✅ 영상 장면에 맞춰 자막·훅을 다시 맞췄습니다!</b> 토스트와 함께 <b>2. 미리보기·저장</b> 탭으로 넘어갑니다.</li>
         </ul>
       </details>
     </div>
@@ -486,6 +490,7 @@ let photos = [];                    // [{file,url,img,dir,dir2}]
    화면 내용과 무관한 기본 문장(defaultCutPrompt)이 복사되어 Flow 유료 코인만 날아간다.
    → aiAnalyzed === true 이거나 사용자가 그 컷 프롬프트를 직접 고쳤을 때만 엽니다. */
 let aiAnalyzed = false;             // 이 사진 묶음으로 AI 분석을 끝냈는가
+let reanalyzing = false;            // v3.9.15: 교체된 영상으로 자막·훅 재분석 중인가
 const FLOW_GATE_MSG = "⚠️ 먼저 위에서 '✨ AI로 Flow 프롬프트 · 훅 자동 생성'을 눌러 내용에 맞는 프롬프트를 뽑아주세요";
 const FLOW_GATE_HTML = '🔒 AI 분석 전입니다 — 위의 <b>✨ AI로 Flow 프롬프트 · 훅 자동 생성</b>을 먼저 누르면 컷별 프롬프트가 채워지고 이 영역이 열립니다(지금 복사하면 기본 문장이라 Flow 코인만 낭비됩니다).';
 const FLOW_GATE_OK = '✅ AI 분석 완료 — 사진에 맞는 컷별 프롬프트가 채워졌습니다. <b>📋 전체 복사 → 🎬 Flow 열기</b>로 4초 영상을 뽑으세요.';
@@ -1108,11 +1113,14 @@ async function loadPhotos(fileList) {
 }
 
 function clearPhotos() {
-  photos.forEach(p => {
-    try { URL.revokeObjectURL(p.url); } catch (e) {}
-    if (p.video) { try { URL.revokeObjectURL(p.video.url); } catch (e) {} }
-  });
+  const items = photos.slice();
   photos = [];
+  const vids = [];
+  items.forEach(p => {
+    try { URL.revokeObjectURL(p.url); } catch (e) {}
+    if (p.video && p.video.url && vids.indexOf(p.video.url) < 0) vids.push(p.video.url);   // v3.9.15: 통영상은 N컷이 한 URL 공유
+  });
+  vids.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
   aiAnalyzed = false;               // v3.9.12: 전체 비우면 사진 모드 STEP 2도 다시 잠금
   renderPhotos();
   renderBeats();
@@ -1150,13 +1158,16 @@ function renderPhotos() {
   box.innerHTML = photos.map((p, i) => {
     const r = cutRange(i);
     const hasV = !!(p.video && p.video.el);
+    const vseg = (hasV && p.video.split && p.video.seg > 0)
+      ? ` · ✂ ${Number(p.video.offset || 0).toFixed(1)}~${(Number(p.video.offset || 0) + p.video.seg).toFixed(1)}s`
+      : '';
     const thumb = hasV
       ? `<video class="tv" src="${p.video.url}" muted playsinline preload="metadata"></video>`
       : `<img src="${p.url}" alt="사진 ${i + 1}">`;
     return `<div class="cut" ondragover="event.preventDefault()" ondrop="dropCut(event,${i})">
       <div class="thumb2">${thumb}<span class="num">${i + 1}</span>${hasV ? '<span class="vb">MP4</span>' : ''}</div>
       <div class="cinfo">
-        <div class="ctop"><b>컷 ${i + 1}</b><span class="ct">${r[0].toFixed(1)}~${r[1].toFixed(1)}초 · ${hasV ? '영상' : '사진'}</span>
+        <div class="ctop"><b>컷 ${i + 1}</b><span class="ct">${r[0].toFixed(1)}~${r[1].toFixed(1)}초 · ${hasV ? '영상' : '사진'}${vseg}</span>
           <button type="button" class="x2" onclick="removePhoto(${i})" title="빼기">✕</button></div>
         <textarea class="prompt" rows="3" spellcheck="false" oninput="setPrompt(${i}, this.value)" placeholder="English Flow prompt">${esc(p.promptEn || defaultCutPrompt(i))}</textarea>
         <div class="acts">
@@ -1171,6 +1182,7 @@ function renderPhotos() {
   updatePhotoInfo();
   syncRevealBox();                    // 펼치기 박스도 컷 변경에 맞춰 갱신 (v3.9.11)
   refreshFlowGate();                  // v3.9.12: 복사·Flow 버튼 잠금 상태·안내문 갱신
+  refreshRetimeBtn();                 // v3.9.15: 영상이 들어간 뒤에만 '영상에 맞춰 자막·훅' 활성
 }
 
 function updatePhotoInfo() {
@@ -1180,8 +1192,10 @@ function updatePhotoInfo() {
   const n = photos.length;
   const len = Math.max(0, ce - cs);
   const replaced = photos.filter(p => p.video && p.video.el).length;
+  const split = photos.filter(p => p.video && p.video.split).length;
   info.textContent = n
     ? `${n}장 · 컷당 약 ${(len / n).toFixed(1)}초 · 총 ${len.toFixed(1)}초 · Flow로 바꿀 컷 ${replaced}개` +
+      (split ? ` · 🎬 통영상 분할 ${split}컷` : '') +
       (n > PHOTO_AI_MAX ? ` · AI에는 앞 ${PHOTO_AI_MAX}장만 넘김` : '') +
       (aiAnalyzed ? ' · ✅ AI 분석 완료' : ' · 아직 AI 분석 전(프롬프트 기본값)')
     : '사진을 고르면 순서대로 컷이 됩니다. 아래 ✨ AI 분석을 누르면 컷마다 사진에 맞는 Flow 프롬프트가 채워집니다.';
@@ -1189,9 +1203,10 @@ function updatePhotoInfo() {
 
 function removePhoto(i) {
   if (i < 0 || i >= photos.length) return;
-  try { URL.revokeObjectURL(photos[i].url); } catch (e) {}
-  if (photos[i].video) { try { URL.revokeObjectURL(photos[i].video.url); } catch (e) {} }
+  const dead = photos[i];
+  try { URL.revokeObjectURL(dead.url); } catch (e) {}
   photos.splice(i, 1);
+  if (dead.video) freeVideoUrl(dead.video.url);      // v3.9.15: 다른 컷이 같은 통영상을 쓰면 유지
   photos.forEach((p, k) => { p.dir = k % 2 ? -1 : 1; p.dir2 = k % 3 === 2 ? 1 : -1; });
   renderPhotos();
   renderBeats();
@@ -1387,6 +1402,8 @@ function batchReplaceVideos(fileList, startIdx) {
   const files = Array.from(fileList || []).filter(f => f && /^video\//.test(f.type || ''));
   if (!files.length) return alert('MP4 같은 영상 파일을 골라 주세요.');
   if (!photos.length) return alert('먼저 사진을 넣어 컷을 만들어 주세요.');
+  // v3.9.15: 파일이 딱 1개 + 컷이 2장 이상 → 그 한 영상을 전 컷에 균등 분할(통영상)
+  if (files.length === 1 && photos.length >= 2) return splitVideoAcrossCuts(files[0]);
   const start = Math.max(0, Math.min(photos.length - 1, Number(startIdx) || 0));
   const room = photos.length - start;
   const ordered = files.slice().sort(sortByFileName);
@@ -1406,6 +1423,97 @@ function onBatchVideoPick(input) {
   if (fl && fl.length) batchReplaceVideos(fl, 0);
   try { input.value = ''; } catch (e) {}      // 같은 파일을 다시 고를 수 있게
 }
+
+/* ───────── v3.9.15: 통영상 1개로 전 컷 자동 분할 ─────────
+   🎬 전체 복사 & Flow 열기로 전 컷 프롬프트를 한 번에 넣어 15초 통영상 MP4 1개를 받았을 때,
+   그 한 영상을 컷 수만큼 시간으로 나눠 컷마다 다른 대목이 나오게 한다.
+   · videoOffset = i * (duration / N)  → syncCutVideos 가 offset + local 로 시킹·재생
+   · 컷 길이(프로젝트 초)가 구간(초)보다 길면 배속을 낮춰 늘려 재생(rate = slot / seg)
+   · 파일 1개를 📥 여러 개 한 번에 / 🎬 통영상 1개로 전 컷 채우기 / 점선 영역에 떨어뜨리기 → 모두 이 경로 */
+function cutSlotLen(n) {
+  const [cs, ce] = getClipRange();
+  return Math.max(0.5, ce - cs) / Math.max(1, n || 1);
+}
+function splitRate(slot, seg) {
+  return Math.max(0.5, Math.min(3, Math.round((slot / seg) * 1000) / 1000));   // v3.9.15: 0.5~3배속 안에서 컷 길이에 맞춤
+}
+// 같은 blob URL 을 아직 쓰는 컷이 있으면 해제하지 않는다(통영상 분할은 N컷이 한 URL 공유)
+function freeVideoUrl(url) {
+  if (!url) return;
+  for (let i = 0; i < photos.length; i++) {
+    const v = photos[i].video;
+    if (v && v.url === url) return;
+  }
+  try { URL.revokeObjectURL(url); } catch (e) {}
+}
+function seekCutVideo(v, t) {
+  if (!v) return;
+  try { if (Math.abs((v.currentTime || 0) - t) > 0.02) v.currentTime = t; } catch (e) {}
+}
+// duration 을 이미 알고 있을 때 실제로 컷 1~N 에 배정한다 (검증 테스트가 직접 호출)
+function applySplitFromDuration(dur, file, url) {
+  const n = photos.length;
+  dur = Number(dur);
+  if (!n || !(dur > 0) || !isFinite(dur)) return null;
+  const seg = dur / n;
+  const slot = cutSlotLen(n);
+  const rate = splitRate(slot, seg);
+  const name = (file && file.name) || '통영상.mp4';
+  photos.forEach((item, i) => {
+    const oldUrl = item.video && item.video.url;
+    const v = document.createElement('video');
+    v.src = url; v.muted = true; v.loop = false; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('playsinline', '');
+    try { v.playbackRate = rate; } catch (e) {}
+    item.video = { url, el: v, name, offset: +(i * seg).toFixed(3), seg, rate, split: true };
+    if (oldUrl && oldUrl !== url) freeVideoUrl(oldUrl);
+    seekCutVideo(v, i * seg);
+  });
+  renderPhotos();
+  drawFrame(getClipRange()[0]);
+  const msg = `🎬 통영상 1개(${dur.toFixed(1)}초)를 ${n}컷에 ${seg.toFixed(1)}초씩 나눠 적용했습니다`;
+  const speed = Math.abs(rate - 1) > 0.02 ? ` · 컷 길이 ${slot.toFixed(1)}초에 맞춰 ${+rate.toFixed(2)}배속` : '';
+  try { toast(msg + speed, 5200); } catch (e) {}
+  const st = document.getElementById('aiStatus');
+  if (st) st.textContent = msg + speed + ` — 1컷 0~${seg.toFixed(1)}초, ${n}컷 ${(dur - seg).toFixed(1)}~${dur.toFixed(1)}초 대목이 나옵니다(전 컷 MP4 배지 · ↩ 사진으로 로 되돌림)`;
+  return msg;
+}
+function splitVideoAcrossCuts(file) {
+  if (!file || !/^video\//.test(file.type || '')) return alert('MP4 같은 영상 파일을 골라 주세요.');
+  if (!photos.length) return alert('먼저 사진을 넣어 컷을 만들어 주세요.');
+  if (photos.length < 2) return replaceCutVideo(0, file);      // 1컷뿐이면 분할할 것 없이 그대로 교체
+  const url = URL.createObjectURL(file);
+  const probe = document.createElement('video');
+  probe.preload = 'metadata'; probe.muted = true; probe.src = url;
+  let settled = false;
+  const fail = (why) => {
+    if (settled) return; settled = true;
+    freeVideoUrl(url);
+    const msg = '❌ 통영상 길이를 읽지 못했습니다' + (why ? ' — ' + why : '') + '. MP4(H.264) 파일로 다시 시도해 주세요.';
+    try { toast(msg, 5200); } catch (e) {}
+    const st = document.getElementById('aiStatus');
+    if (st) st.textContent = msg;
+  };
+  return new Promise((resolve) => {
+    const done = () => {
+      if (settled) return;
+      const dur = (probe.duration && isFinite(probe.duration)) ? probe.duration : 0;
+      if (!(dur > 0)) return fail('길이 0초');
+      settled = true;
+      applySplitFromDuration(dur, file, url);
+      resolve(true);
+    };
+    probe.onloadedmetadata = done;
+    probe.onerror = () => fail('브라우저가 이 코덱을 지원하지 않음');
+    setTimeout(() => { if (!settled) fail('4초 안에 영상 정보가 오지 않음'); }, 4000);
+    try { probe.load(); } catch (e) {}
+  });
+}
+function onSplitVideoPick(input) {
+  const fl = input && input.files;
+  if (fl && fl.length) splitVideoAcrossCuts(fl[0]);
+  try { input.value = ''; } catch (e) {}
+}
 function onBatchDragOver(e) {
   e.preventDefault();
   const el = document.getElementById('batchDrop');
@@ -1420,11 +1528,216 @@ function onBatchDrop(e) {
   onBatchDragLeave(e);
   batchReplaceVideos(e.dataTransfer && e.dataTransfer.files, 0);
 }
-// 직접 새 창을 여는 경로가 필요할 때 (팝업이 열리면 복사까지 한 번에)
 function copyAndOpenFlow(i) {
   const w = window.open(FLOW_URL, '_blank');
   copyCutPrompt(i);
   return !!w;
+}
+
+/* ───────── v3.9.15: 교체된 영상에 맞춰 자막·훅 다시 따기 ─────────
+   사진으로 1차 분석(Flow 프롬프트·훅) → Flow에서 받은 통영상·컷별 MP4를 넣은 뒤,
+   타임라인에 실제로 들어간 장면을 일정 간격으로 뽑아 Gemini에 보내
+   훅·자막·반전 시점만 실제 장면 전환에 맞춰 다시 맞춘다.
+   (Flow 프롬프트 cuts[].prompt_en 은 건드리지 않는다 — 다시 Flow를 돌릴 일이 없으므로) */
+function videoCutCount() {
+  return photos.filter(p => p.video && p.video.el).length;
+}
+function refreshRetimeBtn() {
+  const b = document.getElementById('retimeBtn');
+  if (!b) return;
+  const n = videoCutCount();
+  b.textContent = n
+    ? `✨ 교체된 영상에 맞춰 자막·훅 다시 따기 (${n}컷)`
+    : '✨ 교체된 영상에 맞춰 자막·훅 다시 따기';
+  try { b.classList.toggle('locked', !n); } catch (e) {}
+  b.disabled = !!reanalyzing;
+}
+// 타임라인의 한 시점 프레임을 캔버스로 뽑는다 (영상 컷 → seek, 사진 컷 → 켄번스 없이 원본)
+async function cutFrame(item, local) {
+  const v = item && item.video && item.video.el;
+  const c = document.createElement('canvas');
+  const iw = (v && v.videoWidth) || (item.img && item.img.naturalWidth) || 720;
+  const ih = (v && v.videoHeight) || (item.img && item.img.naturalHeight) || 1280;
+  c.width = 480;
+  c.height = Math.max(270, Math.round(480 * ih / Math.max(1, iw)));
+  const g = c.getContext('2d');
+  if (v) {
+    try { v.muted = true; } catch (e) {}
+    const target = videoTarget(v, item, local);
+    if (v.readyState < 2 || Math.abs((v.currentTime || 0) - target) > 0.04) {
+      await seekEl(v, target, 1500);
+    }
+    if (v.readyState >= 2 && v.videoWidth) {
+      try { g.drawImage(v, 0, 0, c.width, c.height); } catch (e) {}
+      return { data: c.toDataURL('image/jpeg', 0.72).split(',')[1], video: true };
+    }
+  }
+  if (item.img && item.img.naturalWidth) {
+    try { g.drawImage(item.img, 0, 0, c.width, c.height); } catch (e) {}
+    return { data: c.toDataURL('image/jpeg', 0.72).split(',')[1], video: false };
+  }
+  return null;
+}
+// 타임라인 전체에서 K장(기본 6~8장)을 같은 간격으로 뽑는다 — 통영상 분할도 컷별 영상도 같은 방식
+async function timelineFrameParts(count, st) {
+  const [cs, ce] = getClipRange();
+  const len = Math.max(0.5, ce - cs);
+  const n = Math.max(1, photos.length);
+  const slot = len / n;
+  const K = Math.max(2, Math.min(8, count || Math.min(8, Math.max(6, n))));
+  const parts = [];
+  let videoFrames = 0;
+  for (let k = 0; k < K; k++) {
+    const t = cs + (len * (k + 0.5)) / K;
+    if (st) st.textContent = `교체된 영상 장면 뽑는 중... (${k + 1}/${K})`;
+    const rel = Math.min(len - 0.001, Math.max(0, t - cs));
+    const idx = Math.min(n - 1, Math.max(0, Math.floor(rel / slot)));
+    const local = rel - idx * slot;
+    const shot = await cutFrame(photos[idx], local);
+    if (!shot) continue;
+    if (shot.video) videoFrames++;
+    parts.push({ text: `[t=${t.toFixed(1)}s · 컷 ${idx + 1}${shot.video ? '' : ' · 사진'}]` });
+    parts.push({ inline_data: { mime_type: 'image/jpeg', data: shot.data } });
+  }
+  return { parts, K, videoFrames };
+}
+function currentCaptionsText() {
+  const caps = getCaptions();
+  if (!caps.length) return '(없음)';
+  return caps.map(c => `${Number(c.start || 0).toFixed(1)}~${Number(c.end || 0).toFixed(1)}초: ${(c.lines || []).join(' / ')}`).join('\n');
+}
+// 2차 프롬프트 — 1차 제목·훅·반전·자막을 컨텍스트로 함께 보내 '의도는 유지 · 타이밍만 실제 장면에 맞춤'
+function buildRetimePrompt(cs, ce, frameCount) {
+  const channel = document.getElementById('channel').value;
+  const badge = document.getElementById('badge').value.trim();
+  const hook2 = document.getElementById('hook2').value.trim();
+  const h1 = document.getElementById('hook1').value.trim();
+  const twist = document.getElementById('twist').value.trim();
+  const twistLine = document.getElementById('twistLine').value.trim();
+  const twistAt = document.getElementById('twistAt').value.trim();
+  const closing = document.getElementById('closing').value.trim();
+  const speaker = document.getElementById('speaker').value.trim();
+  const source = document.getElementById('source').value.trim();
+  const pinned = document.getElementById('pinnedComment').value.trim();
+  const nVideo = videoCutCount();
+  const n = Math.max(1, photos.length);
+  const allVideo = nVideo >= n;
+  const len = ce - cs;
+  return `당신은 유튜브 쇼츠 편집자입니다. 첨부한 프레임은 이미 완성된 세로 영상(9:16)의 실제 장면입니다. JSON으로만 답하세요.
+[작업] 1차 결과의 주제·훅·말투는 그대로 유지하고, **실제 영상 장면의 전환·동작·피사체에 맞춰 자막 타이밍과 반전 시점만** 정확히 다시 맞추세요.
+[영상 구성] ${n}컷 타임라인 ${cs.toFixed(1)}~${ce.toFixed(1)}초(총 ${len.toFixed(1)}초) · 영상으로 교체된 컷 ${nVideo}개${allVideo ? ' (통영상 1개를 컷 수만큼 균등 분할한 경우 포함)' : ''} · 컷당 약 ${(len / n).toFixed(1)}초 · 프레임 ${frameCount}장을 시간순("t=절대초")으로 보냅니다.
+[채널] ${channel}
+[1차 결과 — 이 의도와 주제는 유지]
+badge: ${badge || '(없음)'}
+hook1: ${h1 || '(없음)'}
+hook2: ${hook2 || '(없음)'}
+반전: ${twist || '그런데'} / ${twistLine || '(없음)'} (반전 시점 ${twistAt || '-'}초 · 클립 시작 기준)
+speaker: ${speaker || '(없음)'}
+source: ${source || '(없음)'}
+closing: ${closing || '(없음)'}
+pinned_comment: ${pinned || '(없음)'}
+[기존 자막 — 문구는 살리고 타이밍을 장면에 맞게 고침]
+${currentCaptionsText()}
+[규칙]
+- 주제·훅의 증긍은 바꾸지 마세요. 장면과 어긄나는 부분만 다듬고, 화면에 실제로 보이는 것만 묘사하세요.
+- captions의 start/end 는 **영상 절대 시간**입니다(${cs.toFixed(1)}~${ce.toFixed(1)}초). "t="가 붙은 프레임 둘 사이에서 장면이 바뀌면 그 지점에 새 자막을 시작하세요. 2~4초 단위로 나누고 끝까지 빈 구간을 남기지 마세요.
+- lines는 정확히 2줄 · 줄마다 14자 이내 · 화면과 일치하게. 강조 단어는 [단어] 1개만.
+- 반전(twist_at)은 실제 장면이 크게 바뀌는 프레임 시간 근처로 옮기고, '그런데' 같은 반전 신호는 그 시점 바로 앞에서 시작하게 하세요.
+- '안녕하세요'·자기소개·번역투("당신의", "~하는 방법에 대해") 금지. 확인 안 된 숫자·영상에 없는 사물 금지.
+- **cuts·prompt_en(Flow 프롬프트)은 만들지 마세요.** 프롬프트는 1차 결과 그대로 둡니다.
+{
+  "clip_start": ${cs.toFixed(1)},
+  "clip_end": ${ce.toFixed(1)},
+  "badge": "유지 또는 장면에 맞게 짧게(20자 이내)",
+  "hook_type": "질문형|단정형|수치형|금지형 중 하나",
+  "hook1": "1번째 줄 (강조 단어 1개 [단어], 10~14자)",
+  "hook2": "2번째 줄 (강조 단어 1개 [단어], 10~14자)",
+  "twist_at": "실제 장면 전환 초(절대 시간)",
+  "twist": "반전 한 마디 (10자 이내)",
+  "twist_line": "반전 해법 1줄 (24자 이내)",
+  "speaker": "하단 라벨 (22자 이내)",
+  "source": "출처 문구",
+  "closing": "결론 단정 1줄 (18~22자)",
+  "pinned_comment": "질문형 고정댓글 1개",
+  "captions": [{"start": ${cs.toFixed(1)}, "end": ${Math.min(ce, cs + 3).toFixed(1)}, "lines": ["첫째 줄(14자 이내)", "둘째 줄(14자 이내)"]}]
+}`;
+}
+// 2차 결과 반영 — cuts(Flow 프롬프트)는 절대 건드리지 않고 훅·자막·반전만 덮어쓴다
+function applyRetime(parsed, cs, ce) {
+  const el = id => document.getElementById(id);
+  if (parsed.badge != null) el('badge').value = parsed.badge || '';
+  if (parsed.hook1 != null) el('hook1').value = parsed.hook1 || '';
+  if (parsed.hook2 != null) el('hook2').value = parsed.hook2 || '';
+  if (parsed.speaker != null) el('speaker').value = parsed.speaker || '';
+  if (parsed.source != null) el('source').value = parsed.source || '';
+  const picked = ['질문형', '단정형', '수치형', '금지형'].find(f => String(parsed.hook_type || '').includes(f));
+  if (picked && el('hookForm').value === '자동') el('hookForm').value = picked;
+  const len = ce - cs;
+  const tAbs = Number(parsed.twist_at);
+  const prevRel = Number(el('twistAt').value) || (len >= 30 ? 22 : len * 0.55);
+  const relTwist = isFinite(tAbs) && parsed.twist_at !== null && parsed.twist_at !== '' ? (tAbs - cs) : prevRel;
+  el('twistAt').value = Math.max(0.5, Math.min(relTwist, Math.max(0.6, len - 0.5))).toFixed(1);
+  if (parsed.twist != null) el('twist').value = parsed.twist || '그런데';
+  if (parsed.twist_line != null) el('twistLine').value = parsed.twist_line || '';
+  if (parsed.closing != null) el('closing').value = parsed.closing || '';
+  if (parsed.pinned_comment != null) el('pinnedComment').value = parsed.pinned_comment || '';
+  let caps = Array.isArray(parsed.captions) ? parsed.captions : null;
+  if (caps && caps.length) {
+    caps = caps.map(c => {
+      const s = Math.max(cs, Math.min(ce, Number(c.start)));
+      const e = Math.max(s + 0.3, Math.min(ce, Number(c.end)));
+      return { start: +s.toFixed(2), end: +e.toFixed(2), lines: (c.lines || []).map(l => String(l).slice(0, 30)).slice(0, 2) };
+    }).filter(c => c.lines.length && c.end > c.start)
+      .sort((a, b) => a.start - b.start);
+    if (caps.length) el('captionsJson').value = JSON.stringify(caps, null, 2);
+  }
+  renderBeats();
+  renderPhotos();
+  drawFrame(cs);
+  return !!(caps && caps.length);
+}
+async function reanalyzeWithVideos() {
+  const key = (localStorage.getItem(STORAGE_KEY) || '').trim();
+  if (!key) { openKeyModal(); return alert('먼저 Gemini API 키를 저장해 주세요.'); }
+  if (!photos.length) return alert('먼저 사진을 넣어 컷을 만들어 주세요.');
+  const nVideo = videoCutCount();
+  if (!nVideo) {
+    toast('먼저 Flow에서 받은 MP4를 넣어 주세요 — [🎬 통영상 1개로 전 컷 채우기] 또는 컷 카드의 [🔄 영상으로 교체]', 5200);
+    return;
+  }
+  const btn = document.getElementById('retimeBtn');
+  const st = document.getElementById('aiStatus');
+  reanalyzing = true;
+  if (btn) btn.disabled = true;
+  const [cs, ce] = getClipRange();
+  try {
+    st.textContent = `교체된 영상 ${nVideo}컷에서 장면 뽑는 중...`;
+    const { parts: frames, K, videoFrames } = await timelineFrameParts(8, st);
+    if (!frames.length) throw new Error('영상 장면을 하나도 읽지 못했습니다 — 컷 카드에서 [🔄 영상으로 교체]로 MP4를 넣은… 뒤 다시 눌러 주세요.');
+    st.textContent = `실제 장면 ${K}프레임을 보고 자막·훅을 다시 맞추는 중... (${cs.toFixed(1)}~${ce.toFixed(1)}초 · 영상 컷 ${videoFrames}장)`;
+    const prompt = buildRetimePrompt(cs, ce, K);
+    const got = await requestGeminiSmart(key, [...frames, { text: prompt }], {
+      timeoutMs: API_TIMEOUT_MS, json: true, status: st, label: '영상 장면에 맞춰 자막·훅 다시 맞추는 중...'
+    });
+    const txt = extractText(got.data);
+    if (!txt.trim()) {
+      const fr = (got.data.candidates && got.data.candidates[0] && got.data.candidates[0].finishReason) || '-';
+      throw new Error(`Gemini(${got.model})가 빈 응답을 보냈습니다 (finishReason: ${fr}). 다시 눌러 주세요.`);
+    }
+    const parsed = parseJsonLoose(txt);
+    const ok = applyRetime(parsed, cs, ce);
+    const capN = (getCaptions() || []).length;
+    st.textContent = `✅ 영상 장면에 맞춰 자막·훅을 다시 맞췄습니다 — 자막 ${capN}개 · 반전 ${document.getElementById('twistAt').value}초 · 프레임 ${K}장(영상 ${videoFrames}) · ${got.model}`
+      + (ok ? ' · [2. 미리보기·저장]에서 확인하세요.' : ' · 응답에 자막이 없어 기존 자막을 유지했습니다 — 다시 눌러 주세요.');
+    toast(ok ? '✅ 영상 장면에 맞춰 자막·훅을 다시 맞췄습니다!' : '⚠️ 자막은 못 받았지만 훅·반전은 반영했습니다', 5200);
+    document.getElementById('recStatus').textContent = `✅ 영상 장면 재분석 완료 — 미리보기로 확인하고 ⬇ 영상 저장을 누르세요 (${(ce - cs).toFixed(1)}초 · ${got.model})`;
+    switchTab(1);
+  } catch (err) {
+    st.textContent = '❌ ' + ((err && err.message) || err);
+  } finally {
+    reanalyzing = false;
+    refreshRetimeBtn();
+  }
 }
 
 /* ── 컷 영상 교체 (Flow에서 받은 MP4) ── */
@@ -1436,7 +1749,7 @@ function replaceCutVideo(i, file, silent) {
     alert('MP4 같은 영상 파일을 골라 주세요.');
     return;
   }
-  if (item.video) { try { URL.revokeObjectURL(item.video.url); } catch (e) {} }
+  const oldUrl = item.video ? item.video.url : null;
   const url = URL.createObjectURL(file);
   const v = document.createElement('video');
   v.src = url;
@@ -1445,7 +1758,8 @@ function replaceCutVideo(i, file, silent) {
   v.playsInline = true;
   v.preload = 'auto';
   v.setAttribute('playsinline', '');
-  item.video = { url, el: v, name: file.name };
+  item.video = { url, el: v, name: file.name, offset: 0, seg: 0, rate: 1, split: false };   // v3.9.15: 개별 컷 영상은 offset 0
+  if (oldUrl) freeVideoUrl(oldUrl);
   if (silent) return;                       // 일괄 교체는 마지막에 한 번만 다시 그린다
   renderPhotos();
   document.getElementById('aiStatus').textContent = `🔄 컷 ${i + 1}을(를) 영상으로 바꿨습니다 · 나머지 컷은 사진 그대로 이어집니다`;
@@ -1454,8 +1768,9 @@ function replaceCutVideo(i, file, silent) {
 function revertCutVideo(i) {
   const item = photos[i];
   if (!item || !item.video) return;
-  try { URL.revokeObjectURL(item.video.url); } catch (e) {}
+  const old = item.video;
   item.video = null;
+  freeVideoUrl(old.url);
   renderPhotos();
   document.getElementById('aiStatus').textContent = `↩ 컷 ${i + 1}을(를) 사진으로 되돌렸습니다`;
   drawFrame(getClipRange()[0]);
@@ -1505,19 +1820,34 @@ function drawCutAt(item, p, alpha, box) {
 }
 
 // 재생·녹화 중이면 영상 컷을 실제로 재생하고, 정지 상태면 해당 시점으로 맞춘다
+// v3.9.15: 통영상 분할 컷은 videoOffset(시작 구간)·seg(구간 길이)·rate(배속)을 반영해 offset + local 로 시킹한다.
+function videoTarget(v, item, local) {
+  const dur = (v.duration && isFinite(v.duration)) ? v.duration : 0;   // 메타데이터 전에는 0(모름)
+  const d = dur > 0 ? dur : 4;
+  const meta = (item && item.video) || {};
+  const rate = meta.rate > 0 ? meta.rate : 1;
+  let off = meta.offset > 0 ? meta.offset : 0;
+  if (off > 0 && dur > 0) off = Math.min(off, Math.max(0, dur - 0.04));
+  if (meta.seg > 0) {                    // 통영상 분할: 내 구간 안에서만 움직이고 끝에서는 마지막 프레임 유지
+    const seg = dur > 0 ? Math.max(0.2, Math.min(meta.seg, Math.max(0.2, dur - off))) : meta.seg;
+    return off + Math.max(0, Math.min(seg - 0.04, local * rate));
+  }
+  return off + (((local % d) + d) % d);  // 개별 컷 영상(offset 0)은 기존처럼 반복
+}
 function syncCutVideos(idx, local) {
   const live = playing || recording;
   photos.forEach((item, k) => {
     const v = item.video && item.video.el;
     if (!v) return;
     if (k === idx) {
-      const d = (v.duration && isFinite(v.duration)) ? v.duration : 4;
-      const target = ((local % d) + d) % d;
+      const target = videoTarget(v, item, local);
       const drift = Math.abs(v.currentTime - target);
+      const rate = item.video.rate > 0 ? item.video.rate : 1;
       if (!live) {
         if (drift > 0.05) { try { v.currentTime = target; } catch (e) {} }
         if (!v.paused) v.pause();
       } else {
+        if (Math.abs((v.playbackRate || 1) - rate) > 0.001) { try { v.playbackRate = rate; } catch (e) {} }
         if (drift > 1.0) { try { v.currentTime = target; } catch (e) {} }
         if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
       }
@@ -1525,6 +1855,34 @@ function syncCutVideos(idx, local) {
       v.pause();
     }
   });
+}
+
+// v3.9.15: 저장·미리보기 직전에 각 컷 영상을 자기 시작점(offset)으로 미리 옮긴다
+function seekEl(v, t, timeoutMs) {
+  return new Promise((resolve) => {
+    if (!v) return resolve(false);
+    let done = false, timer = null;
+    const fin = (ok) => {
+      if (done) return; done = true;
+      try { v.removeEventListener('seeked', on); } catch (e) {}
+      if (timer) clearTimeout(timer);
+      resolve(ok);
+    };
+    const on = () => fin(true);
+    timer = setTimeout(() => fin(false), timeoutMs || 1500);
+    try { v.addEventListener('seeked', on); } catch (e) {}
+    try { v.currentTime = t; } catch (e) { fin(false); }
+  });
+}
+function primeCutVideos() {
+  const jobs = photos.map((item) => {
+    const v = item.video && item.video.el;
+    if (!v) return Promise.resolve(false);
+    const off = item.video.offset || 0;
+    if (Math.abs((v.currentTime || 0) - off) < 0.02) return Promise.resolve(true);
+    return seekEl(v, off, 1200);
+  });
+  return Promise.all(jobs);
 }
 
 function drawPhotoStrip(t) {
@@ -2193,6 +2551,7 @@ function togglePlayPhotos(btn) {
   }
   const [cs, ce] = getClipRange();
   playing = true; btn.textContent = '■ 정지';
+  primeCutVideos();                  // v3.9.15: 통영상 분할 컷을 각자 시작점으로 먼저 이동
   const t0 = performance.now();
   const loop = () => {
     if (!playing) return;
@@ -2273,6 +2632,8 @@ async function exportPhotos() {
     st.textContent = '✅ 저장 완료! (사진 모드 · 무음)';
   };
 
+  drawFrame(cs);
+  await primeCutVideos();            // v3.9.15: 녹화 전에 각 컷 영상을 자기 offset 으로 맞춘다
   drawFrame(cs);
   rec.start();
   recording = true;
