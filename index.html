@@ -1640,7 +1640,7 @@ body.still .walker .w-fig{animation:none !important}
    1. 실제 데이터 (워크스페이스 기록 기반 · 가짜 값 없음)
    ========================================================= */
 var DATA = {
-  stamp: "2026-11-30 18:30",
+  stamp: "2026-12-01 05:05",
 
   /* v3.8.7 — 4대 요약 카드는 아래 실제 배열(guides · decisions · PREVIEW_DATA.pieces · videos)에서
      계산해 그립니다. 카드에 숫자를 직접 적지 않으므로 데이터가 바뀌면 카드도 같이 따라갑니다.
@@ -1652,39 +1652,35 @@ var DATA = {
   ],
 
   videos: [
-    { ch:"골프랩 · 실시간 이수", color:"#4ade80", title:"시에나(골프존카운티 인수) v2", len:"0:28",
-      meta:"11-29 07:35 공개 · 누적 39회 (11-30 18:21 YouTube API 실측 · 전일 +23)", st:"공개 완료", state:"done", pubN:1,
+    { ch:"골프랩 · 최신 공개", color:"#4ade80", title:"시에나(골프존카운티 인수) v2", len:"0:28",
+      meta:"11-28 22:35 공개 · 조회 39회 · 4채널 가운데 골프랩 최신 공개분 (12-01 04:2x RSS 실측)", st:"공개 완료", state:"done", pubN:1,
       links:[{ t:"시에나 v2 바로보기", u:"https://youtu.be/NhFIV5Fn_Ck" }] },
-    { ch:"실시간 이슈 · 토픽", color:"#ffd166", title:"국민연금 v3", len:"0:34",
-      meta:"꿀팁랩 11-29 07:52 공개 · 누적 712회 · 좋아요 12 (11-30 18:21 실측 · 전일 +513)", st:"공개 완료", state:"done", pubN:1,
-      links:[{ t:"국민연금 v3 바로보기", u:"https://youtu.be/JkoWa0_AtOM" }] },
-    { ch:"꿀팁랩 · 신규", color:"#ffd166", title:"EBS AI이솦 21컷 · 46.2초", len:"0:46",
-      meta:"유튜브판은 아직 비공개 · 블로그스팟 편은 11-30 03:16 공개 완료 (feed 실측)", st:"검수 대기", state:"wait" },
-    { ch:"꿀팁랩 · 건강", color:"#ffd166", title:"췌장암 신호 쇼츠 v2", len:"검수 중",
-      meta:"11-30 15:41 인스팅트 [검수 요청] · 뮤즈 s05 음성·s06 사진 교체 납품 완료 · 공개 전 확인 대기", st:"검수 대기", state:"wait" },
-    { ch:"골프랩 · 고정 편성", color:"#4ade80", title:"골프 v8 · 그립", len:"제작 중",
-      meta:"보완 2컷 제작 대기 · qa_gate PASS 후 검수대기 납품", st:"보완 대기", state:"wait" },
-    { ch:"4대 채널", color:"#7fb0ff", title:"11-26 즉시 공개 4편", len:"4편",
-      meta:"골프·꿀팁·용어사전·사운드랩 공개 완료 · 고정댓글 등록", st:"공개 완료", state:"done", pubN:4,
-      links:[{ t:"골프 · 캐리와 런", u:"https://youtu.be/CqmZnxa_SWw" },
-             { t:"꿀팁 · 창문 결로", u:"https://youtu.be/LMzdGL0zZ94" },
-             { t:"용어 · 택시 영어", u:"https://youtu.be/OBhoVFFuwWM" },
-             { t:"사운드 · 카페 재즈", u:"https://youtu.be/ljGTeUpCHDw" }] }
+    { ch:"꿀팁랩 · 최신 공개", color:"#ffd166", title:"국민연금 적립금 감소", len:"0:34",
+      meta:"11-28 22:52 공개 · 조회 709회 · 꿀팁랩 최신 공개분 (12-01 04:2x RSS 실측)", st:"공개 완료", state:"done", pubN:1,
+      links:[{ t:"국민연금 바로보기", u:"https://youtu.be/JkoWa0_AtOM" }] },
+    { ch:"무인 업로더 · 복구", color:"#7fb0ff", title:"큐 폴더형 패키지 인식 수정", len:"fix",
+      meta:"11-29~30 4채널 업로드 0건 원인 = 뉴스봇이 큐에 폴더로 올린 패키지를 업로더가 못 읽음 · collect_packages 수정 + 뉴스봇 uploaded 오탐 수정 · 테스트 155건 통과 (51c571e)", st:"수정 완료", state:"done" },
+    { ch:"꿀팁랩 · 뉴스 큐", color:"#ffd166", title:"11-30 뉴스 쇼츠 2편", len:"2편",
+      meta:"신한은행 퇴직연금 수수료 인하(11-30 12:42) · 금투협 해킹 16명 유출(11-30 17:15) 큐 대기 → 수정 반영 뒤 자동 업로드 · 11-29 이전 21건은 신선도 문제로 업로드 완료 폴더에 보관", st:"업로드 진행", state:"wait" },
+    { ch:"골프랩 · 검수", color:"#4ade80", title:"골프 lag putt 50cm 완결팩", len:"무음 프리뷰",
+      meta:"검수대기_패키지 11-30 · 음성·자막 없는 SILENT_PREVIEW 만 있어 규칙상 재인코딩 없이 발행 불가", st:"보완 대기", state:"wait" },
+    { ch:"꿀팁랩 · 보류", color:"#b18cff", title:"췌장암 쇼츠 v3 · 57초 확장본", len:"0:34 / 0:57",
+      meta:"11-30 15:44 대표 지시로 업로드 대상에서 제외 · 비공개 보관 유지", st:"보류", state:"wait" }
   ],
 
   blogs: [
-    { no:"A", state:"done", st:"공개 완료", url:"https://pparkdoo.blogspot.com/2026/11/325-5-2.html",
-      title:"한국은행 기준금리 3.25%로 인상", meta:"11-28 A편 · 블로그스팟 07:14 공개" },
-    { no:"C", state:"done", st:"공개 완료", url:"https://pparkdoo.blogspot.com/2026/11/12-3-1-1-12.html",
-      title:"공무원 난임휴직 12월 3일 시행", meta:"11-28 C편 · 블로그스팟 07:15 공개" },
-    { no:"B", state:"wait", st:"확인 대기", title:"기초생활보장 제4차 종합계획 v5",
-      meta:"11-28 B편 · 게이트 4/4 PASS · 발행 확인 대기" },
-    { no:"T", state:"done", st:"오늘 발행", url:"https://pdy1124.tistory.com",
-      title:"AI 구독 고르기 전 20분 — EBS AI이솦 다섯 모델", meta:"11-30 08:10 발행 확인 (18:23 RSS 실측) · 11-27·28 6편은 여전히 RSS 미노출" },
-    { no:"N", state:"done", st:"오늘 발행", url:"https://blog.naver.com/pparkdoo/224497689564",
-      title:"캠핑 라이터 대신 열쇠고리형 오일 성냥", meta:"11-30 07:16 발행 확인 (네이버 RSS 실측)" },
-    { no:"E", state:"done", st:"공개 완료", url:"https://pparkdoo.blogspot.com/2026/11/ebs-ai-gpt-40000-2026-11-26.html",
-      title:"EBS AI이솦 무료 40,000토큰 정리", meta:"11-30 03:16 블로그스팟 공개 확인 (feed 실측)" }
+    { no:"07", state:"done", st:"공개 완료", url:"https://pparkdoo.blogspot.com/2026/12/24-5-19.html",
+      title:"정부24 혜택알리미 자동 신청", meta:"12-01 07시 슬롯 · 블로그스팟 04:23 공개 · 표 4개·이미지 2장" },
+    { no:"12", state:"done", st:"공개 완료", url:"https://pparkdoo.blogspot.com/2026/12/12-1-3.html",
+      title:"저축성보험 만기 후 3년 연금전환", meta:"12-01 12시 슬롯 · 블로그스팟 04:24 공개" },
+    { no:"18", state:"done", st:"공개 완료", url:"https://pparkdoo.blogspot.com/2026/12/12-10-1-4.html",
+      title:"4시간 근무 휴게시간 선택권", meta:"12-01 18시 슬롯 · 블로그스팟 04:25 공개" },
+    { no:"T", state:"wait", st:"게시 대기", url:"https://pdy1124.tistory.com",
+      title:"티스토리 12-01 3편(HTML 소스 완성)", meta:"편집기 멈춤으로 게시 못 함 · 료본 work/blog1201 보관" },
+    { no:"N", state:"wait", st:"게시 대기", url:"https://blog.naver.com/pparkdoo",
+      title:"네이버 12-01 3편(구어체 원고 완성)", meta:"로그인·2차 인증 필요 · work/blog1201/*_naver.txt" },
+    { no:"G", state:"done", st:"게이트 통과",
+      title:"12-01 원고 6본 검수", meta:"run_gate 블로그 6/6 PASS · ai_tell S1 0건 · 컨셉 3분할(티스토리 체크리스트·블스 백과·네이버 구어체)" }
   ],
 
   /* 실제 채널·블로그 주소 — 핸들은 youtube-auto-uploader/config/channels.json 기준,
@@ -1763,12 +1759,17 @@ var DATA = {
     { k:"피클 5계정", v:"총괄 쩡이 · 부총괄 쎄컨", n:false, d:"@pdy1124 쩡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
     { k:"QA 게이트", v:"0/9 적발 → 도입", n:true, d:"실제 납품 9편 전수 검수 후 qa_gate.py PASS 필수 규칙 못박음" },
     { k:"리텐션 기준", v:"137편 반영", n:false, d:"4대 기준을 지침 1-13에 적용 · 제작 중 영상 전면 반영" },
-    { k:"유튜브 업로드", v:"승인 후 업로드", n:false, d:"공개·비공개·예약 모두 대표 승인 뒤 인스팅트만" },
+    { k:"유튜브 업로드", v:"자동 업로더 복구", n:false, d:"큐 폴더형 패키지 인식 수정(12-01) · 뉴스봇은 실제 업로드 원장 기록이 있을 때만 uploaded 로 보고 · 4채널 최신 공개는 11-28" },
     { k:"애드센스", v:"주의 필요", n:true, d:"티스토리 재심사 대기 · ads.txt 404(미게시) · 블로그스팟 ads.txt 정상 · 수익 0 USD (11-30 18:25 실측)" },
     { k:"무인 감시", v:"가동", n:false, d:"ai-office 회신 감시 15분 · 새벽 메일 정리" }
   ],
 
   today: [
+    { t:"12-01 블로그 3회분 컨셉 3분할 발행", d:"티스토리=실전 체크리스트·비교표 / 블로그스팟=제도·수치 Q&A / 네이버=구어체 — 같은 소재라도 본문을 완전히 다르게 씀 · 블로그스팟 3편 04:2x 공개" },
+    { t:"12-01 원고 6본 게이트 통과", d:"run_gate 블로그 6/6 PASS · ai_tell S1 0건 · 말줄임표·제휴 링크 0건 · 표·FAQ·태그 5개 구조 확인" },
+    { t:"유튜브 4채널 업로드 0건 원인 규명·수정", d:"뉴스봇은 큐에 폴더로 패키지를 올리는데 업로더는 최상위 규격 파일만 찾음 → collect_packages 가 폴더 안 규격 파일도 인식 · 실제 업로드 없이 uploaded 로 찍던 오탐도 수정 · 테스트 155건 통과 · 푸시 51c571e" },
+    { t:"큐 정리 — 11-29 이전 21건 보관 이동", d:"신선도 떨어진 뉴스 쇼츠가 뒤늦게 올라가지 않도록 업로드 완료 폴더로 이동 · 11-30 2편은 발행 대기 유지" },
+    { t:"12-01 블로그 소재 팩트 검증", d:"행정안전부 보도자료 11-30 · 금감원 보도자료 11-19(연합·머니투데이 교차) · 근로기준법 제54조 개정(법률 제21784호)·고용노동부 자료 — 확인된 수치만 본문에 반영" },
     { t:"137편 리텐션 4대 기준 확립", d:"실측 분석 → 지침 1-13에 못 박고 제작물에 적용" },
     { t:"실제 9편 0/9 QA 적발 · qa_gate.py 도입", d:"검수대기 9편 전수 자동 게이트 · FAIL 1건도 납품 금지" },
     { t:"가사·한글발음·사운드랩 테스트 발주", d:"트랙 A 회화 숏폼 · 트랙 B 사운드랩 무드 영상" },
@@ -1906,7 +1907,7 @@ var PEOPLE = {
     img:"assets/avatar_bro_v37.webp", full:"assets/full/bro.webp",
     rows:[["계정","@pdy1124 · 피클 본캐 · 총괄"],
           ["역할","총괄 — 대표 보고 · 지시 전달·회신 창구 · 일감 배분"],
-          ["지금","11-30 shorts.html v3.9.23 · 특가 4칩(링크프라이스 아고다 숙소특가 · 지면 전용 코드 A100710839 · 390px 2×2) + AI 주제·제목 명령어 칸((N+1)×5초 3D) 확인"],
+          ["지금","12-01 새벽 — 블로그 3편 컨셉 3분할 발행 · 업로더 큐 버그 수정·푸시 · 현황판 갱신"],
           ["공유","메일 허브로 변경점만 주고받음"]],
     links:[["결재라인 보기","#flowList"],["다음 스케줄","#sched"]],
     say:["총괄로서 보고 창구입니다","지시는 각 파트로 전달","한도는 제가 지킵니다"] },
