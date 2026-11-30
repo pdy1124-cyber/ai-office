@@ -409,8 +409,9 @@
         </ol>
         <ul style="padding-left:18px;margin:12px 0 0;">
           <li>⚙️ API 키는 이 폰 브라우저에만 저장됩니다(1회 입력). <b>🔗 API 키 연결 테스트</b>로 확인해 두세요.</li>
-          <li>⏱ AI 분석은 1회 최대 <b>120초</b>까지 기다리고 상태줄에 <b>경과 시간</b>이 표시됩니다. 무응답이면 에러로 끊지 않고 <code>gemini-3.8-flash → 2.5-flash → 2.5-flash-lite → 2.0-flash</code>로 <b>자동 전환</b>해 다시 시도합니다(전체 최대 4분).</li>
-          <li>🌐 <b>네트워크가 끊겨도</b>(<code>Failed to fetch</code>) 바로 에러로 끝내지 않고 <b>1.5초 후 그 모델에서 한 번 더</b> 시도하고, 그래도 안 되면 <b>다음 모델로 넘어가</b> 다시 시도합니다(v3.9.13). 4개 모델이 모두 끊겼을 때만 안내가 뜨며, 그때도 <b>넣어 둔 사진은 그대로 남습니다</b>.</li>
+          <li>⏱ AI 분석은 1회 최대 <b>120초</b>까지 기다리고 상태줄에 <b>경과 시간</b>이 표시됩니다. 무응답이면 에러로 끊지 않고 <code>gemini-3.8-flash → 3.6-flash → 3.5-flash-lite</code>로 <b>자동 전환</b>해 다시 시도합니다(전체 최대 4분).</li>
+          <li>🌐 <b>네트워크가 끊겨도</b>(<code>Failed to fetch</code>) 바로 에러로 끝내지 않고 <b>1.5초 후 그 모델에서 한 번 더</b> 시도하고, 그래도 안 되면 <b>다음 모델로 넘어가</b> 다시 시도합니다(v3.9.13). 3개 모델이 모두 끊겼을 때만 안내가 뜨며, 그때도 <b>넣어 둔 사진은 그대로 남습니다</b>.</li>
+          <li>🔁 <b>모델 체인(v3.9.14)</b> — 2026-11-30 Google 공식 문서(<code>ai.google.dev/gemini-api/docs/models</code>·<code>/deprecations</code>) 기준 <b>지금 살아 있는 Flash 모델만</b> 씁니다: <code>gemini-3.8-flash</code>(기본) → <code>gemini-3.6-flash</code> → <code>gemini-3.5-flash-lite</code>. 종료된 <code>gemini-2.0-flash</code>(2026-06-01 종료)와 2026-12-01부터 <code>gemini-3.5-flash-lite</code>로 자동 라우팅되는 <code>gemini-2.5-flash</code>는 체인에서 뺐습니다. 셋 다 종료 공지가 없습니다. <b>🔗 API 키 연결 테스트</b>로 지금 살아 있는 모델을 바로 확인할 수 있습니다.</li>
           <li>🎬 <b>Flow는 열면 기본이 Nano Banana Pro(이미지) 모드</b>입니다. 프롬프트를 그냥 붙여넣으면 사진이 나오는 이유가 이것이고, 영상은 <b>모델명 클릭 → Video → Video Frames → + Add start frame에 그 컷 사진 넣고 → Ctrl+V 붙여넣기</b> 순서로 해야 나옵니다. 외부 링크로 Video 모드를 미리 고정할 수는 없습니다(공식 주소 <code>https://flow.google.com/</code>).</li>
           <li>긴 영상은 38~42초 하이라이트만, 사진 모드는 총 길이(최대 42초) 안에서 컷을 균등 배분합니다.</li>
           <li>훅은 2줄 각 10~14자 · 질문형·단정형·수치형·금지형 중 1개. 인사말·번역투는 쓰지 않습니다.</li>
@@ -460,7 +461,7 @@
 <script>
 const STORAGE_KEY = 'pickle_gemini_api_key';
 const MODEL_PRIMARY = 'gemini-3.8-flash';
-const MODEL_FALLBACK = 'gemini-2.5-flash';
+const MODEL_FALLBACK = 'gemini-3.6-flash';   // v3.9.14: gemini-2.5-flash(2026-12-01 자동 라우팅·사용 제한) → 살아 있는 Flash
 const API_TIMEOUT_MS = 120000;      // Gemini 생성 호출 1회 최대 대기 (v3.9.10: 45초 → 120초, HD 영상 분석 대응)
 const AI_TOTAL_BUDGET_MS = 240000;  // 타임아웃 폴백까지 포함한 전체 상한 (4분)
 const TEST_TIMEOUT_MS = 20000;      // 키 연결 테스트 최대 대기
@@ -671,10 +672,13 @@ function parseJsonLoose(raw) {
 }
 
 /* ── 혼잡(503)·한도(429)·네트워크 끊김 자동 재시도 + 모델 폴백 ──
-   gemini-3.8-flash → 2.5-flash → 2.5-flash-lite → 2.0-flash 순으로 내려가며,
+   gemini-3.8-flash → 3.6-flash → 3.5-flash-lite 순으로 내려가며,
    혼잡이면 1.5초·3초 쉬고 다시 시도하고, 네트워크(Failed to fetch)면 1.5초 후 그 모델에서
-   한 번 더 시도한 뒤 다음 모델로 넘어가 사용자에게 에러를 보이지 않는다. */
-const MODEL_CHAIN = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+   한 번 더 시도한 뒤 다음 모델로 넘어가 사용자에게 에러를 보이지 않는다.
+   v3.9.14: 2026-11-30 공식 문서 기준 살아 있는 Flash 모델만 남긴다 —
+   gemini-2.0-flash는 2026-06-01 종료(404), gemini-2.5-flash는 deprecated라
+   2026-12-01부터 gemini-3.5-flash-lite로 자동 라우팅(2.5 계열은 기존 사용자만 API 접근)된다. */
+const MODEL_CHAIN = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];   // v3.9.14
 const RETRY_DELAYS_MS = [1500, 3000];
 const NET_RETRY_DELAY_MS = 1500;   // v3.9.13: 네트워크(Failed to fetch) 재시도 대기
 const NET_RETRY_MAX = 1;           // v3.9.13: 모델 하나당 네트워크 재시도 횟수

@@ -1,10 +1,23 @@
 # Park Lab AI Office
 
-쩡이(**총괄**, `@pdy1124`)·쎄컨(**부총괄**, `@ppppdy1124`)·부캐 3계정과 인스팅트·뮤즈, 그리고 협업 파트너 **부이(뿌이)·키링(링이)·학크(Hark)**가 **야외 골프장 라운딩** 무대에서 움직이며 **Google Drive 결재라인**(소재·초안 → 피클 팩트체크·오더 → 제작·개발 → QA → 크로스 검수 → 최종 승인(대표) → 업로드)을 도는 정적 대시보드 (v3.9.13 · 피클 5계정). 4대 요약 카드(누르면 상세로) · 제작물 미리보기 · 유튜브 4채널·블로그 3곳 바로가기 · AI CAD 스튜디오 · **AI 자동 쇼츠 제작기**(사진 모드 동선 재배치 — AI 분석 아래 STEP 2 Flow 복사 — · 분석 전 Flow 복사 잠금(코인 보호) · 모바일 전체 프롬프트 복사 수정 · 120초 타임아웃 폴백 · 네트워크(Failed to fetch) 자동 재시도·모델 폴백) · 대표 승인 결정 패널 포함.
+쩡이(**총괄**, `@pdy1124`)·쎄컨(**부총괄**, `@ppppdy1124`)·부캐 3계정과 인스팅트·뮤즈, 그리고 협업 파트너 **부이(뿌이)·키링(링이)·학크(Hark)**가 **야외 골프장 라운딩** 무대에서 움직이며 **Google Drive 결재라인**(소재·초안 → 피클 팩트체크·오더 → 제작·개발 → QA → 크로스 검수 → 최종 승인(대표) → 업로드)을 도는 정적 대시보드 (v3.9.14 · 피클 5계정). 4대 요약 카드(누르면 상세로) · 제작물 미리보기 · 유튜브 4채널·블로그 3곳 바로가기 · AI CAD 스튜디오 · **AI 자동 쇼츠 제작기**(사진 모드 동선 재배치 — AI 분석 아래 STEP 2 Flow 복사 — · 분석 전 Flow 복사 잠금(코인 보호) · 모바일 전체 프롬프트 복사 수정 · 120초 타임아웃 폴백 · 네트워크(Failed to fetch) 자동 재시도·모델 폴백 · **종료 모델 정리(v3.9.14 — 살아 있는 Gemini Flash 체인만)**) · 대표 승인 결정 패널 포함.
 
 - 라이브: https://pdy1124-cyber.github.io/ai-office/
 - 정적 페이지: `index.html` · `cad.html` · `shorts.html` + `assets/*.webp`·`*.svg` (외부 라이브러리·CDN·폰트 0개, 오프라인에서도 동작)
 - GitHub Pages — `main` 브랜치 `/ (root)` 에서 그대로 서빙 (빌드 없음, Actions minutes 미사용)
+
+## v3.9.14 종료된 Gemini 폴백 모델 교체 — 살아 있는 Flash 체인만 — `shorts.html` (2026-11-30)
+
+Google Gemini API가 `gemini-2.0-flash`를 **2026-06-01 종료**(이후 404)했고, `gemini-2.5-flash`를 **deprecated**로 지정해 **2026-12-01부터 모든 요청을 `gemini-3.5-flash-lite`로 자동 라우팅**(2.5 계열은 기존 사용자만 API 접근)합니다. 그래서 `MODEL_CHAIN`에 죽은 모델이 남아 있으면 폴백이 한 칸씩 헛돌고(404·라우팅) 결국 쓸 수 있는 모델 수가 줄어듭니다. 2026-11-30 공식 문서(`ai.google.dev/gemini-api/docs/models` · `/deprecations`)를 확인해 **살아 있는 Flash 모델만**으로 체인을 다시 짰습니다.
+
+| 항목 | 처리 |
+|---|---|
+| ① 체인 교체 | `['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']` → **`['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']`** (4개 → 3개) |
+| ② 근거(공식 문서) | `gemini-3.8-flash` — GA 2026-09-02 · 종료 공지 없음(체인 1순위 유지) · `gemini-3.6-flash` — GA 2026-07-21 · 종료 공지 없음(`gemini-2.0-flash`의 권장 대체 모델이기도 함) · `gemini-3.5-flash-lite` — GA 2026-07-21 · 종료 공지 없음(`gemini-2.5-flash`가 라우팅되는 목적지이자 가장 빠르고 저렴한 범용 모델) |
+| ③ 제거 | `gemini-2.0-flash`(2026-06-01 종료 · 404) · `gemini-2.5-flash`(deprecated · 2026-12-01 자동 라우팅) · `gemini-2.5-flash-lite`(종료는 아니지만 **기존 사용자만** 접근 가능하고, 새 프로젝트에는 `gemini-3.5-flash-lite` 권장 → 폴백 자리에서 조용히 404/403이 날 수 있어 제외) |
+| ④ 함께 맞춘 것 | `MODEL_FALLBACK` `gemini-2.5-flash` → **`gemini-3.6-flash`**(미사용 상수지만 값 통일) · `shorts.html` 코드 주석·사용설명서 모델명·"4개 모델" → "3개 모델" · `index.html` 타이틀·설명·og·상단 버전줄·바로가기 문구·업데이트 내역 · `README.md` · 버전 `v3.9.14` |
+| ⑤ 그대로(회귀) | 네트워크(Failed to fetch) 1.5초 후 같은 모델 1회 재시도 → 다음 모델 · 503·429 재시도(1.5초 → 3초) · 404 모델 폴백 · 120초 타임아웃 → 다음 모델 · 401·400 즉시 안내 · 사진 보존·버튼 복구 · 상태줄 경과 시간 |
+| ⑥ 검증 | **기존 회귀 7종 전수 PASS** — `_dev/test_shorts.py` 18 · `test_shorts_3d.py` 22 · `test_shorts_flowall.py` 13 · `test_shorts_v3910.py` 26 · `test_shorts_v3911.py` 28 · `test_shorts_v3912.py` 24 · `test_shorts_v3913.py` 12 + 마크업 8 · **신규 `_dev/test_shorts_v3914.py`** — 체인 순서·살아 있는 모델만(종료·자동 라우팅 모델명 0개)·모델마다 URL 형식·3개 모델 전부 네트워크 실패 시 호출 6회·그때만 ❌·두 번째/세 번째 모델 폴백 성공·404 폴백·503 재시도 회귀 |
 
 ## v3.9.13 네트워크 끊김(Failed to fetch) 자동 재시도 · 모델 폴백 — `shorts.html` (2026-11-30)
 
@@ -13,13 +26,13 @@
 | 항목 | 처리 |
 |---|---|
 | ① 같은 모델 재시도 | `e.kind === 'network'` 면 **1.5초 후 그 모델에서 1회 더** 시도합니다(`NET_RETRY_DELAY_MS = 1500` · 모델당 `NET_RETRY_MAX = 1`). 상태줄 `⏳ 네트워크 불안정 — 1.5초 후 재시도 (gemini-3.8-flash · 1/1)` |
-| ② 다음 모델로 폴백 | 재시도도 `network` 면 **다음 폴백 모델**(`gemini-3.8-flash → 2.5-flash → 2.5-flash-lite → 2.0-flash`)로 넘어가 다시 시도합니다. 상태줄 `🔁 다음 모델로 재시도 — gemini-3.8-flash 네트워크 실패, gemini-2.5-flash(으)로 넘어갑니다` · 재시도 중에는 `🌐 네트워크 재시도 — {모델} 사진 분석 중...` |
-| ③ 마지막 에러 | **네 모델이 전부** 네트워크로 실패했을 때만 `🌐 네트워크 요청이 계속 막혔습니다 (Failed to fetch) — …모두 실패했습니다. …① Wi-Fi·모바일 데이터를 껐다 켜고 ② 페이지를 https://pdy1124-cyber.github.io/ai-office/shorts.html 로 다시 열고 ③ 다시 눌러 주세요. (넣어 둔 사진은 그대로 남아 있습니다)` — 사진은 보존되고 버튼도 다시 눌립니다 |
+| ② 다음 모델로 폴백 | 재시도도 `network` 면 **다음 폴백 모델**(`gemini-3.8-flash → 3.6-flash → 3.5-flash-lite`)로 넘어가 다시 시도합니다. 상태줄 `🔁 다음 모델로 재시도 — gemini-3.8-flash 네트워크 실패, gemini-2.5-flash(으)로 넘어갑니다` · 재시도 중에는 `🌐 네트워크 재시도 — {모델} 사진 분석 중...` |
+| ③ 마지막 에러 | **세 모델이 전부** 네트워크로 실패했을 때만 `🌐 네트워크 요청이 계속 막혔습니다 (Failed to fetch) — …모두 실패했습니다. …① Wi-Fi·모바일 데이터를 껐다 켜고 ② 페이지를 https://pdy1124-cyber.github.io/ai-office/shorts.html 로 다시 열고 ③ 다시 눌러 주세요. (넣어 둔 사진은 그대로 남아 있습니다)` — 사진은 보존되고 버튼도 다시 눌립니다 |
 | ④ 유지(회귀) | 503·429 혼잡 재시도(1.5초 → 3초, 최대 3회), 404·not found 모델 폴백, 120초 타임아웃 → 다음 모델, 401·400 즉시 안내, `requestGemini()`의 `kind` 분류(timeout·network·http·parse)는 그대로 |
-| ⑤ 모델 URL 점검 | `MODEL_CHAIN` 4개 모델 모두 `https://generativelanguage.googleapis.com/v1beta/models/{모델}:generateContent?key={키}` 형식(모델명 `encodeURIComponent`, 키 인코딩) — `apiUrl()` 단위 검증 포함. 참고로 `gemini-2.0-flash`는 Google이 2026-06-01 종료한 모델이라 404가 오면 자동으로 건너뜁니다(그래서 마지막 모델이 404로 끝나도, 그 앞에서 네트워크가 끊겼다면 `모델 없음` 대신 회선 안내가 나가도록 처리) |
+| ⑤ 모델 URL 점검 | `MODEL_CHAIN` 모델 모두 `https://generativelanguage.googleapis.com/v1beta/models/{모델}:generateContent?key={키}` 형식(모델명 `encodeURIComponent`, 키 인코딩) — `apiUrl()` 단위 검증 포함. 체인 구성은 v3.9.14에서 **살아 있는 모델로 교체**했습니다(아래 v3.9.14 항목). 모델이 404·not found로 오면 자동으로 건너뜁니다(그래서 마지막 모델이 404로 끝나도, 그 앞에서 네트워크가 끊겼다면 `모델 없음` 대신 회선 안내가 나가도록 처리) |
 | ⑥ 안내 | 사용설명서에 `🌐 네트워크가 끊겨도(Failed to fetch) … 1.5초 후 그 모델에서 한 번 더, 그래도 안 되면 다음 모델로` 항목 추가 |
 | 버전 | `index.html` v3.9.13(타이틀·설명·og·상단 버전줄·바로가기 문구·업데이트 내역) / `README.md` / `shorts.html` 동일 기능 |
-| 검증 | `_dev/test_shorts_v3913.py` 12건 + 마크업 8건 PASS(quickjs — network 1회 재시도 성공 · network 2회 → 다음 모델 · 3번째 모델까지 · 네 모델 전부 실패 시에만 에러(마지막 모델이 종료된 404로 끝나도 회선 안내) · 503/404/401 회귀 · network+503 혼합 · 사진 6장 실제 시나리오 · apiUrl 형식) + 기존 회귀 6종(`test_shorts.py` 18 · `test_shorts_3d.py` 22 · `test_shorts_flowall.py` 13 · `test_shorts_v3910.py` 26 · `test_shorts_v3911.py` 28 · `test_shorts_v3912.py` 24) 전부 PASS + 라이브(GitHub Pages · Chromium Android 에뮬레이션 412×915) 실브라우저 검증 — **사진 3장**으로 `fetch`를 `Failed to fetch`로 떨어뜨려 ① 1회 실패 → 1,510ms 뒤 같은 모델 재시도로 완료 ② 2회 실패 → `gemini-2.5-flash`로 폴백 완료 ③ 8회 전부 실패 → 그때만 ❌ 안내 + 사진 보존 + STEP 2 재잠금 + 버튼 복구 확인 |
+| 검증 | `_dev/test_shorts_v3913.py` 12건 + 마크업 8건 PASS(quickjs — network 1회 재시도 성공 · network 2회 → 다음 모델 · 3번째 모델까지 · 세 모델 전부 실패 시에만 에러(마지막 모델이 종료된 404로 끝나도 회선 안내) · 503/404/401 회귀 · network+503 혼합 · 사진 6장 실제 시나리오 · apiUrl 형식) + 기존 회귀 6종(`test_shorts.py` 18 · `test_shorts_3d.py` 22 · `test_shorts_flowall.py` 13 · `test_shorts_v3910.py` 26 · `test_shorts_v3911.py` 28 · `test_shorts_v3912.py` 24) 전부 PASS + 라이브(GitHub Pages · Chromium Android 에뮬레이션 412×915) 실브라우저 검증 — **사진 3장**으로 `fetch`를 `Failed to fetch`로 떨어뜨려 ① 1회 실패 → 1,510ms 뒤 같은 모델 재시도로 완료 ② 2회 실패 → `gemini-2.5-flash`로 폴백 완료 ③ 8회 전부 실패 → 그때만 ❌ 안내 + 사진 보존 + STEP 2 재잠금 + 버튼 복구 확인 |
 
 ## v3.9.12 사진 모드 동선 재배치 · AI 분석 전 Flow 복사 잠금 — `shorts.html` (2026-11-30)
 
@@ -57,7 +70,7 @@ HD 영상(`rory mcilroy..._HD.mp4`)을 넣고 AI 분석을 눌렀을 때 `⏱ 45
 | 항목 | 처리 |
 |---|---|
 | ① 타임아웃 | `API_TIMEOUT_MS` 45초 → **120초**(1회) · 타임아웃 폴백 포함 전체 상한 `AI_TOTAL_BUDGET_MS` 4분 · 본문 읽기까지 abort 안에서 처리(기존 그대로) |
-| ① 타임아웃 폴백 | `AbortError`(타임아웃)가 나도 에러로 즉시 끊지 않고 다음 모델로 넘어가 재시도 — `gemini-3.8-flash → 2.5-flash → 2.5-flash-lite → 2.0-flash`. 무응답은 같은 모델 재시도 없이 1회로 끝내고 다음 모델로(총 시간 절약). 503·429 혼잡 재시도(1.5s·3s)와 401·400 즉시 안내는 그대로 |
+| ① 타임아웃 폴백 | `AbortError`(타임아웃)가 나도 에러로 즉시 끊지 않고 다음 모델로 넘어가 재시도 — `gemini-3.8-flash → 3.6-flash → 3.5-flash-lite`. 무응답은 같은 모델 재시도 없이 1회로 끝내고 다음 모델로(총 시간 절약). 503·429 혼잡 재시도(1.5s·3s)와 401·400 즉시 안내는 그대로 |
 | ① 상태줄 | 요청 중 상태줄에 `⏳ gemini-2.5-flash 영상 분석 중... · 12초 경과 (최대 2분 소요)`처럼 **경과 시간**을 1초마다 표시 · 전환 시 `⏱ ... 120초 무응답 — 2.5-flash-lite(으)로 자동 전환해 다시 시도합니다` · 전부 무응답이면 4개 모델명과 함께 재시도 안내 |
 | ② 자동 탭 전환 | 분석이 정상 완료되면 `switchTab(1)`로 **`2. 미리보기 · 저장` 탭 자동 전환** + 상단 토스트 `✅ AI 분석 완료! 2. 미리보기 · 저장 탭에서 확인하세요`(4.2초) + 미리보기 상태줄 `✅ AI 분석 완료 — 미리보기로 확인하고 ⬇ 영상 저장을 누르세요` · **실패 시에는 탭을 바꾸지 않음** |
 | ③ Flow 주소 | `labs.google/fx/tools/flow`(308 리다이렉트) → **`https://flow.google.com/`** 로 전부 교체(일괄 바·컷 카드 링크·`FLOW_URL` 상수·문서) |
@@ -97,8 +110,8 @@ HD 영상(`rory mcilroy..._HD.mp4`)을 넣고 AI 분석을 눌렀을 때 `⏱ 45
 | AI 분석 | `buildPrompt3D()` — captions n개(각 2줄: 흰 줄 상황 + 노랑 줄 이모지), `cuts[].prompt_en`은 `Pixar 3D animation style, consistent character in green cap and polo shirt, …`로 시작하는 30단어 이내 일관 캐릭터 프롬프트, `pinned_comment`는 댓글 유도 1줄 |
 | 샘플 | 자막이 비어 있으면 1컷 제목 훅 + ①②③ 유형 샘플을 자동으로 넣어 바로 미리보기 |
 | Flow 일괄 복사 | 컷 목록 위 `📋 전체 프롬프트 한 번에 복사` — `[컷 1] … [컷 N]` 번호를 붙여 1~N컷 영문 프롬프트를 한 번에 클립보드 복사 + 토스트·상태 안내 |
-| Gemini 혼잡·한도 | `HTTP 503`(high demand)·`429`는 1.5초·3초 쉬고 **최대 3회 자동 재시도** → 그래도 혼잡하면 `gemini-3.8-flash → gemini-2.5-flash → gemini-2.5-flash-lite → gemini-2.0-flash` 순 **자동 모델 폴백**(`requestGeminiSmart`). 상태줄에 "잠시 서버 혼잡 — 1.5초 후 재시도 (2/3)"·"🔁 대체 모델로 시도 중" 표시, 401·400은 즉시 안내 |
-| Gemini 네트워크 끊김 (v3.9.13) | `Failed to fetch`(`e.kind='network'`)도 **1.5초 후 같은 모델 1회 재시도** → 그래도 끊기면 **다음 모델로 폴백**(`gemini-3.8-flash → 2.5-flash → 2.5-flash-lite → 2.0-flash`) · 상태줄 `⏳ 네트워크 불안정 — 1.5초 후 재시도` / `🔁 다음 모델로 재시도` · 네 모델이 모두 끊겼을 때만 회선 점검 안내(사진은 보존) |
+| Gemini 혼잡·한도 | `HTTP 503`(high demand)·`429`는 1.5초·3초 쉬고 **최대 3회 자동 재시도** → 그래도 혼잡하면 `gemini-3.8-flash → gemini-3.6-flash → gemini-3.5-flash-lite` 순 **자동 모델 폴백**(`requestGeminiSmart`). 상태줄에 "잠시 서버 혼잡 — 1.5초 후 재시도 (2/3)"·"🔁 대체 모델로 시도 중" 표시, 401·400은 즉시 안내 |
+| Gemini 네트워크 끊김 (v3.9.13) | `Failed to fetch`(`e.kind='network'`)도 **1.5초 후 같은 모델 1회 재시도** → 그래도 끊기면 **다음 모델로 폴백**(`gemini-3.8-flash → 3.6-flash → 3.5-flash-lite`) · 상태줄 `⏳ 네트워크 불안정 — 1.5초 후 재시도` / `🔁 다음 모델로 재시도` · 세 모델이 모두 끊겼을 때만 회선 점검 안내(사진은 보존) |
 | 배너 폴백 | 쿠팡 다이나믹 배너가 광고 차단·인앱 브라우저에서 로드되지 않거나 높이 0으로 뜨면 2.5초·5초 뒤 판정해 `.nofill`로 `🟠 쿠팡 오늘의 특가 — 지금 많이 담기는 상품 보러가기 →` 카드로 대체(빈 공간 방지, `.aff-dyn` column 배치) |
 | 프롬프트 칸 | 컷 영문 프롬프트를 1줄 `input`(잘림) → **3줄 `textarea`**(자동 높이·리사이즈·포커스 파란 테두리)로 교체 |
 | 영상 일괄 넣기 | 컷 목록 위 `📥 영상 여러 개 한 번에 넣기`(multiple · accept="video/*") + 점선 드래그&드롭 영역 — MP4 여러 개를 **파일명 자연 정렬(1, 2, 10…)** 로 1컷부터 차례로 교체, 컷 수보다 많으면 앞 N개만 넣고 안내, 적으면 나머지는 사진 유지, MP4 배지·↩ 사진으로 상태 갱신. 컷 카드에 여러 개를 떨어뜨려도 그 컷부터 채우기 |
@@ -151,7 +164,7 @@ HD 영상(`rory mcilroy..._HD.mp4`)을 넣고 AI 분석을 눌렀을 때 `⏱ 45
 | 36~42초 마무리 | 36~39초 `closing` 단정, 39~42초 `pinned_comment` 질문을 **자막으로만**(읽지 않음) 노란색으로 표시. `📋 고정댓글 복사` 버튼 |
 | 42초 상한 | `clip_end` 42초 초과 시 강제 절단, 긴 영상은 `38~42초` 하이라이트 구간을 고르게 프롬프트 변경 |
 | 비트시트 | 클립 길이·반전 시점에서 훅/오해/반전/단정/질문 시각과 `나레이션 약 N자(6.8자/초)`를 자동 계산해 화면에 표시. 30초 미만 클립은 같은 비율로 압축 |
-| 유지 | 45초 타임아웃 · `gemini-3.8-flash`→`gemini-2.5-flash` 폴백 · 키 연결 테스트 · 코드펜스 제거 JSON 파싱 · `seeked` 정리 · https 주소 경고 · 9:16 저장 |
+| 유지 | 45초 타임아웃 · `gemini-3.8-flash`→`gemini-3.6-flash` 폴백 · 키 연결 테스트 · 코드펜스 제거 JSON 파싱 · `seeked` 정리 · https 주소 경고 · 9:16 저장 |
 | 오류 수정 | `index.html` 체인지로그 배열에서 v3.9.2 항목 뒤 **쉼표 누락**(v3.9.3 정렬 커밋)으로 대시보드 스크립트 전체가 `SyntaxError`로 멈추던 문제 복구 |
 
 ## v3.9.3 AI 자동 쇼츠 제작기 — `shorts.html` 신설 (2026-11-30 13:10)
@@ -162,7 +175,7 @@ HD 영상(`rory mcilroy..._HD.mp4`)을 넣고 AI 분석을 눌렀을 때 `⏱ 45
 |---|---|
 | Gemini 호출 타임아웃 | `AbortController` 45,000ms (본문 읽기까지 포함) → 초과 시 `#aiStatus` 에 중단 사유 표시 |
 | 응답 처리 | `res.text()` 로 받아 `res.ok` 확인 후 파싱 · 실패 시 HTTP 상태 + API 메시지 표시 |
-| 모델 폴백 | `gemini-3.8-flash` 1차 → 404·not found·unsupported 시 `gemini-2.5-flash` 자동 재시도, 어느 모델인지 `#aiStatus` 에 표기 |
+| 모델 폴백 | `gemini-3.8-flash` 1차 → 404·not found·unsupported 시 `gemini-3.6-flash` 자동 재시도, 어느 모델인지 `#aiStatus` 에 표기 |
 | JSON 파싱 | ```` ```json ```` / ```` ``` ```` 코드펜스 제거 + 앞뒤 잡음 시 `{...}` 구간 추출 |
 | 키프레임 | `seeked` 리스너 `removeEventListener` + 타임아웃 정리 · `영상 장면 뽑는 중... (i/n)` 진행률 표시 |
 | 키 검증 | `#keyModal` 에 **🔗 API 키 연결 테스트** 버튼 (실제 모델까지 확인, 20초 제한) |

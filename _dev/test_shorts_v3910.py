@@ -78,7 +78,7 @@ globalThis.__done = false;
     has(st.textContent, '자동 전환', '상태줄 폴백 안내');
   });
 
-  await run('모든 모델 타임아웃 → 에러로 끊지 않고 4개 모델 모두 시도 후 안내', async function(){
+  await run('모든 모델 타임아웃 → 에러로 끊지 않고 3개 모델 모두 시도 후 안내', async function(){
     __calls = [];
     globalThis.__fetchImpl = function(){ return Promise.reject(abortErr()); };
     const st = __mk('aiStatus'); st.textContent = '';
