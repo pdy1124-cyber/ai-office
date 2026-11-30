@@ -35,6 +35,7 @@ function __mk(id){
 globalThis.document = {
   getElementById: __mk,
   querySelectorAll(){ return []; },
+  querySelector(){ return { clientWidth:0, style:{}, querySelector(){ return { style:{} }; } }; },
   createElement(tag){ return __mk('__tmp_' + tag + '_' + (__log.length++)); }
 };
 globalThis.window = globalThis;
@@ -45,6 +46,8 @@ globalThis.navigator = { clipboard:{ writeText(){ return Promise.resolve(); } } 
 globalThis.alert = function(m){ __print('[alert] ' + m); };
 globalThis.URL = { createObjectURL(){ return 'blob:test'; }, revokeObjectURL(){} };
 globalThis.window.open = function(){ return null; };
+globalThis.addEventListener = function(){};
+globalThis.removeEventListener = function(){};
 document.execCommand = function(){ return true; };
 globalThis.setTimeout = function(f,ms){ return 1; };
 globalThis.clearTimeout = function(){};
