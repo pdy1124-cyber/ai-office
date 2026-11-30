@@ -60,6 +60,25 @@
   }
   .seg button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
   .thumbs { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 8px; }
+  .cutlist { display:flex; flex-direction:column; gap:10px; }
+  .cut { display:grid; grid-template-columns:64px 1fr; gap:10px; border:1px solid var(--line); border-radius:12px; padding:10px; background:#f8fafc; }
+  .cut .thumb2 { position:relative; width:64px; height:64px; border-radius:9px; overflow:hidden; background:#0e121c; }
+  .cut .thumb2 img, .cut .thumb2 video { width:100%; height:100%; object-fit:cover; display:block; }
+  .cut .num { position:absolute; left:4px; top:4px; background:rgba(15,23,42,.82); color:#fff; font-size:10px; font-weight:800; border-radius:5px; padding:0 5px; }
+  .cut .vb { position:absolute; right:3px; bottom:3px; background:var(--acc); color:#fff; font-size:9px; font-weight:800; border-radius:4px; padding:1px 4px; }
+  .cut .ctop { display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; }
+  .cut .ct { color:var(--sub); font-weight:600; font-size:11px; }
+  .cut .x2 { margin-left:auto; border:0; background:transparent; color:var(--sub); font-size:14px; cursor:pointer; padding:0 2px; }
+  .cut input.prompt { font-size:12px; padding:8px; margin:6px 0; background:#fff; }
+  .cut .acts { display:flex; flex-wrap:wrap; gap:6px; }
+  .mini { border:1px solid var(--line); background:#fff; color:var(--txt); border-radius:9px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+  .mini.flow { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .steps { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:#1e3a8a; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px; margin-bottom:12px; line-height:1.45; }
+  .steps b { display:inline-grid; place-items:center; width:16px; height:16px; border-radius:999px; background:var(--acc); color:#fff; font-size:10px; margin-right:3px; }
+  .steps small { font-weight:600; color:#3b5b8a; }
+  .steps .ar { color:#93a3bd; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,16px); background:#0f172a; color:#fff; font-size:14px; font-weight:700; padding:12px 18px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:80; max-width:90vw; text-align:center; box-shadow:0 8px 24px rgba(15,23,42,.3); }
+  .toast.on { opacity:1; transform:translate(-50%,0); }
   .thumb { position:relative; width:72px; height:72px; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:#0e121c; }
   .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .thumb .idx {
@@ -117,6 +136,11 @@
 <main>
   <section class="panel on" id="p0">
     <div class="card">
+      <div class="steps">
+        <span><b>1</b> 사진·영상 올리기</span><span class="ar">→</span>
+        <span><b>2</b> AI 분석 <small>원하는 컷만 🎬 Flow로 영상 교체</small></span><span class="ar">→</span>
+        <span><b>3</b> 쇼츠 만들기</span>
+      </div>
       <div class="seg" id="modeSeg">
         <button type="button" class="on" onclick="setMode('video',this)">🎬 영상 파일</button>
         <button type="button" onclick="setMode('photo',this)">🖼️ 사진 여러 장</button>
@@ -128,13 +152,13 @@
         </div>
       </div>
       <div id="photoBlock" style="display:none;">
-        <div class="field" style="margin-bottom:8px;">
+        <div class="field" style="margin-bottom:6px;">
           <label>🖼️ 사진 선택 (추천 8~12장 · 최소 1장 ~ 최대 20장)</label>
           <input id="photoInput" type="file" accept="image/*" multiple>
         </div>
-        <div class="thumbs" id="photoThumbs"></div>
-        <button type="button" class="btn sec" onclick="clearPhotos()" style="margin-top:2px;padding:9px;font-size:13px;">🧹 전체 비우기</button>
-        <div class="hint" id="photoInfo" style="margin-top:8px;">사진을 고르면 순서·장수·컷당 초수가 여기 표시됩니다. 사진마다 Ken Burns 줌·패닝과 0.25초 크로스페이드가 자동으로 들어갑니다.</div>
+        <div class="hint" id="photoInfo" style="margin:8px 0;">사진을 고르면 컷 목록이 생깁니다. 컷마다 🎬 Flow 프롬프트가 자동으로 붙고, 원하는 컷만 Flow 영상(MP4)으로 바꿔 끼울 수 있습니다.</div>
+        <div class="cutlist" id="photoCuts"></div>
+        <button type="button" class="btn sec" onclick="clearPhotos()" style="margin-top:10px;padding:9px;font-size:13px;">🧹 전체 비우기</button>
       </div>
       <div class="grid2 field" style="margin-top:14px;">
         <div>
@@ -226,18 +250,21 @@
     </div>
 
     <div class="card guide">
-      <label>📖 사용설명서</label>
-      <ol style="padding-left:18px;margin:6px 0 0;">
-        <li>오른쪽 위 <b>⚙️ API 키</b>를 눌러 Gemini API 키(`AIza...`)를 1번만 저장해 둡니다. (이 폰 브라우저에만 비밀 저장되며 화면엔 안 보입니다)</li>
-        <li>키를 넣은 뒤 <b>🔗 API 키 연결 테스트</b>를 한 번 눌러 두면, 실제로 쓸 수 있는 모델까지 바로 확인됩니다.</li>
-        <li>원본 영상을 고르고 <b>✨ AI로 하이라이트·훅·자막 자동 생성</b>을 누릅니다.</li>
-        <li><b>1분 이내 쇼츠</b>는 전체 구간이 자동 작업되고, <b>10분 등 긴 영상</b>은 Gemini가 가장 재밌는 <b>38~42초 하이라이트 구간</b>만 자동으로 골라 잘라 줍니다.</li>
-        <li><b>훅은 2줄 각 10~14자</b>로, 질문형·단정형·수치형·금지형 중 1개로 시작합니다. 인사말·"오늘은 ~"·번역투("당신의", "~에 대해")는 쓰지 않습니다.</li>
-        <li><b>사진 여러 장 모드</b>는 8~12장이 가장 잘 맞습니다(1~20장). 사진마다 Ken Burns 줌·패닝 + 0.25초 크로스페이드가 들어가고, 22초 반전·36~42초 마무리는 영상 모드와 똑같이 적용됩니다. AI 분석은 앞 12장까지만 넘깁니다.</li>
-        <li>사진은 <b>여러 번에 나눠 골라도 더해집니다</b>(최대 20장). 빼려면 썸네일의 <b>✕</b>, 모두 빼려면 <b>🧹 전체 비우기</b>.</li>
-        <li><b>22초 "그런데" 반전</b>이 4~22초의 통념을 뒤집고, 36~39초 단정 → 39~42초 <b>질문(읽지 않고 자막만)</b> → 같은 문구를 <b>고정댓글</b>로 답니다. 25초 미만 짧은 클립은 같은 비율로 자동 압축됩니다.</li>
-        <li><b>2. 미리보기 · 저장</b> 탭에서 재생 확인 후 <b>⬇ 영상 저장</b>을 누르면 해당 구간만 9:16 쇼츠로 저장됩니다. (저장 시간은 쇼츠 길이만큼만 걸려요!)</li>
-      </ol>
+      <details>
+        <summary style="font-weight:700;font-size:14px;cursor:pointer;color:var(--txt);">📖 사용설명서 · 처음이면 3단계만 보세요</summary>
+        <ol style="padding-left:18px;margin:10px 0 0;">
+          <li><b>사진(또는 영상) 올리기</b> — 사진은 8~12장이 가장 잘 맞습니다(1~20장). 나눠 골라도 더해집니다.</li>
+          <li><b>AI 분석</b> — 상단 훅·22초 반전·자막·컷별 Flow 프롬프트가 자동으로 채워집니다. 그다음 <b>원하는 컷만</b> <b>🎬 복사 &amp; Flow 열기</b> → Flow에서 4초 MP4 저장 → 그 컷의 <b>🔄 영상으로 교체</b>(파일 드래그도 됩니다).</li>
+          <li><b>쇼츠 만들기</b> — 2번 탭에서 미리보기로 확인하고 <b>⬇ 영상 저장</b>. 22초 반전·36~42초 마무리·9:16이 한 번에 구워집니다.</li>
+        </ol>
+        <ul style="padding-left:18px;margin:12px 0 0;">
+          <li>⚙️ API 키는 이 폰 브라우저에만 저장됩니다(1회 입력). <b>🔗 API 키 연결 테스트</b>로 확인해 두세요.</li>
+          <li>긴 영상은 38~42초 하이라이트만, 사진 모드는 총 길이(최대 42초) 안에서 컷을 균등 배분합니다.</li>
+          <li>훅은 2줄 각 10~14자 · 질문형·단정형·수치형·금지형 중 1개. 인사말·번역투는 쓰지 않습니다.</li>
+          <li>Flow 영상이 없는 컷은 Ken Burns 줌·패닝 + 0.25초 크로스페이드, 영상 컷은 그 자리만 MP4(음소거)로 이어 붙습니다.</li>
+          <li>22초 "그런데" 반전 → 36~39초 단정 → 39~42초 질문(자막만) → 같은 문구를 고정댓글로. 8초 미만 클립은 비트를 건너뜁니다.</li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -335,7 +362,7 @@ const CHANNEL_PRESETS = {
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
 const vid = document.getElementById('srcVid');
-let videoFile = null, playing = false, rafId = null;
+let videoFile = null, playing = false, rafId = null, recording = false;
 
 /* ───────────── API 키 ───────────── */
 function refreshKeyUI() {
@@ -550,6 +577,7 @@ function renderBeats() {
   ];
   el.innerHTML = chips.map(([t, cls]) => `<span class="beat ${cls}">${esc(t)}</span>`).join('') +
     `<span class="hint" style="flex-basis:100%;">총 ${b.len.toFixed(1)}초 · 나레이션 약 ${Math.round(b.len * 6.8)}자(6.8자/초) · 상단 훅은 0.2초에 바로 읽힙니다</span>`;
+  if (mode === 'photo') updatePhotoInfo();
 }
 function copyPinned() {
   const q = (document.getElementById('pinnedComment').value || '').trim();
@@ -576,7 +604,9 @@ function setMode(m, btn) {
   drawFrame(0);
 }
 
-/* ───────────── 사진 여러 장 (Ken Burns 슬라이드쇼) ───────────── */
+/* ───────────── 사진 여러 장 · 컷 단위 Flow 연동 ───────────── */
+const FLOW_URL = 'https://labs.google/fx/tools/flow';
+
 function loadImage(url) {
   return new Promise((resolve) => {
     const img = new Image();
@@ -584,6 +614,17 @@ function loadImage(url) {
     img.onerror = () => resolve(img);
     img.src = url;
   });
+}
+
+// AI 분석 전에도 바로 쓸 수 있는 기본 영문 프롬프트 (컷마다 카메라 무브를 조금씩 다르게)
+function defaultCutPrompt(i) {
+  const moves = [
+    'slow cinematic push-in',
+    'gentle pan from left to right',
+    'slow tilt down with soft parallax',
+    'subtle pull-back revealing the surroundings'
+  ];
+  return `Photorealistic 4-second shot: ${moves[i % moves.length]} on this scene, natural daylight, subtle ambient motion (fabric, leaves, breathing), handheld feel, 9:16 vertical, no text, no logo, no camera cut.`;
 }
 
 async function loadPhotos(fileList) {
@@ -604,7 +645,11 @@ async function loadPhotos(fileList) {
     const url = URL.createObjectURL(files[i]);
     const img = await loadImage(url);
     const k = photos.length;
-    photos.push({ file: files[i], url, img, dir: k % 2 ? -1 : 1, dir2: k % 3 === 2 ? 1 : -1 });
+    photos.push({
+      file: files[i], url, img,
+      dir: k % 2 ? -1 : 1, dir2: k % 3 === 2 ? 1 : -1,
+      promptEn: defaultCutPrompt(k), video: null
+    });
   }
   const n = photos.length;
   const len = Math.min(42, n >= 8 ? 40 : Math.max(8, n * 5));   // 8장 이상이면 40초, 적으면 컷당 약 5초
@@ -613,12 +658,15 @@ async function loadPhotos(fileList) {
   document.getElementById('twistAt').value = (len >= 30 ? 22 : Math.max(0.5, +(len * 0.55).toFixed(1))).toFixed(1);
   renderPhotos();
   renderBeats();
-  st.textContent = `사진 ${n}장 준비됨 · 총 ${len.toFixed(1)}초 · 컷당 약 ${(len / n).toFixed(1)}초`;
+  st.textContent = `사진 ${n}장 준비됨 · 총 ${len.toFixed(1)}초 · 컷당 약 ${(len / n).toFixed(1)}초 · 원하는 컷만 🎬 Flow로 영상 교체하세요`;
   drawFrame(0);
 }
 
 function clearPhotos() {
-  photos.forEach(p => { try { URL.revokeObjectURL(p.url); } catch (e) {} });
+  photos.forEach(p => {
+    try { URL.revokeObjectURL(p.url); } catch (e) {}
+    if (p.video) { try { URL.revokeObjectURL(p.video.url); } catch (e) {} }
+  });
   photos = [];
   renderPhotos();
   renderBeats();
@@ -626,26 +674,56 @@ function clearPhotos() {
   document.getElementById('aiStatus').textContent = '사진을 모두 뺐습니다. 다시 선택해 주세요.';
 }
 
+function cutRange(i) {
+  const [cs, ce] = getClipRange();
+  const len = Math.max(0.5, ce - cs);
+  const n = Math.max(1, photos.length);
+  return [cs + (len * i) / n, cs + (len * (i + 1)) / n];
+}
+
 function renderPhotos() {
-  const box = document.getElementById('photoThumbs');
+  const box = document.getElementById('photoCuts');
   if (!box) return;
-  box.innerHTML = photos.map((p, i) =>
-    `<div class="thumb"><span class="idx">${i + 1}</span><img src="${p.url}" alt="사진 ${i + 1}">` +
-    `<button type="button" class="x" onclick="removePhoto(${i})" title="빼기">✕</button></div>`).join('');
-  const [, ce] = getClipRange();
-  const n = photos.length;
-  const len = Math.max(0, ce - 0);
+  box.innerHTML = photos.map((p, i) => {
+    const r = cutRange(i);
+    const hasV = !!(p.video && p.video.el);
+    const thumb = hasV
+      ? `<video class="tv" src="${p.video.url}" muted playsinline preload="metadata"></video>`
+      : `<img src="${p.url}" alt="사진 ${i + 1}">`;
+    return `<div class="cut" ondragover="event.preventDefault()" ondrop="dropCut(event,${i})">
+      <div class="thumb2">${thumb}<span class="num">${i + 1}</span>${hasV ? '<span class="vb">MP4</span>' : ''}</div>
+      <div class="cinfo">
+        <div class="ctop"><b>컷 ${i + 1}</b><span class="ct">${r[0].toFixed(1)}~${r[1].toFixed(1)}초 · ${hasV ? '영상' : '사진'}</span>
+          <button type="button" class="x2" onclick="removePhoto(${i})" title="빼기">✕</button></div>
+        <input class="prompt" value="${esc(p.promptEn || defaultCutPrompt(i))}" oninput="setPrompt(${i}, this.value)" placeholder="English Flow prompt">
+        <div class="acts">
+          <button type="button" class="mini flow" onclick="copyAndOpenFlow(${i})">🎬 복사 &amp; Flow 열기</button>
+          <label class="mini">🔄 영상으로 교체<input type="file" accept="video/*" onchange="replaceCutVideo(${i}, this.files[0])" hidden></label>
+          ${hasV ? `<button type="button" class="mini" onclick="revertCutVideo(${i})">↩ 사진으로</button>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  updatePhotoInfo();
+}
+
+function updatePhotoInfo() {
   const info = document.getElementById('photoInfo');
   if (!info) return;
+  const [cs, ce] = getClipRange();
+  const n = photos.length;
+  const len = Math.max(0, ce - cs);
+  const replaced = photos.filter(p => p.video && p.video.el).length;
   info.textContent = n
-    ? `${n}장 · 컷당 약 ${(len / n).toFixed(1)}초 · 총 ${len.toFixed(1)}초 · Ken Burns 줌·패닝 + ${PHOTO_FADE}초 크로스페이드` +
+    ? `${n}장 · 컷당 약 ${(len / n).toFixed(1)}초 · 총 ${len.toFixed(1)}초 · Flow로 바꾼 컷 ${replaced}개` +
       (n > PHOTO_AI_MAX ? ` · AI에는 앞 ${PHOTO_AI_MAX}장만 넘김` : '')
-    : '사진을 고르면 순서·장수·컷당 초수가 여기 표시됩니다. 사진마다 Ken Burns 줌·패닝과 0.25초 크로스페이드가 자동으로 들어갑니다.';
+    : '사진을 고르면 컷 목록이 생깁니다. 컷마다 🎬 Flow 프롬프트가 자동으로 붙고, 원하는 컷만 Flow 영상(MP4)으로 바꿔 끼울 수 있습니다.';
 }
 
 function removePhoto(i) {
   if (i < 0 || i >= photos.length) return;
   try { URL.revokeObjectURL(photos[i].url); } catch (e) {}
+  if (photos[i].video) { try { URL.revokeObjectURL(photos[i].video.url); } catch (e) {} }
   photos.splice(i, 1);
   photos.forEach((p, k) => { p.dir = k % 2 ? -1 : 1; p.dir2 = k % 3 === 2 ? 1 : -1; });
   renderPhotos();
@@ -653,8 +731,93 @@ function removePhoto(i) {
   drawFrame(getClipRange()[0]);
 }
 
-// 720x480 영역에 "채우기"로 자르면서 확대 + 패닝
-function drawPhotoKen(item, p, alpha) {
+function setPrompt(i, v) {
+  if (photos[i]) photos[i].promptEn = v;
+}
+
+/* ── 복사 · 토스트 · Flow 열기 ── */
+function fallbackCopy(t) {
+  const ta = document.createElement('textarea');
+  ta.value = t;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, t.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyText(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(t).then(() => true).catch(() => Promise.resolve(fallbackCopy(t)));
+  }
+  return Promise.resolve(fallbackCopy(t));
+}
+function toast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    el.className = 'toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('on'), 2800);
+}
+function copyAndOpenFlow(i) {
+  const p = (photos[i] && photos[i].promptEn) || defaultCutPrompt(i);
+  window.open(FLOW_URL, '_blank');                 // 클릭 안에서 바로 열어야 팝업이 막히지 않는다
+  copyText(p);                                     // 그 다음 복사 (실패하면 execCommand 대체)
+  toast('복사됨! Flow에 Ctrl+V 하세요');
+  document.getElementById('aiStatus').textContent = `🎬 컷 ${i + 1} 프롬프트를 복사하고 Flow를 열었습니다 — 붙여넣고 4초 MP4를 뽑아 오세요.`;
+}
+
+/* ── 컷 영상 교체 (Flow에서 받은 MP4) ── */
+function replaceCutVideo(i, file) {
+  if (!file) return;
+  const item = photos[i];
+  if (!item) return;
+  if (!/^video\//.test(file.type || '')) {
+    alert('MP4 같은 영상 파일을 골라 주세요.');
+    return;
+  }
+  if (item.video) { try { URL.revokeObjectURL(item.video.url); } catch (e) {} }
+  const url = URL.createObjectURL(file);
+  const v = document.createElement('video');
+  v.src = url;
+  v.muted = true;
+  v.loop = true;
+  v.playsInline = true;
+  v.preload = 'auto';
+  v.setAttribute('playsinline', '');
+  item.video = { url, el: v, name: file.name };
+  renderPhotos();
+  document.getElementById('aiStatus').textContent = `🔄 컷 ${i + 1}을(를) 영상으로 바꿨습니다 · 나머지 컷은 사진 그대로 이어집니다`;
+  drawFrame(getClipRange()[0]);
+}
+function revertCutVideo(i) {
+  const item = photos[i];
+  if (!item || !item.video) return;
+  try { URL.revokeObjectURL(item.video.url); } catch (e) {}
+  item.video = null;
+  renderPhotos();
+  document.getElementById('aiStatus').textContent = `↩ 컷 ${i + 1}을(를) 사진으로 되돌렸습니다`;
+  drawFrame(getClipRange()[0]);
+}
+function dropCut(e, i) {
+  e.preventDefault();
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) replaceCutVideo(i, f);
+}
+
+/* ── 렌더 ── */
+function drawPhotoKen(item, p) {
   const img = item && item.img;
   if (!img || !img.naturalWidth || !img.naturalHeight) return;
   const boxW = 720, boxH = 480;
@@ -662,14 +825,53 @@ function drawPhotoKen(item, p, alpha) {
   const base = Math.max(boxW / iw, boxH / ih);
   const s = base * (1 + PHOTO_ZOOM * p);
   const dw = iw * s, dh = ih * s;
-  const dx = dxOffset(boxW, dw) + (item.dir || 1) * 14 * (p - 0.5) * 2;
+  const dx = (boxW - dw) / 2 + (item.dir || 1) * 14 * (p - 0.5) * 2;
   const dy = (boxH - dh) / 2 + (item.dir2 || -1) * 8 * (p - 0.5) * 2;
+  ctx.drawImage(img, dx, 300 + dy, dw, dh);
+}
+
+function drawVideoCover(v, w, h, x, y, zoom) {
+  const vw = v.videoWidth || 16, vh = v.videoHeight || 9;
+  const base = Math.max(w / vw, h / vh) * (zoom || 1);
+  const dw = vw * base, dh = vh * base;
+  ctx.drawImage(v, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+function drawCutAt(item, p, alpha) {
+  if (!item) return;
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-  ctx.drawImage(img, dx, 300 + dy, dw, dh);
+  const v = item.video && item.video.el;
+  if (v && v.readyState >= 2 && v.videoWidth) {
+    drawVideoCover(v, 720, 480, 0, 300, 1 + 0.03 * p);   // 영상 컷은 살짝만 밀어 준다
+  } else {
+    drawPhotoKen(item, p);
+  }
   ctx.restore();
 }
-function dxOffset(boxW, dw) { return (boxW - dw) / 2; }
+
+// 재생·녹화 중이면 영상 컷을 실제로 재생하고, 정지 상태면 해당 시점으로 맞춘다
+function syncCutVideos(idx, local) {
+  const live = playing || recording;
+  photos.forEach((item, k) => {
+    const v = item.video && item.video.el;
+    if (!v) return;
+    if (k === idx) {
+      const d = (v.duration && isFinite(v.duration)) ? v.duration : 4;
+      const target = ((local % d) + d) % d;
+      const drift = Math.abs(v.currentTime - target);
+      if (!live) {
+        if (drift > 0.05) { try { v.currentTime = target; } catch (e) {} }
+        if (!v.paused) v.pause();
+      } else {
+        if (drift > 1.0) { try { v.currentTime = target; } catch (e) {} }
+        if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      }
+    } else if (!v.paused) {
+      v.pause();
+    }
+  });
+}
 
 function drawPhotoStrip(t) {
   if (!photos.length) return;
@@ -681,15 +883,16 @@ function drawPhotoStrip(t) {
   const idx = Math.min(n - 1, Math.max(0, Math.floor(rel / slot)));
   const local = rel - idx * slot;
   const p = Math.min(1, Math.max(0, local / slot));
+  syncCutVideos(idx, local);
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 300, 720, 480);
   ctx.clip();
   ctx.fillStyle = '#000000';
   ctx.fillRect(0, 300, 720, 480);
-  drawPhotoKen(photos[idx], p, 1);
+  drawCutAt(photos[idx], p, 1);
   if (idx > 0 && local < PHOTO_FADE) {
-    drawPhotoKen(photos[idx - 1], 1, 1 - local / PHOTO_FADE);   // 이전 컷이 천천히 사라짐
+    drawCutAt(photos[idx - 1], 1, 1 - local / PHOTO_FADE);   // 이전 컷이 천천히 사라짐
   }
   ctx.restore();
 }
@@ -857,11 +1060,12 @@ function buildPrompt(dur, photoCount) {
   "source": "출처 문구",
   "closing": "결론 단정 1줄 (18~22자, 손해/이득/규칙으로 닫기)",
   "pinned_comment": "질문형 고정댓글 1개 (마지막 자막과 같은 문구)",
-  "captions": [{"start": 0.0, "end": 3.0, "lines": ["첫째 줄(14자 이내)", "둘째 줄(14자 이내)"]}]
+${isPhoto ? '  "cuts": [{"prompt_en": "Flow(Veo)에 붙여넣을 영문 4초 모션 프롬프트 — 카메라 무브 + 자연스러운 움직임, 실사, 텍스트·로고 없음, 9:16"}],\n' : ''}  "captions": [{"start": 0.0, "end": 3.0, "lines": ["첫째 줄(14자 이내)", "둘째 줄(14자 이내)"]}]
 }
 규칙:
 - ${rangeRule}
 - ${isPhoto ? '화면 설명은 사진에 실제로 보이는 것만 쓰세요. 사진에 없는 사물·장소를 지어내지 마세요.' : '대본은 영상 음성·화면에 있는 내용만 쓰세요.'}
+- ${isPhoto ? 'cuts는 사진 장수와 똑같은 수로, 사진 순서대로 하나씩. 각 prompt_en은 영어 25단어 이내 · 4초 · 실사 · 카메라 무브 + 미세한 자연 움직임 · 텍스트/로고/자막 금지.' : ''}
 - 0.2초에 첫 문장이 읽힙니다. '안녕하세요'·자기소개·"오늘은 ~"·"~에 대해 알아볼게요"로 시작하지 마세요.
 - 번역투 금지: "당신의", "~하는 방법에 대해", "다음과 같습니다", "~할 수 있습니다" 남발을 쓰지 말고 한국인이 말하듯 씁니다.
 - 4~22초에 다들 믿는 통념 1개를 세우고 22초에 뒤집습니다. 반전 신호는 늦어도 26초 전에 줍니다.
@@ -957,7 +1161,17 @@ async function analyzeVideo() {
     document.getElementById('pinnedComment').value = parsed.pinned_comment || '';
 
     renderBeats();
-    if (mode === 'photo') renderPhotos();
+    if (mode === 'photo') {
+      // 컷별 Flow 프롬프트 반영 (없으면 기본 프롬프트 유지)
+      if (Array.isArray(parsed.cuts)) {
+        parsed.cuts.forEach((c, i) => {
+          if (photos[i] && c && typeof c.prompt_en === 'string' && c.prompt_en.trim()) {
+            photos[i].promptEn = c.prompt_en.trim().slice(0, 240);
+          }
+        });
+      }
+      renderPhotos();
+    }
     st.textContent = `✅ 완료! (${cs.toFixed(1)}~${ce.toFixed(1)}초 · ${len.toFixed(1)}초 · 훅 ${picked || document.getElementById('hookForm').value} · 반전 ${document.getElementById('twistAt').value}초 · ${model}) 2번 탭에서 확인·저장하세요.`;
     drawFrame(cs);
   } catch (err) {
@@ -1229,6 +1443,7 @@ async function exportPhotos() {
   const chunks = [];
   rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
   rec.onstop = () => {
+    recording = false;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(chunks, { type: mime }));
     a.download = `ai_shorts_${Date.now()}.${mime.includes('mp4') ? 'mp4' : 'webm'}`;
@@ -1239,11 +1454,12 @@ async function exportPhotos() {
 
   drawFrame(cs);
   rec.start();
+  recording = true;
   const t0 = performance.now();
   st.textContent = `녹화 중... (${dur.toFixed(1)}초 · 사진 ${photos.length}장)`;
   const tick = () => {
     const el = (performance.now() - t0) / 1000;
-    if (el >= dur) { drawFrame(ce - 0.05); rec.stop(); return; }
+    if (el >= dur) { recording = false; drawFrame(ce - 0.05); rec.stop(); return; }
     drawFrame(cs + el);
     requestAnimationFrame(tick);
   };
@@ -1259,6 +1475,20 @@ async function exportPhotos() {
   ['clipStart', 'clipEnd', 'twistAt'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', renderBeats);
+  });
+  // 길이를 바꿀 때 반전 시점이 클립을 벗어나면 같은 비율로 되돌린다 (입력 중에는 안 건드림)
+  ['clipStart', 'clipEnd'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', () => {
+      const [cs, ce] = getClipRange();
+      const len = ce - cs;
+      const t = parseFloat(document.getElementById('twistAt').value);
+      if (len >= 8 && isFinite(t) && t > len - 0.5) {
+        document.getElementById('twistAt').value = Math.max(0.5, +(len * 0.55).toFixed(1)).toFixed(1);
+      }
+      renderBeats();
+    });
   });
   drawFrame(0);
   // content:// · file:// 에서 열면 브라우저가 외부 API 호출을 막아 무한 대기처럼 보인다 → 바로 안내
