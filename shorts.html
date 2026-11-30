@@ -59,6 +59,27 @@
     border-radius:10px; padding:12px 8px; font-size:15px; font-weight:700; cursor:pointer;
   }
   .seg button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  /* ── 화면 맞춤 토글 (v3.9.17) — 꽉 채우기(cover) vs 원본 안 잘리게(contain · 검정 여백) ── */
+  .fitbox { margin:0 0 12px; }
+  .fitseg { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .fitseg button {
+    border:1px solid var(--line); background:#f8fafc; color:var(--sub);
+    border-radius:10px; padding:10px 6px; font-size:12.5px; font-weight:800;
+    cursor:pointer; line-height:1.35; text-align:center;
+  }
+  .fitseg button small { display:block; font-size:10.5px; font-weight:700; opacity:.85; margin-top:2px; }
+  .fitseg button.on { background:#0f172a; color:#fff; border-color:#0f172a; }
+  .fitseg button#fitContain.on { background:#111827; box-shadow:inset 0 0 0 2px #eab308; }
+  .fittip {
+    display:none; margin:9px 0 0; font-size:12px; font-weight:700; color:#92400e;
+    background:#fef3c7; border:1px solid #fcd34d; border-radius:10px; padding:8px 10px; line-height:1.5;
+  }
+  .fittip.on { display:block; }
+  .fittip button {
+    margin-top:6px; border:1px solid #d97706; background:#fff; color:#92400e;
+    border-radius:8px; padding:5px 9px; font-size:12px; font-weight:800; cursor:pointer;
+  }
+  .fitnow { margin:9px 0 0; font-size:11.5px; font-weight:700; color:var(--sub); line-height:1.45; }
   .thumbs { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 8px; }
   .cutlist { display:flex; flex-direction:column; gap:10px; }
   .cut { display:grid; grid-template-columns:64px 1fr; gap:10px; border:1px solid var(--line); border-radius:12px; padding:10px; background:#f8fafc; }
@@ -427,6 +448,7 @@
           <li>훅은 2줄 각 10~14자 · 질문형·단정형·수치형·금지형 중 1개. 인사말·번역투는 쓰지 않습니다.</li>
           <li>Flow 영상이 없는 컷은 Ken Burns 줌·패닝 + 0.25초 크로스페이드, 영상 컷은 그 자리만 MP4(음소거)로 이어 붙습니다.</li>
           <li>22초 "그런데" 반전 → 36~39초 단정 → 39~42초 질문(자막만) → 같은 문구를 고정댓글로. 8초 미만 클립은 비트를 건너뜁니다.</li>
+          <li><b>🖼️ 화면 맞춤 — 꽉 채우기 vs 원본 안 잘리게(v3.9.17)</b> — <b>2. 미리보기 · 저장</b> 맨 위에서 고릅니다. <b>📱 꽉 채우기 (9:16)</b>(기본)는 지금처럼 9:16 화면을 가득 채우고 켄번스 줌·패닝이 들어가 <b>인물·3D·세로 실사</b>에 좋습니다. <b>🖼️ 원본 안 잘리게 (검정 여백)</b>는 배경을 검정으로 깔고 사진·영상을 <b>비율 그대로 가운데</b>에 넣어 <b>양옆·위아래가 절대 잘리지 않습니다</b>(과한 켄번스 줌 끔) — <b>1:1·4:5 카드뉴스</b>처럼 글자가 가장자리까지 있는 이미지에 쓰세요. 이 모드에서는 <b>상단 흰+노랑 자막이 위쪽 검정 여백 안</b>으로, <b>마지막 컷 댓글 유도 바가 아래 검정 여백 안</b>으로 올라가 본문 글자와 겹치지 않습니다. 가로/정사각 이미지를 넣으면 <b>💡 추천 안내</b>가 뜨고(자동 전환은 하지 않음) 버튼 한 번으로 켜집니다.</li>
           <li><b>🎬 3D 공감·유형 프리셋</b> — 픽사풍 3D 일러스트 4장을 넣으면 5초씩 20초, 1컷 제목 훅 + ①②③ 유형. 화면을 꽉 채우고 상단 1/3에 흰 1줄 + 노랑 1줄(굵은 검은 테두리·끝 이모지), 마지막 컷 하단에 고정댓글 문구가 반투명 댓글 유도 바로 나옵니다. AI 분석을 누르면 <code>Pixar 3D animation style, consistent character in green cap and polo shirt</code>로 시작하는 컷별 영문 프롬프트가 자동으로 채워집니다.</li>
           <li><b>📄 전체 프롬프트 펼쳐서 보기</b> — 일괄 작업 바 아래 버튼을 누르면 1~N컷 프롬프트 전체가 <b>읽기 전용 박스</b>로 펼쳐집니다(칸을 누르면 자동 전체 선택). 자동 복사가 막히는 인앱 브라우저에서도 여기서 <b>길게 눌러 전체 선택 → 복사</b>하면 됩니다. 복사가 실패하면 이 박스가 자동으로 펼쳐집니다. (v3.9.11)</li>
           <li><b>🎬 통영상 1개로 전 컷 채우기(v3.9.15)</b> — <b>🎬 전체 복사 &amp; Flow 열기</b>로 6컷 프롬프트를 한 번에 Flow에 넣어 <b>15초짜리 통영상 MP4 1개</b>를 받았을 때, STEP 2의 <b>🎬 통영상 1개로 전 컷 채우기</b>에서 그 파일 하나를 고르면(또는 <b>📥 영상 여러 개 한 번에 넣기</b>에 <b>딱 1개</b>만 넣어도) 영상 길이를 컷 수로 나눠 <b>컷 1~N에 서로 다른 구간</b>이 배정됩니다. 예: 15.0초 통영상 → 6컷에 2.5초씩, 1컷 0~2.5초 · 6컷 12.5~15.0초. 컷이 길면 늘어난 만큼 <b>배속을 낮춰</b> 이어 붙이고, 미리보기·저장 모두 그 구간만 나옵니다. 상태줄·토스트에 <b>🎬 통영상 1개(15.0초)를 6컷에 2.5초씩 나눠 적용했습니다</b>로 안내합니다. <b>1번 컷만 바꾸고 싶으면</b> 그 컷 카드의 <b>🔄 영상으로 교체</b>를 쓰세요.</li>
@@ -440,6 +462,19 @@
 
   <section class="panel" id="p1">
     <div class="card">
+      <!-- ══ 화면 맞춤 (v3.9.17) — 1:1·4:5 카드뉴스는 '원본 안 잘리게'로 양옆 글자 잘림 0 · 위아래 검정 여백 ══ -->
+      <div class="fitbox" id="fitBox">
+        <label for="fitCover">🖼️ 화면 맞춤 <span style="font-weight:600;color:var(--sub);">— 세로 인물·3D는 꽉 채우기, 카드뉴스·가로/정사각은 원본 안 잘리게</span></label>
+        <div class="fitseg" id="fitSeg" role="group" aria-label="화면 맞춤 모드 — 꽉 채우기 또는 원본 안 잘리게(검정 여백)">
+          <button type="button" class="on" id="fitCover" onclick="setFit('cover',this)" title="9:16 화면을 가득 채움 · 켄번스 줌·패닝 유지 (인물·3D·세로 실사 권장)">📱 꽉 채우기 (9:16)<small>인물 · 3D · 세로 실사</small></button>
+          <button type="button" id="fitContain" onclick="setFit('contain',this)" title="비율 그대로 가운데 · 양옆·위아래 절대 안 잘림 · 배경 검정 · 켄번스 줌 끔 (카드뉴스·가로 영상 권장)">🖼️ 원본 안 잘리게<small>(검정 여백) · 카드뉴스</small></button>
+        </div>
+        <div class="fittip" id="fitTip" role="status">
+          💡 가로/정사각 이미지가 감지됐습니다 — '원본 안 잘리게(검정 여백)'을 켜면 글자가 안 잘립니다
+          <button type="button" onclick="setFit('contain',document.getElementById('fitContain'))">🖼️ 지금 원본 안 잘리게로 보기</button>
+        </div>
+        <div class="fitnow" id="fitNow">지금 모드 · 📱 꽉 채우기 (9:16) — 화면을 가득 채우고 켄번스 줌·패닝이 들어갑니다</div>
+      </div>
       <canvas id="cv" width="720" height="1280"></canvas>
       <div class="btn-row">
         <button type="button" class="btn sec" onclick="togglePlay()" id="playBtn">▶ 미리보기</button>
@@ -498,6 +533,14 @@ const PHOTO_MAX = 20;               // 사진 최대 장수
 const PHOTO_AI_MAX = 12;            // AI에 넘기는 최대 장수
 const PHOTO_FADE = 0.25;            // 컷 간 크로스페이드 (초)
 const PHOTO_ZOOM = 0.08;            // Ken Burns 최대 확대율 (1.0 → 1.08)
+/* ── v3.9.17 · 화면 맞춤 모드 ─────────────────────────────────────────────
+   1:1·4:5 카드뉴스(글자가 가장자리까지 있는 이미지)를 9:16 에 cover 로 채우면 양옆 글자가 잘리고
+   자막·본문이 겹친다. 'contain' 은 검정 배경 위에 비율 그대로·중앙 맞춤으로 통째로 넣어
+   양옆·위아래 잘림 0 으로 만들고, 켄번스 줌을 꺼서 글자 끝이 밀리지 않게 한다. */
+let fitMode = 'cover';              // 'cover' = 꽉 채우기(기본) | 'contain' = 원본 안 잘리게(검정 여백)
+const FIT_TIP_MIN_ASPECT = 0.75;    // 가로÷세로 > 0.75 (1:1 · 4:3 · 16:9) → 원본 안 잘리게 추천 안내
+const FIT_CONTAIN_ZOOM = 1.0;       // 원본 안 잘리게: 과한 줌 없이 정지(양옆·위아래 잘림 0)
+const FIT_BAND_MIN = 120;           // 위 검정 여백이 이보다 작으면 상단 자막은 기존 26% 위치 그대로
 let mode = 'video';                 // 'video' | 'photo'
 let photos = [];                    // [{file,url,img,dir,dir2}]
 
@@ -1007,6 +1050,7 @@ function setMode(m, btn) {
     : '✨ AI로 하이라이트·훅·자막 자동 생성';
   refreshFlowGate();                  // STEP 2 카드 표시/잠금 상태 (사진 모드에서만 보임)
   renderBeats();
+  updateFitTip();                     // v3.9.17: 모드가 바뀌면 추천 안내도 다시 판단
   drawFrame(0);
 }
 
@@ -1208,6 +1252,7 @@ function renderPhotos() {
     </div>`;
   }).join('');
   updatePhotoInfo();
+  updateFitTip();                     // v3.9.17: 가로/정사각이면 '원본 안 잘리게' 추천 안내
   syncRevealBox();                    // 펼치기 박스도 컷 변경에 맞춰 갱신 (v3.9.11)
   refreshFlowGate();                  // v3.9.12: 복사·Flow 버튼 잠금 상태·안내문 갱신
   refreshRetimeBtn();                 // v3.9.15: 영상이 들어간 뒤에만 '영상에 맞춰 자막·훅' 활성
@@ -1815,12 +1860,94 @@ function dropCut(e, i) {
 }
 
 /* ── 렌더 ── */
+
+/* ── v3.9.17 · 화면 맞춤 도우미 ─────────────────────────────────────── */
+// 항목(사진·영상)의 가로÷세로 비율 — 모르면 9:16 으로 본다
+function fitAspectOf(item) {
+  const v = item && item.video && item.video.el;
+  if (v && v.videoWidth && v.videoHeight) return v.videoWidth / v.videoHeight;
+  const img = item && item.img;
+  if (img && img.naturalWidth && img.naturalHeight) return img.naturalWidth / img.naturalHeight;
+  if (vid && vid.videoWidth && vid.videoHeight) return vid.videoWidth / vid.videoHeight;
+  return 9 / 16;
+}
+// contain 사각형: 비율 그대로·중앙 맞춤 — b 밖으로 절대 넘지 않는다(잘림 0)
+function containRect(iw, ih, b, zoom) {
+  const w = Math.max(1, iw || 1), h = Math.max(1, ih || 1);
+  const s = Math.min(b.w / w, b.h / h) * (zoom || 1);
+  const dw = w * s, dh = h * s;
+  return { x: b.x + (b.w - dw) / 2, y: b.y + (b.h - dh) / 2, w: dw, h: dh };
+}
+// 그 박스에 contain 으로 넣을 때 위/아래(또는 좌우) 검정 여백 높이
+function fitBands(aspect, box) {
+  const b = box || BOX_FULL;
+  const a = aspect > 0 ? aspect : 9 / 16;
+  const dh = Math.min(b.h, b.w / a);
+  const dv = Math.max(0, (b.h - dh) / 2);     // 위·아래 검정 여백
+  const dw = Math.min(b.w, b.h * a);
+  const dhz = Math.max(0, (b.w - dw) / 2);    // 좌·우 검정 여백
+  return { top: dv, bottom: dv, left: dhz, right: dhz, dh, dw };
+}
+// 지금 시점에 화면에 나오는 컷의 비율 (사진 모드 = 그 컷, 영상 모드 = 원본 영상)
+function currentCutAspect(t) {
+  if (mode === 'photo' && photos.length) {
+    const [cs, ce] = getClipRange();
+    const len = Math.max(0.5, ce - cs);
+    const { idx } = cutIndexAt(t, Math.max(1, photos.length), len);
+    return fitAspectOf(photos[idx]);
+  }
+  return fitAspectOf(null);
+}
+// 2번 탭의 화면 맞춤 토글 — 기본은 꽉 채우기(기존 동작 그대로)
+function setFit(m, btn) {
+  fitMode = m === 'contain' ? 'contain' : 'cover';
+  const cover = document.getElementById('fitCover'), contain = document.getElementById('fitContain');
+  if (cover) cover.classList.remove('on');
+  if (contain) contain.classList.remove('on');
+  const on = fitMode === 'contain' ? contain : cover;
+  if (on) on.classList.add('on');
+  if (btn && btn.classList) btn.classList.add('on');
+  const now = document.getElementById('fitNow');
+  if (now) now.textContent = fitMode === 'contain'
+    ? '지금 모드 · 🖼️ 원본 안 잘리게 (검정 여백) — 비율 그대로 가운데 · 양옆/위아래 잘림 0 · 켄번스 줌 끔'
+    : '지금 모드 · 📱 꽉 채우기 (9:16) — 화면을 가득 채우고 켄번스 줌·패닝이 들어갑니다';
+  const tip = document.getElementById('fitTip');
+  if (tip && fitMode === 'contain') tip.classList.remove('on');   // 이미 켰으니 추천은 닫는다
+  const st = document.getElementById('recStatus');
+  if (st) st.textContent = fitMode === 'contain'
+    ? '🖼️ 원본 안 잘리게 — 검정 배경 위에 비율 그대로 · 양옆·위아래 잘림 없음'
+    : '📱 꽉 채우기 — 9:16 화면을 가득 채웁니다';
+  let t = getClipRange()[0];
+  if (mode === 'video' && vid && isFinite(vid.currentTime) && vid.currentTime > 0) t = vid.currentTime;
+  try { drawFrame(t); } catch (e) {}
+  return fitMode;
+}
+// 가로/정사각( aspect > 0.75 )이면 '원본 안 잘리게'를 권하는 안내를 띄운다 — 자동 전환은 하지 않는다
+function updateFitTip() {
+  const tip = document.getElementById('fitTip');
+  if (!tip) return false;
+  let a = 0;
+  if (mode === 'photo' && photos.length) {
+    photos.forEach(p => { const r = fitAspectOf(p); if (r > a) a = r; });   // 가장 가로형인 컷 기준
+  } else if (vid && vid.videoWidth && vid.videoHeight) {
+    a = vid.videoWidth / vid.videoHeight;
+  }
+  const show = a > FIT_TIP_MIN_ASPECT && fitMode !== 'contain';
+  tip.classList.toggle('on', !!show);
+  return !!show;
+}
+
 function drawPhotoKen(item, p, box) {
   const img = item && item.img;
   if (!img || !img.naturalWidth || !img.naturalHeight) return;
   const b = box || { x: 0, y: 300, w: 720, h: 480 };
-  const k = b.h / 480;                      // 화면이 클수록 패닝도 같은 비율로 키운다
   const iw = img.naturalWidth, ih = img.naturalHeight;
+  if (fitMode === 'contain') {                // v3.9.17: 비율 그대로·중앙·잘림 0 (켄번스 줌 끔)
+    const r = containRect(iw, ih, b, FIT_CONTAIN_ZOOM);
+    ctx.drawImage(img, r.x, r.y, r.w, r.h);
+    return;
+  }
+  const k = b.h / 480;                      // 화면이 클수록 패닝도 같은 비율로 키운다
   const base = Math.max(b.w / iw, b.h / ih);
   const s = base * (1 + PHOTO_ZOOM * p);
   const dw = iw * s, dh = ih * s;
@@ -1831,7 +1958,8 @@ function drawPhotoKen(item, p, box) {
 
 function drawVideoCover(v, w, h, x, y, zoom) {
   const vw = v.videoWidth || 16, vh = v.videoHeight || 9;
-  const base = Math.max(w / vw, h / vh) * (zoom || 1);
+  const pick = fitMode === 'contain' ? Math.min : Math.max;   // v3.9.17: contain = 절대 안 잘림
+  const base = pick(w / vw, h / vh) * (zoom || 1);
   const dw = vw * base, dh = vh * base;
   ctx.drawImage(v, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 }
@@ -1843,7 +1971,8 @@ function drawCutAt(item, p, alpha, box) {
   ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
   const v = item.video && item.video.el;
   if (v && v.readyState >= 2 && v.videoWidth) {
-    drawVideoCover(v, b.w, b.h, b.x, b.y, 1 + 0.03 * p);   // 영상 컷은 살짝만 밀어 준다
+    // 영상 컷은 살짝만 밀어 준다 (원본 안 잘리게 모드에서는 밀지 않는다 — 잘림 0)
+    drawVideoCover(v, b.w, b.h, b.x, b.y, fitMode === 'contain' ? 1 : 1 + 0.03 * p);
   } else {
     drawPhotoKen(item, p, b);
   }
@@ -2012,9 +2141,32 @@ function drawTopText3D(t) {
   }
   lines = (lines || []).map(s => String(s == null ? '' : s).trim()).filter(Boolean).slice(0, 2);
   if (!lines.length) return;
+  // v3.9.17: 원본 안 잘리게 모드에서 위쪽 검정 여백이 생기면 그 안에 자막을 올린다(본문과 안 겹침)
+  if (fitMode === 'contain') {
+    const band = fitBands(currentCutAspect(t), BOX_FULL).top;
+    if (band >= FIT_BAND_MIN) { placeTopInBand3D(lines, band); return; }
+  }
   const y1 = Math.round(1280 * 0.26);                    // 상단 1/3 · 26%
   draw3DLine(lines[0], y1, '#ffffff', 54);               // 1줄 흰색
   if (lines[1]) draw3DLine(lines[1], y1 + Math.round(1280 * 0.062), '#FFE135', 54);   // 2줄 노랑
+}
+
+// v3.9.17: 위쪽 검정 여백 안에 자막 2줄을 가운데 정렬 — 배지와도 안 겹치고 여백을 넘지 않는다
+function placeTopInBand3D(lines, band) {
+  const badge = (document.getElementById('badge').value || '').trim();
+  const top = badge ? 104 : 18;              // 배지(56~96px) 아래부터
+  const avail = Math.max(30, band - top - 10);
+  let size = 54, gap = Math.round(size * 1.45);
+  for (let s = 54; s >= 28; s -= 2) {
+    const g = Math.round(s * 1.45);
+    size = s; gap = g;
+    if (s + (lines[1] ? g : 0) <= avail) break;
+  }
+  const block = size + (lines[1] ? gap : 0);
+  const y = top + Math.max(0, Math.round((avail - block) / 2));
+  draw3DLine(lines[0], y, '#ffffff', size);
+  if (lines[1]) draw3DLine(lines[1], y + gap, '#FFE135', size);
+  return { y, size, gap };
 }
 
 // 마지막 컷 하단: 반투명 검은 바 + 흰 작은 글씨 댓글 유도 1줄
@@ -2029,15 +2181,21 @@ function drawCommentBar3D(t) {
   const showFrom = slot - Math.min(2.5, Math.max(1.2, slot * 0.5));
   if (local < showFrom) return;
   const alpha = Math.min(1, (local - showFrom) / 0.35);
+  // v3.9.17: 원본 안 잘리게 모드에서 아래 검정 여백이 넓으면 그 안에 바를 놓는다(카드 글자를 안 가림)
+  let barY = 1074;
+  if (fitMode === 'contain') {
+    const band = fitBands(currentCutAspect(t), BOX_FULL).bottom;
+    if (band >= 80) barY = Math.round(1280 - band + (band - 56) / 2);
+  }
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.fillStyle = 'rgba(0,0,0,0.55)';
-  ctx.fillRect(40, 1074, 640, 56);
+  ctx.fillRect(40, barY, 640, 56);
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 25px sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 360, 1102, 600);
+  ctx.fillText(text, 360, barY + 28, 600);
   ctx.restore();
 }
 
@@ -2081,6 +2239,7 @@ document.getElementById('videoInput').addEventListener('change', (e) => {
     document.getElementById('twistAt').value = (len0 >= 30 ? 22 : Math.max(0.5, +(len0 * 0.55).toFixed(1))).toFixed(1);
     renderBeats();
     document.getElementById('aiStatus').textContent = `영상 준비됨 (${vid.videoWidth}x${vid.videoHeight}, 총 ${d.toFixed(1)}초)`;
+    updateFitTip();                               // v3.9.17: 가로 영상이면 '원본 안 잘리게' 추천
     drawFrame(0);
   };
 });
@@ -2516,7 +2675,8 @@ function drawFrame(t) {
   if (mode === 'photo') {
     drawPhotoStrip(t);
   } else if (vid.readyState >= 2) {
-    const scale = Math.min(720 / vid.videoWidth, 480 / vid.videoHeight);
+    // v3.9.17: 중간 창도 화면 맞춤을 따른다 — 꽉 채우기(자름) / 원본 안 잘리게(검정 여백)
+    const scale = (fitMode === 'contain' ? Math.min : Math.max)(720 / vid.videoWidth, 480 / vid.videoHeight);
     const dw = vid.videoWidth * scale, dh = vid.videoHeight * scale;
     const dx = (720 - dw) / 2, dy = 300 + (480 - dh) / 2;
     ctx.drawImage(vid, 0, 0, vid.videoWidth, vid.videoHeight, dx, dy, dw, dh);
