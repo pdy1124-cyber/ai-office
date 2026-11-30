@@ -130,14 +130,14 @@
   "detail": "[4]"
  },
  {
-  "check": "[링크] 아고다 = 링크프라이스 A100709794",
+  "check": "[링크] 아고다 = 링크프라이스 지면 코드 A100710839",
   "ok": true,
-  "detail": "['https://link.coupang.com/a/i5P7IOoDNk', 'https://cshop.naver.com/gaekkul_shop', 'https://s.click.aliexpress.com/e/_c4UG8Nfr', 'https://click.linkprice.com/click.php?m=agoda&a=A100709794&l=0000']"
+  "detail": "['https://link.coupang.com/a/i5P7IOoDNk', 'https://cshop.naver.com/gaekkul_shop', 'https://s.click.aliexpress.com/e/_c4UG8Nfr', 'https://click.linkprice.com/click.php?m=agoda&a=A100710839&l=0000']"
  },
  {
   "check": "[링크] 기존 3칩 유지",
   "ok": true,
-  "detail": "['https://link.coupang.com/a/i5P7IOoDNk', 'https://cshop.naver.com/gaekkul_shop', 'https://s.click.aliexpress.com/e/_c4UG8Nfr', 'https://click.linkprice.com/click.php?m=agoda&a=A100709794&l=0000']"
+  "detail": "['https://link.coupang.com/a/i5P7IOoDNk', 'https://cshop.naver.com/gaekkul_shop', 'https://s.click.aliexpress.com/e/_c4UG8Nfr', 'https://click.linkprice.com/click.php?m=agoda&a=A100710839&l=0000']"
  },
  {
   "check": "[index] 콘솔·페이지 에러 0",
