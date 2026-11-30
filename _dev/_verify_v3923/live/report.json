@@ -1,0 +1,152 @@
+[
+ {
+  "check": "[390px] 콘솔·페이지 에러 0",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[390px] 칩 4개",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "check": "[390px] 두 줄(2×2)",
+  "ok": true,
+  "detail": "[2, 2]"
+ },
+ {
+  "check": "[390px] 페이지 가로 스크롤 0",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "check": "[390px] 띠 안에서 잘리지 않음",
+  "ok": true,
+  "detail": "340"
+ },
+ {
+  "check": "[390px] 칩 글자 잘림 없음",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[375px] 콘솔·페이지 에러 0",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[375px] 칩 4개",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "check": "[375px] 두 줄(2×2)",
+  "ok": true,
+  "detail": "[2, 2]"
+ },
+ {
+  "check": "[375px] 페이지 가로 스크롤 0",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "check": "[375px] 띠 안에서 잘리지 않음",
+  "ok": true,
+  "detail": "325"
+ },
+ {
+  "check": "[375px] 칩 글자 잘림 없음",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[360px] 콘솔·페이지 에러 0",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[360px] 칩 4개",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "check": "[360px] 두 줄(2×2)",
+  "ok": true,
+  "detail": "[2, 2]"
+ },
+ {
+  "check": "[360px] 페이지 가로 스크롤 0",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "check": "[360px] 띠 안에서 잘리지 않음",
+  "ok": true,
+  "detail": "310"
+ },
+ {
+  "check": "[360px] 칩 글자 잘림 없음",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[320px] 콘솔·페이지 에러 0",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[320px] 칩 4개",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "check": "[320px] 두 줄(2×2)",
+  "ok": true,
+  "detail": "[2, 2]"
+ },
+ {
+  "check": "[320px] 페이지 가로 스크롤 0",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "check": "[320px] 띠 안에서 잘리지 않음",
+  "ok": true,
+  "detail": "270"
+ },
+ {
+  "check": "[320px] 칩 글자 잘림 없음",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[768px] 콘솔 에러 0",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[768px] 4칩 한 줄",
+  "ok": true,
+  "detail": "[4]"
+ },
+ {
+  "check": "[링크] 아고다 = 링크프라이스 A100709794",
+  "ok": true,
+  "detail": "['https://link.coupang.com/a/i5P7IOoDNk', 'https://cshop.naver.com/gaekkul_shop', 'https://s.click.aliexpress.com/e/_c4UG8Nfr', 'https://click.linkprice.com/click.php?m=agoda&a=A100709794&l=0000']"
+ },
+ {
+  "check": "[링크] 기존 3칩 유지",
+  "ok": true,
+  "detail": "['https://link.coupang.com/a/i5P7IOoDNk', 'https://cshop.naver.com/gaekkul_shop', 'https://s.click.aliexpress.com/e/_c4UG8Nfr', 'https://click.linkprice.com/click.php?m=agoda&a=A100709794&l=0000']"
+ },
+ {
+  "check": "[index] 콘솔·페이지 에러 0",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[index] title v3.9.23",
+  "ok": true,
+  "detail": "Park Lab AI Office v3.9.23 · AI 자동 쇼츠 · 팀 대시보드"
+ }
+]
