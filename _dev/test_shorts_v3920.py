@@ -97,10 +97,10 @@ check('[문서] 사용설명서에 3칩·스크롤 없이 안내',
       '특가 3칩(쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵)' in html and
       '옆으로 밀지 않아도 3개가 한 줄에 다 보입니다' in html)
 check('[문서] 소스 주석도 3칩 기준', 'v3.9.20부터 3개(쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵)' in html)
-check('[문서] index.html v3.9.20', 'Park Lab AI Office v3.9.20' in index_html)
+check('[문서] index.html v3.9.20 이상', 'Park Lab AI Office v3.9.20' in index_html or 'Park Lab AI Office v3.9.21' in index_html)
 check('[문서] index.html 업데이트 내역 v3.9.20', 'ai-office v3.9.20 쇼츠 특가 3칩' in index_html)
 check('[문서] README.md v3.9.20 섹션', '## v3.9.20' in readme)
-check('[문서] README.md 현행 버전 표기(v3.9.20 · 피클 5계정)', 'v3.9.20 · 피클 5계정' in readme)
+check('[문서] README.md 현행 버전 표기(v3.9.20 이상 · 피클 5계정)', 'v3.9.20 · 피클 5계정' in readme or 'v3.9.21 · 피클 5계정' in readme)
 
 # ── ⑥ 다른 기능 무손상(광고 띠 밖) ──
 check('[보존] STEP 1 ~ 광고 띠 ~ STEP 2 자리 유지',

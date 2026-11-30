@@ -102,18 +102,19 @@ T('3D 프리셋 적용 — 채널·스타일·길이·기본 문구', function()
   eq(is3D(), true, 'is3D');
   eq(mode, 'photo', 'mode');
   eq(document.getElementById('clipStart').value, 0, 'clipStart');
-  eq(document.getElementById('clipEnd').value, '20.0', 'clipEnd');
+  eq(document.getElementById('clipEnd').value, '25.0', 'clipEnd');
   eq(document.getElementById('hook1').value, '골프카트 탈 때', 'hook1');
-  eq(document.getElementById('hook2').value, '꼭 있는 유형 3가지 🚩', 'hook2');
+  eq(document.getElementById('hook2').value, '꼭 있는 유형 4가지 🚩', 'hook2');
   eq(document.getElementById('pinnedComment').value, '여러분 동반자는 몇 번? 댓글로 알려주세요!', 'pinned');
   const caps = JSON.parse(document.getElementById('captionsJson').value);
-  eq(caps.length, 4, 'captions 수');
+  eq(caps.length, 5, 'captions 수 = 제목 1 + 유형 4');
   eq(caps[0].lines.length, 2, '1컷 2줄');
   eq(caps[0].start, 0, '1컷 시작');
-  eq(caps[3].end, 20, '4컷 끝');
+  eq(caps[4].end, 25, '5컷(마지막) 끝');
   has(caps[1].lines[0], '①', '2컷 ①');
   has(caps[2].lines[0], '②', '3컷 ②');
   has(caps[3].lines[0], '③', '4컷 ③');
+  has(caps[4].lines[0], '④', '5컷 ④');
 });
 
 T('3D 비트시트 — 제목 훅 + ①②③ 유형', function(){
@@ -127,12 +128,12 @@ T('3D 비트시트 — 제목 훅 + ①②③ 유형', function(){
   no(h, '반전 2', '3D에는 반전 칩 없음');
 });
 
-T('3D 사진 4장 · 5초씩 20초', function(){
+T('3D 사진 4장 · 제목 1 + 유형 4 = 25초', function(){
   eq(mode, 'photo', 'mode');
-  document.getElementById('clipEnd').value = '20';
+  document.getElementById('clipEnd').value = '25';
   renderPhotos(); renderBeats();
   const b = beatTimes();
-  eq(b.len, 20, 'len');
+  eq(b.len, 25, 'len');
   const h = document.getElementById('photoCuts').innerHTML;
   has(h, '컷 4', '컷 카드');
 });
@@ -141,7 +142,7 @@ T('3D 렌더 — 1컷 상단 흰 줄 + 노랑 줄 + 굵은 검정 테두리', fu
   __draw.length = 0;
   drawFrame(1.0);
   const t1 = findText('골프카트 탈 때');
-  const t2 = findText('꼭 있는 유형 3가지');
+  const t2 = findText('꼭 있는 유형 4가지');
   if (!t1.length) throw new Error('흰 줄 없음');
   if (!t2.length) throw new Error('노랑 줄 없음');
   eq(t1[0][4], '#ffffff', '1줄 색');
@@ -157,7 +158,7 @@ T('3D 렌더 — 1컷 상단 흰 줄 + 노랑 줄 + 굵은 검정 테두리', fu
   if (t2[0][0].indexOf('🚩') < 0) throw new Error('2줄 이모지 없음');
 });
 
-T('3D 렌더 — 2·3·4컷은 ① ② ③ 유형 자막으로 바뀐다', function(){
+T('3D 렌더 — 사진 1은 제목(0~5s)·①(5~10s) 두 컷, 사진 2부터 ② ③ ④', function(){
   __draw.length = 0; drawFrame(2.0);
   if (!findText('골프카트 탈 때').length) throw new Error('1컷 제목 없음');
   __draw.length = 0; drawFrame(6.0);
@@ -168,6 +169,9 @@ T('3D 렌더 — 2·3·4컷은 ① ② ③ 유형 자막으로 바뀐다', funct
   __draw.length = 0; drawFrame(16.0);
   if (!findText('③ ').length) throw new Error('4컷 ③ 없음');
   if (!findText('🎒').length && !findText('😶').length) throw new Error('이모지 없음');
+  __draw.length = 0; drawFrame(21.0);
+  if (!findText('④ ').length) throw new Error('5컷 ④ 없음');
+  if (findText('⑤ ').length) throw new Error('5컷에 ⑤가 나옴 — 유형은 사진 수(4)까지');
 });
 
 T('3D 렌더 — 화면 꽉 채움(720x1280 cover) · 하단 검은 박스 없음', function(){
@@ -178,7 +182,7 @@ T('3D 렌더 — 화면 꽉 채움(720x1280 cover) · 하단 검은 박스 없�
 });
 
 T('3D 렌더 — 마지막 컷 하단 댓글 바(반투명 검은 바 + 흰 작은 글씨)', function(){
-  __draw.length = 0; drawFrame(19.0);
+  __draw.length = 0; drawFrame(24.0);
   const bar = rects().filter(r => r[1] === 1074 && r[2] === 640 && r[3] === 56);
   if (!bar.length) throw new Error('댓글 바 없음: ' + JSON.stringify(rects()));
   if (String(bar[0][4]).indexOf('rgba(0,0,0,0.55)') < 0) throw new Error('바 색: ' + bar[0][4]);
@@ -194,9 +198,9 @@ T('3D 렌더 — 컷4 초반(16초)에는 댓글 바 없음', function(){
   if (bar.length) throw new Error('너무 이르게 바가 나옴');
 });
 
-T('3D 렌더 — 전 구간 무예외 (0~20초)', function(){
-  for (let t = 0; t <= 20; t += 0.25) drawFrame(t);
-  drawFrame(4.99); drawFrame(5.0); drawFrame(9.99); drawFrame(19.99);
+T('3D 렌더 — 전 구간 무예외 (0~25초)', function(){
+  for (let t = 0; t <= 25; t += 0.25) drawFrame(t);
+  drawFrame(4.99); drawFrame(5.0); drawFrame(9.99); drawFrame(24.99);
 });
 
 T('3D AI 프롬프트 — 픽사 일관 캐릭터 + 4컷 자막 구조', function(){
@@ -216,16 +220,16 @@ T('자막 스타일 토글 · 채널 이동 시 자동 복귀', function(){
   document.getElementById('channel').value = '3D유형';
   applyChannel();
   eq(document.getElementById('capStyle').value, '3d', '3D 채널 → 3d');
-  eq(document.getElementById('clipEnd').value, '20.0', '3D 채널 길이 20초');
+  eq(document.getElementById('clipEnd').value, '25.0', '3D 채널 길이 25초');
 });
 
 T('기본 스타일 유지 — 반전 비트·하단 검은 박스 자막', function(){
   document.getElementById('channel').value = '공통'; applyChannel();
   document.getElementById('capStyle').value = 'std'; onCapStyleChange();
   eq(is3D(), false, 'is3D');
-  eq(document.getElementById('clipEnd').value, '20.0', '길이');
+  eq(document.getElementById('clipEnd').value, '25.0', '길이');
   renderBeats();
-  has(document.getElementById('beatSheet').innerHTML, '반전 11.0s', '20초 반전 55%');
+  has(document.getElementById('beatSheet').innerHTML, '반전 13.8s', '25초 반전 55%');
   document.getElementById('captionsJson').value = JSON.stringify([{start:0,end:3,lines:['첫째 줄','둘째 줄']}]);
   __draw.length = 0; drawFrame(1.0);
   const box = rrects().filter(r => r[1] === 892 && r[2] === 628 && r[3] === 158);
@@ -234,18 +238,18 @@ T('기본 스타일 유지 — 반전 비트·하단 검은 박스 자막', func
   for (let t = 0; t <= 20; t += 0.5) drawFrame(t);
 });
 
-T('3D 8장 → 40초 (장수 × 5초, 최대 42)', function(){
+T('3D 8장 → 45초 (제목 1 + 유형 8)', function(){
   photos = [];
   document.getElementById('channel').value = '3D유형';
   document.getElementById('capStyle').value = '3d';
   for (let i = 0; i < 8; i++) photo(i);
   const n = photos.length;
-  const len = Math.min(42, Math.max(5, n * 5));
+  const len = (n + 1) * 5;
   document.getElementById('clipEnd').value = len.toFixed(1);
   renderBeats();
-  eq(beatTimes().len, 40, 'len');
-  has(document.getElementById('beatSheet').innerHTML, '⑦ 유형', '8컷 칩');
-  drawFrame(39.5);
+  eq(beatTimes().len, 45, 'len');
+  has(document.getElementById('beatSheet').innerHTML, '⑧ 유형', '9칩');
+  drawFrame(44.5);
 });
 
 T('사진 없는 3D에서도 렌더 무예외', function(){

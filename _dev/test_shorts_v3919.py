@@ -60,21 +60,21 @@ T('사진 프롬프트 — 1:1 매칭 규칙·금지 예시가 들어간다', fu
   has(p, '화면 설명은 사진에 실제로 보이는 것만', '기존 규칙 유지');
 });
 
-T('3D 프롬프트 — 사진 i = 컷 i · captions[1] 은 [사진 2] 만', function(){
+T('3D 프롬프트 — 사진 k = captions[k](k번 유형) · 사진 1은 제목·① 두 컷 (v3.9.21)', function(){
   photos = [];
   document.getElementById('channel').value = '3D유형';
   document.getElementById('capStyle').value = '3d';
-  const p = buildPrompt(20, 4);
+  const p = buildPrompt(25, 4);
   has(p, '[1:1 엄수 — 1칸 밀림 금지]', '1:1 헤더');
-  has(p, '사진 i번째 = i번째 컷', 'i=k 규칙');
-  has(p, 'captions[i](i = 0 … 3)', 'N컷 범위');
-  has(p, '절대 [사진 1]의 내용을 captions[1](2컷)에 쓰지 마세요', '금지 규칙');
-  has(p, 'captions[1]에 헬스장·거울 셀카를 쓰면 오답', '오답 예시');
+  has(p, '사진 k번째 = captions[k](k = 1 … 4)', 'k 규칙');
+  has(p, '사진 1은 제목 captions[0]과 ① captions[1] 두 컷', '사진 1 두 컷');
+  has(p, '절대 앞 사진의 내용을 다음 유형 자막에 쓰지 마세요', '금지 규칙');
+  has(p, 'captions[1]에 침대 브릿지를 쓰면 오답', '오답 예시');
   has(p, 'cuts[i]는 [사진 i+1] 전용', 'cuts 1:1');
-  // 사진 6장이면 범위도 6컷으로 늘어난다
-  const p6 = buildPrompt(30, 6);
-  has(p6, 'captions[i](i = 0 … 5)', '6컷 범위');
-  has(p6, '유형 5가지', '유형 수');
+  // 사진 6장이면 유형도 6가지 · 자막 7개
+  const p6 = buildPrompt(35, 6);
+  has(p6, 'captions[k](k = 1 … 6)', '6장 범위');
+  has(p6, '유형 6가지', '유형 수');
   document.getElementById('capStyle').value = 'auto';
   document.getElementById('channel').value = '공통'; applyChannel();
 });
@@ -441,14 +441,14 @@ chk('3D 자막 y = 13% (TOP3D_Y_RATIO)', 'const TOP3D_Y_RATIO = 0.13;' in src an
 chk('3D 자막 옛 y(26%) 제거', '1280 * 0.26' not in src)
 chk('contain 여백 배치 유지', 'placeTopInBand3D(lines, band)' in src)
 chk('사진 프롬프트 1:1 규칙', '1칸 밀림 금지' in src and 'captions[i](i = 0 … ${photoCount - 1})' in src)
-chk('3D 프롬프트 1:1 규칙', '사진 i번째 = i번째 컷' in src and '오답입니다' in src)
+chk('3D 프롬프트 1:1 규칙', '사진 k번째 = captions[k]' in src and '오답입니다' in src)
 chk('사진 라벨 captures[k-1]', 'captions[${idx}]' in src)
 chk('사용설명서 v3.9.19 멀티 클립', '영상 여러 개 = 하이라이트 이어 붙이기(v3.9.19)' in html)
 chk('사용설명서 v3.9.19 1:1·얼굴 회피', '사진↔자막 1:1 · 3D 자막 얼굴 회피(v3.9.19)' in html)
 chk('사용설명서 3D 자막 13%', '상단 13%(≈166px' in html)
-chk('index.html v3.9.19 이상', 'Park Lab AI Office v3.9.19' in index_html or 'Park Lab AI Office v3.9.20' in index_html)
+chk('index.html v3.9.19 이상', 'Park Lab AI Office v3.9.19' in index_html or 'Park Lab AI Office v3.9.20' in index_html or 'Park Lab AI Office v3.9.21' in index_html)
 chk('index.html 업데이트 내역 v3.9.19', 'ai-office v3.9.19' in index_html)
 chk('README.md v3.9.19 섹션', '## v3.9.19' in readme)
-chk('README.md 현행 버전 표기', 'v3.9.19' in readme.split('\n')[2])
+chk('README.md 현행 버전 표기', 'v3.9.19' in readme.split('\n')[2] or 'v3.9.21' in readme.split('\n')[2])
 
 sys.exit(0 if (fail_n == 0 and fail_markup == 0) else 1)

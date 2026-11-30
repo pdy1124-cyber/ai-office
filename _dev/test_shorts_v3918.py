@@ -45,72 +45,72 @@ T('photoLen — 사진 1장 = 1컷 = 5초, 장수 제한·42초 상한 없음', 
   ok(PHOTO_MAX === Infinity, 'PHOTO_MAX 는 제한 없음: ' + PHOTO_MAX);
 });
 
-T('사진 없이 프리셋 — 기본 4컷 20초 · 라벨은 (사진 컷 맞춤)', function(){
+T('사진 없이 프리셋 — 기본 4장 기준 25초 · 라벨은 (사진 컷 맞춤)', function(){
   photos = [];
   apply3DPreset();
-  eq(document.getElementById('clipEnd').value, '20.0', '기본 길이');
-  eq(caps().length, 4, '기본 자막 4컷');
+  eq(document.getElementById('clipEnd').value, '25.0', '기본 길이');
+  eq(caps().length, 5, '기본 자막 5컷(제목 1 + 유형 4)');
   has(optTxt(), '사진 컷 맞춤', '옵션 라벨');
   has(btnTxt(), '사진 컷 맞춤', '버튼 라벨');
-  has(hintTxt(), '1장 = 1컷 × 5초', '안내문');
+  has(hintTxt(), '1장 = 1유형 × 5초', '안내문');
 });
 
-T('4장 → 4컷 · 20초', function(){
+T('4장 → 제목 1 + 유형 4 = 25초', function(){
   apply3DPreset();
   const len = withPhotos(4);
-  eq(len, 20, 'len'); eq(document.getElementById('clipEnd').value, '20.0', 'clipEnd');
-  eq(caps().length, 4, '자막 4컷'); eq(caps()[3].end, 20, '4컷 끝');
-  has(optTxt(), '20초 · 4컷', '옵션'); has(btnTxt(), '지금 사진 4장', '버튼');
-  has(hintTxt(), '사진 <b>4장</b>', '안내'); has(hintTxt(), '4컷 · 20초', '안내 켵수');
+  eq(len, 25, 'len'); eq(document.getElementById('clipEnd').value, '25.0', 'clipEnd');
+  eq(caps().length, 5, '자막 5컷'); eq(caps()[4].end, 25, '마지막 컷 끝');
+  has(optTxt(), '25초 · 유형 4', '옵션'); has(btnTxt(), '지금 사진 4장', '버튼');
+  has(hintTxt(), '사진 <b>4장</b>', '안내'); has(hintTxt(), '유형 4컷 · 25초', '안내 컷수');
 });
 
-T('6장 → 6컷 · 30초 (고정 20초가 아니다)', function(){
+T('6장 → 제목 1 + 유형 6 = 35초', function(){
   apply3DPreset();
   const len = withPhotos(6);
-  eq(len, 30, 'len'); eq(document.getElementById('clipEnd').value, '30.0', 'clipEnd');
-  eq(caps().length, 6, '자막 6컷');
-  eq(caps()[5].end, 30, '6컷 끝');
-  eq(caps()[1].start, 5, '컷당 5초'); eq(caps()[4].start, 20, '5컷 시작');
-  has(optTxt(), '30초 · 6컷', '옵션'); has(btnTxt(), '30초 · 6컷', '버튼');
-  has(hintTxt(), '6컷 · 30초', '안내');
+  eq(len, 35, 'len'); eq(document.getElementById('clipEnd').value, '35.0', 'clipEnd');
+  eq(caps().length, 7, '자막 7컷');
+  eq(caps()[6].end, 35, '마지막 컷 끝');
+  eq(caps()[1].start, 5, '컷당 5초'); eq(caps()[5].start, 25, '6컷 시작');
+  has(optTxt(), '35초 · 유형 6', '옵션'); has(btnTxt(), '35초 · 유형 6', '버튼');
+  has(hintTxt(), '유형 6컷 · 35초', '안내');
 });
 
-T('8장 → 8컷 · 40초', function(){
-  apply3DPreset(); eq(withPhotos(8), 40, 'len');
-  eq(caps().length, 8, '자막 8컷'); has(optTxt(), '40초 · 8컷', '옵션');
+T('8장 → 45초', function(){
+  apply3DPreset(); eq(withPhotos(8), 45, 'len');
+  eq(caps().length, 9, '자막 9컷'); has(optTxt(), '45초 · 유형 8', '옵션');
 });
 
-T('12장 → 12컷 · 60초 (42초 상한 없음)', function(){
-  apply3DPreset(); eq(withPhotos(12), 60, 'len');
-  eq(caps().length, 12, '자막 12컷'); eq(caps()[11].end, 60, '12컷 끝');
-  has(optTxt(), '60초 · 12컷', '옵션');
-  const r = getClipRange(); eq(r[0], 0, 'clipStart'); eq(r[1], 60, '42초로 잘리지 않는다');
+T('12장 → 65초 (42초 상한 없음)', function(){
+  apply3DPreset(); eq(withPhotos(12), 65, 'len');
+  eq(caps().length, 13, '자막 13컷'); eq(caps()[12].end, 65, '마지막 컷 끝');
+  has(optTxt(), '65초 · 유형 12', '옵션');
+  const r = getClipRange(); eq(r[0], 0, 'clipStart'); eq(r[1], 65, '42초로 잘리지 않는다');
 });
 
-T('20장 → 20컷 · 100초 · 컷당 5초', function(){
-  apply3DPreset(); eq(withPhotos(20), 100, 'len');
-  eq(caps().length, 20, '자막 20컷'); eq(caps()[19].end, 100, '20컷 끝');
-  has(optTxt(), '100초 · 20컷', '옵션');
-  ok(getClipRange()[1] >= 100, 'clip 범위가 100초 이상: ' + getClipRange()[1]);
+T('20장 → 105초 · 컷당 5초', function(){
+  apply3DPreset(); eq(withPhotos(20), 105, 'len');
+  eq(caps().length, 21, '자막 21컷'); eq(caps()[20].end, 105, '마지막 컷 끝');
+  has(optTxt(), '105초 · 유형 20', '옵션');
+  ok(getClipRange()[1] >= 105, 'clip 범위가 105초 이상: ' + getClipRange()[1]);
 });
 
 T('사진을 빼면 컷 수·총 길이도 그만큼 줄어든다 (6장 → 5장)', function(){
   apply3DPreset(); withPhotos(6);
   removePhoto(5);
   eq(photos.length, 5, '사진 5장');
-  eq(document.getElementById('clipEnd').value, '25.0', 'clipEnd');
-  eq(caps().length, 5, '자막 5컷');
-  has(optTxt(), '25초 · 5컷', '옵션');
+  eq(document.getElementById('clipEnd').value, '30.0', 'clipEnd');
+  eq(caps().length, 6, '자막 6컷');
+  has(optTxt(), '30초 · 유형 5', '옵션');
   removePhoto(4); removePhoto(3);
-  eq(document.getElementById('clipEnd').value, '15.0', '3장 → 15초');
+  eq(document.getElementById('clipEnd').value, '20.0', '3장 → 20초');
 });
 
-T('사진을 다 빼면 기본 4컷 20초로 되돌아간다', function(){
+T('사진을 다 빼면 기본 4장 25초로 되돌아간다', function(){
   apply3DPreset(); withPhotos(6);
   clearPhotos();
   eq(photos.length, 0, '사진 0장');
-  eq(document.getElementById('clipEnd').value, '20.0', 'clipEnd');
-  eq(caps().length, 4, '자막 4컷');
+  eq(document.getElementById('clipEnd').value, '25.0', 'clipEnd');
+  eq(caps().length, 5, '자막 5컷');
   has(optTxt(), '사진 컷 맞춤', '옵션');
 });
 
@@ -118,9 +118,9 @@ T('1컷 제목 훅 "유형 N가지" 숫자도 장수에 맞춰진다 (직접 쓴
   apply3DPreset();
   document.getElementById('hook2').value = '꼭 있는 유형 3가지 🚩';
   withPhotos(6);
-  eq(document.getElementById('hook2').value, '꼭 있는 유형 5가지 🚩', '6장 → 5가지');
+  eq(document.getElementById('hook2').value, '꼭 있는 유형 6가지 🚩', '6장 → 6가지');
   withPhotos(10);
-  eq(document.getElementById('hook2').value, '꼭 있는 유형 9가지 🚩', '10장 → 9가지');
+  eq(document.getElementById('hook2').value, '꼭 있는 유형 10가지 🚩', '10장 → 10가지');
   document.getElementById('hook2').value = '회식 자리 꼭 있는 유형들 😶';
   withPhotos(4);
   eq(document.getElementById('hook2').value, '회식 자리 꼭 있는 유형들 😶', '직접 문구 유지');
@@ -130,69 +130,70 @@ T('자막이 이미 N컷과 맞으면 안 건드린다 (AI·직접 자막 보존
   apply3DPreset();
   withPhotos(4);
   const mine = [{ start:0, end:5, lines:['내 제목','내 부제 🚩'] }];
-  for (let i = 1; i < 4; i++) mine.push({ start:i*5, end:(i+1)*5, lines:['내 유형 '+i,'설명 😀'] });
+  for (let i = 1; i <= 4; i++) mine.push({ start:i*5, end:(i+1)*5, lines:['내 유형 '+i,'설명 😀'] });
   document.getElementById('captionsJson').value = JSON.stringify(mine);
-  sync3DCaptions(20, 4);
+  sync3DCaptions(25, 4);
   eq(caps()[0].lines[0], '내 제목', '내 자막 유지');
   withPhotos(6);
-  eq(caps().length, 6, '장수가 바뀌면 샘플로 다시');
+  eq(caps().length, 7, '장수가 바뀌면 샘플로 다시');
 });
 
-T('비트시트 — 10장이면 제목 훅 + ①~⑨ 10칩', function(){
+T('비트시트 — 10장이면 제목 훅 + ①~⑩ 11칩', function(){
   apply3DPreset(); withPhotos(10);
   const h = document.getElementById('beatSheet').innerHTML;
   has(h, '제목 훅', '1컷');
-  has(h, '① 유형', '2컷'); has(h, '⑨ 유형', '10컷');
-  no(h, '⑩ 유형', '11컷은 없음');
-  has(h, '총 50.0초', '총 길이');
+  has(h, '① 유형', '2컷'); has(h, '⑩ 유형', '11컷');
+  no(h, '⑪ 유형', '12컷은 없음');
+  has(h, '총 55.0초', '총 길이');
 });
 
 T('마지막 컷 댓글 유도 바 — 4컷이 아니라 6번째 컷(마지막)에만 붙는다', function(){
   apply3DPreset();
   withPhotos(6);
   document.getElementById('pinnedComment').value = '여러분 동반자는 몇 번? 댓글로 알려주세요!';
-  __draw.length = 0; drawFrame(5 * 3 + 1);          // 4번째 컷(16초) — 예전 4컷 기준이면 여기가 마지막
-  eq(findText('동반자').length, 0, '4번째 컷에는 안 붙음');
-  __draw.length = 0; drawFrame(29);                 // 6번째 컷 끝부분
+  __draw.length = 0; drawFrame(5 * 3 + 1);          // 16초(사진 4) — 마지막이 아님
+  eq(findText('동반자').length, 0, '중간 컷에는 안 붙음');
+  __draw.length = 0; drawFrame(34);                 // 마지막 슬롯(30~35초) 끝부분
   eq(findText('동반자').length, 1, '마지막 컷에 붙음');
-  __draw.length = 0; drawFrame(25.6);               // 6번째 컷 시작 — 아직 안 붙음
+  __draw.length = 0; drawFrame(30.6);               // 마지막 슬롯 시작 — 아직 안 붙음
   eq(findText('동반자').length, 0, '마지막 컷이라도 끝부분 전에는 숨김');
 });
 
-T('AI 프롬프트 — 6장이면 6컷 · 30.0초 · 유형 5가지', function(){
+T('AI 프롬프트 — 6장이면 7컷 · 35.0초 · 유형 6가지', function(){
   apply3DPreset(); withPhotos(6);
-  const p = buildPrompt3D(30, 6);
-  has(p, '사진 6장 = 6컷', '컷 수');
-  has(p, '30.0초', '총 길이'); has(p, '1컷 = 5초', '컷당');
-  has(p, '유형 5가지', '유형 개수');
-  has(p, 'captions는 정확히 6개', '자막 개수');
+  const p = buildPrompt3D(35, 6);
+  has(p, '사진 6장을 1장도 버리지 않습니다', '컷 구성');
+  has(p, '35.0초', '총 길이');
+  has(p, '유형 6가지', '유형 개수');
+  has(p, 'captions는 정확히 7개', '자막 개수');
   has(p, 'cuts는 사진 6장과 똑같은 수', 'cuts 개수');
   no(p, 'N가지', '문자 N 남지 않음');
-  ok(p.indexOf('"clip_end": 30.0') >= 0, 'JSON clip_end 30.0');
+  ok(p.indexOf('"clip_end": 35.0') >= 0, 'JSON clip_end 35.0');
 });
 
-T('AI 프롬프트 — 4장이면 예전처럼 4컷 · 20초 · 유형 3가지', function(){
+T('AI 프롬프트 — 4장이면 제목 1 + 유형 4 = 25초', function(){
   apply3DPreset(); withPhotos(4);
-  const p = buildPrompt3D(20, 4);
-  has(p, '사진 4장 = 4컷', '4컷'); has(p, '유형 3가지', '3가지'); has(p, '20.0초', '20초');
+  const p = buildPrompt3D(25, 4);
+  has(p, '사진 4장을 1장도 버리지 않습니다', '구성'); has(p, '유형 4가지', '4가지'); has(p, '25.0초', '25초');
+  has(p, 'captions는 정확히 5개', '자막 5개');
 });
 
-T('AI 프롬프트 — 15장(12장 초과)이면 균등 샘플 안내 + 15컷 전부', function(){
+T('AI 프롬프트 — 15장(12장 초과)이면 균등 샘플 안내 + 유형 15가지', function(){
   apply3DPreset(); withPhotos(15);
-  const p = buildPrompt3D(75, 15);
-  has(p, '사진 15장 = 15컷', '15컷');
-  has(p, '75.0초', '75초');
+  const p = buildPrompt3D(80, 15);
+  has(p, '사진 15장을 1장도 버리지 않습니다', '15장 구성');
+  has(p, '80.0초', '80초');
   has(p, '15장이라 그중 12장만', '샘플 안내');
-  has(p, '유형 14가지', '14가지');
+  has(p, '유형 15가지', '15가지');
 });
 
 T('사진 1~20장 · 어떤 장수든 미리보기 무예외', function(){
   apply3DPreset();
   for (let n = 1; n <= 20; n++) {
     withPhotos(n);
-    eq(document.getElementById('clipEnd').value, (n * 5).toFixed(1), n + '장 길이');
-    eq(caps().length, n, n + '장 자막 수');
-    for (let t = 0; t < n * 5; t += 2.5) { __draw.length = 0; drawFrame(t); }
+    eq(document.getElementById('clipEnd').value, ((n + 1) * 5).toFixed(1), n + '장 길이');
+    eq(caps().length, n + 1, n + '장 자막 수(제목+유형)');
+    for (let t = 0; t < (n + 1) * 5; t += 2.5) { __draw.length = 0; drawFrame(t); }
   }
 });
 '''
@@ -243,22 +244,22 @@ chk('JS fit3DLength → refitPhotoLength', 'function fit3DLength() { return refi
 chk('JS update3DUI 가 옵션·버튼·안내·훅2 갱신', 'function update3DUI()' in src and
     "getElementById('p3dOpt')" in src and "getElementById('preset3dBtn')" in src)
 chk('JS sync3DCaptions', 'function sync3DCaptions(' in src)
-chk('loadPhotos 가 photoLen(n) 사용', 'const len = photoLen(n);' in src)
+chk('loadPhotos 가 photoFlowLen(n) 사용 (3D는 N+1컷)', 'const len = photoFlowLen(n);' in src)
 chk('removePhoto 가 refitPhotoLength', re.search(r'function removePhoto\(i\)[\s\S]{0,700}refitPhotoLength\(\)', src) is not None)
 chk('clearPhotos 가 refitPhotoLength', re.search(r'function clearPhotos\(\)[\s\S]{0,900}refitPhotoLength\(\)', src) is not None)
 chk('getClipRange 사진 모드 상한 = photoMaxLen()', 'const max = photo ? photoMaxLen() :' in src)
-chk('AI 적용 후 사진은 N×5초 고정(42초 강제 제외)',
-    "if (mode === 'photo') ce = cs + photoLen(Math.max(1, photos.length));" in src)
-chk('buildPrompt3D 유형 types = n-1', 'const types = Math.max(1, n - 1);' in src)
+chk('AI 적용 후 사진은 (N+1)×5초 고정(42초 강제 제외)',
+    "if (mode === 'photo') ce = cs + photoFlowLen(Math.max(1, photos.length));" in src)
+chk('buildPrompt3D 유형 types = n (사진 1장도 버리지 않음)', 'const types = n;' in src)
 chk('buildPrompt3D 12장 초과 균등 샘플 안내', 'PHOTO_AI_MAX}장만 같은 간격으로 골라' in src)
 chk('photoParts 균등 샘플', 'picks.push(Math.round(k * (all.length - 1)' in src)
 chk('clipEnd 라벨 — 사진 1장 = 1컷 × 5초', '사진 1장 = 1컷 × 5초' in src)
 chk('사용설명서 — 장수 제한 없이', '사진은 <b>장수 제한 없이</b>' in html)
 chk('사용설명서 — N컷 × 5초', 'N컷 × 5초' in html)
 chk('사용설명서 — 42초 상한 없음', '42초 상한 없음' in html)
-chk('index.html v3.9.18 이상', 'Park Lab AI Office v3.9.18' in index_html or 'Park Lab AI Office v3.9.19' in index_html or 'Park Lab AI Office v3.9.20' in index_html)
+chk('index.html v3.9.18 이상', 'Park Lab AI Office v3.9.18' in index_html or 'Park Lab AI Office v3.9.19' in index_html or 'Park Lab AI Office v3.9.20' in index_html or 'Park Lab AI Office v3.9.21' in index_html)
 chk('index.html 업데이트 내역 v3.9.18', 'ai-office v3.9.18' in index_html)
 chk('README.md v3.9.18 섹션', '## v3.9.18' in readme)
-chk('README.md 현행 버전 표기', 'v3.9.18' in readme.split('\n')[2] or 'v3.9.19' in readme.split('\n')[2])
+chk('README.md 현행 버전 표기', 'v3.9.18' in readme.split('\n')[2] or 'v3.9.19' in readme.split('\n')[2] or 'v3.9.21' in readme.split('\n')[2])
 
 sys.exit(0 if (not fail_n and fail_markup == 0) else 1)

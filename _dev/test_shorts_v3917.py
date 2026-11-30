@@ -86,7 +86,7 @@ T('contain — 16:9 가로도 720×405 전체가 다 보인다(양옆 잘림 0)'
 T('contain — 상단 흰+노랑 자막이 위 검정 여백(0~280) 안으로 올라간다', function(){
   apply3DPreset(); four(1000, 1000); setFit('contain', null);
   __draw.length = 0; drawFrame(1.0);
-  const t1 = findText('골프카트 탈 때'), t2 = findText('꼭 있는 유형 3가지');
+  const t1 = findText('골프카트 탈 때'), t2 = findText('꼭 있는 유형 4가지');
   if (!t1.length) throw new Error('1줄 없음');
   if (!t2.length) throw new Error('2줄 없음');
   const band = fitBands(1.0, BOX_FULL).top;
@@ -100,7 +100,7 @@ T('contain — 상단 흰+노랑 자막이 위 검정 여백(0~280) 안으로 �
 T('contain — 4:5 도 자막이 위 여백(190) 안에서 작아져 들어간다', function(){
   apply3DPreset(); four(800, 1000); setFit('contain', null);
   __draw.length = 0; drawFrame(1.0);
-  const t1 = findText('골프카트 탈 때'), t2 = findText('꼭 있는 유형 3가지');
+  const t1 = findText('골프카트 탈 때'), t2 = findText('꼭 있는 유형 4가지');
   if (!t1.length || !t2.length) throw new Error('자막 없음');
   ok(t2[0][2] + 30 <= 190, '4:5 자막이 사진 위로 내려옴: ' + t2[0][2]);
   ok(t1[0][2] >= 0, 'y<0');
@@ -276,9 +276,9 @@ chk('updateFitTip 연결 — renderPhotos·setMode·영상 로드',
     src.count('updateFitTip()') >= 3)
 
 chk('사용설명서 v3.9.17 항목', '화면 맞춤' in html and 'v3.9.17' in html)
-chk('index.html v3.9.17 이상', ('Park Lab AI Office v3.9.17' in index_html) or ('Park Lab AI Office v3.9.18' in index_html) or ('Park Lab AI Office v3.9.19' in index_html) or ('Park Lab AI Office v3.9.20' in index_html))
+chk('index.html v3.9.17 이상', ('Park Lab AI Office v3.9.17' in index_html) or ('Park Lab AI Office v3.9.18' in index_html) or ('Park Lab AI Office v3.9.19' in index_html) or ('Park Lab AI Office v3.9.20' in index_html) or ('Park Lab AI Office v3.9.21' in index_html))
 chk('index.html 업데이트 내역 v3.9.17', 'ai-office v3.9.17 쇼츠 화면 맞춤' in index_html)
 chk('README.md v3.9.17 섹션', '## v3.9.17 화면 맞춤' in readme)
-chk('README.md 현행 버전 표기', any(v in readme.split('\n')[2] for v in ('v3.9.17','v3.9.18','v3.9.19')))
+chk('README.md 현행 버전 표기', any(v in readme.split('\n')[2] for v in ('v3.9.17','v3.9.18','v3.9.19','v3.9.21')))
 
 sys.exit(0 if (not fail_n and fail_markup == 0) else 1)
