@@ -262,7 +262,7 @@
       </div>
       <div id="photoBlock" style="display:none;">
         <div class="field" style="margin-bottom:6px;">
-          <label>🖼️ 사진 선택 (추천 8~12장 · 최소 1장 ~ 최대 20장)</label>
+          <label>🖼️ 사진 선택 (장수 제한 없음 · 올린 순서대로 1장 = 1컷 · 많을수록 컷이 늘어납니다)</label>
           <input id="photoInput" type="file" accept="image/*" multiple>
         </div>
         <div class="hint" id="photoInfo" style="margin:8px 0;">사진을 고르면 순서대로 컷이 됩니다. 아래 <b>✨ AI로 Flow 프롬프트 · 훅 자동 생성</b>을 누르면 컷마다 사진에 맞는 Flow 영문 프롬프트가 채워집니다.</div>
@@ -274,7 +274,7 @@
         <div>
           <label>📺 채널 프리셋</label>
           <select id="channel" onchange="applyChannel()">
-            <option>공통</option><option>골프랩</option><option>꿀팁랩</option><option>1분용어사전</option><option value="3D유형">🎬 3D 공감·유형 3가지 (20초)</option>
+            <option>공통</option><option>골프랩</option><option>꿀팁랩</option><option>1분용어사전</option><option value="3D유형" id="p3dOpt">🎬 3D 공감·유형 3가지 (사진 컷 맞춤)</option>
           </select>
         </div>
         <div>
@@ -284,8 +284,8 @@
           </select>
         </div>
       </div>
-      <button type="button" class="btn p3d" id="preset3dBtn" onclick="apply3DPreset()">🎬 3D 공감·유형 3가지 (20초) 프리셋</button>
-      <div class="hint" id="p3dHint" style="margin:0 0 12px;line-height:1.5;">픽사풍 3D 일러스트 4장 → 5초씩 20초 · 1컷 제목 훅 + ①②③ 유형 · 상단 흰 1줄 + 노랑 1줄(굵은 검은 테두리·끝 이모지) · 마지막 컷 하단 댓글 유도 바 (반전·단정 비트 없음)</div>
+      <button type="button" class="btn p3d" id="preset3dBtn" onclick="apply3DPreset()">🎬 3D 공감·유형 3가지 (사진 컷 맞춤) 프리셋</button>
+      <div class="hint" id="p3dHint" style="margin:0 0 12px;line-height:1.5;">픽사풍 3D 일러스트를 <b>올린 만큼 1장 = 1컷 × 5초</b>(4장 20초 · 6장 30초 · 8장 40초 · 장수 제한 없음) · 1컷 제목 훅 + 유형 컷 · 상단 흰 1줄 + 노랑 1줄(굵은 검은 테두리·끝 이모지) · 마지막 컷 하단 댓글 유도 바 (반전·단정 비트 없음)</div>
       <div class="field">
         <label>🅰 자막 스타일</label>
         <select id="capStyle" onchange="onCapStyleChange()">
@@ -434,7 +434,7 @@
       <details>
         <summary style="font-weight:700;font-size:14px;cursor:pointer;color:var(--txt);">📖 사용설명서 · 처음이면 3단계만 보세요</summary>
         <ol style="padding-left:18px;margin:10px 0 0;">
-          <li><b>사진(또는 영상) 올리기</b> — 사진은 8~12장이 가장 잘 맞습니다(1~20장). 나눠 골라도 더해집니다.</li>
+          <li><b>사진(또는 영상) 올리기</b> — 사진은 <b>장수 제한 없이</b> 올린 만큼 그대로 컷이 됩니다(<b>1장 = 1컷</b> · 8~12장이 가장 잘 맞음). 나눠 골라도 더해집니다.</li>
           <li><b>AI 분석</b> — 상단 훅·22초 반전·자막·컷별 Flow 프롬프트가 자동으로 채워집니다. <b>사진 모드</b>는 분석이 끝나면 <b>1번 탭 안의 STEP 2(Flow 프롬프트·영상 교체)</b>로 부드럽게 내려가고 <b>✅ 프롬프트·훅 생성 완료!</b> 토스트가 뜨며, <b>영상 모드</b>는 <b>2번 탭으로 자동 전환</b>됩니다. 그다음 <b>원하는 컷만</b> <b>🎬 복사 &amp; Flow 열기</b> → Flow에서 <b>모델명 클릭 → Video → Video Frames → + Add start frame에 사진 넣고 → Ctrl+V 붙여넣기</b> → 4초 MP4 저장 → 그 컷의 <b>🔄 영상으로 교체</b>(파일 드래그도 됩니다).</li>
           <li><b>사진 모드 순서(v3.9.12)</b> — ① 사진 올리기(위쪽은 썸네일·순서·✕만) → ② <b>✨ AI로 Flow 프롬프트 · 훅 자동 생성</b> → ③ 그 바로 아래 <b>STEP 2</b>에서 <b>📋 전체 복사 / 🎬 전체 복사 &amp; Flow 열기</b>로 4초 영상을 뽑아 <b>🔄 영상으로 교체</b> → ④ 다 됐으면 STEP 2 오른쪽 <b>2. 미리보기·저장 →</b>. <b>AI 분석 전에는 복사·Flow 열기 버튼이 잠깁니다</b>(기본 문장을 붙여넣어 Flow 코인을 날리는 걸 막기 위해) — AI 분석을 마치면 전부 풀리고, 분석 전이라도 <b>직접 고친 그 컷</b>은 바로 복사·Flow 할 수 있습니다(일괄 복사는 전 컷을 직접 고쳤을 때만).</li>
           <li><b>쇼츠 만들기</b> — 2번 탭에서 미리보기로 확인하고 <b>⬇ 영상 저장</b>. 22초 반전·36~42초 마무리·9:16이 한 번에 구워집니다.</li>
@@ -445,12 +445,12 @@
           <li>🌐 <b>네트워크가 끊겨도</b>(<code>Failed to fetch</code>) 바로 에러로 끝내지 않고 <b>1.5초 후 그 모델에서 한 번 더</b> 시도하고, 그래도 안 되면 <b>다음 모델로 넘어가</b> 다시 시도합니다(v3.9.13). 3개 모델이 모두 끊겼을 때만 안내가 뜨며, 그때도 <b>넣어 둔 사진은 그대로 남습니다</b>.</li>
           <li>🔁 <b>모델 체인(v3.9.14)</b> — 2026-11-30 Google 공식 문서(<code>ai.google.dev/gemini-api/docs/models</code>·<code>/deprecations</code>) 기준 <b>지금 살아 있는 Flash 모델만</b> 씁니다: <code>gemini-3.8-flash</code>(기본) → <code>gemini-3.5-flash-lite</code>(초고속 2순위 · v3.9.16) → <code>gemini-3.6-flash</code>. 종료된 <code>gemini-2.0-flash</code>(2026-06-01 종료)와 2026-12-01부터 <code>gemini-3.5-flash-lite</code>로 자동 라우팅되는 <code>gemini-2.5-flash</code>는 체인에서 뺐습니다. 셋 다 종료 공지가 없습니다. <b>🔗 API 키 연결 테스트</b>로 지금 살아 있는 모델을 바로 확인할 수 있습니다.</li>
           <li>🎬 <b>Flow는 열면 기본이 Nano Banana Pro(이미지) 모드</b>입니다. 프롬프트를 그냥 붙여넣으면 사진이 나오는 이유가 이것이고, 영상은 <b>모델명 클릭 → Video → Video Frames → + Add start frame에 그 컷 사진 넣고 → Ctrl+V 붙여넣기</b> 순서로 해야 나옵니다. 외부 링크로 Video 모드를 미리 고정할 수는 없습니다(공식 주소 <code>https://flow.google.com/</code>).</li>
-          <li>긴 영상은 38~42초 하이라이트만, 사진 모드는 총 길이(최대 42초) 안에서 컷을 균등 배분합니다.</li>
+          <li>긴 영상은 38~42초 하이라이트만, 사진 모드는 <b>1장 = 1컷</b>으로 올린 장수 전부를 균등 배분합니다(사진 총 길이 = 장수 × 5초 · 42초 상한 없음, v3.9.18).</li>
           <li>훅은 2줄 각 10~14자 · 질문형·단정형·수치형·금지형 중 1개. 인사말·번역투는 쓰지 않습니다.</li>
           <li>Flow 영상이 없는 컷은 Ken Burns 줌·패닝 + 0.25초 크로스페이드, 영상 컷은 그 자리만 MP4(음소거)로 이어 붙습니다.</li>
           <li>22초 "그런데" 반전 → 36~39초 단정 → 39~42초 질문(자막만) → 같은 문구를 고정댓글로. 8초 미만 클립은 비트를 건너뜁니다.</li>
           <li><b>🖼️ 화면 맞춤 — 꽉 채우기 vs 원본 안 잘리게(v3.9.17)</b> — <b>2. 미리보기 · 저장</b> 맨 위에서 고릅니다. <b>📱 꽉 채우기 (9:16)</b>(기본)는 지금처럼 9:16 화면을 가득 채우고 켄번스 줌·패닝이 들어가 <b>인물·3D·세로 실사</b>에 좋습니다. <b>🖼️ 원본 안 잘리게 (검정 여백)</b>는 배경을 검정으로 깔고 사진·영상을 <b>비율 그대로 가운데</b>에 넣어 <b>양옆·위아래가 절대 잘리지 않습니다</b>(과한 켄번스 줌 끔) — <b>1:1·4:5 카드뉴스</b>처럼 글자가 가장자리까지 있는 이미지에 쓰세요. 이 모드에서는 <b>상단 흰+노랑 자막이 위쪽 검정 여백 안</b>으로, <b>마지막 컷 댓글 유도 바가 아래 검정 여백 안</b>으로 올라가 본문 글자와 겹치지 않습니다. 가로/정사각 이미지를 넣으면 <b>💡 추천 안내</b>가 뜨고(자동 전환은 하지 않음) 버튼 한 번으로 켜집니다.</li>
-          <li><b>🎬 3D 공감·유형 프리셋</b> — 픽사풍 3D 일러스트 4장을 넣으면 5초씩 20초, 1컷 제목 훅 + ①②③ 유형. 화면을 꽉 채우고 상단 1/3에 흰 1줄 + 노랑 1줄(굵은 검은 테두리·끝 이모지), 마지막 컷 하단에 고정댓글 문구가 반투명 댓글 유도 바로 나옵니다. AI 분석을 누르면 <code>Pixar 3D animation style, consistent character in green cap and polo shirt</code>로 시작하는 컷별 영문 프롬프트가 자동으로 채워집니다.</li>
+          <li><b>🎬 3D 공감·유형 프리셋(v3.9.18 — 사진 컷 맞춤)</b> — 픽사풍 3D 일러스트를 <b>올린 장수 그대로 N컷 × 5초</b>(4장 20초 · 6장 30초 · 8장 40초 · 사진이 없으면 기본 4컷 20초), 1컷 제목 훅 + ②~ 유형. 사진을 더 넣거나 빼면 <b>총 길이·컷 수·버튼·안내·AI 프롬프트가 그 자리에서 같이 바뀌고</b>, 하단 댓글 유도 바는 항상 <b>마지막 컷</b>에 붙습니다. 화면을 꽉 채우고 상단 1/3에 흰 1줄 + 노랑 1줄(굵은 검은 테두리·끝 이모지), 마지막 컷 하단에 고정댓글 문구가 반투명 댓글 유도 바로 나옵니다. AI 분석을 누르면 <code>Pixar 3D animation style, consistent character in green cap and polo shirt</code>로 시작하는 컷별 영문 프롬프트가 자동으로 채워집니다.</li>
           <li><b>📄 전체 프롬프트 펼쳐서 보기</b> — 일괄 작업 바 아래 버튼을 누르면 1~N컷 프롬프트 전체가 <b>읽기 전용 박스</b>로 펼쳐집니다(칸을 누르면 자동 전체 선택). 자동 복사가 막히는 인앱 브라우저에서도 여기서 <b>길게 눌러 전체 선택 → 복사</b>하면 됩니다. 복사가 실패하면 이 박스가 자동으로 펼쳐집니다. (v3.9.11)</li>
           <li><b>🎬 통영상 1개로 전 컷 채우기(v3.9.15)</b> — <b>🎬 전체 복사 &amp; Flow 열기</b>로 6컷 프롬프트를 한 번에 Flow에 넣어 <b>15초짜리 통영상 MP4 1개</b>를 받았을 때, STEP 2의 <b>🎬 통영상 1개로 전 컷 채우기</b>에서 그 파일 하나를 고르면(또는 <b>📥 영상 여러 개 한 번에 넣기</b>에 <b>딱 1개</b>만 넣어도) 영상 길이를 컷 수로 나눠 <b>컷 1~N에 서로 다른 구간</b>이 배정됩니다. 예: 15.0초 통영상 → 6컷에 2.5초씩, 1컷 0~2.5초 · 6컷 12.5~15.0초. 컷이 길면 늘어난 만큼 <b>배속을 낮춰</b> 이어 붙이고, 미리보기·저장 모두 그 구간만 나옵니다. 상태줄·토스트에 <b>🎬 통영상 1개(15.0초)를 6컷에 2.5초씩 나눠 적용했습니다</b>로 안내합니다. <b>1번 컷만 바꾸고 싶으면</b> 그 컷 카드의 <b>🔄 영상으로 교체</b>를 쓰세요.</li>
           <li><b>📋 전체 복사 · 🎬 전체 복사 &amp; Flow 열기 · 📥 영상 한 번에 넣기</b> — <b>AI 분석 버튼 아래 STEP 2</b>의 버튼으로 1~N컷 영문 프롬프트를 <code>[컷 1] [컷 2] …</code> 번호와 함께 한 번에 복사하고, <b>🎬 전체 복사 &amp; Flow 열기</b>는 복사와 동시에 Google Flow(<code>https://flow.google.com/</code>, 리다이렉트 없는 공식 주소)를 새 탭으로 엽니다. 열린 Flow에서 <b>모델명 클릭 → Video → Video Frames → + Add start frame에 사진 넣고 → Ctrl+V 붙여넣기</b>. MP4 여러 개를 고르거나 점선 영역에 떨어뜨리면 <b>파일명 순(1, 2, 10…)</b>으로 1컷부터 차례로 교체됩니다. 파일이 컷 수보다 많으면 앞 N개만 넣고 안내합니다.</li>
@@ -530,8 +530,8 @@ const FLOW_URL = 'https://flow.google.com/';
 const FLOW_STEPS = '모델명 클릭 → Video → Video Frames → + Add start frame에 사진 넣고 → Ctrl+V 붙여넣기';
 const FLOW_NOTE = `Flow는 기본이 Nano Banana Pro(이미지) 모드입니다 — ${FLOW_STEPS} 순서로 해야 영상이 나옵니다`;
 const FLOW_STEPS_SHORT = '모델명 클릭 → Video → Video Frames → + Add start frame에 사진 → Ctrl+V';
-const PHOTO_MAX = 20;               // 사진 최대 장수
-const PHOTO_AI_MAX = 12;            // AI에 넘기는 최대 장수
+const PHOTO_MAX = Infinity;         // v3.9.18: 사진 장수 제한 없음 — 올린 N장이 그대로 N컷
+const PHOTO_AI_MAX = 12;            // AI에 한 번에 넘기는 장수 상한(넘으면 전체에서 균등 샘플)
 const PHOTO_FADE = 0.25;            // 컷 간 크로스페이드 (초)
 const PHOTO_ZOOM = 0.08;            // Ken Burns 최대 확대율 (1.0 → 1.08)
 /* ── v3.9.17 · 화면 맞춤 모드 ─────────────────────────────────────────────
@@ -601,9 +601,9 @@ const CHANNEL_PRESETS = {
       ['영어 자기소개', '사실 제일 쉽습니다']
     ]
   },
-  /* 3D 공감·유형 — 같은 캐릭터 픽사 3D 일러스트 4장 + 20초 개그 숏폼 */
+  /* 3D 공감·유형 — 같은 캐릭터 픽사 3D 일러스트 + 올린 사진 장수 = 컷 수 개그 숏폼 (v3.9.18) */
   '3D유형': {
-    guide: '픽사(Pixar) 3D 일러스트 "공감·유형 3가지" 개그. 1컷 제목 훅 + ①②③ 유형 4컷 20초. 화면에 실제로 보이는 것만 쓴다.',
+    guide: '픽사(Pixar) 3D 일러스트 "공감·유형" 개그. 올린 사진 1장 = 1컷(컷당 5초)이라 1컷 제목 훅 + 나머지 유형 컷. 화면에 실제로 보이는 것만 쓴다.',
     samples: [
       ['골프카트 탈 때', '꼭 있는 유형 3가지 🚩'],
       ['스크린골프 칠 때', '꼭 있는 유형 3가지 😶'],
@@ -613,8 +613,8 @@ const CHANNEL_PRESETS = {
   }
 };
 const PRESET_3D = '3D유형';        // 3D 공감·유형 채널 프리셋 키
-const CUT3D_SEC = 5;               // 3D 스타일 컷당 초 (4컷 = 20초)
-const CUT3D_CUTS = 4;              // 기본/권장 컷 수
+const CUT3D_SEC = 5;               // 사진 1장 = 1컷 = 5초 (v3.9.18)
+const CUT3D_CUTS = 4;              // 사진이 없을 때 기본 4컷 = 20초
 const BOX_FULL = { x: 0, y: 0, w: 720, h: 1280 };   // 3D 스타일은 9:16 화면 전체를 쓴다
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
@@ -905,13 +905,54 @@ function applyChannel() {
 }
 
 /* ───────────── 자막 스타일 · 3D 공감·유형 프리셋 ───────────── */
-// 3D 공감·유형은 4컷 × 5초 = 20초가 기본 (사진 수가 다르면 장수 × 5초, 최대 42초)
-function fit3DLength() {
-  const n = Math.max(1, photos.length || CUT3D_CUTS);
-  const len = Math.min(42, Math.max(CUT3D_SEC, n * CUT3D_SEC));
+// v3.9.18: 올린 사진 N장 = N컷 × 5초 (장수 제한·42초 상한 없음 · 사진이 없으면 기본 4컷 20초)
+function photoLen(n) { return Math.max(CUT3D_SEC, Math.max(1, Math.floor(n) || 0) * CUT3D_SEC); }
+function refitPhotoLength() {
+  const n = photos.length;
+  const len = photoLen(n || CUT3D_CUTS);
   document.getElementById('clipStart').value = 0;
   document.getElementById('clipEnd').value = len.toFixed(1);
+  update3DUI();                            // 라벨·버튼·안내·훅 문구도 같은 값으로
   return len;
+}
+function fit3DLength() { return refitPhotoLength(); }
+
+// v3.9.18: 자막 개수와 지금 컷 수가 다르면 샘플 자막(1컷 제목 훅 + 유형)으로 다시 맞춘다
+function sync3DCaptions(len, n) {
+  const cnt = Math.max(0, n | 0);
+  if (!is3D() || getCaptions().length === cnt) return false;
+  document.getElementById('captionsJson').value = JSON.stringify(default3DCaptions(len, cnt || CUT3D_CUTS), null, 2);
+  return true;
+}
+
+/* v3.9.18: 사진 장수에 맞춰 3D 프리셋 라벨·버튼·안내·1컷 제목 훅 숫자를 최신화 (N장 = N컷 × 5초) */
+function update3DUI() {
+  const n = photos.length;
+  const cuts = n || CUT3D_CUTS;
+  const len = photoLen(cuts);
+  const types = Math.max(1, cuts - 1);
+  const secTxt = Number.isInteger(len) ? String(len) : len.toFixed(1);
+  const tail = '1컷 제목 훅 + 유형 컷 · 상단 흰 1줄 + 노랑 1줄(굵은 검은 테두리·끝 이모지) · 마지막 컷 하단 댓글 유도 바 (반전·단정 비트 없음)';
+  const opt = document.getElementById('p3dOpt');
+  const btn = document.getElementById('preset3dBtn');
+  const hint = document.getElementById('p3dHint');
+  if (opt) opt.textContent = n
+    ? `🎬 3D 공감·유형 3가지 (${secTxt}초 · ${cuts}컷)`
+    : '🎬 3D 공감·유형 3가지 (사진 컷 맞춤)';
+  if (btn) btn.textContent = n
+    ? `🎬 3D 공감·유형 3가지 (${secTxt}초 · ${cuts}컷) 프리셋 — 지금 사진 ${n}장`
+    : '🎬 3D 공감·유형 3가지 (사진 컷 맞춤) 프리셋';
+  if (hint) hint.innerHTML = n
+    ? `사진 <b>${n}장</b> → <b>${cuts}컷 · ${secTxt}초</b>(1장 = 5초 · 장수 제한 없음). ${tail}`
+    : `픽사풍 3D 일러스트를 <b>올린 만큼 1장 = 1컷 × 5초</b>(4장 20초 · 6장 30초 · 8장 40초 · 장수 제한 없음). ${tail}`;
+  // 1컷 제목 훅의 "유형 N가지" 숫자도 사진 장수에 맞춘다 (3D 프리셋일 때만 · 직접 고친 문구는 건드리지 않음)
+  const h2 = document.getElementById('hook2');
+  const ch = document.getElementById('channel');
+  if (h2 && is3D() && ch && ch.value === PRESET_3D) {
+    const m = String(h2.value || '').match(/^(.*?유형\s*)(\d+)(\s*가지[\s\S]*)$/);
+    if (m && Number(m[2]) !== types) h2.value = m[1] + types + m[3];
+  }
+  return { n, cuts, len, types };
 }
 function capStyleVal() {
   const el = document.getElementById('capStyle');
@@ -929,7 +970,7 @@ function apply3DPreset() {
   document.getElementById('capStyle').value = '3d';
   applyChannel();
   if (mode !== 'photo') setMode('photo', document.querySelectorAll('#modeSeg button')[1]);
-  const len = fit3DLength();
+  const len = refitPhotoLength();
   const h1 = document.getElementById('hook1');
   const h2 = document.getElementById('hook2');
   const pc = document.getElementById('pinnedComment');
@@ -937,17 +978,22 @@ function apply3DPreset() {
   if (!h2.value.trim()) h2.value = '꼭 있는 유형 3가지 🚩';
   if (!pc.value.trim()) pc.value = '여러분 동반자는 몇 번? 댓글로 알려주세요!';
   if (!photos.length) document.getElementById('captionsJson').value = JSON.stringify(default3DCaptions(len, CUT3D_CUTS), null, 2);
+  update3DUI();
   renderBeats();
   drawFrame(getClipRange()[0]);
-  document.getElementById('aiStatus').textContent = '🎬 3D 공감·유형 3가지 프리셋 — 사진 4장을 넣으면 5초씩 20초 · 1컷 제목 훅 + ①②③ 유형 · 상단 흰+노랑 자막 · 마지막 컷 하단 댓글 바';
+  const pn = photos.length;
+  document.getElementById('aiStatus').textContent = pn
+    ? `🎬 3D 공감·유형 — 사진 ${pn}장 = ${pn}컷 · ${photoLen(pn)}초(1장 = 5초) · 1컷 제목 훅 + 유형 컷 · 상단 흰+노랑 자막 · 마지막 컷 하단 댓글 바`
+    : '🎬 3D 공감·유형 3가지 프리셋 — 사진을 올린 만큼 1장 = 1컷 × 5초(4장 20초 · 6장 30초 · 8장 40초, 장수 제한 없음) · 1컷 제목 훅 + 유형 컷 · 상단 흰+노랑 자막 · 마지막 컷 하단 댓글 바';
 }
 const CIRC = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫'];
-// 자막이 비어 있을 때 바로 미리보기할 수 있는 4컷 샘플 (AI 분석이 돌면 실제 내용으로 덮어쓴다)
+// 자막이 비어 있을 때 바로 미리보기할 수 있는 샘플 — 사진 N장이면 N컷 (AI 분석이 돌면 실제 내용으로 덮어쓴다)
 function default3DCaptions(len, n) {
-  n = Math.max(2, Math.min(CIRC.length, n || CUT3D_CUTS));
+  n = Math.max(1, n || CUT3D_CUTS);
   const slot = Math.max(0.5, len / n);
+  const types = Math.max(1, n - 1);
   const h1 = (document.getElementById('hook1').value || '').trim() || '골프카트 탈 때';
-  const h2 = (document.getElementById('hook2').value || '').trim() || '꼭 있는 유형 3가지 🚩';
+  const h2 = (document.getElementById('hook2').value || '').trim() || `꼭 있는 유형 ${types}가지 🚩`;
   const samples = [
     ['① 출발만 하려 하면', '짐 챙기는 타입 🎒'],
     ['② 타자마자', '인간 내비게이션 되는 타입 👉'],
@@ -956,7 +1002,8 @@ function default3DCaptions(len, n) {
   ];
   const out = [{ start: 0, end: +slot.toFixed(1), lines: [h1, h2] }];
   for (let i = 1; i < n; i++) {
-    const lines = i <= samples.length ? samples[i - 1].slice() : [CIRC[i - 1] + ' 유형 ' + i, '여기에 강조 한 줄 😀'];
+    const mark = CIRC[i - 1] || (i + '.');
+    const lines = i <= samples.length ? samples[i - 1].slice() : [mark + ' 유형 ' + i, '여기에 강조 한 줄 😀'];
     out.push({ start: +(slot * i).toFixed(1), end: +(slot * (i + 1)).toFixed(1), lines });
   }
   return out;
@@ -1043,7 +1090,7 @@ function setMode(m, btn) {
   const pick = btn || document.querySelectorAll('#modeSeg button')[mode === 'video' ? 0 : 1];
   if (pick) pick.classList.add('on');
   document.getElementById('clipStartWrap').style.display = mode === 'photo' ? 'none' : '';
-  document.getElementById('clipEndLabel').textContent = mode === 'photo' ? '총 길이 (초 · 최대 42)' : '하이라이트 끝 (초)';
+  document.getElementById('clipEndLabel').textContent = mode === 'photo' ? '총 길이 (초 · 사진 1장 = 1컷 × 5초)' : '하이라이트 끝 (초)';
   // v3.9.12: 사진 모드에서는 같은 버튼이 '컷별 Flow 프롬프트'를 뽑는다는 것을 라벨에 그대로 적는다
   const aiBtn = document.getElementById('aiBtn');
   if (aiBtn) aiBtn.textContent = mode === 'photo'
@@ -1164,18 +1211,18 @@ async function loadPhotos(fileList) {
     });
   }
   const n = photos.length;
-  let len = Math.min(42, n >= 8 ? 40 : Math.max(8, n * 5));   // 8장 이상이면 40초, 적으면 컷당 약 5초
-  if (is3D()) len = Math.min(42, Math.max(CUT3D_SEC, n * CUT3D_SEC));   // 3D 공감·유형: 4컷 × 5초 = 20초
+  const len = photoLen(n);                  // v3.9.18: N장 = N컷 × 5초 (장수 제한·42초 상한 없음)
   document.getElementById('clipStart').value = 0;
   document.getElementById('clipEnd').value = len.toFixed(1);
   document.getElementById('twistAt').value = (len >= 30 ? 22 : Math.max(0.5, +(len * 0.55).toFixed(1))).toFixed(1);
-  // 3D 스타일에서 자막을 아직 안 넣었으면 1컷 제목 훅 + ①②③ 유형 샘플로 바로 미리보기
-  if (is3D() && !getCaptions().length) {
-    document.getElementById('captionsJson').value = JSON.stringify(default3DCaptions(len, n), null, 2);
-  }
+  // v3.9.18: 자막 개수가 지금 컷 수와 다르면(사진을 더했/뺐을 때) 샘플로 다시 맞춘다 — 직접 고친·AI 자막은 그대로
+  sync3DCaptions(len, n);
+  update3DUI();                            // v3.9.18: 버튼·안내 라벨도 지금 장수로
   renderPhotos();
   renderBeats();
-  st.textContent = `사진 ${n}장 준비됨 · 총 ${len.toFixed(1)}초 · 컷당 약 ${(len / n).toFixed(1)}초 — ② ✨ AI로 Flow 프롬프트 · 훅 자동 생성을 누른 뒤 ③ STEP 2에서 복사·영상 교체하세요`;
+  st.textContent = is3D()
+    ? `사진 ${n}장 준비됨 · ${n}컷 · 총 ${len.toFixed(1)}초(1장 = 5초) — ② ✨ AI로 Flow 프롬프트 · 훅 자동 생성을 누른 뒤 ③ STEP 2에서 복사·영상 교체하세요`
+    : `사진 ${n}장 준비됨 · ${n}컷 · 총 ${len.toFixed(1)}초 · 컷당 약 ${(len / n).toFixed(1)}초 — ② ✨ AI로 Flow 프롬프트 · 훅 자동 생성을 누른 뒤 ③ STEP 2에서 복사·영상 교체하세요`;
   drawFrame(0);
 }
 
@@ -1189,6 +1236,8 @@ function clearPhotos() {
   });
   vids.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
   aiAnalyzed = false;               // v3.9.12: 전체 비우면 사진 모드 STEP 2도 다시 잠금
+  refitPhotoLength();               // v3.9.18: 사진이 없으면 기본 4컷 20초로 되돌린다
+  sync3DCaptions(photoLen(CUT3D_CUTS), 0);
   renderPhotos();
   renderBeats();
   drawFrame(getClipRange()[0]);
@@ -1282,6 +1331,8 @@ function removePhoto(i) {
   photos.splice(i, 1);
   if (dead.video) freeVideoUrl(dead.video.url);      // v3.9.15: 다른 컷이 같은 통영상을 쓰면 유지
   photos.forEach((p, k) => { p.dir = k % 2 ? -1 : 1; p.dir2 = k % 3 === 2 ? 1 : -1; });
+  const len = refitPhotoLength();           // v3.9.18: 사진이 줄면 컷 수·총 길이도 그만큼 줄인다
+  sync3DCaptions(len, photos.length);
   renderPhotos();
   renderBeats();
   drawFrame(getClipRange()[0]);
@@ -2328,12 +2379,23 @@ async function photoBase64(item) {
 }
 
 async function photoParts(max, st) {
-  const list = photos.slice(0, max || PHOTO_AI_MAX);
+  const cap = Math.max(1, max || PHOTO_AI_MAX);
+  const all = photos;
+  // v3.9.18: 사진 장수 제한이 없어졌으니 넘칠 때는 '앞에서 자르기' 대신 전체에서 균등 샘플
+  let picks;
+  if (all.length <= cap) {
+    picks = all.map((_, i) => i);
+  } else {
+    picks = [];
+    for (let k = 0; k < cap; k++) picks.push(Math.round(k * (all.length - 1) / Math.max(1, cap - 1)));
+    picks = picks.filter((v, i) => picks.indexOf(v) === i);
+  }
   const parts = [];
-  for (let i = 0; i < list.length; i++) {
-    if (st) st.textContent = `사진 줄이는 중... (${i + 1}/${list.length})`;
-    parts.push({ text: `[사진 ${i + 1}/${list.length} · 순서대로 화면에 나감]` });
-    parts.push({ inline_data: { mime_type: 'image/jpeg', data: await photoBase64(list[i]) } });
+  for (let i = 0; i < picks.length; i++) {
+    const idx = picks[i];
+    if (st) st.textContent = `사진 줄이는 중... (${i + 1}/${picks.length})`;
+    parts.push({ text: `[사진 ${idx + 1}/${all.length} · 전체 ${all.length}컷 중 ${idx + 1}번째 컷으로 나감]` });
+    parts.push({ inline_data: { mime_type: 'image/jpeg', data: await photoBase64(all[idx]) } });
   }
   return parts;
 }
@@ -2391,16 +2453,20 @@ ${isPhoto ? '  "cuts": [{"prompt_en": "Flow(Veo)에 붙여넣을 영문 4초 모
   return prompt;
 }
 
-/* 3D 공감·유형 전용 프롬프트 — 1컷 제목 훅 + ①②③ 유형, 같은 픽사 캐릭터 4컷 */
+/* 3D 공감·유형 전용 프롬프트 — 1컷 제목 훅 + ②~ 유형, 같은 픽사 캐릭터를 올린 사진 N장 = N컷 (v3.9.18) */
 function buildPrompt3D(dur, photoCount) {
   const isPhoto = photoCount > 0;
   const n = isPhoto ? photoCount : CUT3D_CUTS;
+  const types = Math.max(1, n - 1);
   const slot = +(dur / Math.max(1, n)).toFixed(1);
+  const sampleNote = (isPhoto && n > PHOTO_AI_MAX)
+    ? `\n[사진 수] 올린 사진이 ${n}장이라 그중 ${PHOTO_AI_MAX}장만 같은 간격으로 골라 받았습니다. 그래도 cuts·captions는 ${n}개 전부를 만드세요. 받은 사진의 캐릭터·옷차림을 그대로 유지하고, 안 받은 컷은 같은 캐릭터가 이어지도록 장소·표정·동작만 바꿔 채웁니다.`
+    : '';
   const prompt = `당신은 유튜브 쇼츠 편집자입니다. 첨부한 ${isPhoto ? '사진들을 보고' : '영상을 보고'} JSON으로만 답하세요.
-[채널] 3D 공감·유형 — 픽사(Pixar) 3D 일러스트 "공감 유형 N가지" 개그 포맷. 같은 캐릭터가 컷마다 계속 나옵니다.
-[구성] 1컷 = 제목 훅(상황 + "꼭 있는 유형 N가지") / 2~${n}컷 = ①②③ 유형. 사진 ${n}장을 ${dur.toFixed(1)}초(컷당 ${slot}초)로 씁니다. clip_start는 0, clip_end는 ${dur.toFixed(1)}입니다.
-[자막] captions는 ${n}개, start/end는 ${slot}초 간격으로 딱 맞추고 lines는 정확히 2개짜리로:
-  - 1번째: lines[0] = 흰 줄 — 상황 한 줄(12자 이내, 예: "골프카트 탈 때"), lines[1] = 노랑 줄 — 유형 개수 강조 + 끝에 이모지 1개(14자 이내, 예: "꼭 있는 유형 3가지 🚩")
+[채널] 3D 공감·유형 — 픽사(Pixar) 3D 일러스트 "공감 유형 ${types}가지" 개그 포맷. 같은 캐릭터가 컷마다 계속 나옵니다.
+[구성] 사진 ${n}장 = ${n}컷, 전부 빠짐없이. 1컷 = 제목 훅(상황 + "꼭 있는 유형 ${types}가지") / 2~${n}컷 = ①부터 순서대로 유형 ${types}개. 사진 ${n}장을 ${dur.toFixed(1)}초(1컷 = ${slot}초)로 씁니다. clip_start는 0, clip_end는 ${dur.toFixed(1)}입니다.${sampleNote}
+[자막] captions는 정확히 ${n}개, start/end는 ${slot}초 간격으로 딱 맞추고 lines는 정확히 2개짜리로:
+  - 1번째: lines[0] = 흰 줄 — 상황 한 줄(12자 이내, 예: "골프카트 탈 때"), lines[1] = 노랑 줄 — 유형 개수 강조 + 끝에 이모지 1개(14자 이내, 예: "꼭 있는 유형 ${types}가지 🚩")
   - 2~${n}번째: lines[0] = 유형 이름("① 출발만 하려 하면" 처럼 ①부터 차례로, 12자 이내), lines[1] = 노랑 줄 — 행동·대사 한 줄 + 어울리는 이모지 1개(14자 이내, 예: "짐 챙기는 타입 🎒")
 [Flow 이미지] cuts는 사진 ${n}장과 똑같은 수, 사진 순서대로 하나씩. prompt_en은 영어 30단어 이내로, 모든 컷이 같은 캐릭터·같은 옷차림이어야 합니다:
   "Pixar 3D animation style, consistent character in green cap and polo shirt, ..." 로 시작하고 장소·표정·동작·카메라만 바꿉니다. 텍스트·로고·자막 금지, 9:16.
@@ -2483,7 +2549,8 @@ async function analyzeVideo() {
 
     const cs = Math.max(0, Number(parsed.clip_start ?? 0));
     let ce = Math.min(dur, Math.max(cs + 1, Number(parsed.clip_end ?? Math.min(dur, 42))));
-    if (ce - cs > 42) ce = cs + 42;                 // 42초 상한 강제 (기존 35~45초 압축 유지)
+    if (mode === 'photo') ce = cs + photoLen(Math.max(1, photos.length));   // v3.9.18: 사진 N장 = N컷 × 5초 고정
+    else if (ce - cs > 42) ce = cs + 42;            // 영상은 42초 상한 강제 (기존 35~45초 압축 유지)
     document.getElementById('clipStart').value = cs.toFixed(1);
     document.getElementById('clipEnd').value = ce.toFixed(1);
     document.getElementById('badge').value = parsed.badge || '';
@@ -2622,9 +2689,12 @@ function getCaptions() {
   catch { return []; }
 }
 
+function photoMaxLen() {           // v3.9.18: 사진 모드 총 길이 상한 = 장수 × 5초(최소 42초 여유)
+  return Math.max(42, photoLen(photos.length || CUT3D_CUTS) + 30);
+}
 function getClipRange() {
   const photo = (mode === 'photo');
-  const max = photo ? 42 : (vid.duration || 10);
+  const max = photo ? photoMaxLen() : (vid.duration || 10);
   const s = Math.max(0, Math.min(max, parseFloat(document.getElementById('clipStart').value) || 0));
   const e = Math.max(s + 0.5, Math.min(max, parseFloat(document.getElementById('clipEnd').value) || max));
   return [s, e];
