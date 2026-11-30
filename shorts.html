@@ -493,6 +493,11 @@ function renderBeats() {
   const el = document.getElementById('beatSheet');
   if (!el) return;
   const b = beatTimes();
+  if (b.len < 8) {
+    el.innerHTML = `<span class="beat twist">${b.len.toFixed(1)}초 클립</span>` +
+      `<span class="hint" style="flex-basis:100%;">8초 미만 클립은 반전·마무리 비트를 건너뜁니다 · 35~45초 원본을 권장합니다</span>`;
+    return;
+  }
   const chips = [
     ['훅 0~3s', ''],
     ['오해 3~' + b.twist.toFixed(0) + 's', ''],
@@ -773,6 +778,7 @@ function drawHighlightedText(text, x, y, accentColor) {
 // 22초 반전 비트: 0.5초 줌 전환 → 반전 한 마디 → 반전 해법 1줄
 function drawTwistBeat(t) {
   const b = beatTimes();
+  if (b.len < 8) return;                       // 너무 짧은 클립엔 반전 비트를 걸지 않는다
   const rel = t - b.cs;
   const word = (document.getElementById('twist').value || '그런데').trim();
   const line = (document.getElementById('twistLine').value || '').trim();
@@ -886,9 +892,9 @@ function drawFrame(t) {
   const closing = (document.getElementById('closing').value || '').trim();
   const question = (document.getElementById('pinnedComment').value || '').trim();
   let color = '#ffffff', fsize = 34;
-  if (question && rel >= bt.question) {
+  if (bt.len >= 8 && question && rel >= bt.question) {
     lines = wrapTwo(question, 32); color = '#facc15'; fsize = 32;
-  } else if (closing && rel >= bt.close) {
+  } else if (bt.len >= 8 && closing && rel >= bt.close) {
     lines = wrapTwo(closing, 34); color = '#facc15';
   }
   ctx.fillStyle = color; ctx.font = 'bold ' + fsize + 'px sans-serif'; ctx.textAlign = 'center';
