@@ -169,7 +169,7 @@
   .mini.act { background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a; }
   /* ── 사진 모드 STEP 2 재배치 (v3.9.12) — AI 분석 버튼 아래 · 분석 전 복사/Flow 잠금 ── */
   .flowstep { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; border-top:1px dashed var(--line); padding-top:12px; margin:0 0 10px; }
-  .flowstep b { display:block; font-size:14px; color:#1e3a8a; }
+  .flowstep .fl-title { display:block; font-size:14px; color:#1e3a8a; }
   .flowstep .hint { margin:5px 0 0; font-size:11.5px; line-height:1.5; }
   .flowstep .mini { flex:0 0 auto; white-space:nowrap; }
   @media (max-width:420px) { .flowstep { flex-direction:column; } .flowstep .mini { width:100%; justify-content:center; } }
@@ -278,7 +278,7 @@
     <div class="card" id="photoFlowArea" style="display:none;">
       <div class="flowstep">
         <div>
-          <b>🪄 STEP 2 · Flow 프롬프트 복사 · 4초 영상 교체</b>
+          <b class="fl-title">🪄 STEP 2 · Flow 프롬프트 복사 · 4초 영상 교체</b>
           <div class="hint"><b>컷별 프롬프트</b>는 위 AI 분석이 채워 줍니다. 복사 → Flow에서 4초 영상 → <b>🔄 영상으로 교체</b>.<br>훅·자막은 아래 <b>생성된 결과</b>에서 다듬고 <b>2. 미리보기·저장</b>에서 저장하세요.</div>
         </div>
         <button type="button" class="mini" onclick="switchTab(1)" title="훅·자막을 다듬고 9:16으로 저장하는 2번 탭으로 이동">2. 미리보기·저장 →</button>
