@@ -252,9 +252,9 @@
         <span>쿠팡 · 알리 · 네이버</span>
       </div>
       <div class="aff-dyn" id="affDyn">
-        <iframe class="dyn-m" id="dynM" src="https://ads-partners.coupang.com/widgets.html?id=1060865&amp;template=carousel&amp;trackingCode=AF1210402&amp;subId=&amp;width=320&amp;height=100&amp;tsource=" width="320" height="100" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 추천 상품"></iframe>
+        <iframe class="dyn-m" id="dynM" onload="window.__dynLoaded=(window.__dynLoaded||0)+1" src="https://ads-partners.coupang.com/widgets.html?id=1060865&amp;template=carousel&amp;trackingCode=AF1210402&amp;subId=&amp;width=320&amp;height=100&amp;tsource=" width="320" height="100" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 추천 상품"></iframe>
         <div class="dyn-pc">
-          <iframe id="dynP" src="https://ads-partners.coupang.com/widgets.html?id=1060863&amp;template=carousel&amp;trackingCode=AF1210402&amp;subId=&amp;width=680&amp;height=140&amp;tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 추천 상품"></iframe>
+          <iframe id="dynP" onload="window.__dynLoaded=(window.__dynLoaded||0)+1" src="https://ads-partners.coupang.com/widgets.html?id=1060863&amp;template=carousel&amp;trackingCode=AF1210402&amp;subId=&amp;width=680&amp;height=140&amp;tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 추천 상품"></iframe>
         </div>
         <a class="dyn-fb" id="dynFb" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener noreferrer">
           <b>🟠 쿠팡 오늘의 특가</b><span>지금 많이 담기는 상품 보러가기 →</span>
@@ -1933,9 +1933,8 @@ function watchDynamicBanner() {
   if (!box) return;
   const frames = [document.getElementById('dynM'), document.getElementById('dynP')].filter(Boolean);
   if (!frames.length) { box.classList.add('nofill'); return; }
-  let loaded = 0;
-  frames.forEach(f => f.addEventListener('load', () => { loaded++; }));
   const check = () => {
+    const loaded = window.__dynLoaded || 0;                       // iframe onload 인라인 카운터
     const shown = frames.filter(f => f.offsetParent !== null && f.getBoundingClientRect().height > 40);
     if (!shown.length || loaded === 0) box.classList.add('nofill');   // 높이 0·로드 실패 → 추천 카드
     else box.classList.remove('nofill');
