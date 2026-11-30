@@ -774,9 +774,13 @@ function toast(msg) {
 // 여기서는 복사 + 안내만 한다 (팝업 차단에 걸리지 않게).
 function copyCutPrompt(i) {
   const p = (photos[i] && photos[i].promptEn) || defaultCutPrompt(i);
-  copyText(p);
-  toast('복사됨! Flow에 Ctrl+V 하세요');
-  document.getElementById('aiStatus').textContent = `🎬 컷 ${i + 1} 프롬프트를 복사했습니다 · Flow가 새 탭에서 열립니다 — 붙여넣고 4초 MP4를 뽑아 오세요.`;
+  const st = document.getElementById('aiStatus');
+  copyText(p).then(ok => {
+    toast(ok ? '복사됨! Flow에 Ctrl+V 하세요' : '복사가 막혔어요 — 프롬프트 칸을 길게 눌러 복사하세요');
+    st.textContent = ok
+      ? `🎬 컷 ${i + 1} 프롬프트를 복사했습니다 · Flow가 새 탭에서 열립니다 — 붙여넣고 4초 MP4를 뽑아 오세요.`
+      : `⚠️ 컷 ${i + 1} 자동 복사가 막혔습니다 — 프롬프트 칸을 길게 눌러 직접 복사해 주세요.`;
+  });
 }
 // 직접 새 창을 여는 경로가 필요할 때 (팝업이 열리면 복사까지 한 번에)
 function copyAndOpenFlow(i) {
