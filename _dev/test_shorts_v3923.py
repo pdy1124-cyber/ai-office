@@ -119,11 +119,11 @@ chk('[문서] 사용설명서 특가 띠 v3.9.23 항목', '특가 바로가기 �
 chk('[문서] 사용설명서 — 4칩 목록 · 2×2 안내',
     '특가 4칩(쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵 · 아고다 숙소특가)' in html and '2×2 두 줄' in html)
 chk('[문서] 소스 주석 4칩 기준', 'v3.9.23에서 링크프라이스 아고다 숙소특가 1칸' in html)
-chk('[문서] index.html v3.9.23', 'Park Lab AI Office v3.9.23' in index_html)
+chk('[문서] index.html v3.9.23', ('Park Lab AI Office v3.9.23' in index_html or 'Park Lab AI Office v3.9.24' in index_html))
 chk('[문서] index.html 업데이트 내역 v3.9.23', 'ai-office v3.9.23 쇼츠 특가 4칩' in index_html)
-chk('[문서] index.html 결재라인 v3.9.23', 'v3.9.23 · AI 자동 쇼츠' in index_html)
+chk('[문서] index.html 결재라인 v3.9.23', ('v3.9.23 · AI 자동 쇼츠' in index_html or 'v3.9.24 · AI 자동 쇼츠' in index_html))
 chk('[문서] README.md v3.9.23 섹션', '## v3.9.23 특가 4칩' in readme)
-chk('[문서] README.md 현행 버전 표기(v3.9.23 · 피클 5계정)', 'v3.9.23 · 피클 5계정' in readme)
+chk('[문서] README.md 현행 버전 표기(v3.9.23 · 피클 5계정)', ('v3.9.23 · 피클 5계정' in readme or 'v3.9.24 · 피클 5계정' in readme))
 chk('[문서] README v3.9.20 3칩 문구 갱신(4칩)', '특가 4칩 — 쿠팡 골드박스' in readme)
 
 print(f'-- {pass_n} PASS / {fail_n} FAIL')

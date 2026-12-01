@@ -105,10 +105,10 @@ check('[문서] 사용설명서에 4칩·2×2 안내',
       '특가 4칩(쿠팡 골드박스 · 네이버 개꿀쇼핑 · 알리 천원샵 · 아고다 숙소특가)' in html and
       '2×2 두 줄' in html)
 check('[문서] 소스 주석도 4칩 기준', 'v3.9.23에서 링크프라이스 아고다 숙소특가 1칸' in html)
-check('[문서] index.html v3.9.20 이상', 'Park Lab AI Office v3.9.20' in index_html or 'Park Lab AI Office v3.9.21' in index_html or ('Park Lab AI Office v3.9.22' in index_html or 'Park Lab AI Office v3.9.23' in index_html))
+check('[문서] index.html v3.9.20 이상', 'Park Lab AI Office v3.9.20' in index_html or 'Park Lab AI Office v3.9.21' in index_html or ('Park Lab AI Office v3.9.22' in index_html or ('Park Lab AI Office v3.9.23' in index_html or 'Park Lab AI Office v3.9.24' in index_html)))
 check('[문서] index.html 업데이트 내역 v3.9.20', 'ai-office v3.9.20 쇼츠 특가 3칩' in index_html)
 check('[문서] README.md v3.9.20 섹션', '## v3.9.20' in readme)
-check('[문서] README.md 현행 버전 표기(v3.9.20 이상 · 피클 5계정)', 'v3.9.20 · 피클 5계정' in readme or ('v3.9.21 · 피클 5계정' in readme or ('v3.9.22 · 피클 5계정' in readme or 'v3.9.23 · 피클 5계정' in readme)))
+check('[문서] README.md 현행 버전 표기(v3.9.20 이상 · 피클 5계정)', 'v3.9.20 · 피클 5계정' in readme or ('v3.9.21 · 피클 5계정' in readme or ('v3.9.22 · 피클 5계정' in readme or ('v3.9.23 · 피클 5계정' in readme or 'v3.9.24 · 피클 5계정' in readme))))
 
 # ── ⑥ 다른 기능 무손상(광고 띠 밖) ──
 check('[보존] STEP 1 ~ 광고 띠 ~ STEP 2 자리 유지',

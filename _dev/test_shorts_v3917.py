@@ -276,7 +276,7 @@ chk('updateFitTip 연결 — renderPhotos·setMode·영상 로드',
     src.count('updateFitTip()') >= 3)
 
 chk('사용설명서 v3.9.17 항목', '화면 맞춤' in html and 'v3.9.17' in html)
-chk('index.html v3.9.17 이상', ('Park Lab AI Office v3.9.17' in index_html) or ('Park Lab AI Office v3.9.18' in index_html) or ('Park Lab AI Office v3.9.19' in index_html) or ('Park Lab AI Office v3.9.20' in index_html) or ('Park Lab AI Office v3.9.21' in index_html or ('Park Lab AI Office v3.9.22' in index_html or 'Park Lab AI Office v3.9.23' in index_html)) or (('Park Lab AI Office v3.9.22' in index_html or 'Park Lab AI Office v3.9.23' in index_html)))
+chk('index.html v3.9.17 이상', ('Park Lab AI Office v3.9.17' in index_html) or ('Park Lab AI Office v3.9.18' in index_html) or ('Park Lab AI Office v3.9.19' in index_html) or ('Park Lab AI Office v3.9.20' in index_html) or ('Park Lab AI Office v3.9.21' in index_html or ('Park Lab AI Office v3.9.22' in index_html or ('Park Lab AI Office v3.9.23' in index_html or 'Park Lab AI Office v3.9.24' in index_html))) or (('Park Lab AI Office v3.9.22' in index_html or ('Park Lab AI Office v3.9.23' in index_html or 'Park Lab AI Office v3.9.24' in index_html))))
 chk('index.html 업데이트 내역 v3.9.17', 'ai-office v3.9.17 쇼츠 화면 맞춤' in index_html)
 chk('README.md v3.9.17 섹션', '## v3.9.17 화면 맞춤' in readme)
 chk('README.md 현행 버전 표기', any(v in readme.split('\n')[2] for v in ('v3.9.17','v3.9.18','v3.9.19','v3.9.21','v3.9.22')))

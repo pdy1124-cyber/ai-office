@@ -290,11 +290,11 @@ chk('빈칸 기본 규칙 = buildPrompt(사진)·buildPrompt3D 두 곳',
     'const themeRule = (isPhoto && !hintHead) ? `\\n${topicThemeRule(photoCount, false)}` : \'\';' in src
     and 'const themeRule = (isPhoto && !hintHead) ? `\\n${topicThemeRule(n, true)}` : \'\';' in src)
 chk('사용설명서 v3.9.22 항목', 'AI 주제·제목 명령어 칸(v3.9.22)' in html)
-chk('index.html v3.9.22', ('Park Lab AI Office v3.9.22' in index_html or 'Park Lab AI Office v3.9.23' in index_html))
+chk('index.html v3.9.22', ('Park Lab AI Office v3.9.22' in index_html or ('Park Lab AI Office v3.9.23' in index_html or 'Park Lab AI Office v3.9.24' in index_html)))
 chk('index.html 업데이트 내역 v3.9.22', 'ai-office v3.9.22 쇼츠 — AI 주제·제목 명령어 칸' in index_html)
-chk('index.html 결재라인 v3.9.22', ('v3.9.22 · AI 자동 쇼츠' in index_html or 'v3.9.23 · AI 자동 쇼츠' in index_html))
+chk('index.html 결재라인 v3.9.22', ('v3.9.22 · AI 자동 쇼츠' in index_html or ('v3.9.23 · AI 자동 쇼츠' in index_html or 'v3.9.24 · AI 자동 쇼츠' in index_html)))
 chk('README.md v3.9.22 섹션', '## v3.9.22 AI 주제·제목 명령어 칸' in readme)
-chk('README.md 현행 버전 표기(v3.9.22 · 피클 5계정)', ('v3.9.22 · 피클 5계정' in readme or 'v3.9.23 · 피클 5계정' in readme))
+chk('README.md 현행 버전 표기(v3.9.22 · 피클 5계정)', ('v3.9.22 · 피클 5계정' in readme or ('v3.9.23 · 피클 5계정' in readme or 'v3.9.24 · 피클 5계정' in readme)))
 
 # index.html 상단 meta 안전 — 속성값에 이스케이프 안 된 '<'·'>' 가 없어야 한다
 head = index_html[:index_html.index('</head>')]
