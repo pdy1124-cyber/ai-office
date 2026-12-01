@@ -2361,16 +2361,17 @@ function drawFruit() {
     ctx.save();
     ctx.translate(f.x, f.y);
     ctx.rotate(f.spin || 0);
-    var g = ctx.createRadialGradient(-f.r * 0.3, -f.r * 0.35, f.r * 0.15, 0, 0, f.r);
-    g.addColorStop(0, '#ffffff');
-    g.addColorStop(0.45, d.c);
-    g.addColorStop(1, d.c);
+    // 같은 색 원 위에 같은 색 이모지를 그리면 묻히므로, 원은 옅은 색 판으로만 깐다
     ctx.beginPath();
     ctx.arc(0, 0, f.r, 0, Math.PI * 2);
-    ctx.fillStyle = g;
+    ctx.fillStyle = '#ffffff';
     ctx.fill();
-    ctx.lineWidth = Math.max(1, f.r * 0.06);
-    ctx.strokeStyle = 'rgba(0,0,0,.10)';
+    ctx.globalAlpha = 0.16;
+    ctx.fillStyle = d.c;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = Math.max(1, f.r * 0.05);
+    ctx.strokeStyle = 'rgba(23,35,58,.14)';
     ctx.stroke();
     ctx.font = (f.r * 1.55) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
     ctx.textAlign = 'center';
