@@ -113,7 +113,7 @@ if 'id="subLine"' not in html:
     markup.append('FAIL [markup] #subLine 입력칸 없음')
 if 'value="다음 편은 구독해서 받아보세요"' not in html:
     markup.append('FAIL [markup] subLine 기본값 없음')
-if '구독·좋아요 눌러주세요"는 길게 넣지 않습니다' not in html:
+if '본문·자막에는 구독 멘트를 넣지 않습니다' not in html:
     markup.append('FAIL [markup] 본문 구독 멘트 금지 안내 없음')
 if '구독 유도 한 줄(v3.9.26' not in html:
     markup.append('FAIL [markup] 사용법 모델 구독 유도 항목 없음')
