@@ -115,6 +115,18 @@ def run(pw, label, width, height):
     log(f'[{label}] 컷 카드 4개 · 자막 1줄 표시', st['cuts'] == 4 and st['ccap'] == 4 and '자막 · ' in st['ccapTxt'], (st['cuts'], st['ccap'], st['ccapTxt']))
     page.screenshot(path=f'{OUT}/{label}_manual_applied.png', full_page=False)
 
+    # ── STEP 2 로 이동 → 바로 위 광고 띠가 시야에 걸치는지 ──
+    page.click('#manualStep2Btn')
+    page.wait_for_timeout(2600)
+    jump = page.evaluate("""() => {
+      const a = document.getElementById('affBox').getBoundingClientRect();
+      const f = document.getElementById('photoFlowArea').getBoundingClientRect();
+      const hd = document.querySelector('header').getBoundingClientRect().height;
+      return { adTop: a.top, adBottom: a.bottom, flowTop: f.top, h: a.height, hh: hd };
+    }""")
+    log(f'[{label}] STEP 2 이동 시 광고 띠 아래쪽이 헤더 밑에 보임(adBottom {round(jump["adBottom"])}px · 헤더 {round(jump["hh"])}px)',
+        jump['hh'] + 10 < jump['adBottom'] <= jump['hh'] + 130 and jump['flowTop'] > jump['adBottom'], jump)
+
     # ── ④ 1번 탭 광고 자리 ──
     ad = page.evaluate("""() => {
       const a = document.getElementById('affBox');

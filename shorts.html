@@ -1430,7 +1430,35 @@ function goStep2() {
   if (!photos.length) { alert('먼저 사진을 선택해 주세요.'); return false; }
   refreshFlowGate();
   scrollToFlowArea('#photoFlowArea');
+  revealAdAboveFlow();
   return true;
+}
+/* v3.9.24: STEP 2 로 내려간 뒤 바로 위 특가 띠(광고)가 화면에 걸치도록 살짝만 올린다.
+   scrollIntoView 의 smooth 이동이 끝난 뒤(Step 2가 화면 맨 위에 붙었을 때) 띠 아래쪽 ~96px 만 보이게 당긴다. */
+function revealAdAboveFlow() {
+  let n = 0;
+  const tick = function () {
+    n++;
+    try {
+      const flow = document.getElementById('photoFlowArea');
+      const ad = document.getElementById('affBox');
+      if (flow && ad && ad.offsetParent !== null) {
+        const f = flow.getBoundingClientRect();
+        const r = ad.getBoundingClientRect();
+        if (f.top <= 12 && r.height > 20 && r.bottom < 0) {
+          // 상단 헤더(sticky)에 가리지 않게 그 아래로 띄우고, 띠 아래쪽 ~80px 만 보이게
+          const hd = document.querySelector('header');
+          const hh = hd ? hd.getBoundingClientRect().height : 0;
+          const show = Math.min(80, Math.max(24, r.height - 20));
+          const wantBottom = hh + show;
+          window.scrollBy({ top: -(wantBottom - r.bottom), behavior: 'smooth' });
+          return;
+        }
+      }
+    } catch (e) {}
+    if (n < 12) setTimeout(tick, 120);
+  };
+  setTimeout(tick, 120);
 }
 /* 모드에 따라 직접 멘트 안내·STEP 2 버튼 표시만 바꾼다 */
 function syncManualUI() {
@@ -3726,7 +3754,8 @@ async function analyzeVideo() {
       // 사진 모드: 2번 탭으로 튕기지 않고 1번 탭 안에서 방금 채워진 STEP 2로 부드럽게 스크롤
       st.textContent = `✅ 완료! 컷별 Flow 프롬프트·훅·자막이 채워졌습니다 (${len.toFixed(1)}초 · ${model}) — STEP 2에서 복사·영상 교체, 다 됐으면 [2. 미리보기·저장].`;
       refreshFlowGate();
-      scrollToFlowArea('#photoFlowArea');     // 바로 위 특가 띠를 지나 STEP 2 로 내려간다
+      scrollToFlowArea('#photoFlowArea');     // STEP 2 로 내려가면 바로 위 특가 띠가 지나간다
+      revealAdAboveFlow();                    // v3.9.24: 띠가 시야에 걸치도록 살짝 올림
       toast('✅ 프롬프트·훅 생성 완료! Flow로 영상을 바꾸거나 바로 [2. 미리보기·저장]으로 가세요', 5200);
     } else {
       st.textContent = `✅ 완료! (${cs.toFixed(1)}~${ce.toFixed(1)}초 · ${len.toFixed(1)}초 · 훅 ${picked || document.getElementById('hookForm').value} · 반전 ${document.getElementById('twistAt').value}초 · ${model}) 2번 탭에서 확인·저장하세요.`;
