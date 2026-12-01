@@ -3,22 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>오늘의 추천·특가 모음 | 개꿀쇼핑</title>
+<title>추천 · 특가 | 개꿀쇼핑</title>
 <meta name="description" content="쿠팡 골드박스 · 개꿀쇼핑 최저가 허브 · 알리 천원샵 · 아고다 숙소특가 — 오늘 바로 쓸 수 있는 특가 링크만 모은 페이지입니다. (제휴 링크 고지 포함)">
 <meta name="theme-color" content="#06090f">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://pdy1124-cyber.github.io/ai-office/deals.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Park Lab">
-<meta property="og:title" content="오늘의 추천·특가 모음">
+<meta property="og:title" content="추천 · 특가">
 <meta property="og:description" content="쿠팡 골드박스 · 개꿀쇼핑 최저가 허브 · 알리 천원샵 · 아고다 숙소특가 — 오늘 바로 쓸 수 있는 특가 링크만 모았습니다.">
 <meta property="og:url" content="https://pdy1124-cyber.github.io/ai-office/deals.html">
-<meta property="og:image" content="https://pdy1124-cyber.github.io/ai-office/assets/golf_bg_v36.webp">
+<meta property="og:image" content="https://pdy1124-cyber.github.io/ai-office/assets/deals_preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="추천 · 특가 — 쿠팡 골드박스, 개꿀쇼핑 최저가 허브, 알리 천원샵, 아고다 숙소특가">
 <meta property="profile:username" content="pparkdoo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="오늘의 추천·특가 모음">
+<meta name="twitter:title" content="추천 · 특가">
 <meta name="twitter:description" content="쿠팡 골드박스 · 개꿀쇼핑 최저가 허브 · 알리 천원샵 · 아고다 숙소특가">
-<meta name="twitter:image" content="https://pdy1124-cyber.github.io/ai-office/assets/golf_bg_v36.webp">
+<meta name="twitter:image" content="https://pdy1124-cyber.github.io/ai-office/assets/deals_preview.jpg">
+<meta name="twitter:image:alt" content="추천 · 특가 — 쿠팡 골드박스, 개꿀쇼핑 최저가 허브, 알리 천원샵, 아고다 숙소특가">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Ccircle cx='16' cy='16' r='7' fill='url(%23g)'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -29,7 +34,7 @@
   --pink:#ff8ac2; --red:#ff7a7a; --orange:#ff9f43; --naver:#03c75a;
   --card:rgba(14,20,31,.72);
   --shadow:0 18px 40px -22px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.3);
-  --r:18px; --r2:14px;
+  --r:21px; --r2:14px;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -40,11 +45,11 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   line-height:1.5;
   background:
-    radial-gradient(1100px 560px at 10% -10%, rgba(90,162,255,.20), transparent 62%),
-    radial-gradient(900px 520px at 94% 2%, rgba(177,140,255,.16), transparent 60%),
-    radial-gradient(900px 700px at 50% 106%, rgba(55,224,198,.10), transparent 62%),
+    radial-gradient(1100px 560px at 10% -12%, rgba(90,162,255,.075), transparent 62%),
+    radial-gradient(900px 520px at 94% 0%, rgba(177,140,255,.055), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, rgba(55,224,198,.04), transparent 62%),
     var(--bg);
-  padding:calc(22px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom));
+  padding:calc(20px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
   -webkit-tap-highlight-color:transparent;
 }
 .wrap{max-width:520px;margin:0 auto}
@@ -52,63 +57,54 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:12px}
 
 /* ── 페이지 헤드 */
-.page-head{text-align:center;padding:6px 0 2px}
-.page-head .kicker{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--yellow);
-  padding:6px 12px;border-radius:999px;
-  background:rgba(255,209,102,.10);border:1px solid rgba(255,209,102,.28);
+.page-head{padding:2px 0 0}
+h1{
+  font-size:20px;line-height:1.15;margin:0;letter-spacing:-.4px;
+  display:flex;align-items:center;gap:7px;font-weight:800;
 }
-h1{font-size:23px;line-height:1.28;margin:14px 0 8px;letter-spacing:-.5px}
-.page-head .sub{margin:0 auto;max-width:340px;color:var(--ink2);font-size:13.5px;line-height:1.6}
+h1 .ico{font-size:18px;line-height:1}
+.page-head .aff-tag{
+  margin:5px 0 0 24px;font-size:11.5px;font-weight:500;color:var(--mute);letter-spacing:.1px;
+}
 
-/* ── 섹션 */
-section{margin-top:24px}
-.sec-h{display:block;margin:0 2px 10px}
-.sec-h .ico{font-size:15px;margin-right:6px}
-.sec-h h2{display:inline;font-size:15px;margin:0;letter-spacing:-.2px}
-.sec-h .n{display:block;font-size:11.5px;color:var(--mute);margin:2px 0 0 24px}
-
+/* ── 카드 */
 .card{
-  display:flex;align-items:center;gap:13px;
+  display:flex;align-items:center;gap:12px;
   padding:14px 15px;border-radius:var(--r);
-  background:var(--card);border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,209,102,.055),rgba(255,159,67,.02)),var(--card);
+  border:1px solid rgba(255,255,255,.075);
   box-shadow:var(--shadow);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   transition:transform .12s ease, border-color .12s ease, background .12s ease;
 }
-a.card{min-height:64px}
+.deals{margin-top:13px}
+a.card{min-height:70px}
 a.card:active{transform:scale(.99);border-color:var(--line2)}
-.card + .card{margin-top:10px}
+.card + .card{margin-top:12px}
 .badge{
-  flex:0 0 42px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
-  font-size:18px;font-weight:800;color:#06090f;
+  flex:0 0 42px;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  font-size:19px;font-weight:800;color:#06090f;
   background:linear-gradient(135deg,var(--blue),var(--purple));
 }
-.badge.nv{background:linear-gradient(135deg,#03c75a,#0aa64b);color:#fff}
+.badge.nv{background:linear-gradient(135deg,#4ade80,#18b556)}
 .meta{min-width:0;flex:1}
-.meta .t{font-size:15px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
-.meta .d{font-size:12.5px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.go{flex:0 0 auto;color:var(--mute);font-size:16px}
+.meta .t{font-size:15px;font-weight:800;letter-spacing:-.3px;display:block}
+.meta .d{font-size:12px;color:var(--mute);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{flex:0 0 auto;color:var(--mute);font-size:17px;opacity:.75}
 
-/* ── 제휴 */
-.aff .card{background:linear-gradient(135deg,rgba(255,209,102,.10),rgba(255,159,67,.05)),var(--card);border-color:rgba(255,209,102,.22)}
+/* ── 제휴 고지 */
 .aff-note{
-  margin:10px 2px 0;font-size:11.5px;line-height:1.6;color:var(--mute);
-  padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);
+  margin:11px 0 0;font-size:11.5px;line-height:1.62;color:var(--mute);
+  padding:14px 15px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--line);
 }
 .aff-note b{color:var(--ink2);font-weight:700}
-
-/* ── 푸터 */
-footer{margin-top:30px;text-align:center;color:var(--mute);font-size:11.5px;line-height:1.7}
-footer .dot{opacity:.45;margin:0 6px}
 
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
 @media (min-width:560px){
-  body{padding-top:40px}
-  h1{font-size:26px}
+  body{padding-top:38px}
+  h1{font-size:23px}
 }
 </style>
 </head>
@@ -116,16 +112,14 @@ footer .dot{opacity:.45;margin:0 6px}
 <div class="wrap">
 
   <header class="page-head">
-    <span class="kicker">🛒 오늘의 특가</span>
-    <h1>오늘 바로 쓰는<br>추천 · 특가 모음</h1>
-    <p class="sub">쿠팡 골드박스부터 여행 숙소까지, 지금 가장 싸게 사는 4곳만 모았습니다.</p>
+    <h1 id="aff-h"><span class="ico" aria-hidden="true">🛒</span>추천 · 특가</h1>
+    <p class="aff-tag">제휴 포함</p>
   </header>
 
-  <section class="aff" aria-labelledby="aff-h">
-    <div class="sec-h"><span class="ico" aria-hidden="true">🛒</span><h2 id="aff-h">추천 · 특가</h2><span class="n">제휴 포함</span></div>
+  <section class="deals" aria-labelledby="aff-h">
 
     <a class="card" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener sponsored">
-      <span class="badge" style="background:linear-gradient(135deg,var(--orange),#ff5a3c);color:#231400" aria-hidden="true">⚡</span>
+      <span class="badge" style="background:linear-gradient(135deg,#ffb15c,#ff6a3d);color:#231400" aria-hidden="true">⚡</span>
       <span class="meta">
         <span class="t">쿠팡 골드박스</span>
         <span class="d">매일 바뀌는 오늘의 특가 모음</span>
@@ -143,7 +137,7 @@ footer .dot{opacity:.45;margin:0 6px}
     </a>
 
     <a class="card" href="https://s.click.aliexpress.com/e/_c4UG8Nfr" target="_blank" rel="noopener sponsored">
-      <span class="badge" style="background:linear-gradient(135deg,#ff7a3c,#ff3d2e);color:#231400" aria-hidden="true">📦</span>
+      <span class="badge" style="background:linear-gradient(135deg,#ff8a4c,#f0452b);color:#231400" aria-hidden="true">📦</span>
       <span class="meta">
         <span class="t">알리 천원샵</span>
         <span class="d">생활용품 1,000원부터 모아둔 알리 특가</span>
@@ -152,7 +146,7 @@ footer .dot{opacity:.45;margin:0 6px}
     </a>
 
     <a class="card" href="https://click.linkprice.com/click.php?m=agoda&amp;a=A100710839&amp;l=0000" target="_blank" rel="noopener sponsored">
-      <span class="badge" style="background:linear-gradient(135deg,var(--blue),#2f6bff);color:#04121a" aria-hidden="true">🛏️</span>
+      <span class="badge" style="background:linear-gradient(135deg,#7fb2ff,#3f6bff);color:#04121a" aria-hidden="true">🛏️</span>
       <span class="meta">
         <span class="t">아고다 숙소특가</span>
         <span class="d">국내·해외 여행 숙소를 특가 요금으로</span>
@@ -167,18 +161,13 @@ footer .dot{opacity:.45;margin:0 6px}
       (공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」에 따른 표시)
     </p>
   </section>
-
-  <footer>
-    <p>© 2026 Park Lab · 빡두(@pparkdoo)</p>
-    <p>링크는 2026-12-01 직접 접속해 확인했습니다.</p>
-  </footer>
 </div>
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"CollectionPage",
-  "name":"오늘의 추천·특가 모음",
+  "name":"추천 · 특가",
   "description":"쿠팡 골드박스 · 개꿀쇼핑 최저가 허브 · 알리 천원샵 · 아고다 숙소특가 — 오늘 바로 쓸 수 있는 특가 링크 모음.",
   "url":"https://pdy1124-cyber.github.io/ai-office/deals.html",
   "inLanguage":"ko",
