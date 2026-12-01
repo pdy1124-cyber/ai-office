@@ -2558,6 +2558,8 @@ function setTab(name) {
       fitFruit();
       if (!fruit.running) { fruit.running = true; fruit.lastT = 0; if (!fruit.raf) fruit.raf = requestAnimationFrame(tickFruit); }
     }, 40);
+  } else {
+    fruit.running = false;   // 다른 놀이를 보는 동안엔 과일판을 멈춘다(배터리)
   }
   sfx('tap');
 }
