@@ -207,8 +207,8 @@ input:focus,button:focus-visible{outline:2px solid #7fb0ff;outline-offset:2px}
 .feed{font-size:12.5px;font-weight:750;margin:9px 0 0;line-height:1.5;min-height:20px}
 
 /* ───── fruit ───── */
-.fruitwrap{position:relative;margin-top:9px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,#fffdf5,#f3fbff);touch-action:manipulation}
-#fruitCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:pointer}
+.fruitwrap{position:relative;margin:9px auto 0;max-width:460px;height:430px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,#fffdf5,#f3fbff);touch-action:manipulation}
+#fruitCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 .fnext{position:absolute;left:9px;top:9px;background:rgba(255,255,255,.9);border:1px solid var(--line2);border-radius:12px;padding:4px 9px;font-size:11.5px;font-weight:850;color:#3a4c6a}
 .gover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.86);backdrop-filter:blur(3px);text-align:center;padding:16px}
 .gover b{display:block;font-size:20px;color:#9b1c2b;margin-bottom:5px}
@@ -443,7 +443,7 @@ footer a{color:#2c5fa8;font-weight:750}
         <span class="spacer"></span>
         <button type="button" class="btn ghost sm" id="fRestart">🔄 다시</button>
       </div>
-      <div class="fruitwrap">
+      <div class="fruitwrap" id="fruitWrap">
         <canvas id="fruitCanvas" aria-label="과일을 떨어뜨리는 놀이판"></canvas>
         <div class="fnext" id="fNext">다음 🍒</div>
         <div class="gover" id="fOver" hidden>
@@ -1754,6 +1754,14 @@ var QMAP = [
   [/타는|탈것|바퀴|운전|타고/, '탈것']
 ];
 
+/* 답변 문장이 '네'로 시작하면 접두어를 겹치지 않게 */
+function qaLine(a, why) {
+  var w = String(why || '').trim();
+  if (a === 'yes') return /^(네|예|그렇|맞)/.test(w) ? w : ('네! ' + (w || '그렇습니다!'));
+  if (a === 'no') return /^(아니|아뇨|틀렸|그렇지\s*않)/.test(w) ? w : ('아니요. ' + (w || '그렇지 않아요.'));
+  return w || '잘 모르겠어요. 다른 방식으로 물어봐 주세요!';
+}
+
 function answer20Local(question, secret) {
   var q = String(question || '');
   var hit = [];
@@ -1835,9 +1843,9 @@ async function ask20(text) {
   }
   if (!ans) ans = answer20Local(q, q20.secret);
 
-  if (ans.a === 'yes') addQa('y', '✅', '네! ' + (ans.why || ''));
-  else if (ans.a === 'no') addQa('n', '❌', '아니요. ' + (ans.why || ''));
-  else addQa('u', '❔', ans.why || '잘 모르겠어요. 다른 방식으로 물어봐 주세요!');
+  addQa(ans.a === 'yes' ? 'y' : (ans.a === 'no' ? 'n' : 'u'),
+    ans.a === 'yes' ? '✅' : (ans.a === 'no' ? '❌' : '❔'),
+    qaLine(ans.a, ans.why));
   sfx(ans.a === 'yes' ? 'pop' : 'tap');
   q20.asked.push({ q: q, a: ans.a });
   q20.busy = false;
@@ -2221,7 +2229,16 @@ var fruit = {
 
 function fitFruit() {
   var cv = el('fruitCanvas');
+  var wrap = el('fruitWrap');
   if (!cv) return;
+  // 놀이판은 항상 세로 1 : 1.25 비율 — 월드 세로는 늘 450으로 고정된다
+  if (wrap) {
+    var ww = wrap.clientWidth;
+    if (ww > 40) {
+      var hh = Math.round(Math.min(ww * 1.25, (window.innerHeight || 800) * 0.62));
+      wrap.style.height = Math.max(320, Math.min(620, hh)) + 'px';
+    }
+  }
   var r = cv.getBoundingClientRect();
   if (!r.width || !r.height) return;
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
