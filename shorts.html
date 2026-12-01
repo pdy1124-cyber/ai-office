@@ -376,7 +376,7 @@
         <button type="button" class="chip3d" id="preset3dBtn" onclick="apply3DPreset()" title="3D 공감·유형 스타일 틀을 적용합니다 (AI 실행과 별개 · 채널 프리셋도 3D로 바뀝니다)">🎬 3D 공감·유형 3가지 (사진 컷 맞춤) 프리셋</button>
         <span class="psub">스타일 틀 · AI와 별개</span>
       </div>
-      <div class="hint" id="p3dHint" style="margin:0 0 12px;line-height:1.45;">픽사풍 3D 일러스트 · <b>사진 1장 = 1유형 × 5초 + 제목 1컷 5초</b>(장수 제한 없음) · 상단 흰 1줄 + 노랑 1줄 · 마지막 컷 댓글 바</div>
+      <div class="hint" id="p3dHint" style="margin:0 0 12px;line-height:1.45;">픽사풍 3D · <b>사진 1장 = 1유형 × 5초 + 제목 1컷</b></div>
       <div class="field">
         <label>🅰 자막 스타일</label>
         <select id="capStyle" onchange="onCapStyleChange()">
@@ -4095,6 +4095,7 @@ function watchDynamicBanner(boxId, framesSpec) {
 (function boot() {
   refreshKeyUI();
   applyChannel();
+  update3DUI();                      // v3.9.24: 3D 칩·안내를 처음부터 지금 장수 기준으로
   renderBeats();
   renderPhotos();
   ['clipStart', 'clipEnd', 'twistAt'].forEach(id => {
