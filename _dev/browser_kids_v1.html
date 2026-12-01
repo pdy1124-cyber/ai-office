@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>kids-play 실브라우저 검증 (390×844 · 1280×800)</title>
+<style>
+body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0;padding:12px;background:#0e1526;color:#e8f0ff}
+h1{font-size:15px;margin:0 0 8px}
+pre{background:#08101f;border:1px solid #24365a;border-radius:8px;padding:10px;font-size:11px;line-height:1.5;white-space:pre-wrap;max-height:300px;overflow:auto}
+.frames{display:flex;gap:14px;align-items:flex-start;overflow-x:auto;padding:6px 0}
+.col{flex:0 0 auto}
+.col h2{font-size:11px;margin:0 0 4px;color:#9fb6d9}
+iframe{border:1px solid #2b4472;background:#fff;display:block}
+#run{margin:8px 0;padding:6px 12px;border-radius:8px;border:1px solid #3a5c99;background:#1b2c4d;color:#dfe9ff;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>kids-play.html 실브라우저 검증</h1>
+<button id="run">다시 검사</button>
+<pre id="out">불러오는 중…</pre>
+<div class="frames">
+  <div class="col"><h2>모바일 390×844</h2><iframe id="f-m" src="../kids-play.html" width="390" height="844"></iframe></div>
+  <div class="col"><h2>데스크톱 1280×800</h2><iframe id="f-d" src="../kids-play.html" width="1280" height="800"></iframe></div>
+</div>
+<script>
+var reports = { mobile: [], desktop: [], errors: [] };
+function log(s) { reports.errors.push(String(s)); }
+
+function check(frame, key) {
+  var w = frame.contentWindow, d = frame.contentDocument, out = [];
+  function add(name, cond, detail) { out.push({ name: name, ok: !!cond, detail: detail || '' }); }
+  try {
+    add('KP 로드', w.KP && w.KP.ready, w.KP ? 'ready=' + w.KP.ready : 'KP 없음');
+    add('난이도 버튼 3', d.querySelectorAll('[data-lvl]').length === 3, d.querySelectorAll('[data-lvl]').length);
+    add('탭 4', d.querySelectorAll('[data-tab]').length === 4, d.querySelectorAll('[data-tab]').length);
+    add('보이는 패널 1', d.querySelectorAll('.tab:not([hidden])').length === 1, d.querySelectorAll('.tab:not([hidden])').length);
+    var sw = d.querySelectorAll('#swatches .sw').length;
+    add('색상 8+', sw >= 8, sw);
+    var cv = d.getElementById('drawCanvas');
+    add('그림판 크기', cv && cv.width > 100 && cv.height > 100, cv ? cv.width + 'x' + cv.height : 'none');
+    add('가로 스크롤 없음', d.documentElement.scrollWidth <= w.innerWidth + 1,
+      'scrollW=' + d.documentElement.scrollWidth + ' innerW=' + w.innerWidth);
+    var over = [];
+    Array.prototype.forEach.call(d.body.querySelectorAll('*'), function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.right > w.innerWidth + 2) over.push((el.id || el.className || el.tagName) + ':' + Math.round(r.right));
+    });
+    add('화면 밖으로 넘친 요소 없음', over.length === 0, over.slice(0, 6).join(', '));
+    add('AI 키 상태 표시', !!d.getElementById('drawMode').textContent.indexOf('그림'), d.getElementById('drawMode').textContent);
+  } catch (e) {
+    out.push({ name: '검사 중 오류', ok: false, detail: String(e && e.message || e) });
+  }
+  reports[key] = out;
+}
+
+function hook(frame, key) {
+  try {
+    var w = frame.contentWindow;
+    w.addEventListener('error', function (e) { log(key + ' error: ' + e.message + ' @' + e.lineno); });
+    w.addEventListener('unhandledrejection', function (e) { log(key + ' promise: ' + (e.reason && e.reason.message || e.reason)); });
+    var ce = w.console.error;
+    w.console.error = function () { log(key + ' console.error: ' + Array.prototype.join.call(arguments, ' ')); ce.apply(w.console, arguments); };
+  } catch (e) { log('hook 실패 ' + key + ': ' + e.message); }
+}
+
+function render() {
+  var lines = [];
+  ['mobile', 'desktop'].forEach(function (k) {
+    var okN = reports[k].filter(function (x) { return x.ok; }).length;
+    lines.push('== ' + k + ' : ' + okN + '/' + reports[k].length + ' PASS');
+    reports[k].forEach(function (x) { if (!x.ok) lines.push('  FAIL ' + x.name + ' — ' + x.detail); });
+  });
+  lines.push('== JS 오류 ' + reports.errors.length + '건');
+  reports.errors.forEach(function (e) { lines.push('  ! ' + e); });
+  document.getElementById('out').textContent = lines.join('\n');
+}
+
+function run() {
+  reports = { mobile: [], desktop: [], errors: [] };
+  var m = document.getElementById('f-m'), d = document.getElementById('f-d');
+  [m, d].forEach(function (f) { hook(f, f.id === 'f-m' ? 'mobile' : 'desktop'); });
+  check(m, 'mobile'); check(d, 'desktop');
+  render();
+}
+
+window.addEventListener('load', function () {
+  setTimeout(run, 900);
+});
+document.getElementById('run').addEventListener('click', run);
+</script>
+</body>
+</html>

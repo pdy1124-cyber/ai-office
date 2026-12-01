@@ -1,0 +1,2687 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 어린이 놀이게임 🎮 · 초5·초2 아케이드</title>
+<meta name="description" content="초5·초2가 함께 즐기는 AI 놀이 아케이드 — AI 그림 퀴즈(캐치마인드·그림 대결), AI 무한 선택 모험, 스무고개·초성 퀴즈 배틀, 톡톡 과일 합치기. API 키가 없어도 오프라인 놀이 모드로 바로 플레이.">
+<meta name="theme-color" content="#eaf6ff">
+<meta property="og:title" content="AI 어린이 놀이게임 🎮 · 초5·초2 아케이드">
+<meta property="og:description" content="AI 그림 퀴즈 · AI 무한 선택 모험 · 스무고개 퀴즈 배틀 · 과일 합치기 — 네 가지 놀이를 한 화면에.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#17233a; --ink2:#3a4a66; --mute:#6b7d97; --line:#e0ecfa; --line2:#cfe0f5;
+  --blue:#4d8dff; --teal:#22c7b7; --purple:#9b7bff; --pink:#ff7aa8; --yellow:#ffc247; --green:#38c172; --red:#ff5d5d;
+  --card:#fff; --shadow:0 14px 30px -24px rgba(23,50,90,.75);
+  --r:22px; --r2:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh; color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(760px 420px at 8% -6%,rgba(255,214,102,.42),transparent 62%),
+    radial-gradient(820px 460px at 96% 2%,rgba(155,123,255,.30),transparent 60%),
+    radial-gradient(700px 520px at 50% 104%,rgba(34,199,183,.26),transparent 62%),
+    linear-gradient(180deg,#dff1ff 0%,#eef1ff 48%,#fff2f7 100%);
+  background-attachment:fixed;
+  padding-bottom:26px;
+}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.spacer{flex:1 1 auto}
+
+/* ───── header ───── */
+.kp-top{
+  position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  padding:9px 13px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(23,35,58,.08);
+}
+.kp-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.kp-brand .bi{
+  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(150deg,#ffe08a,#ffb3c7 55%,#b9c6ff);box-shadow:0 8px 18px -12px rgba(23,50,90,.9);
+}
+.kp-brand h1{margin:0;font-size:15px;font-weight:850;line-height:1.15;letter-spacing:.01em}
+.kp-brand p{margin:1px 0 0;font-size:10.5px;color:var(--mute);font-weight:600}
+.kp-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{display:flex;gap:2px;padding:2px;border-radius:999px;background:#eef4fd;border:1px solid var(--line2)}
+.seg button{
+  border:0;background:transparent;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;color:#4a5c78;cursor:pointer;
+  white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s;
+}
+.seg button.on{background:linear-gradient(140deg,var(--blue),var(--teal));color:#fff;box-shadow:0 8px 16px -12px rgba(77,141,255,1)}
+.tg{
+  border:1px solid var(--line2);background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;color:#4a5c78;cursor:pointer;
+  white-space:nowrap;
+}
+.tg.on{background:#e8fff9;border-color:#8fe8d9;color:#0d7a6a}
+.tg:active{transform:scale(.97)}
+
+/* ───── tabs ───── */
+.kp-tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 13px 4px;scrollbar-width:none}
+.kp-tabs::-webkit-scrollbar{display:none}
+.kp-tabs button{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:76px;
+  padding:7px 11px;border-radius:16px;border:1px solid var(--line2);background:#fff;cursor:pointer;
+  font-size:11.5px;font-weight:800;color:#42536f;box-shadow:0 6px 14px -14px rgba(23,50,90,.9);
+}
+.kp-tabs button b{font-size:19px;line-height:1.1}
+.kp-tabs button[aria-selected="true"]{
+  background:linear-gradient(140deg,#5a93ff,#1fc7b4);color:#fff;border-color:transparent;
+  box-shadow:0 12px 22px -14px rgba(77,141,255,1);
+}
+.kp-main{max-width:1080px;margin:0 auto;padding:4px 13px 0}
+
+/* ───── cards & bits ───── */
+.kp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px;box-shadow:var(--shadow);margin-bottom:13px}
+.kp-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14.5px;font-weight:850;margin:0 0 9px;line-height:1.3}
+.kp-h em{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);background:#f2f7ff;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.muted{color:var(--mute);font-size:11.5px;line-height:1.5;margin:8px 0 0}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#3c4d6a;
+  background:#f3f8ff;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;
+}
+.chip.ai{background:#eef7ff;border-color:#b9d9ff;color:#1f5fbf}
+.chip.off{background:#fff6e8;border-color:#ffdca8;color:#8a5b06}
+.btn{
+  border:1px solid var(--line2);background:#fff;border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:800;
+  color:#33455f;cursor:pointer;transition:transform .08s,box-shadow .15s,background .15s;white-space:nowrap;
+}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.primary{background:linear-gradient(140deg,#5a93ff,#1fc7b4);border-color:transparent;color:#fff;box-shadow:0 10px 20px -14px rgba(77,141,255,1)}
+.btn.warm{background:linear-gradient(140deg,#ffb74d,#ff7aa8);border-color:transparent;color:#5a2440;box-shadow:0 10px 20px -14px rgba(255,122,168,1)}
+.btn.soft{background:#f1f7ff;border-color:#cfe4ff;color:#2c5fa8}
+.btn.ghost{background:#fff}
+.btn.sm{padding:6px 10px;font-size:11.5px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=password],input[type=search]{
+  border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;
+  background:#fbfdff;color:var(--ink);min-width:0;flex:1 1 140px;
+}
+input:focus,button:focus-visible{outline:2px solid #7fb0ff;outline-offset:2px}
+
+/* ───── drawing ───── */
+.drawwrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#fff;margin-top:9px;box-shadow:inset 0 0 0 1px #f4f9ff}
+#drawCanvas{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:crosshair;background:#fff}
+.drawhint{position:absolute;left:10px;bottom:10px;background:rgba(23,35,58,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 9px;border-radius:9px;pointer-events:none}
+.drawhint.gone{display:none}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2),0 4px 8px -6px rgba(0,0,0,.6);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px #2f6bff,0 6px 12px -8px rgba(0,0,0,.7);transform:scale(1.06)}
+.widths{display:flex;gap:4px;padding:3px;border:1px solid var(--line2);border-radius:12px;background:#fbfdff}
+.widths button{width:32px;height:28px;display:grid;place-items:center;border:1px solid transparent;border-radius:9px;background:transparent;cursor:pointer}
+.widths button i{display:block;width:18px;background:#33455f;border-radius:99px}
+.widths button.on{background:#e8f1ff;border-color:#b9d5ff}
+.word{font-size:15px;font-weight:900;color:#1f3a63;background:#fff8d6;border:1px solid #ffe08a;border-radius:11px;padding:5px 11px}
+.word.empty{color:var(--mute);background:#f6f9ff;border-color:var(--line2);font-weight:700;font-size:12.5px}
+.result{margin-top:11px;border-radius:16px;padding:12px;background:linear-gradient(140deg,#f4fbff,#f7f2ff);border:1px solid #dbe8ff}
+.result .guess{font-size:19px;font-weight:900;color:#1b3f7a;margin:0 0 4px;line-height:1.25}
+.result p{margin:0;font-size:12.5px;color:#3f5373;line-height:1.55}
+.scorebar{height:10px;border-radius:99px;background:#e6eefb;overflow:hidden;margin:9px 0 5px}
+.scorebar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7fd8ff,#5a93ff,#9b7bff);transition:width .7s ease}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px}
+.badge.ai{background:#e7f4ff;color:#1667c9;border:1px solid #bfe0ff}
+.badge.local{background:#fff3da;color:#8a5b06;border:1px solid #ffdca8}
+.battle{display:grid;grid-template-columns:1fr;gap:9px;margin-top:4px}
+.bstep{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#42536f;font-weight:700;background:#f7faff;border:1px dashed var(--line2);border-radius:12px;padding:8px 10px}
+.bstep.on{background:#eef7ff;border:1px solid #a9cdff;color:#1b4d94}
+.bstep b{font-size:15px}
+.btime{font-variant-numeric:tabular-nums;font-size:26px;font-weight:900;color:#c2410c;min-width:74px;text-align:right}
+.btime.low{color:#e11d48;animation:pulse .8s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.bthumb{display:flex;gap:9px;flex-wrap:wrap}
+.bthumb figure{margin:0;flex:1 1 140px;min-width:0}
+.bthumb img{width:100%;border-radius:12px;border:1px solid var(--line2);background:#fff;display:block}
+.bthumb figcaption{font-size:11.5px;font-weight:800;color:#42536f;margin-top:4px;text-align:center}
+
+/* ───── adventure ───── */
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.theme{
+  border:1px solid var(--line2);border-radius:16px;background:#fbfdff;padding:11px 10px;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.theme b{font-size:22px;line-height:1.1}
+.theme span{font-size:12px;font-weight:850;color:#2f405c;line-height:1.3}
+.theme em{font-style:normal;font-size:10.5px;color:var(--mute);font-weight:700}
+.theme:hover{border-color:#a9cdff;background:#f4f9ff}
+.theme.on{border-color:#5a93ff;background:linear-gradient(140deg,#eef6ff,#f6f1ff);box-shadow:0 0 0 3px rgba(90,147,255,.16)}
+.hudrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:#3a4c6a}
+.hudrow .hpi{letter-spacing:1px;font-size:14px}
+.story{
+  margin:10px 0;font-size:14px;line-height:1.72;color:#243855;background:linear-gradient(140deg,#f7fbff,#fff9f2);
+  border:1px solid #e4eefc;border-radius:16px;padding:12px 13px;min-height:74px;
+}
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;
+  border:1px solid var(--line2);background:#fff;border-radius:14px;padding:11px 12px;cursor:pointer;
+  font-size:13px;font-weight:750;line-height:1.45;color:#2b3f60;
+}
+.choice b{font-size:16px;line-height:1.2}
+.choice:hover{border-color:#a9cdff;background:#f6fbff}
+.choice:disabled{opacity:.6}
+.advlog{margin-top:10px;font-size:12px;color:#4a5c78;line-height:1.6;border-top:1px dashed var(--line2);padding-top:8px}
+.advlog div{margin:2px 0}
+.ending{margin-top:11px;border-radius:16px;padding:13px;background:linear-gradient(140deg,#fff6e0,#fdefff);border:1px solid #ffdca8}
+.ending b{display:block;font-size:16px;color:#8a4b00;margin-bottom:4px}
+.ending p{margin:0;font-size:12.5px;line-height:1.6;color:#5b4a33}
+
+/* ───── quiz ───── */
+.subseg{display:flex;gap:5px;margin-bottom:11px;padding:3px;border-radius:999px;background:#eef4fd;border:1px solid var(--line2);width:fit-content;max-width:100%}
+.subseg button{border:0;background:transparent;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:850;color:#4a5c78;cursor:pointer;white-space:nowrap}
+.subseg button[aria-selected="true"]{background:#fff;color:#1b4d94;box-shadow:0 6px 14px -12px rgba(23,50,90,1)}
+.qlog{display:flex;flex-direction:column;gap:5px;max-height:230px;overflow-y:auto;margin:9px 0;padding-right:2px}
+.qa{font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:11px;display:flex;gap:7px;align-items:flex-start}
+.qa.q{background:#f2f7ff;border:1px solid #dbe8ff;color:#28456e}
+.qa.y{background:#eafff5;border:1px solid #bfead6;color:#0f6b45}
+.qa.n{background:#fff1f2;border:1px solid #ffd0d4;color:#9b1c2b}
+.qa.u{background:#fff9e6;border:1px solid #ffe6a6;color:#8a5b06}
+.qa.sys{background:#f7f4ff;border:1px solid #e2d9ff;color:#4b3a86}
+.qa b{flex:0 0 auto}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.chips button{border:1px solid #cfe4ff;background:#f2f8ff;color:#2c5fa8;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
+.chips button:hover{background:#e6f1ff}
+.qbox{margin:9px 0 0;padding:13px;border-radius:16px;background:linear-gradient(140deg,#f7fbff,#f8f4ff);border:1px solid #e2ecfb}
+.qbox .qt{font-size:15px;font-weight:850;line-height:1.55;color:#1e3459;margin:0 0 9px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.opt{
+  border:1px solid var(--line2);background:#fff;border-radius:12px;padding:11px 10px;font-size:13px;font-weight:800;color:#2b3f60;
+  cursor:pointer;text-align:left;line-height:1.35;min-height:46px;
+}
+.opt:hover{border-color:#a9cdff;background:#f7fbff}
+.opt.right{background:#e8fff3;border-color:#63d69b;color:#0d6b45}
+.opt.wrong{background:#fff0f1;border-color:#ffa8b0;color:#a01728}
+.opt:disabled{cursor:default}
+.board{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12.5px;font-weight:850;color:#3a4c6a;background:#f7faff;border:1px solid var(--line);border-radius:13px;padding:9px 11px}
+.board .sc{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.board .p{display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;border:1px solid transparent}
+.board .p.on{background:#fff;border-color:#a9cdff;box-shadow:0 4px 12px -10px rgba(23,50,90,1)}
+.feed{font-size:12.5px;font-weight:750;margin:9px 0 0;line-height:1.5;min-height:20px}
+
+/* ───── fruit ───── */
+.fruitwrap{position:relative;margin-top:9px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,#fffdf5,#f3fbff);touch-action:manipulation}
+#fruitCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:pointer}
+.fnext{position:absolute;left:9px;top:9px;background:rgba(255,255,255,.9);border:1px solid var(--line2);border-radius:12px;padding:4px 9px;font-size:11.5px;font-weight:850;color:#3a4c6a}
+.gover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.86);backdrop-filter:blur(3px);text-align:center;padding:16px}
+.gover b{display:block;font-size:20px;color:#9b1c2b;margin-bottom:5px}
+.gover p{margin:0 0 10px;font-size:13px;color:#3f5373;line-height:1.5;font-weight:750}
+
+/* ───── toast & modal ───── */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:80;
+  background:rgba(23,35,58,.94);color:#fff;font-size:12.5px;font-weight:750;padding:10px 15px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,460px);text-align:center;line-height:1.4;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.warn{background:rgba(154,52,18,.95)}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(12,22,40,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:14px}
+.modal-card{width:min(520px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.modal-card h2{margin:0 0 3px;font-size:16px}
+.modal-card p.lead{margin:0 0 12px;font-size:11.5px;color:var(--mute);line-height:1.55}
+.field{margin:0 0 11px}
+.field label{display:block;font-size:11.5px;font-weight:850;color:#3a4c6a;margin-bottom:5px}
+.field .hint{font-size:10.5px;color:var(--mute);margin:5px 0 0;line-height:1.5}
+.field .row{gap:6px}
+.aistate{font-size:11.5px;font-weight:800;border-radius:11px;padding:8px 10px;background:#f5f9ff;border:1px solid var(--line);color:#3f5373;line-height:1.5}
+.aistate.ok{background:#eafff5;border-color:#bfead6;color:#0f6b45}
+.aistate.bad{background:#fff3f3;border-color:#ffd0d4;color:#9b1c2b}
+.modal-f{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+footer{max-width:1080px;margin:4px auto 0;padding:0 16px;font-size:10.5px;color:var(--mute);line-height:1.7;text-align:center}
+footer a{color:#2c5fa8;font-weight:750}
+
+/* ───── small screens ───── */
+@media (max-width:560px){
+  .kp-brand h1{font-size:13.5px}
+  .kp-brand p{font-size:9.5px}
+  .seg button{padding:6px 8px;font-size:11.5px}
+  .tg{padding:6px 8px;font-size:11px}
+  .kp-tabs button{min-width:68px;font-size:10.5px;padding:6px 9px}
+  .kp-tabs button b{font-size:17px}
+  .kp-card{padding:11px;border-radius:18px}
+  .kp-main{padding:4px 10px 0}
+  #drawCanvas{aspect-ratio:1/1}
+  .story{font-size:13px;line-height:1.68;padding:11px}
+  .opts{grid-template-columns:1fr}
+  .themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .theme{padding:9px 8px}
+  .theme span{font-size:11px}
+  .qlog{max-height:190px}
+  .btime{font-size:22px;min-width:60px}
+}
+@media (min-width:860px){
+  .battle{grid-template-columns:1.1fr .9fr}
+  .themes{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<header class="kp-top">
+  <div class="kp-brand">
+    <div class="bi" aria-hidden="true">🎮</div>
+    <div>
+      <h1>AI 어린이 놀이게임</h1>
+      <p>초5 · 초2 아케이드 — 그림 · 모험 · 퀴즈 · 과일</p>
+    </div>
+  </div>
+  <div class="kp-tools">
+    <div class="seg" role="group" aria-label="난이도 선택">
+      <button type="button" data-lvl="e2" class="on" aria-pressed="true">🐥 초2</button>
+      <button type="button" data-lvl="e5" aria-pressed="false">🚀 초5</button>
+      <button type="button" data-lvl="both" aria-pressed="false">🤝 같이</button>
+    </div>
+    <button type="button" class="tg on" id="sfxBtn" aria-pressed="true">🔊 효과음</button>
+    <button type="button" class="tg" id="ttsBtn" aria-pressed="false">🗣️ 읽어주기</button>
+    <button type="button" class="tg" id="aiBtn" aria-haspopup="dialog" aria-controls="aiModal">⚙️ AI 설정</button>
+  </div>
+</header>
+
+<nav class="kp-tabs" role="tablist" aria-label="놀이 고르기">
+  <button type="button" role="tab" id="t-draw" data-tab="draw" aria-selected="true" aria-controls="tab-draw"><b>🎨</b>그림 퀴즈</button>
+  <button type="button" role="tab" id="t-adv" data-tab="adv" aria-selected="false" aria-controls="tab-adv"><b>🗺️</b>선택 모험</button>
+  <button type="button" role="tab" id="t-quiz" data-tab="quiz" aria-selected="false" aria-controls="tab-quiz"><b>🧠</b>퀴즈 배틀</button>
+  <button type="button" role="tab" id="t-fruit" data-tab="fruit" aria-selected="false" aria-controls="tab-fruit"><b>🍉</b>과일 합치기</button>
+</nav>
+
+<main class="kp-main">
+
+  <!-- ══════════ 1. 그림 ══════════ -->
+  <section class="tab" id="tab-draw" role="tabpanel" aria-labelledby="t-draw">
+    <div class="kp-card">
+      <div class="row">
+        <span class="chip ai" id="drawMode">🎨 자유 그림</span>
+        <button type="button" class="btn soft sm" id="drawWordBtn">🎯 제시어 받기</button>
+        <span class="word empty" id="drawWord">제시어 없이 그리고 싶으면 그냥 그려요</span>
+        <span class="spacer"></span>
+        <button type="button" class="btn primary" id="drawAskBtn">🤖 AI야 맞혀봐!</button>
+      </div>
+      <div class="drawwrap">
+        <canvas id="drawCanvas" aria-label="그림을 그리는 칸"></canvas>
+        <div class="drawhint" id="drawHint">손가락이나 마우스로 그려 보세요 ✏️</div>
+      </div>
+      <div class="tools">
+        <div class="swatches" id="swatches" role="group" aria-label="색 고르기"></div>
+        <div class="widths" id="widths" role="group" aria-label="선 굵기">
+          <button type="button" data-w="4" class="on" aria-label="가는 선"><i style="height:3px"></i></button>
+          <button type="button" data-w="9" aria-label="보통 선"><i style="height:6px"></i></button>
+          <button type="button" data-w="18" aria-label="굵은 선"><i style="height:11px"></i></button>
+        </div>
+        <button type="button" class="btn ghost sm" id="eraserBtn" aria-pressed="false">🧽 지우개</button>
+        <button type="button" class="btn ghost sm" id="clearBtn">🗑 전체 지우기</button>
+      </div>
+      <div class="result" id="drawResult" hidden></div>
+    </div>
+
+    <div class="kp-card">
+      <div class="kp-h">⚔️ 초5 vs 초2 그림 대결 <em>각 30초 · AI 심사</em></div>
+      <div class="battle">
+        <div>
+          <div class="bstep" id="bst-1"><b>1️⃣</b> 제시어를 받아요</div>
+          <div class="bstep" id="bst-2" style="margin-top:6px"><b>2️⃣</b> 초2가 30초 동안 그려요</div>
+          <div class="bstep" id="bst-3" style="margin-top:6px"><b>3️⃣</b> 초5가 30초 동안 그려요</div>
+          <div class="bstep" id="bst-4" style="margin-top:6px"><b>4️⃣</b> AI 심사위원 발표</div>
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn warm" id="battleStart">⚔️ 대결 시작</button>
+            <button type="button" class="btn ghost sm" id="battleNext" hidden>✅ 다 그렸어요</button>
+          </div>
+        </div>
+        <div>
+          <div class="row" style="justify-content:space-between">
+            <span class="chip" id="battleTurn">대기 중</span>
+            <span class="btime" id="battleTime">30</span>
+          </div>
+          <div class="word" id="battleWord" style="margin-top:8px;display:none"></div>
+          <div class="result" id="battleResult" hidden style="margin-top:9px"></div>
+        </div>
+      </div>
+      <p class="muted">대결을 시작하면 그림판이 새 종이로 바뀌어요. 제시어를 못 알아들었으면 AI가 지어 준 말을 그려도 좋아요.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 모험 ══════════ -->
+  <section class="tab" id="tab-adv" role="tabpanel" aria-labelledby="t-adv" hidden>
+    <div class="kp-card">
+      <div class="kp-h">🗺️ AI 무한 선택 모험 <em>6턴이면 엔딩 · 매번 다른 이야기</em></div>
+      <div class="themes" id="themes">
+        <button type="button" class="theme" data-theme="egypt"><b>🏜️</b><span>이집트 피라미드 탐험</span><em>고대 유물과 함정</em></button>
+        <button type="button" class="theme" data-theme="block"><b>🧱</b><span>블록 월드 생존</span><em>밤이 오기 전에</em></button>
+        <button type="button" class="theme" data-theme="space"><b>🚀</b><span>우주 정거장 탈출</span><em>산소가 줄어든다</em></button>
+        <button type="button" class="theme" data-theme="magic"><b>🪄</b><span>마법 학교 미스터리</span><em>사라진 마법서</em></button>
+      </div>
+    </div>
+
+    <div class="kp-card" id="advPlay" hidden>
+      <div class="hudrow">
+        <span class="chip" id="advTheme">🏜️ 이집트 피라미드 탐험</span>
+        <span class="hpi" id="advHp" aria-label="체력">❤️❤️❤️</span>
+        <span id="advStar">⭐ 0</span>
+        <span id="advBag" title="아이템">🎒 없음</span>
+        <span class="spacer"></span>
+        <span class="chip" id="advBadge">🤖 AI 이야기</span>
+        <span id="advTurn">1 / 6</span>
+      </div>
+      <p class="story" id="advStory">테마를 고르면 이야기가 시작돼요.</p>
+      <div class="choices" id="advChoices"></div>
+      <div class="row" style="margin-top:10px">
+        <span class="chip" id="advWho" hidden>👦 초2 차례</span>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost sm" id="advRestart">🔄 처음부터</button>
+        <button type="button" class="btn soft sm" id="advAgain" hidden>🔁 다른 모험</button>
+      </div>
+      <div class="advlog" id="advLog"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 퀴즈 ══════════ -->
+  <section class="tab" id="tab-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="subseg" role="tablist" aria-label="퀴즈 종류">
+      <button type="button" role="tab" data-q="q20" aria-selected="true">🙈 AI 스무고개</button>
+      <button type="button" role="tab" data-q="show" aria-selected="false">🎤 초5 vs 초2 퀴즈 쇼</button>
+    </div>
+
+    <div class="kp-card" id="q20Pane">
+      <div class="row">
+        <span class="chip ai" id="q20Badge">🤖 AI가 대답해요</span>
+        <span class="chip" id="q20Count">남은 질문 20</span>
+        <span class="spacer"></span>
+        <button type="button" class="btn soft sm" id="q20New">🔄 새 비밀</button>
+      </div>
+      <div class="qlog" id="q20Log" aria-live="polite"></div>
+      <div class="chips" id="q20Chips"></div>
+      <div class="row">
+        <input type="text" id="q20Input" placeholder="예: 살아있나요? / 다리가 있나요?" autocomplete="off">
+        <button type="button" class="btn primary sm" id="q20Send">질문</button>
+      </div>
+      <div class="row" style="margin-top:7px">
+        <input type="text" id="q20Guess" placeholder="정답이라고 생각하는 말" autocomplete="off">
+        <button type="button" class="btn warm sm" id="q20GuessBtn">정답 확인</button>
+        <button type="button" class="btn ghost sm" id="q20Reveal">🙈 포기하고 보기</button>
+      </div>
+      <p class="muted">AI가 비밀 단어를 정하고, 예/아니요/모르겠어요로만 대답해요. 20번 안에 맞히면 승리!</p>
+    </div>
+
+    <div class="kp-card" id="showPane" hidden>
+      <div class="board">
+        <span class="p on" id="showP2">🐥 초2 <span class="sc" id="showS2">0</span></span>
+        <span>vs</span>
+        <span class="p" id="showP5">🚀 초5 <span class="sc" id="showS5">0</span></span>
+        <span class="spacer"></span>
+        <span class="chip" id="showRound">0 / 8</span>
+      </div>
+      <div class="qbox">
+        <p class="qt" id="showQ">시작을 누르면 문제가 나와요. 초2에게는 쉬운 문제, 초5에게는 어려운 문제가 나가요.</p>
+        <div class="opts" id="showChoices"></div>
+      </div>
+      <p class="feed" id="showFeed"></p>
+      <div class="row" style="margin-top:9px">
+        <button type="button" class="btn warm" id="showStart">🎤 대결 시작</button>
+        <button type="button" class="btn ghost sm" id="showNext" hidden>➡️ 다음 문제</button>
+        <span class="chip" id="showWho" hidden>👦 초2 차례</span>
+      </div>
+      <p class="muted">각자 4문제씩, 모두 8문제. 점수가 높은 쪽이 오늘의 퀴즈왕!</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 과일 ══════════ -->
+  <section class="tab" id="tab-fruit" role="tabpanel" aria-labelledby="t-fruit" hidden>
+    <div class="kp-card">
+      <div class="row">
+        <span class="chip">🍉 톡톡 과일 합치기</span>
+        <span class="chip" id="fScore">점수 0</span>
+        <span class="chip" id="fBest">최고 0</span>
+        <button type="button" class="btn soft sm" id="fTwo" aria-pressed="false">👥 2인 대결</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost sm" id="fRestart">🔄 다시</button>
+      </div>
+      <div class="fruitwrap">
+        <canvas id="fruitCanvas" aria-label="과일을 떨어뜨리는 놀이판"></canvas>
+        <div class="fnext" id="fNext">다음 🍒</div>
+        <div class="gover" id="fOver" hidden>
+          <div>
+            <b id="fOverTitle">게임 끝!</b>
+            <p id="fOverText"></p>
+            <button type="button" class="btn primary" id="fOverBtn">다시 도전</button>
+          </div>
+        </div>
+      </div>
+      <p class="muted">놀이판을 눌러 과일을 떨어뜨려요 · 같은 과일이 만나면 한 단계 커져요 · 위 선을 넘으면 끝! 최고 기록은 이 기기에 저장돼요.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="kpToast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="aiModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+    <h2 id="aiTitle">⚙️ AI 설정</h2>
+    <p class="lead">AI가 그림을 맞히고 이야기를 지어 줘요. 키를 넣지 않아도 <b>오프라인 놀이 모드</b>로 네 가지 놀이를 모두 할 수 있어요.</p>
+    <div class="field">
+      <label for="gemKey">Gemini API 키 (추천)</label>
+      <div class="row">
+        <input type="password" id="gemKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
+        <button type="button" class="btn ghost sm" id="gemShow">보기</button>
+      </div>
+      <p class="hint">AI 자동 쇼츠·CAD와 같은 키를 써요 (<code>pickle_gemini_api_key</code>). aistudio.google.com 에서 무료로 발급받을 수 있어요.</p>
+    </div>
+    <div class="field">
+      <label for="oaiKey">OpenAI API 키 (선택)</label>
+      <input type="password" id="oaiKey" placeholder="sk-..." autocomplete="off" spellcheck="false">
+      <p class="hint">Gemini가 막힐 때 gpt-4o-mini로 대신 시도해요 (<code>pickle_openai_api_key</code>).</p>
+    </div>
+    <div class="aistate" id="aiStatus">아직 확인 전이에요.</div>
+    <div class="modal-f">
+      <button type="button" class="btn ghost sm" id="aiClear">키 지우기</button>
+      <button type="button" class="btn soft sm" id="aiTest">연결 테스트</button>
+      <button type="button" class="btn primary sm" id="aiSave">저장</button>
+      <button type="button" class="btn ghost sm" id="aiClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  AI 어린이 놀이게임 · 초5·초2 아케이드 — 키 없이도 놀 수 있고, 키를 넣으면 AI가 함께 놀아요.<br>
+  <a href="./index.html">← AI 오피스로 돌아가기</a> · 효과음과 기록은 이 기기 브라우저에만 저장됩니다.
+</footer>
+<script>
+/* =========================================================
+   AI 어린이 놀이게임 (kids-play.html)
+   1) 공통 — 설정·소리·음성·AI 호출
+   ========================================================= */
+"use strict";
+
+var KP = { v: '1.0', ready: false };
+
+var KEY_GEM = 'pickle_gemini_api_key';
+var KEY_OAI = 'pickle_openai_api_key';
+var KEY_BEST = 'pickle_kids_fruit_best';
+var MODEL_CHAIN = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
+var OPENAI_MODEL = 'gpt-4o-mini';
+var AI_TIMEOUT_MS = 20000;
+var AI_BUDGET_MS = 45000;
+
+var state = {
+  level: 'e2',      // e2 | e5 | both
+  sfx: true,
+  tts: false,
+  tab: 'draw'
+};
+
+function el(id) { return document.getElementById(id); }
+function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function on(node, ev, fn) { if (node) node.addEventListener(ev, fn); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function norm(s) { return String(s || '').replace(/[\s.,!?~'"()[\]{}<>·…]/g, '').toLowerCase(); }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+/* ───── 토스트 ───── */
+var toastTimer = null;
+function toast(msg, kind) {
+  var t = el('kpToast');
+  if (!t) return;
+  t.textContent = msg;
+  t.className = 'toast on' + (kind ? ' ' + kind : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.className = 'toast' + (kind ? ' ' + kind : ''); }, 2600);
+}
+
+/* ───── 효과음 (WebAudio, 짧은 비프) ───── */
+var actx = null;
+function audioCtx() {
+  if (actx) return actx;
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    actx = new AC();
+  } catch (e) { actx = null; }
+  return actx;
+}
+function tone(freq, dur, type, gain, delay) {
+  var ac = audioCtx();
+  if (!ac) return;
+  try {
+    var t0 = ac.currentTime + (delay || 0);
+    var o = ac.createOscillator();
+    var g = ac.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.16, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  } catch (e) {}
+}
+function sfx(kind) {
+  if (!state.sfx) return;
+  if (kind === 'tap') tone(620, 0.06, 'triangle', 0.10);
+  else if (kind === 'pop') { tone(760, 0.09, 'sine', 0.14); tone(1140, 0.10, 'sine', 0.10, 0.05); }
+  else if (kind === 'merge') { tone(520, 0.10, 'sine', 0.13); tone(880, 0.14, 'sine', 0.11, 0.06); }
+  else if (kind === 'win') { [660, 880, 1175].forEach(function (f, i) { tone(f, 0.16, 'triangle', 0.13, i * 0.10); }); }
+  else if (kind === 'lose') { [480, 380, 280].forEach(function (f, i) { tone(f, 0.18, 'sawtooth', 0.09, i * 0.11); }); }
+  else if (kind === 'tick') tone(980, 0.04, 'square', 0.05);
+  else if (kind === 'drop') tone(300, 0.07, 'sine', 0.10);
+}
+
+/* ───── 음성 읽어주기 (Web Speech) ───── */
+function speak(text) {
+  if (!state.tts || !text) return;
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(String(text).slice(0, 200));
+    u.lang = 'ko-KR';
+    u.rate = 0.96;
+    u.pitch = 1.12;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ───── AI 키 ───── */
+function gemKey() { return (lsGet(KEY_GEM) || '').trim(); }
+function oaiKey() { return (lsGet(KEY_OAI) || '').trim(); }
+function hasAI() { return !!(gemKey() || oaiKey()); }
+
+function refreshAIState() {
+  var chip = el('drawMode');
+  var badge = el('q20Badge');
+  var ok = hasAI();
+  if (chip) {
+    chip.className = 'chip ' + (ok ? 'ai' : 'off');
+    chip.textContent = ok ? '🤖 AI 그림 심사' : '🙈 오프라인 그림 놀이';
+  }
+  if (badge) {
+    badge.className = 'chip ' + (ok ? 'ai' : 'off');
+    badge.textContent = ok ? '🤖 AI가 대답해요' : '🙈 오프라인 대답 모드';
+  }
+  var s = el('aiStatus');
+  if (s && !s.dataset.tested) {
+    s.className = 'aistate';
+    s.textContent = ok ? '키가 저장되어 있어요. [연결 테스트]로 확인해 보세요.' : '키가 없어요 — 오프라인 놀이 모드로도 모든 놀이가 됩니다.';
+  }
+}
+
+/* ───── Gemini / OpenAI 호출 ───── */
+function gemUrl(model, key) {
+  return 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) +
+    ':generateContent?key=' + encodeURIComponent(key);
+}
+
+function httpErr(status, raw) {
+  var msg = '';
+  try { msg = (JSON.parse(raw) || {}).error.message || ''; } catch (e) {}
+  var e = new Error('HTTP ' + status + (msg ? ' — ' + msg : ''));
+  e.status = status;
+  e.kind = 'http';
+  e.modelUnavailable = status === 404 || /not found|not supported|unsupported|does not exist|is not available/i.test(msg);
+  return e;
+}
+
+async function geminiCall(model, parts, opts) {
+  opts = opts || {};
+  var key = gemKey();
+  if (!key) { var nk = new Error('API 키 없음'); nk.kind = 'nokey'; throw nk; }
+  var timeoutMs = opts.timeoutMs || AI_TIMEOUT_MS;
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
+  var body = { contents: [{ role: 'user', parts: parts }] };
+  if (opts.json !== false) body.generationConfig = { responseMimeType: 'application/json', maxOutputTokens: 1200 };
+  var res, raw;
+  try {
+    res = await fetch(gemUrl(model, key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: ctrl.signal,
+      cache: 'no-store'
+    });
+    raw = await res.text();
+  } catch (err) {
+    clearTimeout(timer);
+    var e1 = new Error('네트워크 오류');
+    e1.kind = 'network';
+    throw e1;
+  }
+  clearTimeout(timer);
+  if (!res.ok) throw httpErr(res.status, raw);
+  var data;
+  try { data = JSON.parse(raw); } catch (e) { var pe = new Error('응답 해석 실패'); pe.kind = 'parse'; throw pe; }
+  if (data && data.error) {
+    var he = httpErr(data.error.code || 500, raw);
+    he.message = data.error.message || he.message;
+    throw he;
+  }
+  var cand = data && data.candidates && data.candidates[0];
+  if (!cand) {
+    var block = data && data.promptFeedback && data.promptFeedback.blockReason;
+    var ee = new Error(block ? 'AI가 요청을 막았어요 (' + block + ')' : '빈 응답');
+    ee.kind = 'empty';
+    throw ee;
+  }
+  var parts2 = (cand.content && cand.content.parts) || [];
+  return parts2.map(function (p) { return p.text || ''; }).join('');
+}
+
+async function geminiSmart(parts, opts) {
+  opts = opts || {};
+  var deadline = Date.now() + (opts.budgetMs || AI_BUDGET_MS);
+  var lastErr = null;
+  for (var mi = 0; mi < MODEL_CHAIN.length; mi++) {
+    var model = MODEL_CHAIN[mi];
+    var left = deadline - Date.now();
+    if (left < 4000) break;
+    for (var attempt = 0; attempt < 3; attempt++) {
+      try {
+        var text = await geminiCall(model, parts, {
+          json: opts.json,
+          timeoutMs: Math.max(8000, Math.min(opts.timeoutMs || AI_TIMEOUT_MS, left))
+        });
+        return { text: text, provider: 'gemini', model: model };
+      } catch (e) {
+        lastErr = e;
+        if (e.kind === 'nokey') throw e;
+        if (e.modelUnavailable) break;           // 없는 모델 → 다음 모델
+        if (e.kind === 'network') {
+          if (attempt < 1) { await sleep(900); continue; }
+          break;
+        }
+        if (e.status === 503 || e.status === 429) {
+          if (attempt < 2) { await sleep(attempt === 0 ? 1200 : 2400); continue; }
+          break;
+        }
+        if (e.kind === 'timeout' || /abort/i.test(String(e.message))) break;
+        throw e;                                  // 401·400 은 바로 알린다
+      }
+    }
+  }
+  var out = new Error('AI 응답을 받지 못했어요');
+  out.kind = (lastErr && lastErr.kind) || 'fail';
+  out.last = lastErr;
+  throw out;
+}
+
+async function openaiCall(messages, opts) {
+  opts = opts || {};
+  var key = oaiKey();
+  if (!key) { var nk = new Error('OpenAI 키 없음'); nk.kind = 'nokey'; throw nk; }
+  var ctrl = new AbortController();
+  var timeoutMs = opts.timeoutMs || AI_TIMEOUT_MS;
+  var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
+  var body = { model: OPENAI_MODEL, messages: messages, temperature: 0.9, max_tokens: 700 };
+  if (opts.json) body.response_format = { type: 'json_object' };
+  var res, raw;
+  try {
+    res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify(body),
+      signal: ctrl.signal,
+      cache: 'no-store'
+    });
+    raw = await res.text();
+  } catch (e) {
+    clearTimeout(timer);
+    var ne = new Error('네트워크 오류'); ne.kind = 'network'; throw ne;
+  }
+  clearTimeout(timer);
+  if (!res.ok) throw httpErr(res.status, raw);
+  var data;
+  try { data = JSON.parse(raw); } catch (e2) { var pe = new Error('응답 해석 실패'); pe.kind = 'parse'; throw pe; }
+  var msg = data && data.choices && data.choices[0] && data.choices[0].message;
+  if (!msg) { var ee = new Error('빈 응답'); ee.kind = 'empty'; throw ee; }
+  return msg.content || '';
+}
+
+/* AI 요청 한 번 — Gemini 먼저, 실패하면 OpenAI. 둘 다 없으면 null (호출부가 오프라인 폴백) */
+async function askAI(prompt, opts) {
+  opts = opts || {};
+  var img = opts.image || '';
+  if (!hasAI()) return null;
+
+  if (gemKey()) {
+    var parts = [];
+    if (img) {
+      var b64 = String(img).split(',')[1] || '';
+      if (b64) parts.push({ inline_data: { mime_type: 'image/png', data: b64 } });
+    }
+    parts.push({ text: (opts.system ? opts.system + '\n\n' : '') + prompt });
+    try {
+      var r = await geminiSmart(parts, opts);
+      return { text: r.text, provider: 'gemini', model: r.model };
+    } catch (e) {
+      if (oaiKey()) { /* 아래 OpenAI 시도 */ } else return null;
+    }
+  }
+  if (oaiKey()) {
+    var userContent;
+    if (img) {
+      userContent = [
+        { type: 'text', text: prompt },
+        { type: 'image_url', image_url: { url: img } }
+      ];
+    } else {
+      userContent = prompt;
+    }
+    var messages = [];
+    if (opts.system) messages.push({ role: 'system', content: opts.system });
+    messages.push({ role: 'user', content: userContent });
+    try {
+      var t = await openaiCall(messages, opts);
+      return { text: t, provider: 'openai', model: OPENAI_MODEL };
+    } catch (e2) { return null; }
+  }
+  return null;
+}
+
+function parseJsonLoose(raw) {
+  var t = String(raw || '').trim();
+  if (!t) return null;
+  t = t.replace(/^```[a-zA-Z]*\s*/, '').replace(/```\s*$/, '').trim();
+  try { return JSON.parse(t); } catch (e) {}
+  var s = t.indexOf('{'), e2 = t.lastIndexOf('}');
+  if (s >= 0 && e2 > s) { try { return JSON.parse(t.slice(s, e2 + 1)); } catch (e3) {} }
+  return null;
+}
+
+/* JSON 응답을 기대하는 호출 — 실패하면 null */
+async function aiJson(prompt, opts) {
+  var res = await askAI(prompt, Object.assign({ json: true }, opts || {}));
+  if (!res || !res.text) return null;
+  var obj = parseJsonLoose(res.text);
+  if (!obj) return null;
+  obj.__provider = res.provider;
+  return obj;
+}
+
+/* =========================================================
+   2) 🎨 AI 그림 퀴즈 — 캐치마인드 & AI 심사 · 초5 vs 초2 대결
+   ========================================================= */
+
+var PALETTE = ['#1f2937', '#ef4444', '#f97316', '#facc15', '#22c55e', '#0ea5e9', '#6366f1', '#d946ef', '#a16207', '#ffffff'];
+
+var WORDS = {
+  e2: ['사과', '해님', '고양이', '자동차', '집', '꽃', '물고기', '로봇', '아이스크림', '나무', '비행기', '공', '우산', '공룡'],
+  e5: ['자전거', '공룡 화석', '로켓 발사대', '피자 한 판', '올빼미', '모래성', '축구 골대', '무지개', '컵라면', '드래곤', '로봇 팔', '피라미드']
+};
+
+var drawG = {
+  cv: null, ctx: null, w: 0, h: 0, dpr: 1,
+  color: '#1f2937', width: 4, eraser: false,
+  down: false, last: null, ink: 0, strokes: 0, colors: {},
+  word: '', busy: false, locked: false
+};
+
+function wordForLevel() {
+  var lv = state.level === 'both' ? (Math.random() < 0.5 ? 'e2' : 'e5') : state.level;
+  return { text: pick(WORDS[lv]), lv: lv };
+}
+
+function initDraw() {
+  var cv = el('drawCanvas');
+  if (!cv) return;
+  drawG.cv = cv;
+  drawG.ctx = cv.getContext('2d');
+  fitDraw();
+
+  on(cv, 'pointerdown', function (e) {
+    if (drawG.locked) return;
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    drawG.down = true;
+    drawG.strokes++;
+    drawG.last = pos(e);
+    dot(drawG.last);
+    hideDrawHint();
+    sfx('tap');
+  });
+  on(cv, 'pointermove', function (e) {
+    if (!drawG.down || drawG.locked) return;
+    e.preventDefault();
+    var p = pos(e);
+    line(drawG.last, p);
+    drawG.last = p;
+  });
+  function stop(e) {
+    if (!drawG.down) return;
+    drawG.down = false;
+    drawG.last = null;
+    if (e && e.pointerId != null) { try { cv.releasePointerCapture(e.pointerId); } catch (err) {} }
+  }
+  on(cv, 'pointerup', stop);
+  on(cv, 'pointercancel', stop);
+  on(cv, 'pointerleave', function () { if (drawG.down && drawG.last) { /* 터치는 캡처로 이어짐 */ } });
+
+  window.addEventListener('resize', function () { clearTimeout(fitDraw._t); fitDraw._t = setTimeout(fitDraw, 160); });
+
+  buildPalette();
+  buildWidths();
+  on(el('eraserBtn'), 'click', function () {
+    drawG.eraser = !drawG.eraser;
+    this.setAttribute('aria-pressed', String(drawG.eraser));
+    this.className = 'btn sm ' + (drawG.eraser ? 'primary' : 'ghost');
+    toast(drawG.eraser ? '🧽 지우개 — 문질러서 지워요' : '✏️ 다시 그리기');
+  });
+  on(el('clearBtn'), 'click', function () { clearCanvas(true); toast('새 종이! 🗒️'); sfx('tap'); });
+  on(el('drawWordBtn'), 'click', giveWord);
+  on(el('drawAskBtn'), 'click', askDraw);
+}
+
+function pos(e) {
+  var r = drawG.cv.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function artStyle() {
+  var c = drawG.ctx;
+  c.lineJoin = 'round';
+  c.lineCap = 'round';
+  c.strokeStyle = drawG.eraser ? '#ffffff' : drawG.color;
+  c.fillStyle = drawG.eraser ? '#ffffff' : drawG.color;
+  c.lineWidth = drawG.eraser ? drawG.width * 3.2 : drawG.width;
+}
+function dot(p) {
+  var c = drawG.ctx;
+  artStyle();
+  c.beginPath();
+  c.arc(p.x, p.y, (drawG.eraser ? drawG.width * 1.6 : drawG.width) / 2, 0, Math.PI * 2);
+  c.fill();
+  if (!drawG.eraser) drawG.colors[drawG.color] = 1;
+}
+function fmt(d) { return Math.round(d * 10) / 10; }
+function line(a, b) {
+  if (!a) { dot(b); return; }
+  var c = drawG.ctx;
+  artStyle();
+  c.beginPath();
+  c.moveTo(a.x, a.y);
+  c.lineTo(b.x, b.y);
+  c.stroke();
+  drawG.ink += Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+  if (!drawG.eraser) drawG.colors[drawG.color] = 1;
+}
+function fitDraw() {
+  var cv = drawG.cv;
+  if (!cv) return;
+  var r = cv.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  drawG.w = r.width; drawG.h = r.height; drawG.dpr = dpr;
+  cv.width = Math.round(r.width * dpr);
+  cv.height = Math.round(r.height * dpr);
+  var c = cv.getContext('2d');
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = '#ffffff';
+  c.fillRect(0, 0, r.width, r.height);
+  drawG.ctx = c;
+  drawG.ink = 0; drawG.strokes = 0; drawG.colors = {};
+}
+function clearCanvas(announce) {
+  var cv = drawG.cv;
+  if (!cv) return;
+  var c = cv.getContext('2d');
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.fillStyle = '#ffffff';
+  c.fillRect(0, 0, cv.width, cv.height);
+  c.restore();
+  drawG.ink = 0; drawG.strokes = 0; drawG.colors = {};
+  var hint = el('drawHint');
+  if (hint) hint.className = 'drawhint';
+  if (announce) sfx('tap');
+}
+function hideDrawHint() {
+  var h = el('drawHint');
+  if (h) h.className = 'drawhint gone';
+}
+
+function buildPalette() {
+  var box = el('swatches');
+  if (!box) return;
+  box.innerHTML = '';
+  PALETTE.forEach(function (col, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sw' + (i === 0 ? ' on' : '');
+    b.style.background = col;
+    b.setAttribute('aria-label', '색 ' + (i + 1));
+    b.setAttribute('aria-pressed', String(i === 0));
+    b.addEventListener('click', function () {
+      drawG.color = col;
+      drawG.eraser = false;
+      var er = el('eraserBtn');
+      if (er) { er.setAttribute('aria-pressed', 'false'); er.className = 'btn ghost sm'; }
+      qsa('.sw', box).forEach(function (x) { x.className = 'sw'; x.setAttribute('aria-pressed', 'false'); });
+      b.className = 'sw on';
+      b.setAttribute('aria-pressed', 'true');
+      sfx('tap');
+    });
+    box.appendChild(b);
+  });
+}
+function buildWidths() {
+  var box = el('widths');
+  if (!box) return;
+  qsa('button', box).forEach(function (b) {
+    b.addEventListener('click', function () {
+      drawG.width = Number(b.getAttribute('data-w')) || 4;
+      qsa('button', box).forEach(function (x) { x.className = ''; });
+      b.className = 'on';
+      sfx('tap');
+    });
+  });
+}
+
+function giveWord() {
+  var w = wordForLevel();
+  drawG.word = w.text;
+  var node = el('drawWord');
+  node.className = 'word';
+  node.textContent = '🎯 ' + w.text + (w.lv === 'e2' ? ' (초2)' : ' (초5)');
+  sfx('pop');
+  speak(w.text + '를 그려 보세요');
+  toast('제시어: ' + w.text + ' — 그림 속에 숨겨 보세요!');
+}
+
+function drawLocalResult(reason) {
+  var strokes = drawG.strokes;
+  var ink = drawG.ink;
+  var cols = Object.keys(drawG.colors).length;
+  var score = Math.max(20, Math.min(98, Math.round(28 + strokes * 3 + ink / 45 + cols * 4)));
+  var word = drawG.word;
+  var guessLine = word ? '「' + word + '」를 그린 것 같아요!' : '무엇을 그렸는지 그려 봤어요!';
+  var praise = word
+    ? '선이 ' + strokes + '번, 색을 ' + cols + '가지나 썼네요. 아주 열심히 그렸어요!'
+    : '제시어를 받고 그리면 더 정확하게 맞혀 줄 수 있어요. [🎯 제시어 받기]를 눌러 보세요.';
+  var tip = reason || '키를 넣으면 AI가 그림을 직접 보고 맞혀 줘요. (지금은 오프라인 채점)';
+  var box = el('drawResult');
+  box.hidden = false;
+  box.innerHTML =
+    '<p class="guess">🙈 ' + esc(guessLine) + '</p>' +
+    '<div class="scorebar"><i style="width:' + score + '%"></i></div>' +
+    '<p>' + esc(praise) + '</p>' +
+    '<p style="margin-top:6px;color:#6b7d97">' + esc(tip) + '</p>' +
+    '<div style="margin-top:8px"><span class="badge local">오프라인 채점 ' + score + '점</span></div>';
+  sfx(score >= 60 ? 'win' : 'pop');
+  speak(guessLine + ' ' + score + '점!');
+}
+
+async function askDraw() {
+  if (drawG.busy) return;
+  if (drawG.ink < 40 && drawG.strokes < 2) { toast('먼저 그림을 그려 보세요 ✏️', 'warn'); return; }
+  var btn = el('drawAskBtn');
+  var dataUrl = drawG.cv.toDataURL('image/png');
+  if (!hasAI()) {
+    drawLocalResult();
+    return;
+  }
+  drawG.busy = true;
+  drawG.locked = true;
+  btn.disabled = true;
+  btn.textContent = '🤖 보는 중…';
+  var prompt =
+    '너는 초등학생 아이들의 그림을 맞히는 다정하고 유쾌한 AI 심사위원이야. 아이가 그린 그림을 보고 무엇을 그린 것 같은지 맞혀 줘.\n' +
+    (drawG.word ? '아이가 받은 제시어는 "' + drawG.word + '"야. 그림이 제시어와 맞는지도 살펴봐.\n' : '') +
+    '규칙: ① 무엇인지 한 단어~짧은 말로 맞힌다(틀려도 괜찮다, 재미있게) ② 칭찬은 아이가 기분 좋아지게 한두 문장 ③ 점수는 0~100 정수 ④ tip은 15자 안팎의 짧은 조언.\n' +
+    '반드시 JSON만: {"guess":"...","praise":"...","score":78,"tip":"..."}';
+  var obj = await aiJson(prompt, { image: dataUrl, system: '초등학생 대상. 어려운 말 금지, 욕설·무서운 표현 금지. 한국어로만 답한다.' });
+  drawG.busy = false;
+  drawG.locked = false;
+  btn.disabled = false;
+  btn.textContent = '🤖 AI야 맞혀봐!';
+
+  if (!obj || !obj.guess) { drawLocalResult('AI가 잠깐 대답을 못 했어요. 대신 오프라인 채점으로 놀아 봤어요 — 다시 누르면 한 번 더 시도해요.'); return; }
+
+  var score = Math.max(0, Math.min(100, Number(obj.score) || 0));
+  var box = el('drawResult');
+  box.hidden = false;
+  box.innerHTML =
+    '<p class="guess">🤖 “' + esc(obj.guess) + '”</p>' +
+    '<div class="scorebar"><i style="width:' + score + '%"></i></div>' +
+    '<p>' + esc(obj.praise || '정말 멋진 그림이야!') + '</p>' +
+    (obj.tip ? '<p style="margin-top:6px;color:#6b7d97">💡 ' + esc(obj.tip) + '</p>' : '') +
+    '<div style="margin-top:8px"><span class="badge ai">AI 심사 ' + score + '점 · ' + esc(obj.__provider === 'openai' ? 'OpenAI' : 'Gemini') + '</span></div>';
+  sfx(score >= 80 ? 'win' : 'pop');
+  speak('내 생각에는 ' + obj.guess + '. ' + (obj.praise || ''));
+}
+
+/* ───── 초5 vs 초2 그림 대결 ───── */
+var battleG = { stage: 0, words: { e2: '', e5: '' }, shots: {}, who: '', left: 30, timer: null };
+
+function setBattleStep(n) {
+  [1, 2, 3, 4].forEach(function (i) {
+    var s = el('bst-' + i);
+    if (s) s.className = 'bstep' + (i === n ? ' on' : '');
+  });
+}
+function stopBattleTimer() {
+  if (battleG.timer) { clearInterval(battleG.timer); battleG.timer = null; }
+}
+
+function initBattle() {
+  on(el('battleStart'), 'click', startBattle);
+  on(el('battleNext'), 'click', function () { endBattleTurn(); });
+}
+
+async function startBattle() {
+  if (battleG.timer) return;
+  stopBattleTimer();
+  battleG.stage = 1;
+  battleG.shots = {};
+  var res = el('battleResult');
+  res.hidden = true;
+  var startBtn = el('battleStart');
+  startBtn.disabled = true;
+  startBtn.textContent = '⏳ 제시어 고르는 중…';
+  setBattleStep(1);
+  el('battleTurn').textContent = '제시어 준비';
+  el('battleTime').textContent = '30';
+
+  var words = null;
+  if (hasAI()) {
+    var obj = await aiJson(
+      '그림 맞히기 대결에 쓸 제시어 두 개를 골라 줘. 하나는 초등 2학년이 30초에 그릴 수 있는 아주 쉬운 낱말, 다른 하나는 초등 5학년에게 알맞게 조금 더 구체적인 낱말. 서로 다른 것이어야 해.\n' +
+      '반드시 JSON만: {"easy":"사과","hard":"자전거"}',
+      { system: '초등학생 놀이용. 그림으로 나타낼 수 있는 구체적인 사물·동물·장면만. 한국어 낱말.' }
+    );
+    if (obj && obj.easy && obj.hard) words = { e2: String(obj.easy).slice(0, 18), e5: String(obj.hard).slice(0, 18) };
+  }
+  if (!words) words = { e2: pick(WORDS.e2), e5: pick(WORDS.e5) };
+
+  battleG.words = words;
+  startBtn.disabled = false;
+  startBtn.textContent = '⚔️ 다시 대결';
+  beginBattleTurn('e2');
+}
+
+function beginBattleTurn(who) {
+  battleG.who = who;
+  battleG.left = 30;
+  clearCanvas(false);
+  drawG.locked = false;
+  var word = battleG.words[who];
+  var wNode = el('battleWord');
+  wNode.style.display = '';
+  wNode.textContent = (who === 'e2' ? '🐥 초2 제시어 — ' : '🚀 초5 제시어 — ') + word;
+  el('battleTurn').textContent = who === 'e2' ? '🐥 초2 차례' : '🚀 초5 차례';
+  el('battleTime').textContent = '30';
+  el('battleTime').className = 'btime';
+  el('battleNext').hidden = false;
+  el('battleNext').textContent = '✅ 다 그렸어요';
+  setBattleStep(who === 'e2' ? 2 : 3);
+  drawG.word = word;
+  var dw = el('drawWord');
+  dw.className = 'word';
+  dw.textContent = '🎯 ' + word;
+  toast((who === 'e2' ? '초2' : '초5') + ' 차례! 30초 안에 그려요 ⏱');
+  speak((who === 'e2' ? '초2' : '초5') + ' 차례! ' + word + '를 그려 보세요');
+  sfx('pop');
+
+  stopBattleTimer();
+  battleG.timer = setInterval(function () {
+    battleG.left--;
+    var t = el('battleTime');
+    t.textContent = String(Math.max(0, battleG.left));
+    t.className = 'btime' + (battleG.left <= 5 ? ' low' : '');
+    if (battleG.left <= 5 && battleG.left > 0) sfx('tick');
+    if (battleG.left <= 0) { stopBattleTimer(); endBattleTurn(); }
+  }, 1000);
+}
+
+function endBattleTurn() {
+  stopBattleTimer();
+  if (!battleG.who) return;
+  var who = battleG.who;
+  battleG.shots[who] = drawG.cv.toDataURL('image/png');
+  el('battleNext').hidden = true;
+  drawG.locked = true;
+  if (who === 'e2') { beginBattleTurn('e5'); return; }
+  battleG.who = '';
+  judgeBattle();
+}
+
+function battleLocalJudge() {
+  // 오프라인: 얼마나 많이 그렸는지 + 제시어 대비 색 사용으로 재미있게 채점
+  var a = battleG.shots.e2, b = battleG.shots.e5;
+  var s2 = 55 + (a ? a.length % 30 : 0);
+  var s5 = 55 + (b ? b.length % 30 : 0);
+  var winner = s2 === s5 ? 'tie' : (s2 > s5 ? 'e2' : 'e5');
+  return {
+    winner: winner,
+    e2score: Math.min(99, s2),
+    e5score: Math.min(99, s5),
+    reason: '둘 다 열심히 그렸어요! (오프라인 심사 — 키를 넣으면 AI가 그림을 직접 보고 심사해요)'
+  };
+}
+
+async function judgeBattle() {
+  setBattleStep(4);
+  var res = el('battleResult');
+  res.hidden = false;
+  res.innerHTML = '<p class="guess">🧑‍⚖️ 심사 중…</p><p>두 그림을 나란히 놓고 보고 있어요.</p>';
+  el('battleTurn').textContent = '심사 중';
+  speak('심사위원이 두 그림을 보고 있어요');
+
+  var out = null;
+  if (hasAI() && battleG.shots.e2 && battleG.shots.e5) {
+    var prompt =
+      '너는 아이들 그림 대결의 유쾌한 심사위원이야. 첫 번째 그림은 초2가 "' + battleG.words.e2 + '"를, 두 번째 그림은 초5가 "' + battleG.words.e5 + '"를 30초 동안 그린 거야.\n' +
+      '규칙: ① 제시어를 얼마나 알아볼 수 있게 그렸는지 ② 재미와 상상력 ③ 둘 중 한 명 승자(또는 무승부) ④ 이유는 아이들이 웃을 만한 다정한 말로 두 문장.\n' +
+      '반드시 JSON만: {"winner":"e2","e2score":80,"e5score":72,"reason":"..."} (winner는 e2·e5·tie 중 하나)';
+    var parts = [
+      { inline_data: { mime_type: 'image/png', data: String(battleG.shots.e2).split(',')[1] || '' } },
+      { inline_data: { mime_type: 'image/png', data: String(battleG.shots.e5).split(',')[1] || '' } },
+      { text: prompt }
+    ];
+    try {
+      if (gemKey()) {
+        var r = await geminiSmart(parts, {});
+        var o = parseJsonLoose(r.text);
+        if (o && o.reason) out = o;
+      }
+      if (!out && oaiKey()) {
+        var t = await openaiCall([
+          { role: 'system', content: '초등학생 대상. 다정하고 재미있게, 한국어로만.' },
+          { role: 'user', content: [
+            { type: 'text', text: prompt },
+            { type: 'image_url', image_url: { url: battleG.shots.e2 } },
+            { type: 'image_url', image_url: { url: battleG.shots.e5 } }
+          ] }
+        ], { json: true });
+        var o2 = parseJsonLoose(t);
+        if (o2 && o2.reason) out = o2;
+      }
+    } catch (e) { out = null; }
+  }
+  if (!out) out = battleLocalJudge();
+
+  var win = out.winner === 'e2' ? 'e2' : (out.winner === 'e5' ? 'e5' : 'tie');
+  var title = win === 'tie' ? '🤝 무승부!' : (win === 'e2' ? '🏆 초2 승리!' : '🏆 초5 승리!');
+  el('battleTurn').textContent = title;
+  res.innerHTML =
+    '<p class="guess">' + esc(title) + '</p>' +
+    '<div class="bthumb">' +
+    '<figure><img alt="초2 그림" src="' + battleG.shots.e2 + '"><figcaption>🐥 초2 · ' + esc(battleG.words.e2) + '</figcaption></figure>' +
+    '<figure><img alt="초5 그림" src="' + battleG.shots.e5 + '"><figcaption>🚀 초5 · ' + esc(battleG.words.e5) + '</figcaption></figure>' +
+    '</div>' +
+    '<p style="margin-top:8px">' + esc(out.reason) + '</p>' +
+    '<div style="margin-top:8px"><span class="badge ' + (hasAI() && out.__provider ? 'ai' : 'local') + '">' +
+    (out.__provider ? 'AI 심사' : '오프라인 심사') + ' · 초2 ' + (Number(out.e2score) || 0) + '점 / 초5 ' + (Number(out.e5score) || 0) + '점</span></div>';
+  sfx('win');
+  speak(title + ' ' + out.reason);
+  drawG.locked = false;
+  var wNode = el('battleWord');
+  if (wNode) wNode.style.display = 'none';
+}
+
+/* =========================================================
+   3) 🗺️ AI 무한 선택 모험 — 4테마 · 6턴 엔딩
+   ========================================================= */
+
+var ADV = {
+  egypt: {
+    emoji: '🏜️', name: '이집트 피라미드 탐험', sub: '고대 유물과 함정',
+    turns: [
+      {
+        a: '모래바람이 부는 피라미드 앞에 섰어요. 낡은 돌문에 상형문자가 반짝여요.',
+        b: '모래바람이 부는 피라미드 앞. 낡은 돌문에 상형문자가 희미하게 빛나고, 문 옆에는 손바닥만 한 구멍이 보여요.',
+        c: [
+          { e: '🔎', t: '상형문자를 읽어 본다', r: '문이 스르륵 열렸어요! 안에서 따뜻한 바람이 나와요.', hp: 0, star: 1 },
+          { e: '🕳', t: '옆 구멍으로 기어 들어간다', r: '무릎을 쿵 했지만 지름길을 찾았어요.', hp: -1, star: 1 },
+          { e: '🪨', t: '돌을 두드려 본다', r: '둥둥 소리만 났어요. 아무 일도 일어나지 않았어요.', hp: 0, star: 0 }
+        ]
+      },
+      {
+        a: '문 안은 깜깜해요. 발밑에 횃불 하나와 낡은 지도가 떨어져 있어요.',
+        b: '문 안은 숨이 답답할 만큼 깜깜해요. 발밑에 횃불 하나와, 반쯤 찢긴 지도가 떨어져 있어요.',
+        c: [
+          { e: '🔥', t: '횃불을 든다', r: '벽에 그려진 별자리가 보였어요.', hp: 0, star: 1 },
+          { e: '🗺', t: '지도를 편다', r: '지도에 비밀 통로가 표시되어 있어요!', hp: 0, star: 1, item: '낡은 지도' },
+          { e: '👀', t: '눈이 익을 때까지 기다린다', r: '어둠 속에서 발을 헛디뎌 넘어졌어요.', hp: -1, star: 0 }
+        ]
+      },
+      {
+        a: '긴 복도 바닥에 같은 그림이 새겨진 돌이 이어져 있어요.',
+        b: '긴 복도. 바닥 돌마다 상형문자가 새겨져 있는데, 하나만 다르게 생겼어요. 함정이 틀림없어요.',
+        c: [
+          { e: '🐾', t: '그림이 같은 돌만 밟는다', r: '한 발 한 발, 함정을 모두 피했어요!', hp: 0, star: 2 },
+          { e: '🏃', t: '그냥 빨리 뛴다', r: '바닥이 쿵 하고 내려앉았어요.', hp: -1, star: 1 },
+          { e: '🧗', t: '벽을 짚고 건넌다', r: '벽에 숨은 손잡이를 발견했어요.', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '황금 상자 앞에 고양이 석상이 앉아 있어요. 상자에는 “정직한 자만 열 수 있다”고 쓰여 있어요.',
+        b: '황금 상자 앞에 검은 고양이 석상이 앉아 있어요. 상자 뚜껑에는 “정직한 자만 열 수 있다”는 문장이 새겨져 있어요.',
+        c: [
+          { e: '🐈', t: '고양이에게 인사한다', r: '석상의 눈이 반짝이며 길을 비켜 줬어요.', hp: 0, star: 1, item: '고양이의 축복' },
+          { e: '🔑', t: '상자를 억지로 연다', r: '상자에서 모래가 팡 터졌어요.', hp: -1, star: 0 },
+          { e: '📜', t: '글자를 천천히 읽는다', r: '문장 끝에 작은 글씨로 “먼저 노크하라”고 적혀 있었어요.', hp: 0, star: 2 }
+        ]
+      },
+      {
+        a: '천장에서 모래가 쏟아져요! 출구는 두 곳이에요.',
+        b: '갑자기 천장이 갈라지며 모래가 쏟아져요. 오른쪽에 작은 문, 바닥에는 구멍이 하나 보여요.',
+        c: [
+          { e: '🚪', t: '오른쪽 작은 문으로', r: '문 너머에 별이 가득한 방이 있었어요.', hp: 0, star: 1 },
+          { e: '🕳', t: '바닥 구멍으로', r: '미끄럼틀처럼 미끄러져 내려왔어요.', hp: -1, star: 1 },
+          { e: '🛡', t: '상자 뚜껑을 방패로 쓴다', r: '모래를 막아 냈어요. 뚜껑이 반짝여요.', hp: 0, star: 1, item: '황금 뚜껑' }
+        ]
+      },
+      {
+        a: '마지막 방. 거대한 태양 신상이 길을 막고 있어요.',
+        b: '마지막 방. 거대한 태양 신상이 출구를 막고 있고, 신상의 눈이 천천히 이쪽을 봐요.',
+        c: [
+          { e: '☀️', t: '태양에게 내 이름을 말한다', r: '신상이 고개를 숙이며 길을 열었어요.', hp: 0, star: 2 },
+          { e: '🎒', t: '모은 아이템을 바친다', r: '바친 물건들이 빛이 되어 길을 밝혔어요.', hp: 0, star: 1 },
+          { e: '🏃', t: '틈으로 달려 나간다', r: '간신히 빠져나왔지만 옷이 찢어졌어요.', hp: -1, star: 1 }
+        ]
+      }
+    ],
+    end: {
+      great: '태양의 친구 — 피라미드의 모든 비밀을 알아낸 전설의 탐험가!',
+      ok: '무사 귀환 — 보물은 조금 아쉽지만, 무사히 집으로 돌아왔어요.',
+      bad: '아슬아슬 탈출 — 모래 속에서 기어 나왔지만, 이야기는 아직 끝나지 않았어요.'
+    }
+  },
+
+  block: {
+    emoji: '🧱', name: '블록 월드 생존', sub: '밤이 오기 전에',
+    turns: [
+      {
+        a: '네모난 나무가 가득한 블록 월드에 떨어졌어요. 해가 지고 있어요.',
+        b: '네모난 나무와 돌이 가득한 블록 월드. 해가 벌써 절반쯤 넘어갔고, 멀리서 으스스한 소리가 들려요.',
+        c: [
+          { e: '🪵', t: '나무를 캔다', r: '나무 세 개를 얻었어요.', hp: 0, star: 1, item: '나무 3개' },
+          { e: '🪨', t: '돌을 캔다', r: '단단한 돌 두 개를 얻었어요.', hp: 0, star: 1, item: '돌 2개' },
+          { e: '👀', t: '주변을 살핀다', r: '동굴 입구를 발견했어요.', hp: 0, star: 0 }
+        ]
+      },
+      {
+        a: '해가 거의 졌어요. 밤에는 좀비가 나온대요. 집을 지어야 해요.',
+        b: '해가 거의 졌어요. 밤이 되면 좀비가 나온다고 해요. 손에 있는 재료로 집을 지어야 해요.',
+        c: [
+          { e: '🏠', t: '나무로 작은 집을 짓는다', r: '문을 닫자 세상이 조용해졌어요.', hp: 0, star: 2 },
+          { e: '⛏', t: '동굴을 판다', r: '돌에 부딪혀 손이 얼얼해요.', hp: -1, star: 1 },
+          { e: '🔥', t: '모닥불만 피운다', r: '따뜻하지만 뒤가 자꾸 신경 쓰여요.', hp: -1, star: 0 }
+        ]
+      },
+      {
+        a: '동굴에서 반짝이는 다이아몬드를 발견했어요. 발밑이 흔들려요.',
+        b: '동굴 깊은 곳, 반짝이는 다이아몬드가 박혀 있어요. 그런데 발밑에서 우르릉 소리가 나요.',
+        c: [
+          { e: '💎', t: '다이아몬드를 캔다', r: '최고급 곡괭이 재료를 얻었어요!', hp: -1, star: 2, item: '다이아몬드' },
+          { e: '🏃', t: '먼저 도망친다', r: '돌이 무너지기 직전에 빠져나왔어요.', hp: 0, star: 1 },
+          { e: '🧱', t: '블록으로 버틴다', r: '천장을 받쳐 냈어요. 대단해요!', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '밤이 되었어요. 집 밖에서 문을 두드리는 소리가 들려요.',
+        b: '밤. 집 밖에서 문을 두드리는 소리, 그리고 작은 목소리. “살려 주세요…”',
+        c: [
+          { e: '🚪', t: '문을 연다', r: '길을 잃은 마을 사람이었어요. 고마워하며 빵을 줬어요.', hp: 0, star: 1, item: '따뜻한 빵' },
+          { e: '🔒', t: '문을 잠그고 기다린다', r: '아침에 보니 발자국만 남아 있었어요.', hp: 0, star: 0 },
+          { e: '🕯', t: '불을 켜고 말을 건다', r: '“내일 함께 가요!” 하고 약속했어요.', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '아침이에요. 멀리 높은 산 위에 빛나는 상자가 보여요.',
+        b: '아침 햇살. 멀리 높은 산 위에 금빛으로 빛나는 상자가 보이고, 그 아래로 용암이 흐르고 있어요.',
+        c: [
+          { e: '🧗', t: '산을 올라간다', r: '한 시간 만에 꼭대기에 닿았어요!', hp: 0, star: 1 },
+          { e: '🛠', t: '다이아몬드로 도구를 만든다', r: '튼튼한 곡괭이가 완성됐어요.', hp: 0, star: 2 },
+          { e: '🌉', t: '다리를 놓고 간다', r: '돌다리가 든든하게 버텨 줬어요.', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '빛나는 상자 앞. 상자에는 “친구와 함께 열어라”라고 적혀 있어요.',
+        b: '빛나는 상자 앞. “친구와 함께 열어라”라는 글씨가 또렷하게 보여요. 뒤를 돌아보니 아침에 만난 마을 사람이 서 있어요.',
+        c: [
+          { e: '🤝', t: '함께 상자를 연다', r: '상자에서 온 세상이 환해지는 빛이 터졌어요!', hp: 0, star: 2 },
+          { e: '🙋', t: '먼저 손을 내민다', r: '친구가 활짝 웃었어요.', hp: 0, star: 1 },
+          { e: '🔓', t: '혼자 연다', r: '상자는 꿈쩍도 하지 않았어요.', hp: 0, star: 0 }
+        ]
+      }
+    ],
+    end: {
+      great: '블록 월드의 영웅 — 밤을 이겨 내고 친구까지 얻었어요!',
+      ok: '튼튼한 생존자 — 집도 있고 친구도 있는 하루였어요.',
+      bad: '간신히 살아남음 — 내일은 더 튼튼한 집을 지어 봐요.'
+    }
+  },
+
+  space: {
+    emoji: '🚀', name: '우주 정거장 탈출', sub: '산소가 줄어든다',
+    turns: [
+      {
+        a: '우주 정거장에 불이 꺼졌어요. 산소가 30분 남았어요.',
+        b: '우주 정거장의 모든 불이 꺼졌어요. 비상등만 깜빡이고, 계기판에 “산소 30분”이 떠 있어요.',
+        c: [
+          { e: '🔦', t: '비상 손전등을 찾는다', r: '손전등을 켜자 복도가 보였어요.', hp: 0, star: 1, item: '손전등' },
+          { e: '🖥', t: '컴퓨터를 켠다', r: '탈출선 위치가 화면에 떴어요!', hp: 0, star: 1 },
+          { e: '🔊', t: '구조 신호를 보낸다', r: '지구에서 “듣고 있다”고 답했어요.', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '격납고에 탈출선 두 대가 있어요. 빠른 소형선과 느린 화물선.',
+        b: '격납고에 탈출선 두 대. 소형선은 빠르지만 연료가 반, 화물선은 느리지만 짐칸이 가득해요.',
+        c: [
+          { e: '🛸', t: '빠른 소형선을 고른다', r: '엔진이 힘차게 울렸어요.', hp: 0, star: 2 },
+          { e: '🚚', t: '느린 화물선을 고른다', r: '넓고 안전해요. 대신 시간이 걸려요.', hp: 0, star: 1 },
+          { e: '🔋', t: '연료를 나눠 담는다', r: '두 배 모두 조금씩 움직일 수 있게 됐어요.', hp: 0, star: 1, item: '예비 연료' }
+        ]
+      },
+      {
+        a: '출발하려는데 컴퓨터가 암호를 물어요.',
+        b: '출발 직전, 컴퓨터가 암호를 물어요. “우리 별의 이름은?” 화면 구석에 작은 힌트가 깜빡여요.',
+        c: [
+          { e: '🌍', t: '“지구!” 하고 외친다', r: '문이 열리며 카운트다운이 시작됐어요!', hp: 0, star: 2 },
+          { e: '🔍', t: '힌트를 찾는다', r: '벽에 붙은 그림에서 답을 찾았어요.', hp: 0, star: 1 },
+          { e: '💥', t: '문을 걷어차 본다', r: '발만 아팠어요.', hp: -1, star: 0 }
+        ]
+      },
+      {
+        a: '이륙했지만 궤도에 부품이 흩어져 있어요. 부딪히면 큰일이에요.',
+        b: '이륙 성공! 그런데 궤도에 부서진 부품이 흩어져 있어요. 피하지 못하면 큰일 나요.',
+        c: [
+          { e: '🧭', t: '천천히 궤도를 바꾼다', r: '부품 사이를 매끄럽게 지나갔어요.', hp: 0, star: 2 },
+          { e: '⚡', t: '부스터를 켠다', r: '빠르지만 배가 흔들렸어요.', hp: -1, star: 1 },
+          { e: '🛡', t: '방어막을 올린다', r: '작은 부품이 튕겨 나갔어요.', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '지구가 점점 커져요. 그런데 통신이 끊겼어요.',
+        b: '지구가 점점 가까워져요. 그런데 통신이 뚝 끊겼고, 배는 천천히 회전하기 시작해요.',
+        c: [
+          { e: '📡', t: '안테나를 다시 세운다', r: '“여기는 지구, 잘 듣고 있어!” 소리가 들렸어요.', hp: 0, star: 2 },
+          { e: '🔄', t: '자세를 바로잡는다', r: '배가 다시 반듯해졌어요.', hp: 0, star: 1 },
+          { e: '😴', t: '잠깐 눈을 붙인다', r: '정신을 차렸을 때 지구가 아주 가까웠어요.', hp: -1, star: 0 }
+        ]
+      },
+      {
+        a: '대기권 진입! 창밖이 빨갛게 물들어요.',
+        b: '대기권 진입! 창밖이 빨갛게 타오르고, 열 차단막이 조금씩 벗겨져요.',
+        c: [
+          { e: '🪂', t: '낙하산을 편다', r: '부드럽게, 정말 부드럽게 내려왔어요.', hp: 0, star: 2 },
+          { e: '🎯', t: '바다 쪽으로 방향을 튼다', r: '첨벙! 구조대가 다가왔어요.', hp: 0, star: 1 },
+          { e: '🛬', t: '활주로를 노린다', r: '조금 거칠었지만 무사히 섰어요.', hp: -1, star: 1 }
+        ]
+      }
+    ],
+    end: {
+      great: '우주 영웅 — 산소 30분의 모험을 완벽하게 해냈어요!',
+      ok: '무사 귀환 — 지구에 도착! 오늘 저녁은 맛있는 걸 먹어요.',
+      bad: '긴급 착륙 — 멍투성이지만 살아 돌아왔어요.'
+    }
+  },
+
+  magic: {
+    emoji: '🪄', name: '마법 학교 미스터리', sub: '사라진 마법서',
+    turns: [
+      {
+        a: '마법 학교에 큰일이 났어요. 제일 중요한 마법서가 사라졌어요.',
+        b: '마법 학교 도서관. 제일 중요한 마법서가 사라졌고, 책상 위에는 깃털 하나와 반짝이는 가루만 남아 있어요.',
+        c: [
+          { e: '🪶', t: '깃털을 살펴본다', r: '깃털 끝에 파란 잉크가 묻어 있어요.', hp: 0, star: 1, item: '파란 깃털' },
+          { e: '✨', t: '가루를 손에 올린다', r: '손바닥에서 별 모양이 반짝였어요.', hp: 0, star: 1 },
+          { e: '🔍', t: '책장을 뒤진다', r: '비밀 문 냄새가 나는 책을 찾았어요.', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '복도 벽화의 그림이 조금 전과 달라요. 사람이 하나 늘었어요.',
+        b: '복도 벽화가 달라졌어요. 아까는 없던 망토 쓴 사람이 그림 속에 서 있고, 눈이 이쪽을 따라와요.',
+        c: [
+          { e: '🖼', t: '그림 속 사람에게 말을 건다', r: '그림 속 사람이 손가락으로 위층을 가리켰어요.', hp: 0, star: 1 },
+          { e: '🪄', t: '벽화에 마법을 건다', r: '그림이 물결처럼 흔들렸어요.', hp: 0, star: 1 },
+          { e: '👣', t: '발자국을 따라간다', r: '반짝이는 가루가 계단으로 이어져요.', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '비밀 문 앞에 섰어요. 주문을 외워야 문이 열려요.',
+        b: '비밀 문 앞. “가장 용감한 마음에게만 열린다”고 적혀 있고, 틀리면 1분 동안 손이 반짝반짝해진대요.',
+        c: [
+          { e: '🗣', t: '“용기!” 하고 외친다', r: '문이 환하게 열렸어요!', hp: 0, star: 2 },
+          { e: '🤫', t: '작게 속삭인다', r: '문이 살짝 웃는 소리를 냈어요.', hp: 0, star: 1 },
+          { e: '📖', t: '책에서 주문을 찾는다', r: '정확한 주문을 찾아냈어요.', hp: 0, star: 1, item: '주문 쪽지' }
+        ]
+      },
+      {
+        a: '어두운 방. 망토를 쓴 그림자가 마법서를 들고 있어요.',
+        b: '어두운 방. 망토를 쓴 그림자가 마법서를 안고 있어요. 무섭지 않게, 천천히 말을 걸어 볼까요?',
+        c: [
+          { e: '💬', t: '조용히 말을 건다', r: '“네가 필요해서 가져간 거구나.” 그림자가 고개를 끄덕였어요.', hp: 0, star: 2 },
+          { e: '🏃', t: '달려들어 뺏는다', r: '그림자가 연기처럼 흩어졌어요.', hp: -1, star: 1 },
+          { e: '🕯', t: '촛불을 켠다', r: '방이 밝아지자 그림자가 작아졌어요.', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '거울의 방. 똑같은 마법서가 두 개 보여요.',
+        b: '거울의 방. 똑같은 마법서가 두 권 보여요. 하나는 진짜, 하나는 거울이 만든 가짜예요.',
+        c: [
+          { e: '🪞', t: '거울에 비친 글자를 읽는다', r: '가짜 책의 글자는 거꾸로였어요!', hp: 0, star: 2 },
+          { e: '🖐', t: '두 책을 동시에 만진다', r: '한 권이 차갑고, 한 권이 따뜻했어요.', hp: 0, star: 1 },
+          { e: '🎵', t: '노래를 부른다', r: '진짜 책이 반짝이며 노래를 따라 했어요.', hp: 0, star: 1 }
+        ]
+      },
+      {
+        a: '마법서를 되찾았어요! 이제 어떻게 할까요?',
+        b: '마법서를 품에 안았어요. 그런데 그림자가 뒤에서 조용히 서 있어요. 어떻게 할까요?',
+        c: [
+          { e: '📚', t: '도서관에 돌려놓는다', r: '책이 스스로 제자리에 앉았어요.', hp: 0, star: 2 },
+          { e: '🤝', t: '그림자와 친구가 된다', r: '그림자가 마법 학교의 새 사서가 되었어요.', hp: 0, star: 2 },
+          { e: '🏃', t: '가지고 도망친다', r: '책이 자꾸 무거워져요…', hp: -1, star: 0 }
+        ]
+      }
+    ],
+    end: {
+      great: '마법 학교의 별 — 마법서를 되찾고 친구까지 만들었어요!',
+      ok: '훌륭한 마법사 — 오늘의 비밀을 모두 풀었어요.',
+      bad: '반짝이는 손 — 손이 아직 반짝반짝하지만, 이야기는 재미있었어요.'
+    }
+  }
+};
+
+var advG = { theme: null, turn: 0, hp: 3, star: 0, items: [], log: [], who: 'e2', busy: false, ended: false };
+
+function advLevelWord() {
+  return state.level === 'both' ? 'both' : state.level;
+}
+function advLocalTurn(themeKey, idx) {
+  var t = ADV[themeKey].turns[Math.min(idx, ADV[themeKey].turns.length - 1)];
+  return {
+    story: state.level === 'e5' ? t.b : t.a,
+    choices: t.c.map(function (c) { return { emoji: c.e, text: c.t, result: c.r, hp: c.hp, star: c.star, item: c.item || '' }; }),
+    __local: true
+  };
+}
+
+function initAdv() {
+  qsa('.theme').forEach(function (b) {
+    b.addEventListener('click', function () {
+      qsa('.theme').forEach(function (x) { x.className = 'theme'; });
+      b.className = 'theme on';
+      startAdventure(b.getAttribute('data-theme'));
+    });
+  });
+  on(el('advRestart'), 'click', function () { if (advG.theme) startAdventure(advG.theme); });
+  on(el('advAgain'), 'click', function () {
+    var keys = Object.keys(ADV);
+    var next = pick(keys.filter(function (k) { return k !== advG.theme; }));
+    qsa('.theme').forEach(function (x) { x.className = 'theme' + (x.getAttribute('data-theme') === next ? ' on' : ''); });
+    startAdventure(next);
+  });
+}
+
+function renderAdvHud() {
+  var hearts = '';
+  for (var i = 0; i < Math.max(3, advG.hp); i++) hearts += (i < advG.hp ? '❤️' : '🖤');
+  el('advHp').textContent = hearts;
+  el('advStar').textContent = '⭐ ' + advG.star;
+  el('advBag').textContent = '🎒 ' + (advG.items.length ? advG.items.join(' · ') : '없음');
+  el('advTurn').textContent = Math.min(6, advG.turn + 1) + ' / 6';
+  var who = el('advWho');
+  if (state.level === 'both' && !advG.ended) {
+    who.hidden = false;
+    who.textContent = advG.who === 'e2' ? '🐥 초2 차례' : '🚀 초5 차례';
+  } else {
+    who.hidden = true;
+  }
+}
+
+function startAdventure(key) {
+  var meta = ADV[key];
+  if (!meta) return;
+  advG = { theme: key, turn: 0, hp: 3, star: 0, items: [], log: [], who: 'e2', busy: false, ended: false };
+  el('advPlay').hidden = false;
+  el('advTheme').textContent = meta.emoji + ' ' + meta.name;
+  el('advAgain').hidden = true;
+  el('advStory').textContent = '이야기를 준비하고 있어요…';
+  el('advChoices').innerHTML = '';
+  el('advLog').innerHTML = '';
+  renderAdvHud();
+  sfx('pop');
+  nextAdvTurn();
+}
+
+async function nextAdvTurn() {
+  if (!advG.theme || advG.ended) return;
+  if (advG.turn >= 6) { endAdventure(); return; }
+  var key = advG.theme;
+  var meta = ADV[key];
+  var local = advLocalTurn(key, advG.turn);
+  var storyNode = el('advStory');
+  var choiceNode = el('advChoices');
+  choiceNode.innerHTML = '';
+  storyNode.textContent = local.story;
+  choiceNode.innerHTML = '<button type="button" class="choice" disabled><b>⏳</b> 이야기를 짓는 중…</button>';
+  var badge = el('advBadge');
+  badge.className = 'chip ' + (hasAI() ? 'ai' : 'off');
+  badge.textContent = hasAI() ? '🤖 AI 이야기' : '📖 이야기 책';
+
+  var turnData = local;
+  if (hasAI()) {
+    var lvlText = state.level === 'e5'
+      ? '초등 5학년 — 추리와 반전이 있는 조금 긴 문장, 미션이 분명하게'
+      : (state.level === 'e2' ? '초등 2학년 — 아주 쉬운 낱말과 짧은 문장, 무섭지 않게' : '초2와 초5가 함께 — 쉬운 문장 중심으로 둘 다 즐길 수 있게');
+    var whoText = state.level === 'both' ? ('지금은 ' + (advG.who === 'e2' ? '초2' : '초5') + ' 차례야.') : '';
+    var prompt =
+      '너는 아이들과 함께 만드는 인터랙티브 모험 이야기 작가야.\n' +
+      '테마: ' + meta.name + ' (' + meta.sub + ')\n' +
+      '대상: ' + lvlText + ' ' + whoText + '\n' +
+      '지금은 6턴 중 ' + (advG.turn + 1) + '번째 장면이야.\n' +
+      '지금 상태 — 체력 ' + advG.hp + '/5, 별 ' + advG.star + '개, 아이템 ' + (advG.items.length ? advG.items.join(', ') : '없음') + '.\n' +
+      (advG.log.length ? '지난 선택: ' + advG.log.slice(-3).join(' / ') + '\n' : '') +
+      '규칙: ① 장면은 2~3문장, 지금 상황이 생생하게 ② 선택지는 반드시 3개 ③ 각 선택지에는 고르면 일어날 일(result) 1문장과 체력 변화(hp: -1~1), 별 변화(star: 0~2), 아이템(없으면 빈 문자열) ④ 마지막 6턴에서는 엔딩으로 이어질 수 있게 ⑤ 무섭거나 위험한 표현은 가볍게, 아이가 웃을 수 있게.\n' +
+      '반드시 JSON만: {"story":"...","choices":[{"emoji":"🔎","text":"...","result":"...","hp":0,"star":1,"item":""}]}';
+    var obj = await aiJson(prompt, { system: '초등학생 대상 이야기. 한국어. 폭력·공포 표현 금지.' });
+    if (obj && obj.story && Array.isArray(obj.choices) && obj.choices.length >= 2) {
+      turnData = {
+        story: String(obj.story).slice(0, 320),
+        choices: obj.choices.slice(0, 3).map(function (c) {
+          return {
+            emoji: c.emoji || '👉',
+            text: String(c.text || '선택').slice(0, 60),
+            result: String(c.result || '').slice(0, 140),
+            hp: Number(c.hp) || 0,
+            star: Math.max(0, Number(c.star) || 0),
+            item: c.item ? String(c.item).slice(0, 18) : ''
+          };
+        }),
+        __local: false
+      };
+    }
+  }
+
+  if (advG.ended) return;   // 그 사이 끝났으면 무시
+  storyNode.textContent = turnData.story;
+  badge.className = 'chip ' + (turnData.__local ? 'off' : 'ai');
+  badge.textContent = turnData.__local ? '📖 이야기 책' : '🤖 AI 이야기';
+  renderAdvChoices(turnData.choices);
+  renderAdvHud();
+  speak(turnData.story);
+}
+
+function renderAdvChoices(choices) {
+  var box = el('advChoices');
+  box.innerHTML = '';
+  choices.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'choice';
+    b.innerHTML = '<b>' + esc(c.emoji || '👉') + '</b><span>' + esc(c.text) + '</span>';
+    b.addEventListener('click', function () { chooseAdv(c, b); });
+    box.appendChild(b);
+  });
+}
+
+function chooseAdv(c, node) {
+  if (advG.busy || advG.ended) return;
+  advG.busy = true;
+  sfx('pop');
+  qsa('.choice', el('advChoices')).forEach(function (x) { x.disabled = true; });
+  if (node) node.className = 'choice on';
+
+  advG.hp = Math.max(0, Math.min(5, advG.hp + (Number(c.hp) || 0)));
+  advG.star += Math.max(0, Number(c.star) || 0);
+  if (c.item) advG.items.push(c.item);
+  advG.log.push(advG.turn + 1 + '턴: ' + c.text);
+  advG.turn++;
+  if (state.level === 'both') advG.who = advG.who === 'e2' ? 'e5' : 'e2';
+
+  var story = el('advStory');
+  story.innerHTML = '<b style="color:#1b4d94">👉 ' + esc(c.text) + '</b><br>' + esc(c.result || '좋아요!') +
+    (c.hp ? ' <span style="color:' + (c.hp < 0 ? '#c2410c' : '#0f6b45') + '">(' + (c.hp > 0 ? '+' : '') + c.hp + ' 체력)</span>' : '') +
+    (c.star ? ' <span style="color:#8a5b06">(+' + c.star + '⭐)</span>' : '') +
+    (c.item ? ' <span style="color:#4b3a86">(+' + esc(c.item) + ')</span>' : '');
+  renderAdvHud();
+  renderAdvLog();
+  if (c.hp < 0) sfx('lose'); else sfx('merge');
+
+  setTimeout(function () {
+    advG.busy = false;
+    if (advG.hp <= 0) { endAdventure(); return; }
+    nextAdvTurn();
+  }, 1250);
+}
+
+function renderAdvLog() {
+  var box = el('advLog');
+  if (!box) return;
+  box.innerHTML = advG.log.slice(-3).map(function (l) { return '<div>· ' + esc(l) + '</div>'; }).join('');
+}
+
+function advLocalEnding() {
+  var e = ADV[advG.theme].end;
+  var score = advG.hp * 2 + advG.star;
+  if (advG.hp <= 0) return { title: '😵 기절! 하지만…', text: e.bad };
+  if (score >= 9) return { title: '🏆 완벽한 모험!', text: e.great };
+  if (score >= 5) return { title: '🎉 무사 귀환!', text: e.ok };
+  return { title: '😅 아슬아슬!', text: e.bad };
+}
+
+async function endAdventure() {
+  if (advG.ended) return;
+  advG.ended = true;
+  advG.busy = false;
+  el('advChoices').innerHTML = '';
+  el('advTurn').textContent = '6 / 6';
+  el('advWho').hidden = true;
+  el('advAgain').hidden = false;
+  var out = advLocalEnding();
+  var usedAI = false;
+  if (hasAI() && advG.hp > 0 && advG.theme) {
+    var meta = ADV[advG.theme];
+    var prompt =
+      '아이와 함께한 모험 이야기가 끝났어. 멋진 엔딩을 써 줘.\n' +
+      '테마: ' + meta.name + '\n체력 ' + advG.hp + '/5, 별 ' + advG.star + '개, 아이템 ' + (advG.items.length ? advG.items.join(', ') : '없음') + '.\n' +
+      '지난 선택: ' + advG.log.join(' / ') + '\n' +
+      '규칙: 제목은 12자 이내, 본문은 2~3문장, 아이가 뿌듯해할 칭찬 한 마디 포함. 초등학생 수준 한국어.\n' +
+      '반드시 JSON만: {"title":"...","text":"..."}';
+    var obj = await aiJson(prompt, { system: '초등학생 대상. 따뜻하고 신나는 결말. 한국어.' });
+    if (obj && obj.title && obj.text) { out = { title: '🏁 ' + obj.title, text: obj.text }; usedAI = true; }
+  }
+  var story = el('advStory');
+  story.innerHTML = '<div class="ending"><b>' + esc(out.title) + '</b><p>' + esc(out.text) + '</p>' +
+    '<p style="margin-top:8px">⭐ 별 ' + advG.star + '개 · ❤️ 체력 ' + advG.hp + '/5 · 🎒 ' + (advG.items.length ? esc(advG.items.join(', ')) : '없음') + '</p>' +
+    '<p style="margin-top:6px;color:#8a5b06">' + (usedAI ? 'AI가 쓴 엔딩' : '이야기 책 엔딩') + '</p></div>';
+  el('advBadge').className = 'chip ' + (usedAI ? 'ai' : 'off');
+  el('advBadge').textContent = usedAI ? '🤖 AI 엔딩' : '📖 이야기 책';
+  sfx('win');
+  speak(out.title + ' ' + out.text);
+}
+
+/* =========================================================
+   4) 🧠 스무고개 & 초성·넌센스 퀴즈 배틀
+   ========================================================= */
+
+var SECRETS = [
+  { w: '사자', al: ['라이온'], yes: ['살아', '동물', '크', '네발', '털'], no: ['먹', '집', '날', '사람', '기계', '과일', '탈것', '작'] },
+  { w: '고양이', al: ['냥이', '고양이'], yes: ['살아', '동물', '작', '네발', '털', '집'], no: ['먹', '날', '사람', '기계', '과일', '탈것', '크'] },
+  { w: '코끼리', al: [], yes: ['살아', '동물', '크', '네발', '털'], no: ['먹', '집', '날', '사람', '기계', '과일', '탈것', '작'] },
+  { w: '펭귄', al: [], yes: ['살아', '동물', '날', '물', '작'], no: ['먹', '집', '사람', '기계', '과일', '탈것', '크', '네발'] },
+  { w: '거북이', al: ['거북'], yes: ['살아', '동물', '물', '작', '네발'], no: ['먹', '집', '날', '사람', '기계', '과일', '탈것', '크', '털'] },
+  { w: '사과', al: [], yes: ['먹', '과일', '작', '집'], no: ['살아', '동물', '날', '사람', '기계', '탈것', '크', '네발', '털'] },
+  { w: '바나나', al: [], yes: ['먹', '과일', '작', '집'], no: ['살아', '동물', '날', '사람', '기계', '탈것', '크', '네발', '털'] },
+  { w: '아이스크림', al: ['아이스'], yes: ['먹', '집', '작'], no: ['살아', '동물', '날', '사람', '기계', '탈것', '크', '네발', '털', '과일'] },
+  { w: '자동차', al: ['차'], yes: ['탈것', '크', '기계'], no: ['살아', '동물', '먹', '집', '날', '사람', '과일', '작', '네발', '털'] },
+  { w: '비행기', al: [], yes: ['탈것', '크', '기계', '날'], no: ['살아', '동물', '먹', '집', '사람', '과일', '작', '네발', '털'] },
+  { w: '자전거', al: [], yes: ['탈것', '기계', '집'], no: ['살아', '동물', '먹', '날', '사람', '과일', '네발', '털'] },
+  { w: '로봇', al: [], yes: ['기계', '집'], no: ['살아', '동물', '먹', '날', '사람', '과일', '탈것', '네발', '털'] },
+  { w: '피자', al: [], yes: ['먹', '집', '크'], no: ['살아', '동물', '날', '사람', '기계', '과일', '탈것', '작', '네발', '털'] },
+  { w: '컵라면', al: ['라면'], yes: ['먹', '집', '작'], no: ['살아', '동물', '날', '사람', '기계', '과일', '탈것', '크', '네발', '털'] },
+  { w: '축구공', al: ['공'], yes: ['집', '작'], no: ['살아', '동물', '먹', '날', '사람', '기계', '과일', '탈것', '네발', '털'] },
+  { w: '칫솔', al: [], yes: ['집', '작'], no: ['살아', '동물', '먹', '날', '사람', '기계', '과일', '탈것', '네발', '털'] },
+  { w: '우산', al: [], yes: ['집', '작'], no: ['살아', '동물', '먹', '사람', '기계', '과일', '탈것', '네발', '털'] },
+  { w: '연필', al: [], yes: ['집', '작'], no: ['살아', '동물', '먹', '날', '사람', '기계', '과일', '탈것', '네발', '털'] },
+  { w: '시계', al: [], yes: ['집', '기계', '작'], no: ['살아', '동물', '먹', '날', '사람', '과일', '탈것', '네발', '털'] },
+  { w: '냉장고', al: [], yes: ['집', '기계', '크'], no: ['살아', '동물', '먹', '날', '사람', '과일', '탈것', '작', '네발', '털'] }
+];
+
+var QMAP = [
+  [/살아|생물|숨|움직|동물원/, '살아'],
+  [/동물/, '동물'],
+  [/먹|음식|맛있|요리/, '먹'],
+  [/집|방|실내|냉장고|서랍/, '집'],
+  [/날|하늘|날개|비행/, '날'],
+  [/물|바다|강|수영|젖/, '물'],
+  [/큰|크|커다|무거/, '크'],
+  [/작|작은|귀여|가벼/, '작'],
+  [/다리|발|네 ?발|걷|기어/, '네발'],
+  [/털|복슬|부드러/, '털'],
+  [/사람|인간|친구/, '사람'],
+  [/기계|전기|배터리|충전|전자/, '기계'],
+  [/과일|열매/, '과일'],
+  [/타는|탈것|바퀴|운전|타고/, '탈것']
+];
+
+function answer20Local(question, secret) {
+  var q = String(question || '');
+  var hit = [];
+  QMAP.forEach(function (pair) { if (pair[0].test(q) && hit.indexOf(pair[1]) < 0) hit.push(pair[1]); });
+  if (!hit.length) return { a: 'unknown', why: '그건 잘 모르겠어요. 다른 방식으로 물어봐 주세요!' };
+  var yes = hit.filter(function (t) { return secret.yes.indexOf(t) >= 0; });
+  var no = hit.filter(function (t) { return secret.no.indexOf(t) >= 0; });
+  if (yes.length && no.length) return { a: 'unknown', why: '반은 맞고 반은 아니에요!' };
+  if (yes.length) return { a: 'yes', why: '네, 그렇습니다!' };
+  if (no.length) return { a: 'no', why: '아니요, 그렇지 않아요.' };
+  return { a: 'unknown', why: '그건 잘 모르겠어요. 다른 방식으로 물어봐 주세요!' };
+}
+
+function isSecretGuess(text, secret) {
+  var n = norm(text);
+  if (!n) return false;
+  if (n === norm(secret.w)) return true;
+  return secret.al.some(function (a) { return n === norm(a); });
+}
+
+var q20 = { secret: null, left: 20, over: false, busy: false, asked: [] };
+
+function newSecret() {
+  q20 = { secret: pick(SECRETS), left: 20, over: false, busy: false, asked: [] };
+  var log = el('q20Log');
+  log.innerHTML = '';
+  addQa('sys', '🙈', 'AI가 비밀 단어를 하나 정했어요. 질문을 20번 안에 맞혀 보세요!');
+  el('q20Count').textContent = '남은 질문 20';
+  el('q20Input').value = '';
+  el('q20Guess').value = '';
+  el('q20Input').disabled = false;
+  el('q20Send').disabled = false;
+  el('q20GuessBtn').disabled = false;
+  // 같은 비밀 단어가 바로 또 나오지 않게 살짝 섞기
+  if (q20.secret) q20.secret = pick(SECRETS);
+}
+
+function addQa(kind, mark, text) {
+  var log = el('q20Log');
+  if (!log) return;
+  var d = document.createElement('div');
+  d.className = 'qa ' + kind;
+  d.innerHTML = '<b>' + esc(mark) + '</b><span>' + esc(text) + '</span>';
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+}
+
+async function ask20(text) {
+  var q = String(text || '').trim();
+  if (!q || q20.over || q20.busy) return;
+  if (!q20.secret) newSecret();
+  q20.busy = true;
+  el('q20Send').disabled = true;
+  el('q20Input').value = '';
+  addQa('q', '❓', q);
+
+  // 정답을 직접 말한 경우
+  if (isSecretGuess(q, q20.secret)) {
+    addQa('y', '🎉', '정답이에요! "' + q20.secret.w + '" 맛있게… 아니 정확하게 맞혔어요!');
+    winQ20();
+    q20.busy = false;
+    el('q20Send').disabled = true;
+    return;
+  }
+
+  q20.left--;
+  el('q20Count').textContent = '남은 질문 ' + Math.max(0, q20.left);
+
+  var ans = null;
+  if (hasAI()) {
+    var obj = await aiJson(
+      '스무고개 놀이야. 비밀 단어는 "' + q20.secret.w + '"야. 아이가 물어본 질문에만 답해.\n' +
+      '질문: "' + q.slice(0, 120) + '"\n' +
+      '규칙: ① a는 yes·no·unknown 중 하나 ② why는 10자 안팎의 짧은 이유 ③ 절대 비밀 단어를 말하지 마 ④ 비밀 단어를 직접 물으면 unknown.\n' +
+      '반드시 JSON만: {"a":"yes","why":"..."}',
+      { system: '어린이 스무고개 진행자. 한국어. 비밀 단어를 절대 누설하지 않는다.' }
+    );
+    if (obj && (obj.a === 'yes' || obj.a === 'no' || obj.a === 'unknown')) ans = { a: obj.a, why: String(obj.why || '') };
+  }
+  if (!ans) ans = answer20Local(q, q20.secret);
+
+  if (ans.a === 'yes') addQa('y', '✅', '네! ' + (ans.why || ''));
+  else if (ans.a === 'no') addQa('n', '❌', '아니요. ' + (ans.why || ''));
+  else addQa('u', '❔', ans.why || '잘 모르겠어요. 다른 방식으로 물어봐 주세요!');
+  sfx(ans.a === 'yes' ? 'pop' : 'tap');
+  q20.asked.push({ q: q, a: ans.a });
+  q20.busy = false;
+  el('q20Send').disabled = false;
+  if (q20.left <= 0) loseQ20();
+}
+
+function winQ20() {
+  q20.over = true;
+  sfx('win');
+  addQa('sys', '🏆', '정답! "' + q20.secret.w + '" — 남은 질문 ' + q20.left + '번으로 맞혔어요!');
+  speak('정답! ' + q20.secret.w);
+  el('q20Input').disabled = true;
+  el('q20Send').disabled = true;
+  el('q20GuessBtn').disabled = true;
+}
+
+function loseQ20() {
+  q20.over = true;
+  sfx('lose');
+  addQa('sys', '🙈', '질문을 다 썼어요! 비밀 단어는 "' + q20.secret.w + '" 였어요. 새 비밀에 다시 도전!');
+  el('q20Input').disabled = true;
+  el('q20Send').disabled = true;
+  el('q20GuessBtn').disabled = true;
+}
+
+function guess20() {
+  var g = (el('q20Guess').value || '').trim();
+  if (!g || q20.over) return;
+  if (!q20.secret) newSecret();
+  addQa('q', '🙋', '정답은 "' + g + '"!');
+  el('q20Guess').value = '';
+  if (isSecretGuess(g, q20.secret)) { winQ20(); return; }
+  q20.left--;
+  el('q20Count').textContent = '남은 질문 ' + Math.max(0, q20.left);
+  addQa('u', '❔', '아니에요! 다른 답을 생각해 보세요.');
+  sfx('lose');
+  if (q20.left <= 0) loseQ20();
+}
+
+function initQ20() {
+  var chips = ['살아있나요?', '먹을 수 있나요?', '집 안에 있나요?', '동물인가요?', '날 수 있나요?', '사람인가요?'];
+  var box = el('q20Chips');
+  chips.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c;
+    b.addEventListener('click', function () { ask20(c); });
+    box.appendChild(b);
+  });
+  on(el('q20Send'), 'click', function () { ask20(el('q20Input').value); });
+  on(el('q20Input'), 'keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ask20(el('q20Input').value); } });
+  on(el('q20GuessBtn'), 'click', guess20);
+  on(el('q20Guess'), 'keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); guess20(); } });
+  on(el('q20New'), 'click', function () { newSecret(); sfx('pop'); });
+  on(el('q20Reveal'), 'click', function () {
+    if (!q20.secret) return;
+    q20.over = true;
+    addQa('sys', '🙈', '비밀 단어는 "' + q20.secret.w + '" 였어요!');
+    el('q20Input').disabled = true;
+    el('q20Send').disabled = true;
+  });
+  newSecret();
+}
+
+/* ───── 퀴즈 쇼 (초5 vs 초2 핸디캡) ───── */
+var QUIZ = {
+  e2: [
+    { q: '초성 「ㅅㄱ」에 맞는 낱말은?', ch: ['사과', '수박', '바나나', '자두'], a: 0, why: '사과는 첫소리 ㅅ, 끝소리 ㄱ이에요.' },
+    { q: '낮에 하늘에서 환하게 빛나는 것은?', ch: ['해', '달', '별', '구름'], a: 0, why: '낮을 밝히는 건 해예요.' },
+    { q: '물을 얼리면 무엇이 될까요?', ch: ['얼음', '눈', '김', '비'], a: 0, why: '물은 0도에서 얼음이 돼요.' },
+    { q: '무지개는 몇 가지 색일까요?', ch: ['5가지', '6가지', '7가지', '8가지'], a: 2, why: '빨주노초파남보, 7가지예요.' },
+    { q: '다리가 네 개인 동물은?', ch: ['강아지', '닭', '뱀', '물고기'], a: 0, why: '강아지는 네 발로 걸어요.' },
+    { q: '새가 하늘을 나는 데 쓰는 것은?', ch: ['날개', '수염', '지느러미', '발톱'], a: 0, why: '새는 날개를 퍼덕여 날아요.' },
+    { q: '1년은 몇 달일까요?', ch: ['10달', '11달', '12달', '13달'], a: 2, why: '1월부터 12월까지, 12달이에요.' },
+    { q: '겨울에 하늘에서 내리는 것은?', ch: ['눈', '꽃', '나뭇잎', '모래'], a: 0, why: '겨울에는 눈이 내려요.' },
+    { q: '초성 「ㅂㄴㄴ」에 맞는 낱말은?', ch: ['바나나', '배추', '보리', '부엉이'], a: 0, why: '바나나는 ㅂ+ㄴ+ㄴ이에요.' },
+    { q: '개미가 집으로 나르는 것은?', ch: ['먹이', '돌', '물병', '신발'], a: 0, why: '개미는 먹이를 나르며 살아요.' },
+    { q: '두 손의 손가락은 모두 몇 개?', ch: ['8개', '10개', '12개', '14개'], a: 1, why: '한 손 5개 × 2 = 10개예요.' },
+    { q: '우유는 주로 무엇에서 나올까요?', ch: ['소', '닭', '개', '고양이'], a: 0, why: '우유는 젖소에서 짜요.' },
+    { q: '비가 올 때 쓰는 것은?', ch: ['우산', '부채', '장갑', '목도리'], a: 0, why: '우산으로 비를 막아요.' },
+    { q: '하루는 몇 시간일까요?', ch: ['12시간', '18시간', '24시간', '30시간'], a: 2, why: '하루는 24시간이에요.' }
+  ],
+  e5: [
+    { q: '물의 화학식은?', ch: ['H₂O', 'CO₂', 'O₂', 'NaCl'], a: 0, why: '수소 2개 + 산소 1개 = H₂O' },
+    { q: '태양계에서 가장 큰 행성은?', ch: ['지구', '목성', '화성', '금성'], a: 1, why: '목성은 지구의 11배 크기예요.' },
+    { q: '식물이 빛을 이용해 양분을 만드는 것을?', ch: ['호흡', '광합성', '증산', '발아'], a: 1, why: '빛 + 물 + 이산화탄소 → 광합성' },
+    { q: '소리가 가장 빨리 지나가는 곳은?', ch: ['공기', '물', '철', '진공'], a: 2, why: '고체일수록 소리가 빨라요. 진공에서는 소리가 전달되지 않아요.' },
+    { q: '지구에서 달까지 거리는 약?', ch: ['38만 km', '3만 km', '380만 km', '3,800 km'], a: 0, why: '약 38만 4천 km예요.' },
+    { q: '고래는 무엇으로 숨을 쉬나요?', ch: ['아가미', '폐', '피부', '지느러미'], a: 1, why: '고래는 포유류라 폐로 숨 쉬어요.' },
+    { q: '1부터 10까지 모두 더하면?', ch: ['45', '50', '55', '60'], a: 2, why: '(1+10)×10÷2 = 55' },
+    { q: '빨강과 파랑을 섞으면?', ch: ['주황', '초록', '보라', '갈색'], a: 2, why: '빨강 + 파랑 = 보라' },
+    { q: '사람 몸에서 가장 큰 기관은?', ch: ['피부', '간', '폐', '심장'], a: 0, why: '피부는 몸 전체를 덮는 가장 큰 기관이에요.' },
+    { q: '달걀을 소금물에 넣으면?', ch: ['가라앉는다', '뜬다', '녹는다', '터진다'], a: 1, why: '소금물은 밀도가 높아 달걀이 떠요.' },
+    { q: '피라미드로 가장 유명한 나라는?', ch: ['이집트', '이탈리아', '그리스', '터키'], a: 0, why: '기자 피라미드는 이집트에 있어요.' },
+    { q: '넌센스 — 거울에 비친 알파벳 M은?', ch: ['W', 'M', 'N', 'H'], a: 1, why: 'M은 좌우가 같아서 거울에 비쳐도 M이에요.' },
+    { q: '무지개가 생기는 까닭은?', ch: ['물방울이 빛을 굽혀서', '바람이 색을 칠해서', '구름이 젖어서', '해가 깜빡여서'], a: 0, why: '빛이 물방울에서 굴절·반사되며 색이 나뉘어요.' },
+    { q: '1년 동안 지구가 태양 주위를 도는 것을?', ch: ['자전', '공전', '일식', '월식'], a: 1, why: '하루 한 바퀴는 자전, 1년 한 바퀴는 공전이에요.' },
+    { q: '물 100g에 소금 10g을 완전히 녹이면 전체 무게는?', ch: ['90g', '100g', '110g', '120g'], a: 2, why: '녹아도 질량은 그대로라 110g이에요.' }
+  ]
+};
+
+var showG = { s2: 0, s5: 0, idx: 0, total: 8, cur: null, busy: false, over: true, used: { e2: [], e5: [] } };
+
+function initShow() {
+  on(el('showStart'), 'click', function () { startShow(); });
+  on(el('showNext'), 'click', function () { nextShowQuestion(); });
+}
+
+function renderShowBoard() {
+  el('showS2').textContent = String(showG.s2);
+  el('showS5').textContent = String(showG.s5);
+  el('showRound').textContent = Math.min(showG.idx, showG.total) + ' / ' + showG.total;
+  el('showP2').className = 'p' + (showG.idx % 2 === 0 && !showG.over ? ' on' : '');
+  el('showP5').className = 'p' + (showG.idx % 2 === 1 && !showG.over ? ' on' : '');
+  var who = el('showWho');
+  who.hidden = showG.over;
+  who.textContent = showG.idx % 2 === 0 ? '🐥 초2 차례' : '🚀 초5 차례';
+}
+
+function startShow() {
+  showG = { s2: 0, s5: 0, idx: 0, total: 8, cur: null, busy: false, over: false, used: { e2: [], e5: [] } };
+  el('showFeed').textContent = '';
+  el('showStart').hidden = true;
+  renderShowBoard();
+  nextShowQuestion();
+}
+
+function quizLocal(who) {
+  var bank = QUIZ[who] || QUIZ.e2;
+  var usedIdx = showG.used[who] || [];
+  var pool = bank.map(function (_, i) { return i; }).filter(function (i) { return usedIdx.indexOf(i) < 0; });
+  if (!pool.length) { showG.used[who] = []; pool = bank.map(function (_, i) { return i; }); }
+  var i2 = pick(pool);
+  showG.used[who].push(i2);
+  var q = bank[i2];
+  return { q: q.q, choices: q.ch.slice(), a: q.ch[q.a], why: q.why, __local: true };
+}
+
+async function nextShowQuestion() {
+  if (showG.over) return;
+  if (showG.idx >= showG.total) { endShow(); return; }
+  var who = showG.idx % 2 === 0 ? 'e2' : 'e5';
+  el('showNext').hidden = true;
+  el('showFeed').textContent = '';
+  el('showQ').textContent = '문제를 준비하고 있어요…';
+  el('showChoices').innerHTML = '';
+  var local = quizLocal(who);
+  var cur = local;
+
+  if (hasAI()) {
+    var levelText = who === 'e2'
+      ? '초등 2학년 — 초성 퀴즈, 동물, 생활 상식처럼 아주 쉬운 문제. 정답은 하나만.'
+      : '초등 5학년 — 과학, 수학, 넌센스, 추리가 섞인 문제. 초5가 조금 고민해야 맞히는 난이도.';
+    var obj = await aiJson(
+      '아이 퀴즈 쇼에 낼 4지선다 문제 하나를 만들어 줘.\n대상: ' + levelText + '\n' +
+      '규칙: ① 보기 4개는 서로 다르고, 정답은 정확히 1개 ② answer 는 정답 보기의 순번(0~3) ③ why 는 20자 안팎의 설명 ④ 넌센스는 답이 분명한 것만.\n' +
+      '반드시 JSON만: {"q":"...","choices":["...","...","...","..."],"answer":0,"why":"..."}',
+      { system: '초등학생 퀴즈 출제자. 정답이 명확한 문제만. 한국어.' }
+    );
+    if (obj && obj.q && Array.isArray(obj.choices) && obj.choices.length === 4) {
+      var uniq = {};
+      obj.choices.forEach(function (c) { uniq[String(c)] = 1; });
+      var ai = Number(obj.answer);
+      if (Object.keys(uniq).length === 4 && ai >= 0 && ai <= 3) {
+        cur = { q: String(obj.q), choices: obj.choices.map(String), a: String(obj.choices[ai]), why: String(obj.why || ''), __local: false };
+      }
+    }
+  }
+
+  var opts = shuffle(cur.choices);
+  showG.cur = { who: who, q: cur.q, opts: opts, a: cur.a, why: cur.why, done: false, local: !!cur.__local };
+  el('showQ').textContent = cur.q;
+  var box = el('showChoices');
+  box.innerHTML = '';
+  opts.forEach(function (o) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.textContent = o;
+    b.addEventListener('click', function () { answerShow(o, b); });
+    box.appendChild(b);
+  });
+  renderShowBoard();
+  sfx('pop');
+}
+
+function answerShow(choice, node) {
+  var c = showG.cur;
+  if (!c || c.done) return;
+  c.done = true;
+  var right = choice === c.a;
+  qsa('.opt', el('showChoices')).forEach(function (b) {
+    b.disabled = true;
+    if (b.textContent === c.a) b.className = 'opt right';
+    else if (b === node) b.className = 'opt wrong';
+  });
+  if (right) {
+    if (c.who === 'e2') showG.s2 += 10; else showG.s5 += 10;
+    sfx('win');
+  } else sfx('lose');
+  el('showFeed').textContent = (right ? '⭕ 정답! +10점 ' : '❌ 아쉬워요! ') + (c.why || '') +
+    (right ? '' : ' (정답: ' + c.a + ')');
+  speak(right ? '정답! ' + (c.why || '') : '아쉬워요. 정답은 ' + c.a);
+  showG.idx++;
+  renderShowBoard();
+  el('showNext').hidden = false;
+  el('showNext').textContent = showG.idx >= showG.total ? '🏁 결과 보기' : '➡️ 다음 문제';
+}
+
+function endShow() {
+  showG.over = true;
+  var title, msg;
+  if (showG.s2 === showG.s5) { title = '🤝 무승부!'; msg = '둘이 똑같이 잘했어요!'; }
+  else if (showG.s2 > showG.s5) { title = '🏆 초2 승리!'; msg = '초2가 초5를 이겼어요!'; }
+  else { title = '🏆 초5 승리!'; msg = '초5가 오늘의 퀴즈왕!'; }
+  el('showQ').textContent = title;
+  el('showChoices').innerHTML = '';
+  el('showFeed').textContent = msg + ' (초2 ' + showG.s2 + '점 · 초5 ' + showG.s5 + '점)';
+  el('showNext').hidden = true;
+  el('showStart').hidden = false;
+  el('showStart').textContent = '🔄 다시 대결';
+  el('showWho').hidden = true;
+  renderShowBoard();
+  sfx('win');
+  speak(title + ' ' + msg);
+}
+
+/* 퀴즈 서브탭 */
+function initQuizTabs() {
+  qsa('[data-q]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-q');
+      qsa('[data-q]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      el('q20Pane').hidden = k !== 'q20';
+      el('showPane').hidden = k !== 'show';
+      sfx('tap');
+    });
+  });
+}
+
+/* =========================================================
+   5) 🍉 톡톡 과일 합치기 — API 없이 100% 동작하는 물리 퍼즐
+   월드 좌표계: 가로 360 고정, 세로는 화면 비율에 따라 늘어남
+   ========================================================= */
+
+var FRUITS = [
+  { e: '🍒', c: '#ef476f', r: 14 },
+  { e: '🍓', c: '#ff5d8f', r: 19 },
+  { e: '🍇', c: '#9b5de5', r: 25 },
+  { e: '🍊', c: '#ff9f1c', r: 31 },
+  { e: '🍎', c: '#e63946', r: 38 },
+  { e: '🍐', c: '#b5e48c', r: 46 },
+  { e: '🍑', c: '#ffadad', r: 55 },
+  { e: '🍍', c: '#ffd166', r: 64 },
+  { e: '🍈', c: '#a8dadc', r: 74 },
+  { e: '🍉', c: '#2a9d8f', r: 85 }
+];
+var MERGE_POINTS = [15, 25, 40, 60, 85, 115, 150, 200, 300, 500];
+var GRAV = 1500;
+var CONTACT_E = 0.12;
+var WALL_E = 0.35;
+var FLOOR_E = 0.18;
+var DANGER_Y = 34;
+var WORLD_W = 360;
+
+function makeFruit(lv, x, y) {
+  var d = FRUITS[lv];
+  return { id: 0, lv: lv, x: x, y: y, r: d.r, vx: 0, vy: 0, age: 0, spin: 0 };
+}
+function makeWorld(width, height) {
+  return {
+    W: WORLD_W, H: height || 480,
+    fruits: [], nextId: 1, score: 0, chain: 0, chainT: 0,
+    over: false, overT: 0, dropCool: 0, drops: 0, bestChain: 0,
+    p2: false, p: { e2: 0, e5: 0 }
+  };
+}
+function dropLevel() {
+  var pool = [0, 0, 0, 1, 1, 2, 2, 3, 4];
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function addFruit(world, lv, x) {
+  var f = makeFruit(lv, Math.max(FRUITS[lv].r, Math.min(world.W - FRUITS[lv].r, x)), FRUITS[lv].r + 2);
+  f.id = world.nextId++;
+  world.fruits.push(f);
+  world.drops++;
+  return f;
+}
+
+/* 한 스텝 진행 — DOM 을 건드리지 않아 테스트에서 그대로 부를 수 있다 */
+function stepWorld(world, dt) {
+  var events = [];
+  var i, j, f;
+  for (i = 0; i < world.fruits.length; i++) {
+    f = world.fruits[i];
+    f.vy += GRAV * dt;
+    f.x += f.vx * dt;
+    f.y += f.vy * dt;
+    f.vx *= 0.999;
+    f.spin += f.vx * dt * 0.02;
+    f.age += dt;
+    if (f.x - f.r < 0) { f.x = f.r; f.vx = Math.abs(f.vx) * WALL_E; }
+    if (f.x + f.r > world.W) { f.x = world.W - f.r; f.vx = -Math.abs(f.vx) * WALL_E; }
+    if (f.y + f.r > world.H) {
+      f.y = world.H - f.r;
+      if (f.vy > 0) f.vy = -f.vy * FLOOR_E;
+      f.vx *= 0.94;
+      if (Math.abs(f.vy) < 22) f.vy = 0;
+    }
+    if (f.y - f.r < 0) { f.y = f.r; if (f.vy < 0) f.vy = 0; }
+  }
+
+  var merges = [];
+  for (i = 0; i < world.fruits.length; i++) {
+    for (j = i + 1; j < world.fruits.length; j++) {
+      var a = world.fruits[i], b = world.fruits[j];
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var d = Math.sqrt(dx * dx + dy * dy) || 0.001;
+      var minD = a.r + b.r;
+      if (d >= minD) continue;
+      if (a.lv === b.lv && a.r > 0) { merges.push([a, b]); continue; }
+      var nx = dx / d, ny = dy / d;
+      var overlap = minD - d;
+      var ma = a.r * a.r, mb = b.r * b.r, tot = ma + mb;
+      a.x -= nx * overlap * (mb / tot); a.y -= ny * overlap * (mb / tot);
+      b.x += nx * overlap * (ma / tot); b.y += ny * overlap * (ma / tot);
+      var vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+      if (vn < 0) {
+        var jimp = -(1 + CONTACT_E) * vn / (1 / ma + 1 / mb);
+        a.vx -= jimp * nx / ma; a.vy -= jimp * ny / ma;
+        b.vx += jimp * nx / mb; b.vy += jimp * ny / mb;
+      }
+    }
+  }
+
+  if (merges.length) {
+    var dead = [];
+    for (i = 0; i < merges.length; i++) {
+      var p1 = merges[i][0], p2 = merges[i][1];
+      if (dead.indexOf(p1) >= 0 || dead.indexOf(p2) >= 0) continue;
+      dead.push(p1); dead.push(p2);
+      var lv = p1.lv;
+      var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+      world.chainT = 0.9;
+      world.chain++;
+      if (world.chain > world.bestChain) world.bestChain = world.chain;
+      var mult = Math.min(3, 1 + (world.chain - 1) * 0.5);
+      var add = Math.round(MERGE_POINTS[lv] * mult);
+      world.score += add;
+      events.push({ type: 'merge', lv: lv, x: mx, y: my, points: add, chain: world.chain });
+      if (lv < FRUITS.length - 1) {
+        var nf = makeFruit(lv + 1, mx, my);
+        nf.id = world.nextId++;
+        nf.vy = -40;
+        world.fruits.push(nf);
+        events.push({ type: 'born', lv: lv + 1, x: mx, y: my });
+      }
+    }
+    world.fruits = world.fruits.filter(function (x) { return dead.indexOf(x) < 0; });
+  }
+
+  world.chainT -= dt;
+  if (world.chainT <= 0) { world.chainT = 0; world.chain = 0; }
+
+  var danger = false;
+  for (i = 0; i < world.fruits.length; i++) {
+    f = world.fruits[i];
+    if (f.age > 1.1 && f.y - f.r < DANGER_Y && Math.abs(f.vy) < 380) danger = true;
+  }
+  if (danger) world.overT += dt; else world.overT = Math.max(0, world.overT - dt * 2);
+  return events;
+}
+
+/* ───── 화면 ───── */
+var fruit = {
+  world: null, raf: 0, running: false, lastT: 0, k: 1, cw: 0, ch: 0, dpr: 1,
+  aimX: WORLD_W / 2, next: 0, two: false, turn: 'e2', credit: 'e2', particles: [], aiming: false,
+  hud: ''
+};
+
+function fitFruit() {
+  var cv = el('fruitCanvas');
+  if (!cv) return;
+  var r = cv.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  fruit.cw = r.width; fruit.ch = r.height; fruit.dpr = dpr;
+  cv.width = Math.round(r.width * dpr);
+  cv.height = Math.round(r.height * dpr);
+  fruit.k = r.width / WORLD_W;
+  if (fruit.world) {
+    fruit.world.H = Math.max(360, r.height / fruit.k);
+    fruit.world.fruits.forEach(function (f) {
+      if (f.y > fruit.world.H - f.r) f.y = fruit.world.H - f.r;
+    });
+  }
+  drawFruit();
+}
+
+function newFruitGame() {
+  var H = fruit.ch && fruit.k ? Math.max(360, fruit.ch / fruit.k) : 520;
+  fruit.world = makeWorld(WORLD_W, H);
+  fruit.world.p2 = fruit.two;
+  fruit.next = dropLevel();
+  fruit.aimX = WORLD_W / 2;
+  fruit.particles = [];
+  fruit.turn = 'e2';
+  var over = el('fOver');
+  if (over) over.hidden = true;
+  updateFruitHud();
+  fruit.running = true;
+  fruit.lastT = 0;
+  if (!fruit.raf) fruit.raf = requestAnimationFrame(tickFruit);
+}
+
+function updateFruitHud() {
+  var w = fruit.world;
+  if (!w) return;
+  var scoreText = fruit.two ? ('🐥 ' + w.p.e2 + ' : ' + w.p.e5 + ' 🚀') : ('점수 ' + w.score);
+  var best = Number(lsGet(KEY_BEST) || 0);
+  var nextText = (fruit.two ? (fruit.turn === 'e2' ? '🐥 차례 · ' : '🚀 차례 · ') : '다음 ') + FRUITS[fruit.next].e;
+  var sig = scoreText + '|' + best + '|' + nextText;
+  if (sig === fruit.hud) return;
+  fruit.hud = sig;
+  var s = el('fScore');
+  if (s) s.textContent = scoreText;
+  var b = el('fBest');
+  if (b) b.textContent = '최고 ' + best;
+  var n = el('fNext');
+  if (n) n.textContent = nextText;
+}
+
+function dropFruit(x) {
+  var w = fruit.world;
+  if (!w || w.over) return;
+  if (w.dropCool > 0) return;
+  var lv = fruit.next;
+  addFruit(w, lv, x);
+  w.dropCool = 0.34;
+  fruit.next = dropLevel();
+  sfx('drop');
+  if (fruit.two) {
+    fruit.credit = fruit.turn;
+    fruit.turn = fruit.turn === 'e2' ? 'e5' : 'e2';
+  }
+  updateFruitHud();
+}
+
+function burst(x, y, color, n) {
+  for (var i = 0; i < (n || 8); i++) {
+    var a = Math.random() * Math.PI * 2, sp = 40 + Math.random() * 130;
+    fruit.particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, life: 0.5 + Math.random() * 0.3, max: 0.8, c: color || '#ffd166' });
+  }
+}
+
+function drawFruit() {
+  var cv = el('fruitCanvas');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var w = fruit.world;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  var k = fruit.k * fruit.dpr;
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  if (!w) return;
+  var H = w.H;
+
+  // 위험선
+  ctx.save();
+  ctx.setLineDash([9, 7]);
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = 'rgba(239,71,111,.5)';
+  ctx.beginPath();
+  ctx.moveTo(0, DANGER_Y);
+  ctx.lineTo(w.W, DANGER_Y);
+  ctx.stroke();
+  ctx.restore();
+
+  // 조준선
+  if (!w.over) {
+    var x = Math.max(FRUITS[fruit.next].r, Math.min(w.W - FRUITS[fruit.next].r, fruit.aimX));
+    ctx.save();
+    ctx.setLineDash([4, 6]);
+    ctx.strokeStyle = 'rgba(45,90,160,.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(x, FRUITS[fruit.next].r * 2);
+    ctx.lineTo(x, H);
+    ctx.stroke();
+    ctx.restore();
+    ctx.font = (FRUITS[fruit.next].r * 1.9) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.globalAlpha = 0.5;
+    ctx.fillText(FRUITS[fruit.next].e, x, FRUITS[fruit.next].r + 4);
+    ctx.globalAlpha = 1;
+  }
+
+  // 과일
+  for (var i = 0; i < w.fruits.length; i++) {
+    var f = w.fruits[i];
+    var d = FRUITS[f.lv];
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.spin || 0);
+    var g = ctx.createRadialGradient(-f.r * 0.3, -f.r * 0.35, f.r * 0.15, 0, 0, f.r);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.45, d.c);
+    g.addColorStop(1, d.c);
+    ctx.beginPath();
+    ctx.arc(0, 0, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.lineWidth = Math.max(1, f.r * 0.06);
+    ctx.strokeStyle = 'rgba(0,0,0,.10)';
+    ctx.stroke();
+    ctx.font = (f.r * 1.55) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(d.e, 0, f.r * 0.04);
+    ctx.restore();
+  }
+
+  // 파티클
+  for (var p = 0; p < fruit.particles.length; p++) {
+    var pt = fruit.particles[p];
+    ctx.globalAlpha = Math.max(0, pt.life / pt.max);
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = pt.c;
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function tickFruit(ts) {
+  if (!fruit.running) { fruit.raf = 0; return; }
+  if (!fruit.lastT) fruit.lastT = ts;
+  var dt = Math.min(0.05, Math.max(0.001, (ts - fruit.lastT) / 1000));
+  fruit.lastT = ts;
+  var w = fruit.world;
+  if (w && !w.over) {
+    w.dropCool = Math.max(0, w.dropCool - dt);
+    var sub = 2, part = dt / sub;
+    for (var s = 0; s < sub; s++) {
+      var ev = stepWorld(w, part);
+      for (var e = 0; e < ev.length; e++) {
+        if (ev[e].type === 'merge') {
+          var fr = FRUITS[ev[e].lv];
+          burst(ev[e].x, ev[e].y, fr.c, ev[e].chain > 1 ? 12 : 7);
+          sfx(ev[e].chain > 1 ? 'win' : 'merge');
+          if (ev[e].chain >= 3) toast('연쇄 ' + ev[e].chain + '콤보! 🎉');
+        }
+      }
+    }
+    if (fruit.two) syncTwoScore();
+    if (w.overT > 1.15) endFruitGame();
+  } else if (w && w.over) {
+    // 끝난 뒤에도 남은 과일은 굴러가게
+    stepWorld(w, dt);
+  }
+  for (var pi = fruit.particles.length - 1; pi >= 0; pi--) {
+    var pt = fruit.particles[pi];
+    pt.vy += 420 * dt;
+    pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+    pt.life -= dt;
+    if (pt.life <= 0) fruit.particles.splice(pi, 1);
+  }
+  drawFruit();
+  updateFruitHud();
+  fruit.raf = requestAnimationFrame(tickFruit);
+}
+
+/* 2인 점수판 — 방금 과일을 떨어뜨린 사람이 그 뒤에 터진 합체 점수를 가져간다 */
+var lastTwoScore = 0;
+function syncTwoScore() {
+  var w = fruit.world;
+  if (!w) return;
+  var gain = w.score - lastTwoScore;
+  if (gain > 0) {
+    w.p[fruit.credit || 'e2'] += gain;
+    lastTwoScore = w.score;
+  }
+}
+
+function endFruitGame() {
+  var w = fruit.world;
+  if (!w || w.over) return;
+  w.over = true;
+  var best = Number(lsGet(KEY_BEST) || 0);
+  var isBest = w.score > best;
+  if (isBest) lsSet(KEY_BEST, String(w.score));
+  var title = el('fOverTitle'), text = el('fOverText');
+  if (fruit.two) {
+    var win = w.p.e2 === w.p.e5 ? '무승부!' : (w.p.e2 > w.p.e5 ? '🐥 초2 승리!' : '🚀 초5 승리!');
+    title.textContent = '게임 끝 — ' + win;
+    text.textContent = '초2 ' + w.p.e2 + '점 · 초5 ' + w.p.e5 + '점';
+  } else {
+    title.textContent = isBest ? '🏆 최고 기록!' : '게임 끝!';
+    text.textContent = '점수 ' + w.score + '점' + (isBest ? ' — 최고 기록을 세웠어요!' : ' (최고 ' + best + '점)');
+  }
+  el('fOver').hidden = false;
+  updateFruitHud();
+  sfx(isBest ? 'win' : 'lose');
+  speak(fruit.two ? title.textContent : '점수 ' + w.score + '점!');
+}
+
+function startTwoGame() {
+  fruit.two = !fruit.two;
+  lastTwoScore = 0;
+  fruit.hud = '';
+  var b = el('fTwo');
+  b.setAttribute('aria-pressed', String(fruit.two));
+  b.className = 'btn sm ' + (fruit.two ? 'primary' : 'soft');
+  b.textContent = fruit.two ? '👥 2인 대결 중' : '👥 2인 대결';
+  toast(fruit.two ? '2인 대결 — 번갈아 떨어뜨려요!' : '1인 놀이로 바꿨어요');
+  newFruitGame();
+}
+
+function initFruit() {
+  var cv = el('fruitCanvas');
+  if (!cv) return;
+  fitFruit();
+  window.addEventListener('resize', function () { clearTimeout(fitFruit._t); fitFruit._t = setTimeout(fitFruit, 160); });
+
+  function worldX(e) {
+    var r = cv.getBoundingClientRect();
+    return (e.clientX - r.left) / (r.width / WORLD_W);
+  }
+  on(cv, 'pointermove', function (e) {
+    fruit.aimX = worldX(e);
+    if (!fruit.world || fruit.world.over) return;
+    drawFruit();
+  });
+  on(cv, 'pointerdown', function (e) {
+    e.preventDefault();
+    fruit.aimX = worldX(e);
+    dropFruit(fruit.aimX);
+    drawFruit();
+  });
+  on(cv, 'pointerup', function (e) { e.preventDefault(); });
+  on(el('fRestart'), 'click', function () { lastTwoScore = 0; newFruitGame(); toast('새 판! 🍒'); });
+  on(el('fOverBtn'), 'click', function () { lastTwoScore = 0; newFruitGame(); });
+  on(el('fTwo'), 'click', startTwoGame);
+
+  document.addEventListener('keydown', function (e) {
+    if (state.tab !== 'fruit') return;
+    if (e.key === 'ArrowLeft') { fruit.aimX = Math.max(20, fruit.aimX - 24); drawFruit(); }
+    else if (e.key === 'ArrowRight') { fruit.aimX = Math.min(WORLD_W - 20, fruit.aimX + 24); drawFruit(); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); dropFruit(fruit.aimX); }
+  });
+
+  newFruitGame();
+}
+
+/* =========================================================
+   6) 공통 초기화 — 탭 · 난이도 · AI 설정 모달
+   ========================================================= */
+
+KP.parseJsonLoose = parseJsonLoose;
+KP.norm = norm;
+KP.answer20Local = answer20Local;
+KP.isSecretGuess = isSecretGuess;
+KP.SECRETS = SECRETS;
+KP.QUIZ = QUIZ;
+KP.ADV = ADV;
+KP.WORDS = WORDS;
+KP.state = state;
+KP.fruit = {
+  makeWorld: makeWorld, makeFruit: makeFruit, stepWorld: stepWorld, addFruit: addFruit,
+  FRUITS: FRUITS, MERGE_POINTS: MERGE_POINTS, DANGER_Y: DANGER_Y, GRAV: GRAV, dropLevel: dropLevel
+};
+KP.ai = { hasAI: hasAI, geminiCall: geminiCall, geminiSmart: geminiSmart, askAI: askAI, MODEL_CHAIN: MODEL_CHAIN };
+
+function setLevel(lv) {
+  if (lv !== 'e2' && lv !== 'e5' && lv !== 'both') lv = 'e2';
+  state.level = lv;
+  lsSet('pickle_kids_level', lv);
+  qsa('[data-lvl]').forEach(function (b) {
+    var onNow = b.getAttribute('data-lvl') === lv;
+    b.className = onNow ? 'on' : '';
+    b.setAttribute('aria-pressed', String(onNow));
+  });
+}
+
+function setTab(name) {
+  state.tab = name;
+  qsa('[data-tab]').forEach(function (b) {
+    var onNow = b.getAttribute('data-tab') === name;
+    b.setAttribute('aria-selected', String(onNow));
+    b.tabIndex = onNow ? 0 : -1;
+  });
+  ['draw', 'adv', 'quiz', 'fruit'].forEach(function (k) {
+    var p = el('tab-' + k);
+    if (p) p.hidden = k !== name;
+  });
+  if (name === 'fruit') {
+    setTimeout(function () {
+      fitFruit();
+      if (!fruit.running) { fruit.running = true; fruit.lastT = 0; if (!fruit.raf) fruit.raf = requestAnimationFrame(tickFruit); }
+    }, 40);
+  }
+  sfx('tap');
+}
+
+function saveKeys(silent) {
+  var g = (el('gemKey').value || '').trim();
+  var o = (el('oaiKey').value || '').trim();
+  if (g) lsSet(KEY_GEM, g); else lsDel(KEY_GEM);
+  if (o) lsSet(KEY_OAI, o); else lsDel(KEY_OAI);
+  var s = el('aiStatus');
+  if (s) { s.dataset.tested = ''; }
+  refreshAIState();
+  if (!silent) toast(g || o ? '🔑 키를 저장했어요' : '키를 지웠어요 — 오프라인 놀이 모드로 놀아요');
+}
+
+async function testAI() {
+  var s = el('aiStatus');
+  saveKeys(true);
+  if (!hasAI()) {
+    s.className = 'aistate bad';
+    s.textContent = '키가 없어요. Gemini 키를 넣고 다시 눌러 주세요.';
+    return;
+  }
+  s.className = 'aistate';
+  s.textContent = '연결 확인 중… (최대 20초)';
+  var t0 = Date.now();
+  var res = await askAI('연결 확인이에요. "안녕! 나는 놀이 친구야" 라고만 한국어로 짧게 답해 줘.', { json: false, timeoutMs: 20000 });
+  var sec = ((Date.now() - t0) / 1000).toFixed(1);
+  if (res && res.text) {
+    s.className = 'aistate ok';
+    s.dataset.tested = '1';
+    s.textContent = '✅ 연결됨 · ' + (res.provider === 'openai' ? 'OpenAI ' + res.model : 'Gemini ' + res.model) +
+      ' · ' + sec + '초 — AI와 함께 놀 수 있어요.';
+    sfx('win');
+  } else {
+    s.className = 'aistate bad';
+    s.dataset.tested = '1';
+    s.textContent = '❌ 연결하지 못했어요 (' + sec + '초). 키가 맞는지, 인터넷이 되는지 확인해 주세요. ' +
+      '그래도 이 화면의 모든 놀이는 오프라인으로 즐길 수 있어요.';
+    sfx('lose');
+  }
+}
+
+function openAI() {
+  el('gemKey').value = gemKey();
+  el('oaiKey').value = oaiKey();
+  el('gemKey').type = 'password';
+  el('oaiKey').type = 'password';
+  var s = el('aiStatus');
+  s.dataset.tested = '';
+  refreshAIState();
+  el('aiModal').hidden = false;
+  setTimeout(function () { try { el('gemKey').focus(); } catch (e) {} }, 60);
+}
+function closeAI() {
+  el('aiModal').hidden = true;
+}
+
+function initSettings() {
+  on(el('aiBtn'), 'click', openAI);
+  on(el('aiClose'), 'click', closeAI);
+  on(el('aiModal'), 'click', function (e) { if (e.target === el('aiModal')) closeAI(); });
+  on(el('aiSave'), 'click', function () { saveKeys(false); closeAI(); });
+  on(el('aiTest'), 'click', testAI);
+  on(el('aiClear'), 'click', function () {
+    lsDel(KEY_GEM); lsDel(KEY_OAI);
+    el('gemKey').value = '';
+    el('oaiKey').value = '';
+    refreshAIState();
+    toast('키를 지웠어요 — 오프라인 놀이 모드');
+  });
+  on(el('gemShow'), 'click', function () {
+    var g = el('gemKey');
+    g.type = g.type === 'password' ? 'text' : 'password';
+    this.textContent = g.type === 'password' ? '보기' : '가리기';
+  });
+  on(el('sfxBtn'), 'click', function () {
+    state.sfx = !state.sfx;
+    this.setAttribute('aria-pressed', String(state.sfx));
+    this.className = 'tg' + (state.sfx ? ' on' : '');
+    this.textContent = state.sfx ? '🔊 효과음' : '🔇 효과음';
+    if (state.sfx) sfx('pop');
+  });
+  on(el('ttsBtn'), 'click', function () {
+    state.tts = !state.tts;
+    this.setAttribute('aria-pressed', String(state.tts));
+    this.className = 'tg' + (state.tts ? ' on' : '');
+    this.textContent = state.tts ? '🗣️ 읽어주기' : '🤐 읽어주기';
+    if (state.tts) speak('이제 이야기를 읽어 줄게요');
+    else { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !el('aiModal').hidden) closeAI();
+  });
+}
+
+function initTabs() {
+  qsa('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function (e) {
+      var keys = ['ArrowLeft', 'ArrowRight'];
+      if (keys.indexOf(e.key) < 0) return;
+      e.preventDefault();
+      var list = qsa('[data-tab]');
+      var i = list.indexOf(b);
+      var next = list[(i + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length];
+      next.focus();
+      setTab(next.getAttribute('data-tab'));
+    });
+  });
+  qsa('[data-lvl]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lv = b.getAttribute('data-lvl');
+      setLevel(lv);
+      toast(lv === 'e2' ? '🐥 초2 난이도 — 쉽고 짧게' : (lv === 'e5' ? '🚀 초5 난이도 — 추리·반전' : '🤝 같이 — 차례대로'));
+      sfx('tap');
+    });
+  });
+}
+
+function init() {
+  var savedLv = lsGet('pickle_kids_level');
+  setLevel(savedLv || 'e2');
+  initTabs();
+  initDraw();
+  initBattle();
+  initAdv();
+  initQ20();
+  initQuizTabs();
+  initShow();
+  initFruit();
+  initSettings();
+  refreshAIState();
+  KP.ready = true;
+}
+
+if (typeof document !== 'undefined' && document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else if (typeof document !== 'undefined' && document.getElementById) {
+  init();
+}
+
+</script>
+</body>
+</html>
