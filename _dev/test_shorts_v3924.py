@@ -91,6 +91,8 @@ chk('[광고] 1번 탭 #affBox 자리 그대로(AI 버튼 < 광고 < STEP 2)',
     html.index('id="aiStatus"') < html.index('id="affBox"') < html.index('class="flowstep"', html.index('id="affBox"')))
 chk('[광고] fitDyn 이 두 띠를 모두 축소', "'affDyn2'" in src and "['dynM2', 320, 100]" in src and "['dynP2', 680, 140]" in src)
 chk('[광고] 탭 전환 시 2번 탭 띠를 다시 맞춤(goTab)', 'watchDynamicBanner(\'affDyn2\'' in src and 'if (idx === 1)' in src)
+chk('[광고] STEP 2 이동·AI 완료 때 띠가 헤더 아래로 보이게(revealAdAboveFlow)',
+    'function revealAdAboveFlow()' in src and src.count('revealAdAboveFlow()') >= 3 and "querySelector('header')" in src)
 
 # ══ ④ 📖 사용법 = 상단 모달 ══
 chk('[사용법] 헤더 ⚙️ API 키 옆 📖 사용법 버튼', 'id="keyBadge"' in html and 'id="guideBtn"' in html and
