@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b1020"/>
+  <rect x="40" y="120" width="432" height="230" rx="56" fill="#f5c451"/>
+  <path d="M150 350 L150 420 L240 350 Z" fill="#f5c451"/>
+  <text x="256" y="252" font-family="sans-serif" font-size="96" font-weight="700" text-anchor="middle" fill="#0b1020">ع</text>
+  <text x="256" y="318" font-family="sans-serif" font-size="58" font-weight="700" text-anchor="middle" fill="#0b1020">가</text>
+</svg>

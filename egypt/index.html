@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>이집트 통역 · 카이로 여행 회화</title>
+<meta name="description" content="이집트(카이로) 여행용 1화면 통역 — 한국어 ↔ 이집트 아랍어·영어. 음성 인식·음성 재생·자주 쓰는 문구 칩. Gemini 키가 있으면 이집트 구어체로 번역합니다.">
+<meta name="theme-color" content="#0f1729">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="이집트 통역">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#111a31; --card:#16203a; --card2:#1d2a4a;
+  --line:#2b3a60; --txt:#eef3ff; --dim:#a8b6d6; --dim2:#7d8cb0;
+  --gold:#f5c451; --gold2:#ffd977; --green:#39d98a; --red:#ff6b6b;
+  --blue:#5aa9ff; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --r:18px; --safe-b:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f4f6fb; --bg2:#e9eef8; --card:#ffffff; --card2:#f2f5fc;
+    --line:#dbe2f0; --txt:#12203c; --dim:#5a6a8c; --dim2:#7c8aa8; --shadow:0 8px 24px rgba(24,44,86,.12); }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{height:100%; margin:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  background:radial-gradient(1200px 600px at 80% -10%, #1b2a4d 0%, var(--bg) 55%) fixed, var(--bg);
+  color:var(--txt);
+  height:100dvh; display:flex; flex-direction:column; overflow:hidden;
+  padding:0 10px calc(6px + var(--safe-b)); gap:6px;
+  -webkit-user-select:none; user-select:none;
+}
+@media (prefers-color-scheme: light){ body{background:radial-gradient(1200px 600px at 80% -10%, #dfe8fa 0%, var(--bg) 55%) fixed, var(--bg);}
+  :root{ --gold:#8a5f0a; --gold2:#7a5310; --green:#0f8b4c; --blue:#1f6fd0; }
+  .badge.free{color:#2a1e00} }
+
+/* ── header ── */
+header{display:flex; align-items:center; gap:8px; padding:8px 2px 2px; flex:0 0 auto}
+.brand{font-weight:800; font-size:16px; letter-spacing:-.3px; display:flex; align-items:center; gap:6px; white-space:nowrap}
+.brand small{font-weight:600; color:var(--dim2); font-size:11px}
+.spacer{flex:1}
+.badge{
+  font-size:10.5px; font-weight:700; padding:5px 9px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--dim); white-space:nowrap;
+}
+.badge.ok{color:#0b1a12; background:linear-gradient(180deg,#5ff0a4,#28c878); border-color:transparent}
+.badge.free{color:#101a2e; background:linear-gradient(180deg,#ffe08a,#f3c34b); border-color:transparent}
+.badge.off{color:#fff; background:#c0392b; border-color:transparent}
+.iconbtn{
+  border:1px solid var(--line); background:var(--card); color:var(--txt);
+  height:34px; min-width:34px; padding:0 9px; border-radius:11px; font-size:15px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; cursor:pointer;
+}
+.iconbtn:active{transform:scale(.95)}
+.iconbtn.sm{font-size:12px; font-weight:700}
+
+/* ── mode switch ── */
+.modes{display:flex; gap:6px; flex:0 0 auto}
+.mode{
+  flex:1; border:1px solid var(--line); background:var(--card); color:var(--dim);
+  padding:8px 6px; border-radius:14px; cursor:pointer; font-weight:700; font-size:13px; line-height:1.15;
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+}
+.mode small{font-weight:600; font-size:10px; color:var(--dim2)}
+.mode.on{background:linear-gradient(180deg,var(--card2),var(--card)); color:var(--txt); border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px rgba(245,196,81,.35), 0 4px 14px rgba(245,196,81,.12)}
+.mode.on small{color:var(--gold)}
+
+/* ── result card ── */
+.card{
+  flex:1 1 auto; min-height:150px; position:relative;
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line); border-radius:var(--r);
+  padding:12px 14px 8px; display:flex; flex-direction:column; gap:5px;
+  overflow:auto; box-shadow:var(--shadow);
+}
+.card::-webkit-scrollbar{width:0}
+.heard{font-size:11.5px; color:var(--dim2); line-height:1.35; min-height:0; display:flex; gap:5px; align-items:flex-start}
+.heard b{font-weight:700; color:var(--dim)}
+.ar{
+  direction:rtl; text-align:right; font-family:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Noto Sans Arabic",Tahoma,serif;
+  font-size:clamp(25px,7.6vw,34px); line-height:1.55; font-weight:700; letter-spacing:0; word-break:break-word;
+}
+.ar:empty::before{content:"—"; color:var(--dim2); font-size:20px}
+.pron{font-size:14px; color:var(--gold2); font-weight:700; line-height:1.4; word-break:keep-all; direction:ltr}
+.pron:empty{display:none}
+.en{font-size:14.5px; color:var(--dim); line-height:1.4; font-weight:600}
+.en:empty{display:none}
+.ko{font-size:15px; color:var(--txt); font-weight:700; line-height:1.4}
+.ko:empty{display:none}
+.note{font-size:11.5px; color:var(--dim2); line-height:1.35}
+.note:empty{display:none}
+.cardbody{margin:auto 0; display:flex; flex-direction:column; gap:5px; width:100%}
+.cardtool{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding-top:6px}
+.spk{
+  border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--txt);
+  border-radius:10px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;
+}
+@media (prefers-color-scheme: light){ .spk{background:#eef3fd} }
+.spk:active{transform:scale(.96)}
+.spk.blue{border-color:rgba(90,169,255,.5); color:var(--blue)}
+.spk.gold{border-color:rgba(245,196,81,.5); color:var(--gold)}
+
+/* them mode: 사용자는 한국어를 읽는다 */
+body.them .ar{font-size:clamp(17px,4.6vw,21px); color:var(--dim); font-weight:600; line-height:1.6}
+body.them .ko{font-size:clamp(20px,5.6vw,25px); font-weight:800; line-height:1.35; color:#fff}
+@media (prefers-color-scheme: light){ body.them .ko{color:#0d1a33} }
+
+/* big show mode */
+body.big .modes, body.big .microw, body.big .inputrow, body.big .chips, body.big .hintbar{display:none}
+body.big .card{border-radius:22px}
+body.big .ar{font-size:clamp(30px,11vw,52px); line-height:1.5; flex:0 0 auto}
+body.big .card{justify-content:center}
+body.big .heard{font-size:13px}
+body.big .en, body.big .ko{font-size:18px}
+body.big .pron{font-size:16px}
+body.big #bigExit{display:inline-flex}
+#bigExit{display:none}
+
+/* ── mic row ── */
+.microw{display:flex; gap:6px; align-items:stretch; flex:0 0 auto}
+.mic{
+  flex:1; border:0; border-radius:16px; padding:13px 12px; cursor:pointer;
+  background:linear-gradient(180deg,#ffd977,#e9ae2e); color:#231a04;
+  font-weight:900; font-size:15.5px; letter-spacing:-.2px;
+  box-shadow:0 6px 18px rgba(233,174,46,.28); display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.mic:active{transform:scale(.985)}
+.mic.rec{background:linear-gradient(180deg,#ff8a8a,#e04747); color:#fff; animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,71,71,.5)}50%{box-shadow:0 0 0 10px rgba(224,71,71,0)}}
+.mic.off{background:linear-gradient(180deg,#3a4870,#2c3757); color:var(--dim); box-shadow:none}
+.langtoggle{display:none; gap:4px; flex:0 0 auto}
+body.them .langtoggle{display:flex}
+.langtoggle button{
+  border:1px solid var(--line); background:var(--card); color:var(--dim); border-radius:13px;
+  padding:0 11px; font-size:11.5px; font-weight:800; cursor:pointer; line-height:1.15;
+}
+.langtoggle button.on{background:linear-gradient(180deg,var(--card2),var(--card)); color:var(--gold); border-color:var(--gold)}
+
+/* ── input row ── */
+.inputrow{display:flex; gap:6px; flex:0 0 auto}
+.inputrow input{
+  flex:1; min-width:0; border:1px solid var(--line); background:var(--card); color:var(--txt);
+  border-radius:13px; padding:11px 12px; font-size:14px; font-family:inherit; -webkit-user-select:text; user-select:text;
+}
+.inputrow input::placeholder{color:var(--dim2)}
+.inputrow button{
+  border:0; border-radius:13px; padding:0 16px; font-weight:800; font-size:14px; cursor:pointer;
+  background:linear-gradient(180deg,#6cb8ff,#3a8ce0); color:#04121f;
+}
+.inputrow button:active{transform:scale(.97)}
+
+/* ── chips ── */
+.chips{flex:0 0 auto; display:flex; flex-direction:column; gap:5px}
+.tabs{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:1px solid var(--line); background:transparent; color:var(--dim); border-radius:999px;
+  padding:5px 10px; font-size:11.5px; font-weight:800; white-space:nowrap; cursor:pointer;
+}
+.tab.on{background:var(--card2); color:var(--gold); border-color:var(--gold)}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:5px}
+.chip{
+  border:1px solid var(--line); background:var(--card); color:var(--txt);
+  border-radius:12px; padding:8px 9px; font-size:12px; font-weight:700; text-align:left; cursor:pointer;
+  display:flex; align-items:center; gap:6px; line-height:1.2; min-height:38px;
+  overflow:hidden; text-overflow:ellipsis;
+}
+.chip span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.chip:active{transform:scale(.98); border-color:var(--gold)}
+.hintbar{flex:0 0 auto; text-align:center; font-size:10.5px; color:var(--dim2); line-height:1.3}
+
+/* ── sheets ── */
+.backdrop{position:fixed; inset:0; background:rgba(4,8,18,.62); backdrop-filter:blur(2px); opacity:0; pointer-events:none; transition:opacity .18s; z-index:40}
+.backdrop.open{opacity:1; pointer-events:auto}
+.sheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:50; max-height:78dvh; overflow:auto;
+  background:var(--bg2); border-top:1px solid var(--line); border-radius:20px 20px 0 0;
+  padding:14px 16px calc(18px + var(--safe-b)); transform:translateY(102%); transition:transform .22s ease;
+  box-shadow:0 -12px 40px rgba(0,0,0,.45);
+}
+.sheet.open{transform:translateY(0)}
+.sheet h3{margin:0 0 8px; font-size:15px; display:flex; align-items:center; gap:6px}
+.sheet p{margin:0 0 8px; font-size:12.5px; color:var(--dim); line-height:1.5; -webkit-user-select:text; user-select:text}
+.sheet .row{display:flex; gap:6px; margin-bottom:8px}
+.sheet input[type=password],.sheet input[type=text]{
+  width:100%; border:1px solid var(--line); background:var(--card); color:var(--txt);
+  border-radius:12px; padding:11px 12px; font-size:13.5px; font-family:inherit; -webkit-user-select:text; user-select:text;
+}
+.sheet button.sb{border:1px solid var(--line); background:var(--card2); color:var(--txt); border-radius:11px; padding:9px 12px; font-size:12.5px; font-weight:800; cursor:pointer; flex:1}
+.sheet button.sb.pri{background:linear-gradient(180deg,#6cb8ff,#3a8ce0); color:#04121f; border:0}
+.sheet button.sb.warn{color:var(--red); border-color:rgba(255,107,107,.4)}
+.sheet hr{border:0; border-top:1px solid var(--line); margin:12px 0}
+.stat{font-size:12px; color:var(--dim2); line-height:1.5}
+.stat.ok{color:var(--green)}
+.stat.err{color:var(--red)}
+.histitem{border:1px solid var(--line); background:var(--card); border-radius:12px; padding:9px 11px; margin-bottom:6px; cursor:pointer}
+.histitem .h1{font-size:11px; color:var(--dim2); display:flex; gap:6px; margin-bottom:3px}
+.histitem .h2{font-size:13px; color:var(--txt); font-weight:700; line-height:1.35; -webkit-user-select:text; user-select:text}
+.histitem .h3{font-size:12px; color:var(--dim); line-height:1.35; -webkit-user-select:text; user-select:text}
+.toast{
+  position:fixed; left:50%; bottom:calc(86px + var(--safe-b)); transform:translate(-50%,10px); z-index:70;
+  background:rgba(10,16,32,.95); color:#fff; border:1px solid var(--line);
+  padding:10px 14px; border-radius:12px; font-size:12.5px; font-weight:700; max-width:88vw; text-align:center;
+  opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; line-height:1.4;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+.spin{display:inline-block; width:9px; height:9px; border:2px solid var(--dim2); border-top-color:var(--gold); border-radius:50%; animation:sp .7s linear infinite; vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🇪🇬 이집트 통역 <small>Cairo</small></div>
+  <div class="spacer"></div>
+  <span class="badge" id="engineBadge">확인 중…</span>
+  <button class="iconbtn sm" id="btnBig" title="상대방에게 크게 보여주기">🔍 크게</button>
+  <button class="iconbtn" id="btnHist" title="최근 통역 기록">🕘</button>
+  <button class="iconbtn" id="btnSet" title="설정">⚙️</button>
+</header>
+
+<div class="modes">
+  <button class="mode on" data-mode="ko" id="modeKo">🗣 내가 말하기<small>한국어 → 아랍어·영어</small></button>
+  <button class="mode" data-mode="them" id="modeThem">👂 상대 말 듣기<small>아랍어·영어 → 한국어</small></button>
+</div>
+
+<section class="card" id="card" aria-live="polite">
+  <button class="iconbtn sm" id="bigExit" style="position:absolute;top:8px;left:8px;z-index:5">✕ 작게</button>
+  <div class="cardbody">
+  <div class="heard" id="heard"></div>
+  <div class="ar" id="ar" dir="rtl" lang="ar"></div>
+  <div class="pron" id="pron" lang="ko"></div>
+  <div class="en" id="en" lang="en"></div>
+  <div class="ko" id="ko" lang="ko"></div>
+  <div class="note" id="note"></div>
+  </div>
+  <div class="cardtool" id="cardtool">
+    <button class="spk gold" id="spkAr">🔊 아랍어</button>
+    <button class="spk blue" id="spkEn">🔊 English</button>
+    <button class="spk" id="spkKo">🔊 한국어</button>
+    <button class="spk" id="copyBtn">📋 복사</button>
+  </div>
+</section>
+
+<div class="microw">
+  <button class="mic" id="mic">🎤 눌러서 말하기</button>
+  <div class="langtoggle" id="langToggle">
+    <button data-lang="ar-EG" class="on">아랍어<br>ar-EG</button>
+    <button data-lang="en-US">English<br>en-US</button>
+  </div>
+</div>
+
+<form class="inputrow" id="typeForm" autocomplete="off">
+  <input id="txt" type="text" inputmode="text" placeholder="직접 입력해도 번역됩니다" enterkeyhint="go">
+  <button type="submit" id="btnGo">번역</button>
+</form>
+
+<div class="chips">
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="chipGrid"></div>
+</div>
+<div class="hintbar" id="hintbar">문구를 누르면 바로 뜨고 소리로 읽어 줍니다</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<!-- 설정 -->
+<section class="sheet" id="sheetSet">
+  <h3>⚙️ 설정</h3>
+  <p><b>Gemini API 키</b>가 있으면 이집트 카이로 구어체(Masri)로 정확하게 번역합니다. 키가 없어도 무료 번역으로 바로 동작합니다.<br>
+     같은 주소의 <code>shorts.html</code>에 저장된 키(<code>pickle_gemini_api_key</code>)를 자동으로 불러옵니다.</p>
+  <input id="keyIn" type="password" placeholder="AIza… (Google AI Studio 키)" autocomplete="off" spellcheck="false">
+  <div class="row" style="margin-top:8px">
+    <button class="sb pri" id="keySave">저장</button>
+    <button class="sb" id="keyTest">연결 테스트</button>
+    <button class="sb warn" id="keyDel">삭제</button>
+  </div>
+  <p class="stat" id="keyStat"></p>
+  <hr>
+  <p><b>음성</b> — 읽기 속도</p>
+  <div class="row" style="align-items:center">
+    <input id="rate" type="range" min="0.6" max="1.15" step="0.05" style="flex:1">
+    <button class="sb" id="spkTest" style="flex:0 0 auto">🔊 테스트</button>
+  </div>
+  <p class="stat" id="voiceStat"></p>
+  <hr>
+  <p class="stat" id="engineStat"></p>
+  <p class="stat">키 발급·확인: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--blue)">aistudio.google.com/apikey</a></p>
+</section>
+
+<!-- 기록 -->
+<section class="sheet" id="sheetHist">
+  <h3>🕘 최근 통역 <span class="stat" id="histCount"></span></h3>
+  <div id="histList"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="sb" id="histClose">닫기</button>
+    <button class="sb warn" id="histClear">기록 전체 삭제</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ═══════════════════════════════════════════════════════════
+   이집트 통역 · 1화면
+   - Gemini(pickle_gemini_api_key 공유) → 무료 번역(clients5 → gtx → MyMemory) 자동 폴백
+   - 음성 인식(ko-KR / ar-EG / en-US) + 음성 재생(ar-EG>ar-SA>ar, en, ko)
+   - 프리셋 문구 14개: 아랍어 + 한글 발음 + 영어 내장(오프라인 즉시)
+   ═══════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+
+const LS = {
+  GKEY: 'pickle_gemini_api_key',      // shorts.html 과 같은 키 (같은 오리진 공유)
+  GKEY2: 'gemini_api_key',
+  HIST: 'egypt_hist_v1',
+  CACHE: 'egypt_cache_v1',
+  RATE: 'egypt_rate_v1',
+  THEM: 'egypt_themlang_v1',
+  CAT: 'egypt_cat_v1'
+};
+const MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash']; // shorts.html 검증 체인
+
+const state = { mode:'ko', themLang:'ar-EG', cat:'bargain', busy:false, rate:0.9, last:null, engine:'free' };
+
+/* ── 저장소 ── */
+function getKey(){
+  try{
+    return (localStorage.getItem(LS.GKEY) || localStorage.getItem(LS.GKEY2) || '').trim();
+  }catch(e){ return ''; }
+}
+function setKey(k){
+  try{ localStorage.setItem(LS.GKEY, k); localStorage.setItem(LS.GKEY2, k); }catch(e){}
+}
+function delKey(){ try{ localStorage.removeItem(LS.GKEY); localStorage.removeItem(LS.GKEY2); }catch(e){} }
+function lsGet(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+/* ── 작은 도구 ── */
+let toastTimer = null;
+function toast(msg, ms){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), ms || 2600);
+}
+function fetchT(url, ms, opts){
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), ms || 9000);
+  opts = Object.assign({}, opts || {}, { signal: ctrl.signal, cache:'no-store' });
+  return fetch(url, opts).finally(()=>clearTimeout(timer));
+}
+function detectLang(t){
+  if(/[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]/.test(t)) return 'ko';
+  if(/[\u0600-\u06FF]/.test(t)) return 'ar';
+  if(/[A-Za-z]/.test(t)) return 'en';
+  return state.mode === 'them' ? (state.themLang === 'ar-EG' ? 'ar' : 'en') : 'ko';
+}
+const dirLabel = { ko:'한국어', ar:'아랍어', en:'영어' };
+
+/* ═════════ 프리셋 문구 (오프라인 내장) ═════════ */
+const CATS = [
+  { id:'bargain', name:'💰 흥정', items:[
+    { label:'너무 비싸요, 깎아주세요', ko:'너무 비싸요, 깎아주세요',
+      ar:'غالي أوي، نزّل السعر لو سمحت', pron:'갈리 아위, 네잘 엘-시르 로 사마흐트',
+      en:"It's way too expensive — please lower the price." },
+    { label:'반값이면 살게요', ko:'반값이면 살게요',
+      ar:'لو بنص السعر هشتريه', pron:'로 베노스 엘-시르 하슈테리',
+      en:"If it's half price, I'll take it." },
+    { label:'괜찮아요, 필요 없어요 (라 슈크란)', ko:'괜찮아요, 필요 없어요 (라 슈크란)',
+      ar:'لا شكرًا، مش محتاج', pron:'라 슈크란, 메슈 마흐타그',
+      en:"No, thank you — I don't need it.",
+      note:'여성이 말할 때는 «مش محتاجة» (메슈 마흐타가)' },
+    { label:'얼마예요?', ko:'이거 얼마예요?',
+      ar:'ده بكام؟', pron:'데 베캄?', en:'How much is this?' }
+  ]},
+  { id:'taxi', name:'🚕 택시·이동', items:[
+    { label:'미터기 켜주세요', ko:'미터기 켜주세요',
+      ar:'شغّل العداد لو سمحت', pron:'샤갈 엘-앗다드 로 사마흐트',
+      en:'Please turn on the meter.' },
+    { label:'여기까지 얼마예요?', ko:'여기까지 얼마예요?',
+      ar:'بكام لهنا؟', pron:'베캄 레히나?', en:'How much to get here?' },
+    { label:'카드 결제 되나요?', ko:'카드 결제 되나요?',
+      ar:'ينفع أدفع بالكارت؟', pron:'옌파 아드파 벨-카르트?', en:'Can I pay by card?' },
+    { label:'여기서 세워주세요', ko:'여기서 세워주세요',
+      ar:'نزّلني هنا لو سمحت', pron:'네잘니 헤나 로 사마흐트', en:'Please drop me off here.' }
+  ]},
+  { id:'food', name:'🍽 식당·쇼핑', items:[
+    { label:'생수 한 병 주세요', ko:'생수 한 병 주세요',
+      ar:'عايز إزازة ميّة لو سمحت', pron:'아이즈 이자제트 마이야 로 사마흐트',
+      en:'One bottle of water, please.', note:'여성이 말할 때는 «عايزة» (아이자)' },
+    { label:'화장실 어디예요?', ko:'화장실 어디예요?',
+      ar:'الحمام فين؟', pron:'엘-함맘 페인?', en:'Where is the bathroom?' },
+    { label:'계산서 주세요', ko:'계산서 주세요',
+      ar:'الحساب لو سمحت', pron:'엘-헤사브 로 사마흐트', en:'The bill, please.' },
+    { label:'향신료·고수 빼주세요', ko:'향신료랑 고수는 빼주세요',
+      ar:'من غير كزبرة وتوابل لو سمحت', pron:'멘 게이르 코즈바라 웨 타와벨 로 사마흐트',
+      en:'No cilantro and no spices, please.',
+      note:'«كزبرة»는 고수, «شطة»(샤타)는 매운 고추' }
+  ]},
+  { id:'sos', name:'🆘 비상·안내', items:[
+    { label:'도와주세요', ko:'도와주세요',
+      ar:'ساعدني لو سمحت', pron:'사에드니 로 사마흐트', en:'Please help me.' },
+    { label:'아이와 함께 있어요', ko:'아이들과 함께 있어요',
+      ar:'أنا معايا أطفال', pron:'아나 마아야 아트팔', en:"I'm with my children." },
+    { label:'약국 어디예요?', ko:'약국 어디예요?',
+      ar:'الصيدلية فين؟', pron:'엘-사이달리야 페인?', en:'Where is the pharmacy?' },
+    { label:'감사합니다', ko:'정말 감사합니다',
+      ar:'شكرًا جزيلًا', pron:'슈크란 게질란', en:'Thank you very much.' }
+  ]}
+];
+
+/* ═════════ 아랍어 → 한글 근사 발음 (무료 모드용) ═════════ */
+const AR_CONS = {
+  'ب':['ㅂ',7],'ت':['ㅌ',16],'ث':['ㅅ',9],'ج':['ㄱ',0],'ح':['ㅎ',18],'خ':['ㅋ',15],
+  'د':['ㄷ',3],'ذ':['ㅈ',12],'ر':['ㄹ',5],'ز':['ㅈ',12],'س':['ㅅ',9],'ش':['ㅅ',9],
+  'ص':['ㅅ',9],'ض':['ㄷ',3],'ط':['ㅌ',16],'ظ':['ㅈ',12],'ع':['ㅇ',11],'غ':['ㄱ',0],
+  'ف':['ㅍ',17],'ق':['ㅋ',15],'ك':['ㅋ',15],'ل':['ㄹ',5],'م':['ㅁ',6],'ن':['ㄴ',2],
+  'ه':['ㅎ',18],'و':['ㅇ',11],'ي':['ㅇ',11],'ء':['ㅇ',11]
+};
+// 초성 인덱스 → 종성 인덱스 (받침으로 쓸 수 있는 자음만)
+const JONG_BY_CHO = { 0:1, 2:4, 3:7, 5:8, 6:16, 7:17, 9:19, 11:21, 12:22, 14:23, 15:24, 16:25, 17:26, 18:27 };
+const VOW = { a:0, i:20, u:13, e:5, o:8 };
+function hangul(cho, vow, jong){
+  return String.fromCharCode(0xAC00 + (cho*21 + vow)*28 + (jong||0));
+}
+/* 아랍어 글자 → 대략적인 한글 음차. 완벽한 표기는 아니므로 '근사 발음'으로 표시한다.
+   규칙: 자음은 기본 'ㅏ', 단어 끝 자음은 앞 음절 받침, و/ي는 장모음/이중모음. */
+function arabicToHangul(text){
+  if(!text) return '';
+  const words = String(text).replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .split(/[\s،؟?!.,؛:()«»"'\/\-]+/).filter(Boolean);
+  return words.map(oneArabicWord).filter(Boolean).join(' ');
+}
+function oneArabicWord(word){
+  let w = word, prefix = '';
+  if(/^ال/.test(w) && w.length > 3){ prefix = '알'; w = w.slice(2); }
+  const units = [];
+  for(let i = 0; i < w.length; i++){
+    const ch = w[i];
+    const prev = units[units.length - 1];
+    if(ch === 'ا' || ch === 'أ' || ch === 'إ' || ch === 'آ' || ch === 'ى'){
+      if(prev){ if(prev.pending){ prev.vow = (ch === 'إ') ? 'i' : 'a'; prev.pending = false; } }
+      else units.push({ cho:11, vow:(ch === 'إ' ? 'i' : 'a'), pending:false });
+      continue;
+    }
+    if(ch === 'ة'){ if(prev && prev.pending){ prev.vow = 'a'; prev.pending = false; } continue; }
+    if(ch === 'و' || ch === 'ي'){
+      if(prev && !prev.pending && prev.vow === 'a'){       // 이중모음 (아우 / 아이)
+        prev.after = (prev.after || '') + (ch === 'و' ? '우' : '이');
+        continue;
+      }
+      if(prev && prev.pending){ prev.vow = ch === 'و' ? 'u' : 'i'; prev.pending = false; continue; }
+      units.push({ cho:11, vow:(ch === 'و' ? 'u' : 'i'), pending:false });
+      continue;
+    }
+    const c = AR_CONS[ch];
+    if(!c) continue;
+    units.push({ cho:c[1], vow:'', pending:true });
+  }
+  return prefix + buildSyllables(units);
+}
+function buildSyllables(units){
+  const syls = [];
+  units.forEach((u, idx)=>{
+    if(u.pending && idx === units.length - 1 && syls.length && syls[syls.length-1].jong === 0 && !syls[syls.length-1].after && JONG_BY_CHO[u.cho]){
+      syls[syls.length-1].jong = JONG_BY_CHO[u.cho];   // 단어 끝 자음 → 받침
+      return;
+    }
+    syls.push({ cho:u.cho, vow: VOW[u.vow] !== undefined ? VOW[u.vow] : VOW.a, jong:0, after:u.after || '' });
+  });
+  return syls.map(x => hangul(x.cho, x.vow, x.jong) + (x.after || '')).join('');
+}
+
+/* ═════════ 음성 재생 ═════════ */
+let VOICES = [];
+function loadVoices(){ try{ VOICES = window.speechSynthesis ? speechSynthesis.getVoices() || [] : []; }catch(e){ VOICES = []; } }
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(lang){
+  const want = lang.toLowerCase().replace('_','-');
+  const base = want.split('-')[0];
+  const list = (VOICES && VOICES.length) ? VOICES : (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  let hit = list.find(v => v.lang && v.lang.toLowerCase().replace('_','-') === want);
+  if(hit) return hit;
+  const cands = list.filter(v => v.lang && v.lang.toLowerCase().startsWith(base));
+  if(!cands.length) return null;
+  return cands.find(v => /google|natural|premium|female/i.test(v.name)) || cands[0];
+}
+function speak(text, lang, label){
+  if(!text) return;
+  if(!('speechSynthesis' in window)){ toast('이 브라우저는 음성 재생을 지원하지 않습니다'); return; }
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = state.rate; u.pitch = 1; u.volume = 1;
+    const v = pickVoice(lang);
+    if(v) u.voice = v; else if(lang.startsWith('ar')){
+      const alt = pickVoice('ar-SA'); if(alt) u.voice = alt;
+    }
+    if(!pickVoice(lang) && !(lang.startsWith('ar') && pickVoice('ar-SA'))){
+      toast('이 기기에 ' + (label || lang) + ' 음성이 없어요. 휴대폰 설정 → 언어·입력 → TTS에서 음성을 설치해 주세요', 4200);
+    }
+    u.onerror = e => { if(e && e.error && e.error !== 'interrupted') toast('음성 재생이 막혔습니다 (' + e.error + ')'); };
+    speechSynthesis.speak(u);
+  }catch(e){ toast('음성 재생 실패: ' + e.message); }
+}
+function speakAr(){ const t = state.last && state.last.ar; if(t) speak(t, 'ar-EG', '아랍어'); }
+function speakEn(){ const t = state.last && state.last.en; if(t) speak(t, 'en-US', '영어'); }
+function speakKo(){ const t = state.last && state.last.ko; if(t) speak(t, 'ko-KR', '한국어'); }
+
+/* ═════════ 화면 그리기 ═════════ */
+function renderCard(r, opts){
+  opts = opts || {};
+  state.last = r;
+  $('heard').innerHTML = r.src ? '<b>' + (dirLabel[r.fromLang] || '') + '</b> <span></span>' : '';
+  if(r.src){ $('heard').querySelector('span').textContent = r.src; }
+  $('ar').textContent = r.ar || '';
+  $('pron').textContent = r.pron ? '🗣 ' + r.pron : '';
+  $('en').textContent = r.en || '';
+  $('ko').textContent = r.ko || '';
+  $('note').textContent = r.note || '';
+  $('cardtool').style.display = (r.ar || r.en || r.ko) ? 'flex' : 'none';
+  $('spkAr').style.display = r.ar ? '' : 'none';
+  $('spkEn').style.display = r.en ? '' : 'none';
+  $('spkKo').style.display = r.ko ? '' : 'none';
+  $('card').scrollTop = 0;
+  if(opts.speak) setTimeout(()=>{ if(r.ar) speakAr(); }, 120);
+}
+function clearCard(){
+  state.last = null;
+  ['ar','pron','en','ko','note','heard'].forEach(id => $(id).textContent = '');
+}
+function setBusy(b, msg){
+  state.busy = b;
+  $('btnGo').disabled = b;
+  if(b){ $('hintbar').innerHTML = '<span class="spin"></span> ' + (msg || '번역 중…'); }
+  else { $('hintbar').textContent = '문구를 누르면 바로 뜨고 소리로 읽어 줍니다'; }
+}
+function updateBadge(){
+  const b = $('engineBadge');
+  if(!navigator.onLine){ b.className = 'badge off'; b.textContent = '📴 오프라인'; return; }
+  if(getKey()){ b.className = 'badge ok'; b.textContent = '⚡ Gemini'; }
+  else { b.className = 'badge free'; b.textContent = '🌐 무료 번역'; }
+}
+
+/* ═════════ 번역 ═════════ */
+function cacheGet(k){ const c = lsGet(LS.CACHE, {}); return c[k] || null; }
+function cacheSet(k, v){
+  const c = lsGet(LS.CACHE, {});
+  c[k] = Object.assign({ ts: Date.now() }, v);
+  const keys = Object.keys(c);
+  if(keys.length > 160){ keys.sort((a,b)=>(c[a].ts||0)-(c[b].ts||0)).slice(0, keys.length-160).forEach(x=>delete c[x]); }
+  lsSet(LS.CACHE, c);
+}
+
+/* 무료 번역 ① clients5(Google, CORS *) → ② translate.googleapis gtx → ③ MyMemory */
+function flattenGtx(d){
+  if(d == null) return '';
+  if(typeof d === 'string') return d;
+  if(Array.isArray(d)) return d.map(flattenGtx).join('');
+  if(typeof d === 'object') return d.translatedText || d.t || '';
+  return String(d);
+}
+async function gtxClients5(q, sl, tl){
+  const url = 'https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=' + sl + '&tl=' + tl + '&q=' + encodeURIComponent(q);
+  const res = await fetchT(url, 9000);
+  if(!res.ok) throw new Error('clients5 HTTP ' + res.status);
+  const txt = await res.text();
+  let data; try{ data = JSON.parse(txt); }catch(e){ throw new Error('clients5 응답 해석 실패'); }
+  const out = flattenGtx(data).trim();
+  if(!out) throw new Error('clients5 빈 결과');
+  return out;
+}
+async function gtxSingle(q, sl, tl){
+  const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=' + sl + '&tl=' + tl + '&q=' + encodeURIComponent(q);
+  const res = await fetchT(url, 9000);
+  if(!res.ok) throw new Error('gtx HTTP ' + res.status);
+  const data = await res.json();
+  const out = (data && data[0] ? data[0].map(x => x && x[0] ? x[0] : '').join('') : '').trim();
+  if(!out) throw new Error('gtx 빈 결과');
+  return out;
+}
+async function myMemory(q, sl, tl){
+  const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + sl + '|' + tl;
+  const res = await fetchT(url, 10000);
+  if(!res.ok) throw new Error('MyMemory HTTP ' + res.status);
+  const data = await res.json();
+  let out = (data && data.responseData && data.responseData.translatedText) || '';
+  out = String(out).replace(/^\s*-\s*/, '').trim();
+  if(!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(out)) throw new Error('MyMemory 사용 불가');
+  return out;
+}
+async function freeTranslateOnce(q, sl, tl){
+  const tries = [
+    () => gtxClients5(q, sl, tl),
+    () => gtxSingle(q, sl, tl),
+    () => myMemory(q, sl, tl)
+  ];
+  let err = null;
+  for(const t of tries){
+    try{ return await t(); }catch(e){ err = e; }
+  }
+  throw err || new Error('무료 번역 실패');
+}
+async function freeTranslate(text, from){
+  if(from === 'ko'){
+    const [ar, en] = await Promise.all([
+      freeTranslateOnce(text, 'ko', 'ar'),
+      freeTranslateOnce(text, 'ko', 'en').catch(()=>'')
+    ]);
+    return { ar, en, pron: arabicToHangul(ar), ko: text, note:'' };
+  }
+  if(from === 'ar'){
+    const [ko, en] = await Promise.all([
+      freeTranslateOnce(text, 'ar', 'ko'),
+      freeTranslateOnce(text, 'ar', 'en').catch(()=>'')
+    ]);
+    return { ar: text, en, pron: arabicToHangul(text), ko, note:'' };
+  }
+  // en → ko (+ 아랍어도 함께)
+  const [ko, ar] = await Promise.all([
+    freeTranslateOnce(text, 'en', 'ko'),
+    freeTranslateOnce(text, 'en', 'ar').catch(()=>'')
+  ]);
+  return { ar, en: text, pron: arabicToHangul(ar), ko, note:'' };
+}
+
+/* Gemini — 이집트 구어체 */
+function promptFor(text, from){
+  const base = 'You are a Korean professional interpreter living in Cairo, Egypt. '
+    + 'You translate for a Korean family (two parents, two daughters aged 8 and 11) travelling in Egypt from 2026-12-31 to 2027-01-10. '
+    + 'Always use everyday EGYPTIAN COLLOQUIAL ARABIC (Masri, Cairo street speech) — never Modern Standard Arabic. '
+    + 'Prefer common words like عايز / عايزة، بكام، فين، خلاص، حلو، كده، لو سمحت، شوية، أوي. '
+    + 'Keep sentences short enough to say out loud to a taxi driver or shopkeeper. '
+    + 'Numbers and prices as Egyptians say them. No Arabic diacritics (harakat). ';
+  const schema = 'Answer ONLY with a JSON object, no code fence, no extra text:\n'
+    + '{"ar":"Arabic script (Egyptian colloquial)","ar_pron":"the pronunciation of that Arabic written in Korean Hangul syllables, e.g. 갈리 아위, 네잘 엘-시르 로 사마흐트","en":"natural English","ko":"natural polite Korean","note":"one very short Korean tip, or empty string"}';
+  if(from === 'ko'){
+    return base + 'The user speaks KOREAN and wants to say it to an Egyptian.\n' + schema
+      + '\nIn "ko" put the Korean sentence cleaned up (no translation needed). In "en" put a natural English translation.\n'
+      + 'Korean input: ' + JSON.stringify(text);
+  }
+  if(from === 'ar'){
+    return base + 'The user heard EGYPTIAN ARABIC (or the Egyptian is reading the Arabic field) and wants to understand it in Korean.\n' + schema
+      + '\nIn "ar" keep the exact Arabic that was said (add short vowels only if it helps pronunciation), in "en" the English, in "ko" a natural polite Korean translation the user can read.\n'
+      + 'Arabic input: ' + JSON.stringify(text);
+  }
+  return base + 'The user heard ENGLISH from an Egyptian (or wants English shown to them) and needs Korean.\n' + schema
+    + '\nIn "en" keep the original English, in "ar" give the Egyptian Arabic equivalent, in "ko" a natural polite Korean translation.\n'
+    + 'English input: ' + JSON.stringify(text);
+}
+function parseJsonLoose(raw){
+  let t = String(raw || '').trim();
+  if(!t) throw new Error('Gemini 빈 응답');
+  t = t.replace(/^```[a-zA-Z]*\s*/, '').replace(/\s*```$/, '').trim();
+  try{ return JSON.parse(t); }catch(e){}
+  const s = t.indexOf('{'), e = t.lastIndexOf('}');
+  if(s >= 0 && e > s){ try{ return JSON.parse(t.slice(s, e+1)); }catch(e2){} }
+  throw new Error('Gemini 응답 형식 오류');
+}
+async function geminiTranslate(text, from, key){
+  const body = {
+    systemInstruction: { parts: [{ text: 'You translate between Korean, Egyptian colloquial Arabic and English. You always answer with strict JSON.' }] },
+    contents: [{ role:'user', parts: [{ text: promptFor(text, from) }] }],
+    generationConfig: { responseMimeType:'application/json', maxOutputTokens: 700, temperature: 0.2 }
+  };
+  let lastErr = null;
+  for(const model of MODELS){
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), 14000);
+    try{
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(key), {
+        method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body), signal: ctrl.signal, cache:'no-store'
+      });
+      const raw = await res.text();
+      if(!res.ok){
+        let msg = ''; try{ msg = (JSON.parse(raw).error || {}).message || ''; }catch(e){}
+        const err = new Error('Gemini ' + model + ' HTTP ' + res.status + (msg ? ' — ' + msg : ''));
+        err.status = res.status; err.modelUnavailable = res.status === 404 || /not found|not supported|unsupported|does not exist/i.test(msg);
+        throw err;
+      }
+      const data = JSON.parse(raw);
+      const txt = ((data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || []).map(p=>p.text||'').join('');
+      const obj = parseJsonLoose(txt);
+      return {
+        ar: (obj.ar || '').trim(),
+        pron: (obj.ar_pron || obj.pron || '').trim(),
+        en: (obj.en || '').trim(),
+        ko: (obj.ko || '').trim(),
+        note: (obj.note || '').trim(),
+        model
+      };
+    }catch(e){
+      lastErr = e;
+      if(e.status === 429 || e.status === 503) await new Promise(r=>setTimeout(r, 700));
+    }finally{ clearTimeout(timer); }
+  }
+  throw lastErr || new Error('Gemini 호출 실패');
+}
+
+async function translate(text, opts){
+  text = String(text || '').trim();
+  if(!text){ toast('번역할 말을 입력하거나 마이크를 눌러 주세요'); return; }
+  if(state.busy) return;
+  const from = (opts && opts.from) || detectLang(text);
+  const key = getKey();
+  const ck = from + '|' + text;
+  const cached = cacheGet(ck);
+
+  setBusy(true, key ? 'Gemini 이집트 구어체 번역 중…' : '번역 중…');
+  let r = null, via = '';
+  if(cached && !(opts && opts.fresh)){
+    r = Object.assign({}, cached, { src: text, fromLang: from });
+    via = '저장된 번역';
+  }else{
+    if(key){
+      try{
+        const g = await geminiTranslate(text, from, key);
+        r = Object.assign({ src: text, fromLang: from }, g);
+        via = 'Gemini ' + (g.model || '').replace('gemini-','').replace('-flash','');
+        if(!r.pron && r.ar) r.pron = arabicToHangul(r.ar);
+      }catch(e){
+        console.warn('[gemini]', e);
+        toast('Gemini 실패 → 무료 번역으로 전환합니다');
+      }
+    }
+    if(!r){
+      try{
+        r = Object.assign({ src: text, fromLang: from }, await freeTranslate(text, from));
+        via = '무료 번역';
+      }catch(e){
+        console.warn('[free]', e);
+        setBusy(false);
+        toast('번역에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.', 3500);
+        return;
+      }
+    }
+    cacheSet(ck, { ar:r.ar, pron:r.pron, en:r.en, ko:r.ko, note:r.note || '' });
+  }
+  setBusy(false);
+  r.via = via;
+  renderCard(r, { speak: !!(opts && opts.speak) });
+  pushHist(r);
+  if(via) $('hintbar').textContent = '✔ ' + via + ' · 🔊 버튼으로 다시 들을 수 있어요';
+}
+
+/* 프리셋: 즉시 표시(오프라인) */
+function usePreset(item){
+  const r = {
+    src: item.ko, fromLang: 'ko',
+    ar: item.ar, pron: item.pron, en: item.en, ko: item.ko, note: item.note || '',
+    via: '내장 문구'
+  };
+  renderCard(r, { speak: true });
+  pushHist(r);
+  $('hintbar').textContent = '📌 내장 문구 · 인터넷 없이도 바로 뜹니다';
+}
+
+/* ═════════ 기록 ═════════ */
+function pushHist(r){
+  if(!r || (!r.ar && !r.ko)) return;
+  const list = lsGet(LS.HIST, []);
+  const item = { t: Date.now(), from: r.fromLang, src: r.src, ar: r.ar, pron: r.pron, en: r.en, ko: r.ko, via: r.via || '' };
+  if(list[0] && list[0].ar === item.ar && list[0].src === item.src) return;
+  list.unshift(item);
+  lsSet(LS.HIST, list.slice(0, 10));
+}
+function renderHist(){
+  const list = lsGet(LS.HIST, []);
+  $('histCount').textContent = '(' + list.length + '/10)';
+  const box = $('histList');
+  if(!list.length){ box.innerHTML = '<p class="stat">아직 기록이 없습니다.</p>'; return; }
+  box.innerHTML = '';
+  list.forEach(it=>{
+    const d = document.createElement('div');
+    d.className = 'histitem';
+    const time = new Date(it.t);
+    const hh = String(time.getHours()).padStart(2,'0'), mm = String(time.getMinutes()).padStart(2,'0');
+    d.innerHTML = '<div class="h1"><span></span><span>' + hh + ':' + mm + ' · ' + (it.via || '') + '</span></div>'
+      + '<div class="h2"></div><div class="h3"></div>';
+    d.querySelector('.h1 span').textContent = (it.from === 'ko' ? '한 → 아랍' : (it.from === 'ar' ? '아랍 → 한' : '영 → 한'));
+    d.querySelector('.h2').textContent = it.from === 'ko' ? (it.ko || it.src) : (it.ko || '');
+    d.querySelector('.h3').textContent = it.ar || '';
+    d.onclick = ()=>{
+      renderCard({ src: it.src, fromLang: it.from, ar: it.ar, pron: it.pron, en: it.en, ko: it.ko, note:'', via: it.via });
+      closeSheets();
+    };
+    box.appendChild(d);
+  });
+}
+
+/* ═════════ 음성 인식 ═════════ */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let rec = null, recActive = false, recFinal = '';
+function micLang(){ return state.mode === 'ko' ? 'ko-KR' : state.themLang; }
+function micSupported(){ return !!SR; }
+function initRec(){
+  if(!SR) return null;
+  const r = new SR();
+  r.lang = micLang();
+  r.interimResults = true;
+  r.continuous = false;
+  r.maxAlternatives = 1;
+  r.onstart = ()=>{ recActive = true; recFinal = ''; setMicUI(true); };
+  r.onresult = ev=>{
+    let interim = '', fin = '';
+    for(let i = ev.resultIndex; i < ev.results.length; i++){
+      const res = ev.results[i];
+      if(res.isFinal) fin += res[0].transcript;
+      else interim += res[0].transcript;
+    }
+    if(fin) recFinal += fin;
+    const shown = (recFinal + interim).trim();
+    if(shown){
+      $('heard').innerHTML = '<b>듣는 중</b> <span></span>';
+      $('heard').querySelector('span').textContent = shown;
+    }
+    if(fin){
+      const text = recFinal.trim();
+      stopRec();
+      if(text) translate(text, { from: state.mode === 'ko' ? 'ko' : (state.themLang === 'ar-EG' ? 'ar' : 'en') });
+    }
+  };
+  r.onerror = ev=>{
+    stopRec();
+    const map = {
+      'not-allowed':'🎙 마이크 권한이 막혀 있어요. 주소창의 자물쇠 → 마이크 → 허용으로 바꿔 주세요.',
+      'service-not-allowed':'🎙 이 브라우저에서 음성 인식이 차단됐어요. Chrome으로 열어 주세요.',
+      'no-speech':'말소리가 들리지 않았어요. 다시 눌러 주세요.',
+      'audio-capture':'마이크를 찾지 못했어요. 다른 앱이 쓰고 있지 않은지 확인해 주세요.',
+      'network':'음성 인식은 인터넷이 필요해요. 연결을 확인하거나 직접 입력해 주세요.',
+      'aborted':''
+    };
+    const m = map[ev.error];
+    if(m) toast(m, 4000);
+    else if(ev.error) toast('음성 인식 오류: ' + ev.error);
+  };
+  r.onend = ()=>{ recActive = false; setMicUI(false); };
+  return r;
+}
+function setMicUI(on){
+  const b = $('mic');
+  b.classList.toggle('rec', on);
+  b.innerHTML = on ? '⏹ 듣는 중… (눌러서 끝내기)' : (state.mode === 'ko' ? '🎤 내가 말하기 (한국어)' : '🎤 상대 말 듣기');
+}
+function startRec(){
+  if(!micSupported()){ toast('이 브라우저는 음성 인식을 지원하지 않아요. 입력창에 직접 써 주세요.', 3800); return; }
+  if(state.busy) return;
+  try{ if(rec) { try{ rec.abort(); }catch(e){} } }catch(e){}
+  rec = initRec();
+  rec.lang = micLang();
+  try{ rec.start(); }catch(e){ /* 이미 시작됨 */ }
+}
+function stopRec(){ try{ if(rec) rec.stop(); }catch(e){} recActive = false; setMicUI(false); }
+
+/* ═════════ UI ═════════ */
+function setMode(m){
+  state.mode = m;
+  document.body.classList.toggle('them', m === 'them');
+  $('modeKo').classList.toggle('on', m === 'ko');
+  $('modeThem').classList.toggle('on', m === 'them');
+  setMicUI(recActive);
+  if(m === 'them') $('hintbar').textContent = '이집트 아랍어/영어를 들으면 한국어로 번역합니다';
+  else $('hintbar').textContent = '문구를 누르면 바로 뜨고 소리로 읽어 줍니다';
+}
+function setThemLang(l){
+  state.themLang = l;
+  lsSet(LS.THEM, l);
+  document.querySelectorAll('#langToggle button').forEach(b=>b.classList.toggle('on', b.dataset.lang === l));
+  if(recActive) stopRec();
+  setMicUI(false);
+}
+function renderChips(){
+  const tabs = $('tabs'); tabs.innerHTML = '';
+  CATS.forEach(c=>{
+    const b = document.createElement('button');
+    b.className = 'tab' + (c.id === state.cat ? ' on' : '');
+    b.textContent = c.name;
+    b.onclick = ()=>{ state.cat = c.id; lsSet(LS.CAT, c.id); renderChips(); };
+    tabs.appendChild(b);
+  });
+  const cat = CATS.find(c=>c.id === state.cat) || CATS[0];
+  const g = $('chipGrid'); g.innerHTML = '';
+  cat.items.forEach(it=>{
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.innerHTML = '<span>' + it.label + '</span>';
+    b.onclick = ()=> usePreset(it);
+    g.appendChild(b);
+  });
+}
+function openSheet(id){ closeSheets(); $(id).classList.add('open'); $('backdrop').classList.add('open'); }
+function closeSheets(){ ['sheetSet','sheetHist'].forEach(id=>$(id).classList.remove('open')); $('backdrop').classList.remove('open'); }
+
+function refreshSettings(){
+  const k = getKey();
+  $('keyIn').value = k;
+  const shared = (()=>{ try{ return !!localStorage.getItem(LS.GKEY); }catch(e){ return false; } })();
+  $('keyStat').className = 'stat ' + (k ? 'ok' : '');
+  $('keyStat').textContent = k
+    ? '✔ 저장됨 (' + k.slice(0,6) + '…' + k.slice(-4) + ') — 이 브라우저에만 보관됩니다'
+    : '저장된 키 없음 — 무료 번역으로 동작합니다';
+  $('engineStat').textContent = k ? '번역 엔진: ⚡ Gemini 이집트 구어체 우선 → 실패 시 무료 번역' : '번역 엔진: 🌐 무료 번역 (Google → MyMemory)';
+  const arv = pickVoice('ar-EG') || pickVoice('ar-SA');
+  $('voiceStat').textContent = '아랍어 음성: ' + (arv ? arv.name + ' (' + arv.lang + ')' : '이 기기에 아랍어 음성 없음 (휴대폰 TTS 설정에서 설치)');
+  updateBadge();
+}
+
+/* ═════════ 이벤트 ═════════ */
+function wire(){
+  $('modeKo').onclick = ()=> setMode('ko');
+  $('modeThem').onclick = ()=> setMode('them');
+  document.querySelectorAll('#langToggle button').forEach(b=>{
+    b.onclick = ()=> setThemLang(b.dataset.lang);
+  });
+  $('mic').onclick = ()=>{ if(recActive) stopRec(); else startRec(); };
+  $('typeForm').onsubmit = e=>{
+    e.preventDefault();
+    const v = $('txt').value;
+    if(!v.trim()){ toast('번역할 말을 입력해 주세요'); return; }
+    translate(v, {});
+    $('txt').value = '';
+    $('txt').blur();
+  };
+  $('spkAr').onclick = speakAr;
+  $('spkEn').onclick = speakEn;
+  $('spkKo').onclick = speakKo;
+  $('copyBtn').onclick = async ()=>{
+    if(!state.last) return;
+    const r = state.last;
+    const txt = [r.ar, r.pron ? '(' + r.pron + ')' : '', r.en, r.ko].filter(Boolean).join('\n');
+    try{ await navigator.clipboard.writeText(txt); toast('복사했습니다'); }
+    catch(e){ toast('복사가 막혔어요 — 길게 눌러 선택해 주세요'); }
+  };
+  $('btnBig').onclick = ()=>{
+    document.body.classList.add('big');
+    if(state.last && state.last.ar) setTimeout(speakAr, 150);
+  };
+  $('bigExit').onclick = ()=> document.body.classList.remove('big');
+  $('btnHist').onclick = ()=>{ renderHist(); openSheet('sheetHist'); };
+  $('btnSet').onclick = ()=>{ refreshSettings(); openSheet('sheetSet'); };
+  $('histClose').onclick = closeSheets;
+  $('histClear').onclick = ()=>{ lsSet(LS.HIST, []); renderHist(); toast('기록을 모두 지웠어요'); };
+  $('backdrop').onclick = closeSheets;
+  $('keySave').onclick = ()=>{
+    const k = $('keyIn').value.trim();
+    if(!k){ toast('키를 입력해 주세요'); return; }
+    if(!/^AIza[0-9A-Za-z_\-]{20,}$/.test(k)){ toast('Gemini 키는 보통 AIza로 시작합니다. 그래도 저장했습니다.'); }
+    setKey(k); refreshSettings(); toast('🔑 키를 저장했습니다 — 이제 이집트 구어체로 번역합니다');
+  };
+  $('keyDel').onclick = ()=>{ delKey(); $('keyIn').value = ''; refreshSettings(); toast('키를 삭제했습니다 — 무료 번역으로 동작합니다'); };
+  $('keyTest').onclick = async ()=>{
+    const k = $('keyIn').value.trim() || getKey();
+    if(!k){ $('keyStat').className = 'stat err'; $('keyStat').textContent = '키가 없습니다'; return; }
+    $('keyStat').className = 'stat'; $('keyStat').textContent = '테스트 중…';
+    try{
+      const r = await geminiTranslate('화장실 어디예요?', 'ko', k);
+      $('keyStat').className = 'stat ok';
+      $('keyStat').textContent = '✔ 연결 성공 (' + (r.model || '') + ') → ' + r.ar + ' / ' + (r.pron || '');
+    }catch(e){
+      $('keyStat').className = 'stat err';
+      $('keyStat').textContent = '✕ 실패: ' + (e.message || e);
+    }
+  };
+  $('rate').value = state.rate;
+  $('rate').oninput = e=>{ state.rate = parseFloat(e.target.value); lsSet(LS.RATE, state.rate); };
+  $('spkTest').onclick = ()=>{ if(state.last && state.last.ar) speakAr(); else speak('갈리 아위، 네잘 엘-시르', 'ar-EG', '아랍어'); };
+  window.addEventListener('online', updateBadge);
+  window.addEventListener('offline', ()=>{ updateBadge(); toast('오프라인 — 내장 문구와 저장된 번역만 됩니다', 3500); });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ closeSheets(); document.body.classList.remove('big'); } });
+}
+
+/* ═════════ 시작 ═════════ */
+(function init(){
+  state.rate = lsGet(LS.RATE, 0.9) || 0.9;
+  state.cat = lsGet(LS.CAT, 'bargain') || 'bargain';
+  state.themLang = lsGet(LS.THEM, 'ar-EG') || 'ar-EG';
+  renderChips();
+  wire();
+  setThemLang(state.themLang);
+  setMode('ko');
+  updateBadge();
+  refreshSettings();
+  if(!micSupported()){ $('mic').classList.add('off'); $('mic').textContent = '🎤 음성 인식 미지원 — 직접 입력'; }
+  // 마지막 결과가 있으면 보여 준다
+  const list = lsGet(LS.HIST, []);
+  if(list[0]){
+    $('heard').innerHTML = '<b>최근</b> <span></span>';
+    $('heard').querySelector('span').textContent = list[0].src || '';
+    $('ar').textContent = list[0].ar || '';
+    $('pron').textContent = list[0].pron ? '🗣 ' + list[0].pron : '';
+    $('en').textContent = list[0].en || '';
+    $('ko').textContent = list[0].ko || '';
+    state.last = list[0];
+  }
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
+  }
+})();
+</script>
+</body>
+</html>

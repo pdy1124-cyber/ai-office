@@ -1,0 +1,15 @@
+{
+  "name": "이집트 통역 · 카이로 여행 회화",
+  "short_name": "이집트 통역",
+  "description": "한국어 ↔ 이집트 아랍어·영어 1화면 통역. 음성 인식·음성 재생·자주 쓰는 문구.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0f1729",
+  "lang": "ko",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
