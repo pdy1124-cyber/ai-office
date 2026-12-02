@@ -714,11 +714,37 @@ async function geminiTranslate(text, from, key){
   throw lastErr || new Error('Gemini 호출 실패');
 }
 
+/* 입력이 내장 문구와 같으면(발음기호·문장부호 무시) 정확한 이집트 구어체 답을 바로 쓴다 */
+function normPhrase(x){
+  return String(x || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[؟?.,،!؛;:]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function presetLookup(text, from){
+  if(from !== 'ar' && from !== 'ko') return null;
+  const key = normPhrase(text);
+  if(!key) return null;
+  for(const c of CATS){
+    for(const it of c.items){
+      const cand = from === 'ar' ? it.ar : it.ko;
+      if(normPhrase(cand) === key) return it;
+    }
+  }
+  return null;
+}
+
 async function translate(text, opts){
   text = String(text || '').trim();
   if(!text){ toast('번역할 말을 입력하거나 마이크를 눌러 주세요'); return; }
   if(state.busy) return;
   const from = (opts && opts.from) || detectLang(text);
+  const dict = presetLookup(text, from);
+  if(dict){
+    renderCard({ src:text, fromLang:from, ar:dict.ar, pron:dict.pron, en:dict.en, ko:dict.ko,
+                 note:dict.note || '', via:'내장 문구' }, { speak: !!(opts && opts.speak) });
+    pushHist({ fromLang:from, src:text, ar:dict.ar, pron:dict.pron, en:dict.en, ko:dict.ko, via:'내장 문구' });
+    $('hintbar').textContent = '📌 내장 문구 · 정확한 이집트 구어체';
+    return;
+  }
   const key = getKey();
   const ck = from + '|' + text;
   const cached = cacheGet(ck);
