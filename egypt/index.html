@@ -42,6 +42,9 @@ body{
 header{display:flex; align-items:center; gap:8px; padding:8px 2px 2px; flex:0 0 auto}
 .brand{font-weight:800; font-size:16px; letter-spacing:-.3px; display:flex; align-items:center; gap:6px; white-space:nowrap}
 .brand small{font-weight:600; color:var(--dim2); font-size:11px}
+.brand{min-width:0; overflow:hidden; text-overflow:ellipsis}
+.iconbtn.sm .lbl{white-space:nowrap}
+@media (max-width:392px){ .brand small{display:none} .brand{font-size:14.5px} .iconbtn.sm .lbl{display:none} .iconbtn.sm{min-width:36px; padding:0 8px} }
 .spacer{flex:1}
 .badge{
   font-size:10.5px; font-weight:700; padding:5px 9px; border-radius:999px;
@@ -219,7 +222,7 @@ body.them .langtoggle{display:flex}
   <div class="brand">🇪🇬 이집트 통역 <small>Cairo</small></div>
   <div class="spacer"></div>
   <span class="badge" id="engineBadge">확인 중…</span>
-  <button class="iconbtn sm" id="btnBig" title="상대방에게 크게 보여주기">🔍 크게</button>
+  <button class="iconbtn sm" id="btnBig" title="상대방에게 크게 보여주기" aria-label="크게 보기">🔍<span class="lbl">크게</span></button>
   <button class="iconbtn" id="btnHist" title="최근 통역 기록">🕘</button>
   <button class="iconbtn" id="btnSet" title="설정">⚙️</button>
 </header>
@@ -502,7 +505,15 @@ function speak(text, lang, label){
     if(!pickVoice(lang) && !(lang.startsWith('ar') && pickVoice('ar-SA'))){
       toast('이 기기에 ' + (label || lang) + ' 음성이 없어요. 휴대폰 설정 → 언어·입력 → TTS에서 음성을 설치해 주세요', 4200);
     }
-    u.onerror = e => { if(e && e.error && e.error !== 'interrupted') toast('음성 재생이 막혔습니다 (' + e.error + ')'); };
+    u.onerror = e => {
+      const err = e && e.error;
+      if(!err || err === 'interrupted' || err === 'canceled') return;
+      if(err === 'synthesis-failed' || err === 'language-unavailable' || err === 'voice-unavailable' || err === 'not-allowed'){
+        toast('이 기기에 ' + (label || lang) + ' 음성이 없어 소리를 못 냈어요.\n휴대폰 설정 → 일반 → TTS(텍스트 읽어주기)에서 음성을 설치하거나, 화면의 글자를 그대로 보여주세요.', 5000);
+      } else {
+        toast('음성 재생 실패 (' + err + ') — 화면의 글자를 보여주세요.', 4000);
+      }
+    };
     speechSynthesis.speak(u);
   }catch(e){ toast('음성 재생 실패: ' + e.message); }
 }
@@ -540,9 +551,10 @@ function setBusy(b, msg){
 }
 function updateBadge(){
   const b = $('engineBadge');
+  const narrow = window.innerWidth < 392;
   if(!navigator.onLine){ b.className = 'badge off'; b.textContent = '📴 오프라인'; return; }
   if(getKey()){ b.className = 'badge ok'; b.textContent = '⚡ Gemini'; }
-  else { b.className = 'badge free'; b.textContent = '🌐 무료 번역'; }
+  else { b.className = 'badge free'; b.textContent = narrow ? '🌐 무료' : '🌐 무료 번역'; }
 }
 
 /* ═════════ 번역 ═════════ */
@@ -694,6 +706,7 @@ async function geminiTranslate(text, from, key){
       };
     }catch(e){
       lastErr = e;
+      if(e.status === 400 && /API key not valid|API_KEY_INVALID|invalid api key/i.test(e.message || '')) break;
       if(e.status === 429 || e.status === 503) await new Promise(r=>setTimeout(r, 700));
     }finally{ clearTimeout(timer); }
   }
@@ -968,6 +981,7 @@ function wire(){
   $('rate').oninput = e=>{ state.rate = parseFloat(e.target.value); lsSet(LS.RATE, state.rate); };
   $('spkTest').onclick = ()=>{ if(state.last && state.last.ar) speakAr(); else speak('갈리 아위، 네잘 엘-시르', 'ar-EG', '아랍어'); };
   window.addEventListener('online', updateBadge);
+  window.addEventListener('resize', updateBadge);
   window.addEventListener('offline', ()=>{ updateBadge(); toast('오프라인 — 내장 문구와 저장된 번역만 됩니다', 3500); });
   document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ closeSheets(); document.body.classList.remove('big'); } });
 }
