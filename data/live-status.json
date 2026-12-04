@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-04T01:50:31Z",
- "generatedAtKst": "2026-12-04 10:50 KST",
+ "generatedAt": "2026-12-04T01:55:50Z",
+ "generatedAtKst": "2026-12-04 10:55 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 4,
    "total": 4,
-   "at": "2026-12-04T01:50:31Z"
+   "at": "2026-12-04T01:55:50Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-04T01:50:31Z"
+   "at": "2026-12-04T01:55:50Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-04T01:50:31Z"
+   "at": "2026-12-04T01:55:50Z"
   }
  },
  "team": [
@@ -258,16 +258,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "267783a09151eae7c4a2e4bf9783969414ba5d21",
-    "date": "2026-12-04T01:48:42Z",
-    "message": "feat(office): v3.9.28 — 12-04 실측 스냅샷 · 무인 자동 갱신(GitHub Actions) · 팀 구조 최신화"
+    "sha": "e85c3d3bf74ab433f569d634db428e92fba804ea",
+    "date": "2026-12-04T01:54:31Z",
+    "message": "fix(office): 지침 헤더 v1.6.45 · 협업 파트너 4인 표기 · 길동 타일 경로"
    },
-   "pushedAt": "2026-12-04T01:48:43Z",
+   "pushedAt": "2026-12-04T01:54:33Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-04T01:49:27Z"
+    "updatedAt": "2026-12-04T01:55:16Z"
    },
    "ok": true
   },
