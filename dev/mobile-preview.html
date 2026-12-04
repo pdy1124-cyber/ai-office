@@ -10,6 +10,9 @@
 </style>
 </head>
 <body>
-  <div class="phone"><iframe src="../index.html?v=6" title="ai-office mobile"></iframe></div>
+  <div class="phone"><iframe id="mf" title="ai-office mobile"></iframe></div>
+  <script>
+    document.getElementById("mf").src = "../index.html?v=" + Date.now();
+  </script>
 </body>
 </html>
