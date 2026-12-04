@@ -1990,11 +1990,11 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   <header class="hero v6" id="scene">
     <div class="world" id="world">
       <div class="stagev" id="stagev" aria-hidden="true">
-        <video class="sv on" data-ph="0" src="assets/videos/v6_ph1.mp4?v=610" muted loop playsinline preload="auto"></video>
-        <video class="sv" data-ph="1" src="assets/videos/v6_ph2.mp4?v=610" muted loop playsinline preload="auto"></video>
-        <video class="sv" data-ph="2" src="assets/videos/v6_ph3.mp4?v=610" muted loop playsinline preload="auto"></video>
-        <video class="sv" data-ph="3" src="assets/videos/v6_ph4.mp4?v=610" muted loop playsinline preload="auto"></video>
-        <video class="sv" data-ph="4" src="assets/videos/v6_ph5.mp4?v=610" muted loop playsinline preload="auto"></video>
+        <video class="sv on" data-ph="0" src="assets/videos/v6_ph1.mp4?v=610" poster="assets/videos/v6_ph1.jpg" muted loop playsinline preload="auto"></video>
+        <video class="sv" data-ph="1" src="assets/videos/v6_ph2.mp4?v=610" poster="assets/videos/v6_ph2.jpg" muted loop playsinline preload="auto"></video>
+        <video class="sv" data-ph="2" src="assets/videos/v6_ph3.mp4?v=610" poster="assets/videos/v6_ph3.jpg" muted loop playsinline preload="auto"></video>
+        <video class="sv" data-ph="3" src="assets/videos/v6_ph4.mp4?v=610" poster="assets/videos/v6_ph4.jpg" muted loop playsinline preload="auto"></video>
+        <video class="sv" data-ph="4" src="assets/videos/v6_ph5.mp4?v=610" poster="assets/videos/v6_ph5.jpg" muted loop playsinline preload="auto"></video>
       </div>
       <img class="bg" id="bg" src="assets/golf_bg_v5.webp" alt="햇살 좋은 야외 골프장 — 클럽하우스 테라스, 페어웨이, 퍼팅 그린" width="1672" height="941" decoding="async">
       <div class="grade" aria-hidden="true"></div>
@@ -3551,7 +3551,8 @@ function goPhase(i){
 
 /* ── v6 — 실사 영상 5단계 전환·재생 동기화 ── */
 var VIDS = [];
-function collectVids(){ VIDS = [].slice.call(document.querySelectorAll("#stagev video")); }
+function collectVids(){ VIDS = [].slice.call(document.querySelectorAll("#stagev video")); warmVids(); }
+function warmVids(){ VIDS.forEach(function(v){ try { if (v.readyState < 2) v.load(); } catch(e){} }); }
 function playVid(v){ if (!v) return; try { var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
 function showVid(i){
   if (!VIDS.length) return;
