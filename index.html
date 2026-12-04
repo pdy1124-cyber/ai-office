@@ -3333,7 +3333,7 @@ var PHASES = [
 
 var SPOT = {
   teeHit:   { x:33.8, y:86.0, h:22.6 },
-  teeCaddy: { x:27.6, y:85.4, h:21.4 },
+  teeCaddy: { x:26.2, y:85.4, h:21.4 },
   fairHit:  { x:55.2, y:75.4, h:17.2 },
   fairCaddy:{ x:60.8, y:76.0, h:16.4 },
   greenPut: { x:76.0, y:69.9, h:12.4 },
@@ -3354,7 +3354,7 @@ function phTee(){
   mark("tee", true); mark("peg", true); mark("pin", false); puttLine(null, null, false);
   cartRoll(false); cartTo(TEE_CART.x, TEE_CART.y, TEE_CART.w, 900); cartRiders(["secon","instinct","muse"]);
   place("bro", SPOT.teeHit, 800); chip("bro", "① 티샷 · 드라이버", "busy");
-  place("gildong", SPOT.teeCaddy, 900); chip("gildong", "야디지 확인", "caddy");
+  place("gildong", SPOT.teeCaddy, 900); chip("gildong", "야디지", "caddy");
   focusPlate("bro");
   setHud("⛳ 1/5", "티샷 · 쩡이 드라이버");
   later(function(){ say("gildong", "바람 없습니다. 왼쪽 러프는 피하세요.", 2400); }, 700);
@@ -3367,7 +3367,7 @@ function phTee(){
         puffAt(51.0, 79.4);
         labelAt(51.0, 77.4, "235m · 페어웨이");
         say("bro", "235m — 한가운데입니다.", 2400);
-        chip("bro", "235m · 페어웨이", "ok");
+        chip("bro", "235m", "ok");
       }});
     });
   }, 2000);
@@ -3470,7 +3470,7 @@ function phReport(){
   renderFlow(5, false);
   setHud("⛳ 5/5", "보고 · 대표 승인 대기 5건");
   later(function(){ say("bro", "대표님, 4번 홀 버디로 마무리했습니다. 승인 대기 5건 올립니다.", 3200); }, 1600);
-  later(function(){ say("gildong", "카트 정리하고 5번 홀 준비하겠습니다.", 2200); }, 3600);
+  later(function(){ say("gildong", "카트 정리하고 5번 홀 준비하겠습니다.", 1600); }, 4400);
 }
 
 var PH_RUN = { tee:phTee, cart:phCart, iron:phIron, putt:phPutt, report:phReport };
