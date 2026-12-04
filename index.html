@@ -1967,8 +1967,12 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 .hero .castdock .cw{width:1px;height:16px;background:rgba(255,255,255,.16);margin:0 2px;flex:0 0 auto}
 @media (max-width:1180px){.hero .castdock{max-width:calc(100% - 300px)}.hero .castdock em{display:none}}
 @media (max-width:860px){
-  .hero .castdock{left:8px;right:8px;transform:none;bottom:52px;max-width:none;padding:4px 5px;gap:2px}
-  .hero .castdock button{font-size:10px;padding:3px 7px 3px 4px}
+  .hero .castdock{position:relative;left:auto;right:auto;bottom:auto;transform:none;order:3;flex:0 0 auto;
+    margin:6px 12px 0;max-width:none;padding:4px 6px;gap:2px;overflow-x:auto}
+  .hero .castdock button{font-size:9.5px;padding:3px 6px 3px 4px;gap:5px}
+  .hero .castdock i{width:15px;height:15px;font-size:7px}
+  .hero .world{order:4}
+  .hero .hero-foot{order:5}
 }
 
 @media (prefers-reduced-motion:reduce){
