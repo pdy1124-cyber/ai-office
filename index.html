@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v3.9.28 · 12-04 실측 스냅샷 · 무인 자동 갱신 · 팀 대시보드</title>
-<meta name="description" content="Park Lab AI Office v3.9.28 — 유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하는 팀 대시보드, AI 자동 쇼츠 제작기, AI 어린이 놀이게임, 유튜브·블로그·SNS 바로가기, 결재라인과 승인 대기 현황.">
+<title>Park Lab AI Office v4.0.0 · 12-04 풀스크린 골프장 대시보드 · 무인 자동 갱신</title>
+<meta name="description" content="Park Lab AI Office v4.0.0 — 풀스크린 야외 골프장 무대에서 캐릭터·부스를 누르면 상세가 열리는 팀 대시보드. 유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하고, 실사 여성 골퍼 라이브 캠·결재라인·승인 대기 현황을 한 화면에 보여줍니다.">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v3.9.28 · 12-04 실측 스냅샷 · 무인 자동 갱신 · 팀 대시보드">
+<meta property="og:title" content="Park Lab AI Office v4.0.0 · 12-04 풀스크린 골프장 대시보드">
 <meta property="og:description" content="유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하는 Park Lab 팀 대시보드 — 결재라인·승인 대기 현황·자체 도구 바로가기.">
 <meta property="og:image" content="assets/golf_bg_v36.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
@@ -184,9 +184,9 @@ body.light .pill.kids-pill:hover{background:#fff1cf;border-color:rgba(214,150,0,
 /* speech bubble */
 .w-bubble{
   position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(calc(-50% + var(--shift,0px)),4px);
-  width:max-content;max-width:200px;padding:8px 11px;border-radius:12px;
-  font-size:11.5px;font-weight:600;line-height:1.42;color:#f2f7ff;letter-spacing:-.01em;
-  background:rgba(16,24,38,.9);border:1px solid rgba(255,255,255,.18);
+  width:max-content;max-width:190px;padding:7px 10px;border-radius:11px;
+  font-size:10.5px;font-weight:600;line-height:1.4;color:#f2f7ff;letter-spacing:-.01em;
+  background:rgba(12,19,30,.86);border:1px solid rgba(255,255,255,.16);
   box-shadow:0 16px 34px -16px rgba(0,0,0,.95);
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease, transform .3s ease, visibility .3s;
   white-space:normal;text-align:center;z-index:6;
@@ -1322,82 +1322,423 @@ body.still .walker .w-fig{animation:none !important}
 .live-gh{display:block;font-size:11px;letter-spacing:.04em;color:var(--mute);margin:0 0 6px}
 .live-g .sys-row em a{color:var(--teal);text-decoration:none}
 .live-g .sys-row em a:hover{text-decoration:underline}
+
+/* ══════════════════════════════════════════════════════════
+   v4.0.0 · 풀스크린 골프장 대시보드 (2026-12-04)
+   첫 화면만 풀스크린 야외 필드 무대로 교체.
+   data/*.json 로더 · 캐릭터 4인 상태/승인/현황 · 부스 연결은 그대로.
+   ══════════════════════════════════════════════════════════ */
+html{overflow-x:hidden}
+body{padding:0}
+.wrap{max-width:1440px;margin:0 auto;padding:22px 22px 44px}
+.wrap{max-width:1440px}
+
+.hero{
+  position:relative;width:100%;height:100svh;min-height:600px;
+  margin:0 0 20px 0;
+  overflow:hidden;isolation:isolate;background:#070c12;color:#eef3fb;
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+}
+.hero .bg{
+  position:absolute;inset:-2.4%;width:104.8%;height:104.8%;object-fit:cover;display:block;z-index:0;
+  filter:saturate(1.06) contrast(1.05) brightness(.95);
+  transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.01);
+  transition:transform .5s cubic-bezier(.2,.7,.3,1);
+}
+.hero .grade{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(4,8,14,.66) 0%,rgba(4,8,14,.22) 15%,rgba(4,8,14,0) 33%,rgba(4,8,14,.08) 60%,rgba(3,6,11,.86) 97%),
+    radial-gradient(88% 74% at 50% 40%,rgba(0,0,0,0) 42%,rgba(0,0,0,.52) 100%),
+    linear-gradient(94deg,rgba(255,168,84,.24) 0%,rgba(255,178,98,.08) 26%,rgba(0,0,0,0) 56%),
+    linear-gradient(0deg,rgba(9,20,16,.3),rgba(9,20,16,0) 40%);
+}
+
+/* ── 좌상단 아이덴티티 ── */
+.hero-top{
+  position:absolute;z-index:9;left:max(18px,2.4vw);right:max(18px,2.4vw);top:max(14px,2.1vh);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:18px;pointer-events:none;
+}
+.hero-top > *{pointer-events:auto}
+.hero-id{min-width:0;max-width:min(560px,48vw)}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;padding:11px 18px 12px;border-radius:14px;
+  background:rgba(13,19,27,.6);border:1px solid rgba(255,255,255,.19);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:0 20px 44px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.1);
+  font-size:clamp(13px,1.12vw,17px);font-weight:800;letter-spacing:.16em;color:#fff;line-height:1;
+  text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.hero-badge .sep{color:rgba(255,255,255,.45);letter-spacing:0;font-weight:700}
+.hero-badge b{font-weight:800;letter-spacing:.1em;color:#fff}
+.hero-sub{
+  margin:12px 0 0;font-size:clamp(12px,1.02vw,14.5px);line-height:1.45;font-weight:550;
+  color:rgba(234,242,252,.9);text-shadow:0 2px 12px rgba(0,0,0,.65);letter-spacing:-.005em;
+}
+.hero-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.htool{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;
+  background:rgba(11,17,25,.56);border:1px solid rgba(255,255,255,.17);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  color:#e8f0fb;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer;
+  font-family:inherit;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.htool:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.36);transform:translateY(-1px)}
+.htool.cad{color:#a7f6ea;border-color:rgba(55,224,198,.34)}
+.htool.shorts{color:#e2d2ff;border-color:rgba(177,140,255,.36)}
+.htool.kids{color:#ffe1b0;border-color:rgba(255,196,110,.42)}
+.htool.appr{color:#ffe6b0;border-color:rgba(255,209,102,.46);background:rgba(56,40,12,.55)}
+.htool.appr b{color:#fff;font-variant-numeric:tabular-nums}
+
+/* ── 우상단 부스 4 ── */
+.booths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(49vw,700px);flex:0 0 auto}
+.booth{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  padding:14px 14px 13px;border-radius:17px;overflow:hidden;min-height:96px;
+  background:rgba(9,14,21,.54);border:1px solid rgba(255,255,255,.17);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:0 22px 46px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);
+  color:#eef3fb;text-align:left;cursor:pointer;font-family:inherit;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+.booth::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 46%)}
+.booth:hover{transform:translateY(-3px);border-color:rgba(140,240,210,.55);background:rgba(16,26,34,.66)}
+.booth .bico{font-size:23px;line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
+.booth b{font-size:clamp(12px,.98vw,14px);font-weight:750;letter-spacing:-.01em;line-height:1.25}
+.booth em{font-style:normal;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:#a6b8cd;line-height:1.2}
+.booth .dot{width:5.5px;height:5.5px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.95);flex:0 0 auto}
+.booth .dot.warn{background:#ffd166;box-shadow:0 0 8px rgba(255,209,102,.95)}
+.booth .dot.info{background:#5aa2ff;box-shadow:0 0 8px rgba(90,162,255,.95)}
+.booth .dot.mute{background:#8fa2b8;box-shadow:none}
+
+/* ── 필드 위 라이브 연습 캠 ── */
+.live{
+  position:absolute;z-index:3;left:var(--lx,3.4%);top:var(--ly,36%);width:var(--lw,28.5%);
+  aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#080d14;
+  box-shadow:0 40px 80px -50px rgba(0,0,0,.95);
+  transition:left 1s cubic-bezier(.4,0,.2,1),top 1s cubic-bezier(.4,0,.2,1),width 1s cubic-bezier(.4,0,.2,1),opacity .6s ease;
+  -webkit-mask-image:radial-gradient(132% 132% at 50% 50%,#000 46%,rgba(0,0,0,.86) 68%,rgba(0,0,0,.4) 86%,transparent 100%);
+  mask-image:radial-gradient(132% 132% at 50% 50%,#000 46%,rgba(0,0,0,.86) 68%,rgba(0,0,0,.4) 86%,transparent 100%);
+}
+.live video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  opacity:0;transition:opacity 1.15s ease;
+  filter:saturate(1.06) contrast(1.03) brightness(1.02) sepia(.05);
+}
+.live video.on{opacity:1}
+.live::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(66% 62% at 50% 46%,rgba(0,0,0,0) 44%,rgba(4,8,13,.42) 100%),
+    linear-gradient(180deg,rgba(5,9,15,.34) 0%,rgba(5,9,15,0) 26%,rgba(5,9,15,0) 66%,rgba(5,9,15,.5) 100%);
+}
+.live-hud{
+  position:absolute;z-index:4;left:12px;top:11px;display:inline-flex;align-items:center;gap:7px;
+  padding:5px 10px;border-radius:999px;background:rgba(7,11,17,.6);border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:10px;font-weight:750;letter-spacing:.08em;color:#eaf2ff;
+}
+.live-hud i{width:6px;height:6px;border-radius:50%;background:#ff5d5d;box-shadow:0 0 10px #ff5d5d;animation:livePulse 1.8s ease-in-out infinite}
+.live-hud b{font-weight:750;letter-spacing:-.01em;color:#fff;font-size:10.5px}
+.live-tabs{
+  position:absolute;z-index:4;left:50%;bottom:9px;transform:translateX(-50%);
+  display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;
+  background:rgba(7,11,17,.55);border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.live-tabs button{
+  display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:999px;
+  border:1px solid transparent;background:none;color:#b6c6da;font-family:inherit;font-size:10px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:.18s ease;
+}
+.live-tabs button.on{color:#06251f;background:#7ff0d4;border-color:#7ff0d4}
+.live-tabs button:hover{color:#fff}
+.live-tabs button.on:hover{color:#06251f}
+
+/* ── 존 칩 줄 (기존 #stations) ── */
+.hero .stations{
+  position:absolute;inset:auto;z-index:7;left:max(18px,2.4vw);bottom:max(56px,7.2vh);
+  display:flex;flex-wrap:wrap;gap:7px;width:min(620px,46vw);
+}
+.hero .station{
+  position:static;transform:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;
+  padding:4px 10px 4px 5px;border-radius:999px;opacity:1;
+  background:rgba(7,11,17,.5);border:1px solid rgba(255,255,255,.15);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  color:#dfe9f6;font-family:inherit;cursor:pointer;transition:background .18s,border-color .18s;
+}
+.hero .station:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
+.hero .station img{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px rgba(8,13,22,.9),0 0 0 2px var(--c)}
+.hero .station span{font-size:10px;font-weight:700;white-space:nowrap;background:none;border:0;padding:0;box-shadow:none;color:#dfe9f6}
+
+/* ── 필드 위 캐릭터 ── */
+.hero .walkers{position:absolute;inset:0;z-index:6;pointer-events:none}
+.hero .walker{--fh:clamp(160px,33vh,360px);z-index:6;pointer-events:auto}
+.hero .walker .w-body{gap:0}
+.hero .w-full{filter:drop-shadow(0 22px 22px rgba(0,0,0,.55))}
+.hero .w-fig .w-shadow{background:rgba(0,0,0,.55);filter:blur(5px);height:16px;bottom:-6px;width:74%}
+.w-st{
+  display:inline-flex;align-items:center;gap:5px;margin-bottom:5px;
+  padding:4px 10px;border-radius:999px;font-size:10px;font-weight:750;letter-spacing:-.005em;
+  color:#e4eefb;background:rgba(7,11,17,.62);border:1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 10px 22px -14px #000;white-space:nowrap;
+}
+.w-st::before{content:"";width:5px;height:5px;border-radius:50%;background:#8fa2b8;flex:0 0 auto}
+.w-st.busy{color:#ffe7b8}
+.w-st.busy::before{background:#ffd166;box-shadow:0 0 8px rgba(255,209,102,.95)}
+.w-st.ok{color:#bdf7d3}
+.w-st.ok::before{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.95)}
+.w-st.idle{color:#d6e2f1}
+.w-st.idle::before{background:#9fb3c9}
+
+.w-plate{
+  display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:9px;
+  padding:7px 13px 8px;border-radius:13px;min-width:108px;position:relative;z-index:4;text-align:center;
+  background:rgba(9,14,21,.6);border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 18px 36px -26px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07);
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.w-plate .w-role{font-size:8px;font-weight:800;letter-spacing:.16em;color:#a9bcd2;text-transform:uppercase;line-height:1.2}
+.w-plate .w-name{font-size:15px;font-weight:800;color:#fff;background:none;border:0;padding:0;box-shadow:none;line-height:1.25;letter-spacing:-.01em}
+.w-plate .w-sub{font-size:8.5px;font-weight:600;color:#8fa4bb;line-height:1.2;white-space:nowrap}
+.hero .walker:hover .w-plate{border-color:rgba(160,245,220,.55);background:rgba(14,23,31,.72)}
+.hero .walker.sel .w-plate{border-color:rgba(160,245,220,.75);box-shadow:0 0 0 1px rgba(160,245,220,.4),0 22px 44px -26px #000}
+
+/* ── 대표(최종 승인자) ── */
+.hero .ceo{
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-100%);z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  padding:0;background:none;border:0;box-shadow:none;cursor:pointer;font-family:inherit;color:inherit;
+}
+.hero .ceo .ceo-fig{position:relative;height:clamp(165px,34vh,370px);display:flex;align-items:flex-end;justify-content:center}
+.hero .ceo .ceo-full{height:100%;width:auto;display:block;position:relative;z-index:2;filter:drop-shadow(0 22px 22px rgba(0,0,0,.55))}
+.hero .ceo .ceo-shadow{position:absolute;left:50%;bottom:-6px;width:74%;height:16px;margin-left:0;transform:translateX(-50%);border-radius:50%;background:rgba(0,0,0,.55);filter:blur(5px);z-index:1}
+.hero .ceo .ceo-plate{
+  display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:9px;
+  padding:7px 15px 8px;border-radius:13px;min-width:112px;position:relative;z-index:4;
+  background:rgba(20,15,7,.62);border:1px solid rgba(255,209,102,.42);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 20px 40px -26px #000,inset 0 1px 0 rgba(255,255,255,.08);
+}
+.hero .ceo .ceo-k{font-size:8px;font-weight:800;letter-spacing:.16em;color:#ffd88f}
+.hero .ceo .ceo-plate b{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.25}
+.hero .ceo .ceo-st{font-size:8.5px;font-weight:700;color:#c8d6e8}
+.hero .ceo .ceo-st.busy{color:#ffe3a8}
+.hero .ceo .ceo-st.ok{color:#b4f7cf}
+.hero .ceo .ceo-chip{
+  display:inline-flex;align-items:center;gap:5px;margin-bottom:5px;padding:4px 10px;border-radius:999px;
+  font-size:10px;font-weight:750;color:#ffe7b8;background:rgba(7,11,17,.62);border:1px solid rgba(255,209,102,.4);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);white-space:nowrap;
+}
+.hero .ceo .ceo-chip::before{content:"";width:5px;height:5px;border-radius:50%;background:#ffd166;box-shadow:0 0 8px rgba(255,209,102,.95)}
+.hero .ceo .ceo-ball{position:absolute;z-index:1}
+.hero .ceo .ceo-stamp{right:-14px;top:8%}
+
+/* ── 하단 바 ── */
+.hero-foot{
+  position:absolute;z-index:9;left:max(18px,2.4vw);right:max(18px,2.4vw);bottom:max(13px,2vh);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:11.5px;color:rgba(236,244,253,.95);text-shadow:0 2px 10px rgba(0,0,0,.85);
+}
+.fstamp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fstamp b{color:#fff;font-weight:750;font-variant-numeric:tabular-nums}
+.fstamp .sep{color:rgba(255,255,255,.4)}
+.fhud{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+  background:rgba(7,11,17,.5);border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  font-size:10.5px;color:#b9c8dd;text-shadow:none;max-width:min(560px,54vw);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.fhud b{color:#e9f1fb;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.fhud .fclock{color:#9ff5e4;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.fcredit{display:inline-flex;align-items:center;gap:10px;color:rgba(226,236,248,.72);font-size:10.5px}
+.fcredit .fauto{display:inline-flex;align-items:center;gap:6px}
+.fcredit i.lv{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:livePulse 2s ease-in-out infinite}
+.fcredit b{color:#dff6ea;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ── 상세 드로어(기존 #panel) ── */
+.chips{display:none}
+.panel{
+  position:fixed;z-index:62;right:0;top:0;height:100svh;width:min(420px,92vw);
+  padding:24px 20px 34px;overflow:auto;display:block;
+  background:rgba(8,13,20,.92);border-left:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);
+  box-shadow:-40px 0 90px -50px #000;
+  transform:translateX(104%);transition:transform .38s cubic-bezier(.2,.75,.2,1);
+}
+body.panel-open .panel{transform:none}
+.panel-x{
+  position:fixed;z-index:64;right:min(420px,92vw);top:16px;transform:translateX(-14px);
+  width:36px;height:36px;border-radius:50%;display:none;place-items:center;
+  background:rgba(10,16,24,.9);border:1px solid rgba(255,255,255,.2);color:#eaf2ff;font-size:15px;cursor:pointer;
+}
+body.panel-open .panel-x{display:grid}
+.scrim{
+  position:fixed;inset:0;z-index:61;background:rgba(3,7,12,.28);
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+body.panel-open .scrim{opacity:1;pointer-events:auto}
+
+/* ── 반응형 ── */
+@media (max-width:1180px){
+  .booths{width:min(52vw,560px);gap:8px}
+  .booth{padding:10px 11px}
+  .booth .bico{font-size:17px}
+  .hero .walker{--fh:clamp(140px,26vh,260px)}
+  .hero .ceo .ceo-fig{height:clamp(150px,27vh,270px)}
+  .live{--lw:33%}
+}
+@media (max-width:980px){
+  .hero-id{max-width:44vw}
+  .booths{grid-template-columns:repeat(2,minmax(0,1fr));width:min(46vw,360px)}
+  .hero .walker{--fh:clamp(130px,24vh,220px)}
+  .hero .ceo .ceo-fig{height:clamp(140px,25vh,230px)}
+  .w-plate{min-width:92px;padding:6px 10px}
+  .w-plate .w-name{font-size:13px}
+  .w-plate .w-sub{display:none}
+}
+@media (max-width:860px){
+  .hero{display:flex;flex-direction:column;height:100svh;min-height:640px;padding:0 0 14px;overflow:hidden}
+  .hero .bg{position:absolute;height:100%;inset:0;width:100%;transform:none}
+  .hero-top{position:relative;left:auto;right:auto;top:auto;flex-direction:column;align-items:stretch;gap:12px;padding:16px 15px 0}
+  .hero-id{max-width:none}
+  .hero-badge{font-size:13px;padding:9px 14px 10px;letter-spacing:.12em}
+  .hero-sub{font-size:12px;margin-top:9px}
+  .hero-tools{margin-top:11px;gap:6px}
+  .htool{height:31px;padding:0 11px;font-size:11px}
+  .booths{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .booth{flex-direction:row;align-items:center;gap:9px;padding:10px 11px;border-radius:13px;min-height:0}
+  .booth .bico{font-size:17px}
+  .booth .btx{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .booth em{font-size:9px}
+  .live{position:relative;left:auto;top:auto;width:calc(100% - 30px);margin:14px 15px 0;border-radius:16px}
+  .live-tabs{bottom:7px}
+  .live-tabs button{height:20px;padding:0 7px;font-size:9px}
+  .hero .stations{position:relative;inset:auto;left:auto;bottom:auto;display:flex;justify-content:center;gap:6px;
+    width:auto;margin:10px 12px 0;flex-wrap:wrap}
+  .hero .station{padding:3px 8px 3px 4px;gap:5px;background:rgba(7,11,17,.42)}
+  .hero .station img{width:17px;height:17px}
+  .hero .station span{display:inline;font-size:9px}
+  .hero .w-bubble{display:none}
+  .hero .walkers{
+    position:relative;inset:auto;display:flex;justify-content:center;align-items:flex-end;gap:0;
+    margin:8px 6px 0;height:auto;
+  }
+  .hero .walker{position:relative !important;left:auto !important;top:auto !important;transform:none !important;
+    --fh:clamp(84px,23vw,132px);margin:0 -4px;transition:none !important}
+  .hero .walker .w-fig{height:var(--fh)}
+  .hero .w-st{font-size:8px;padding:2px 7px;margin-bottom:3px}
+  .w-plate{min-width:60px;padding:5px 7px 6px;border-radius:10px;margin-top:5px}
+  .w-plate .w-role{font-size:6.5px;letter-spacing:.1em}
+  .w-plate .w-name{font-size:11px}
+.hero .ceo{display:none}
+  .hero-foot{position:relative;left:auto;right:auto;bottom:auto;margin:auto 15px 0;font-size:10.5px;gap:8px}
+  .fhud{max-width:100%;font-size:9.5px;padding:5px 10px}
+  .fcredit{font-size:9.5px}
+  .panel{width:100vw;border-left:0}
+  .panel-x{right:12px;transform:none;top:12px}
+}
+@media (max-width:430px){
+  .hero .walker{--fh:clamp(76px,22vw,110px)}
+  .w-plate{min-width:54px;padding:4px 6px 5px}
+  .w-plate .w-name{font-size:10px}
+  .live-tabs button{font-size:8.5px;padding:0 6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .bg,.live,.live video,.walker,.w-plate,.panel{transition:none !important}
+  .hero .walker.walking .w-body{animation:none !important}
+}
+
 </style>
 </head>
 <body>
-<div class="wrap">
+  <!-- ══ v4.0.0 풀스크린 골프장 무대 ══ -->
+  <header class="hero" id="scene">
+    <img class="bg" id="bg" src="assets/golf_bg_v36.webp" alt="햇살 좋은 야외 골프장 — 클럽하우스 테라스, 페어웨이, 퍼팅 그린" width="1672" height="941" decoding="async">
+    <div class="grade" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#5aa2ff"/><stop offset=".55" stop-color="#37e0c6"/><stop offset="1" stop-color="#b18cff"/>
-          </linearGradient></defs>
-          <rect x="2.5" y="6" width="19" height="13.5" rx="2.6" stroke="url(#lg)" stroke-width="1.6"/>
-          <rect x="5.5" y="9" width="8" height="1.7" rx=".85" fill="url(#lg)"/>
-          <rect x="5.5" y="12.5" width="5.4" height="1.7" rx=".85" fill="url(#lg)" opacity=".6"/>
-          <circle cx="17.2" cy="10.2" r="1.5" fill="#37e0c6"/>
-          <path d="M12 19.5v2.2" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
+    <div class="hero-top">
+      <div class="hero-id">
+        <div class="hero-badge">AI OFFICE <span class="sep">·</span> <b id="heroDate">12-04</b></div>
+        <p class="hero-sub">필드 위 캐릭터·부스를 누르면 상세가 열립니다 · 보고가 없으면 스윙 연습 중</p>
+        <nav class="hero-tools" aria-label="도구 바로가기">
+          <a class="htool cad" href="./cad.html" title="AI CAD 스튜디오 — 2D 도면 · 3D 파라메트릭 · AGV 시뮬레이션">📐 CAD</a>
+          <a class="htool shorts" href="./shorts.html" title="AI 자동 쇼츠 제작기 — 하이라이트 · 훅 · 자막 자동 생성">✨ 쇼츠</a>
+          <a class="htool kids" href="./kids-play.html" title="AI 어린이 놀이게임 — 그림 퀴즈 · 모험 · 스무고개">🎮 놀이게임</a>
+          <button class="htool appr" id="apprPill" type="button" aria-haspopup="dialog" aria-controls="apprModal">✅ 승인 대기 <b id="apprPillN">5</b></button>
+        </nav>
       </div>
-      <div>
-        <h1>PARK LAB <em>AI OFFICE</em></h1>
-        <p>대표 → 쩡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 + 협업 파트너 부이·키링·학크 + 인프라 봇 오픈클로 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.9.28 · 12-04 실측 스냅샷 · 무인 자동 갱신(매일 06:30·12:30·20:30) · 정본 v1.6.45(실사·여성 기준 · 슬림 컨텍스트 · 즉시 실행) · 4대 요약 카드</b></p>
+
+      <div class="booths" id="booths" aria-label="부스 4 — 누르면 상세가 열립니다">
+        <button class="booth" type="button" data-booth="stock" style="--bc:#5aa2ff">
+          <span class="bico" aria-hidden="true">📈</span>
+          <span class="btx"><b>주식 트래커</b><em><i class="dot info"></i>관심 종목 · 지수</em></span>
+        </button>
+        <button class="booth" type="button" data-booth="cart" style="--bc:#4ade80">
+          <span class="bico" aria-hidden="true">🛺</span>
+          <span class="btx"><b>골프카트</b><em><i class="dot"></i>티타임 · 이동</em></span>
+        </button>
+        <button class="booth" type="button" data-booth="insure" style="--bc:#ffd166">
+          <span class="bico" aria-hidden="true">🛡️</span>
+          <span class="btx"><b>내보험사용법</b><em><i class="dot warn"></i>쇼츠 시리즈</em></span>
+        </button>
+        <button class="booth" type="button" data-booth="insta" style="--bc:#ff8ac2">
+          <span class="bico" aria-hidden="true">📸</span>
+          <span class="btx"><b>인스타그램</b><em><i class="dot"></i>@pparkdoo</em></span>
+        </button>
       </div>
     </div>
-    <div class="topbar-r">
-      <a class="pill cad-pill" href="./cad.html" title="AI CAD 스튜디오 — 2D 도면 · 3D 파라메트릭 · AGV 시뮬레이션">📐 AI CAD 스튜디오</a>
-      <a class="pill shorts-pill" href="./shorts.html" title="AI 자동 쇼츠 제작기 — Gemini가 하이라이트 구간·상단 훅·자막 자동 생성 · 9:16(720×1280) 저장">✨ AI 자동 쇼츠</a>
-      <a class="pill kids-pill" href="./kids-play.html" title="AI 어린이 놀이게임 — 초5·초2 AI 그림 퀴즈 · 무한 선택 모험 · 스무고개 퀴즈 배틀 · 과일 합치기">🎮 AI 어린이 놀이게임</a>
-      <button class="pill appr-pill" id="apprPill" type="button" aria-haspopup="dialog" aria-controls="apprModal">✅ 승인 대기 <b id="apprPillN">5</b></button>
-      <div class="pill live"><i></i>LIVE</div>
-      <div class="pill clock"><b id="clock">--:--:--</b><span class="day" id="today">—</span></div>
-      <div class="pill drive">Drive <b>muse_staging/ → 검수 → 승인 → 업로드</b></div>
-      <a class="pill partner-pill" href="#team" title="협업 파트너 부이(뿌이)·키링(링이)·학크(Hark) — Gmail 임시보관함 초안을 Apps Script가 5분마다 자동 발송 · Drive·GitHub 협업">🤝 부이 · 키링 · 학크 <b>초안 → 5분 자동발송</b></a>
-      <a class="pill live" id="livePill" href="#liveCard" title="매일 3회(06:30·12:30·20:30 KST) 유튜브 4채널·블로그 3곳·GitHub 현황을 실측해 data/live-status.json을 자동 커밋합니다">🔄 자동 갱신 <b id="liveStampTop">—</b></a>
-      <div class="pill stamp">데이터 기준 <b id="stamp">—</b> KST</div>
-      <button class="pill theme-toggle" id="themeToggle" type="button" aria-pressed="false">☀️ 밝게</button>
+
+    <!-- 필드 위 라이브 연습 캠 — 실사 여성 골퍼 4종 -->
+    <div class="live" id="live" aria-label="필드 라이브 — 실사 여성 골퍼 연습 영상">
+      <video class="lv" id="lv0" muted playsinline loop preload="auto" poster="assets/videos/cart.jpg" aria-hidden="true"></video>
+      <video class="lv" id="lv1" muted playsinline loop preload="none" poster="assets/videos/driver.jpg" aria-hidden="true"></video>
+      <video class="lv" id="lv2" muted playsinline loop preload="none" poster="assets/videos/iron.jpg" aria-hidden="true"></video>
+      <video class="lv" id="lv3" muted playsinline loop preload="none" poster="assets/videos/putt.jpg" aria-hidden="true"></video>
+      <div class="live-hud"><i></i>LIVE <b id="liveName">① 골프카트 이동</b></div>
+      <div class="live-tabs" id="liveTabs" role="tablist" aria-label="연습 영상 전환">
+        <button type="button" class="on" data-clip="0" role="tab" aria-selected="true">① 카트</button>
+        <button type="button" data-clip="1" role="tab" aria-selected="false">② 드라이버</button>
+        <button type="button" data-clip="2" role="tab" aria-selected="false">③ 아이언</button>
+        <button type="button" data-clip="3" role="tab" aria-selected="false">④ 퍼팅</button>
+      </div>
+    </div>
+
+    <div class="stations" id="stations"></div>
+
+    <button class="ceo" id="ceoDesk" style="--x:88.5%;--y:94.5%" data-id="ceo" aria-label="대표 최종 승인자 — 승인 데스크">
+      <span class="ceo-chip" id="ceoChip">승인 대기 <b id="ceoChipN">5</b>건</span>
+      <span class="ceo-fig">
+        <span class="ceo-shadow"></span>
+        <img class="ceo-full" src="assets/full/ceo.webp" alt="대표 전신 골프 모델" width="265" height="640" decoding="async">
+        <span class="ceo-ball"></span>
+        <span class="ceo-stamp">승인</span>
+      </span>
+      <span class="ceo-plate">
+        <span class="ceo-k">최종 승인자</span>
+        <b>대표</b>
+        <span class="ceo-st" id="ceoSt">대기</span>
+      </span>
+    </button>
+
+    <div class="walkers" id="walkers"></div>
+
+    <div class="hero-foot">
+      <div class="fstamp">데이터 기준 <b id="stamp">—</b> <span class="sep">KST</span><span class="sep">·</span><span id="today">—</span></div>
+      <div class="fhud"><span id="hudK">결재라인 대기</span><b id="hudPath">자동 순환 준비</b><span class="fclock" id="clock">--:--:--</span></div>
+      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v4.0.0</span></div>
     </div>
   </header>
 
-  <section class="stage-wrap">
-    <div class="scene" id="scene">
-      <img class="bg" id="bg" src="assets/golf_bg_v36.webp" alt="햇살 좋은 야외 골프장 — 클럽하우스 테라스, 페어웨이, 퍼팅 그린" width="1672" height="941" decoding="async">
-      <div class="atmo"></div>
+<div class="wrap">
 
-      <div class="stations" id="stations"></div>
 
-      <button class="ceo" id="ceoDesk" style="--x:80%;--y:87.5%" data-id="ceo" aria-label="대표 최종 승인자 — 승인 데스크">
-        <span class="ceo-plate">
-          <span class="ceo-k">최종 승인자</span>
-          <b>대표</b>
-          <span class="ceo-st" id="ceoSt">대기</span>
-          <span class="ceo-cue">⛳ 티샷 연습 중</span>
-        </span>
-        <span class="ceo-fig">
-          <span class="ceo-shadow"></span>
-          <img class="ceo-full" src="assets/full/ceo.webp" alt="대표 전신 골프 모델" width="265" height="640" decoding="async">
-          <span class="ceo-ball"></span>
-          <span class="ceo-stamp">승인</span>
-        </span>
-      </button>
-
-      <div class="walkers" id="walkers"></div>
-
-      <div class="hud">
-        <span class="k" id="hudK">결재라인 대기</span>
-        <b id="hudPath">자동 순환 준비</b>
-        <span class="drivechip">
-          <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h8l4 7-4 7H8L4 11z"/><path d="M4 11h16"/></svg>
-          Drive 동기화
-        </span>
-      </div>
-      <span class="hint">캐릭터·부스를 누르면 상세 · 보고 없을 땐 골프 연습 ㅋㅋ</span>
-    </div>
-
-    <aside class="panel" id="panel" aria-live="polite"></aside>
-  </section>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <button class="panel-x" id="panelX" type="button" aria-label="상세 닫기">✕</button>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
 
   <nav class="chips" id="chips" aria-label="멤버·워크스테이션 바로가기"></nav>
 
@@ -1805,6 +2146,7 @@ var DATA = {
   ],
 
   today: [
+    { t:"12-04 첫 화면 풀스크린 골프장 개편 (v4.0.0)", d:"index.html 첫 화면을 100vh 야외 필드 무대로 교체 — AI OFFICE · 12-04 · 도구 3종 · 다크 글래스 부스 4(주식 트래커·골프카트·내보험사용법·인스타그램) · 캐릭터 명패 · data/ 기준 시각 · 실사 여성 골퍼 영상 4종(카트·드라이버·아이언·퍼팅)을 필드 라이브 캠으로 적용(H.264 960×540·무음·루프·총 1.8MB) · data/live-status.json 로더·승인 모달·기존 링크 로직 유지" },
     { t:"12-04 정본 v1.6.45 — 영상 비주얼·첫 화면 기준", d:"유튜브 쇼츠·사운드랩·카드뉴스·블로그 대표 이미지: 연출 컷 주인공·첫 프레임(0.0~0.2초)·썸네일은 여성 중심, 과감·섹시 톤(노출·성적 암시 금지) · 1-48 슬림 컨텍스트 · 1-50 6대 원칙·실사 영상 포맷 고정 · 외부 생성 API 배제·즉시 실행 · URL HTTP 200 실측 강제 · 5계정 위임형 구조 전환(Drive version 333)" },
     { t:"12-04 link-guard URL 전수 점검 구축", d:"매일 05:30·18:20 KST 334건 전수 HTTP 200 점검 · 404 자동 수정 오더 발주 · 4채널 제휴 링크 404 정리 진행 중" },
     { t:"12-04 쇼츠 4편 검수 PASS · 승인 대기", d:"김건희 선고 v4 · 구룡마을 판결 v2 · 에너지바우처 v2 · 상습 무인단속 v2 — 크로스 검수까지 통과 · 대표 최종 승인만 남음" },
@@ -2085,25 +2427,25 @@ var PEOPLE = {
 };
 
 var ZONES = {
-  golf:{ name:"골프랩", short:"골프랩", role:"골프 쇼츠 · 기본기·장비", color:"#4ade80", img:"assets/avatar_golf.webp", kind:"zone", badge:"ZONE", x:89, y:44.5,
+  golf:{ name:"골프랩", short:"골프랩", role:"골프 쇼츠 · 기본기·장비", color:"#4ade80", img:"assets/avatar_golf.webp", kind:"zone", badge:"ZONE", x:93, y:35,
     rows:[["최신","시에나(골프존카운티 인수) v2 · 승인 완료 · 공개 대기"],["다음","골프 v8 그립 · 보완 2컷 제작 대기"],["기준","원포인트 1결론 · 35~42초"]],
     links:[["영상 보기","https://youtu.be/CqmZnxa_SWw"],["적용 지침","#guideList"]], say:["150미터 왜 짧을까?","캐리부터 보세요","런은 지면 따라"] },
-  tips:{ name:"꿀팁랩", short:"꿀팁랩", role:"생활 꿀팁 쇼츠", color:"#ffd166", img:"assets/avatar_tips.webp", kind:"zone", badge:"ZONE", x:24, y:50.5,
+  tips:{ name:"꿀팁랩", short:"꿀팁랩", role:"생활 꿀팁 쇼츠", color:"#ffd166", img:"assets/avatar_tips.webp", kind:"zone", badge:"ZONE", x:35, y:30,
     rows:[["최신","콘티팩 V3·V4 사전 제작 완료"],["최근 공개","11-26 · 겨울 창문 결로 3가지 · LMzdGL0zZ94"],["기준","'~대신 ~' + 첫 화면 숫자"]],
     links:[["영상 보기","https://youtu.be/LMzdGL0zZ94"]], say:["습도 40~60%","하루 3번 환기","곰팡이 전 누수 확인"] },
-  dict:{ name:"1분 용어사전", short:"용어사전", role:"회화·용어 1분 짤", color:"#7fb0ff", img:"assets/avatar_dict.webp", kind:"zone", badge:"ZONE", x:69, y:44.5,
+  dict:{ name:"1분 용어사전", short:"용어사전", role:"회화·용어 1분 짤", color:"#7fb0ff", img:"assets/avatar_dict.webp", kind:"zone", badge:"ZONE", x:63, y:27,
     rows:[["최신","가사·한글발음 숏폼 테스트 발주"],["최근 공개","11-26 · 택시 영어 4문장 · OBhoVFFuwWM"],["기준","회화 1~3문장 · 35~45초"]],
     links:[["영상 보기","https://youtu.be/OBhoVFFuwWM"]], say:["택시 영어 4문장","Could you ~ please?","3문장 카드 고쳤어"] },
-  sound:{ name:"사운드랩", short:"사운드랩", role:"음악 · 카페 어쿠스틱", color:"#b18cff", img:"assets/avatar_sound.webp", kind:"zone", badge:"ZONE", x:33, y:45.5,
+  sound:{ name:"사운드랩", short:"사운드랩", role:"음악 · 카페 어쿠스틱", color:"#b18cff", img:"assets/avatar_sound.webp", kind:"zone", badge:"ZONE", x:48, y:25,
     rows:[["최신","가사·무드 테스트 1편 발주 (오리지널 음원)"],["최근 공개","11-26 · 눈 오는 날 카페 재즈 17:07 · ljGTeUpCHDw"],["기준","클릭형 제목·썸네일 (CTR 우선)"]],
     links:[["영상 보기","https://youtu.be/ljGTeUpCHDw"]], say:["눈 오는 날 카페 재즈","6곡 17분 6초","저작권 주장 0건"] },
-  ssada:{ name:"싸다싸", short:"싸다싸", role:"골프·개꿀쇼핑 커머스", color:"#ff8ac2", img:"assets/avatar_ssada.webp", kind:"zone", badge:"ZONE", x:57, y:46.5,
+  ssada:{ name:"싸다싸", short:"싸다싸", role:"골프·개꿀쇼핑 커머스", color:"#ff8ac2", img:"assets/avatar_ssada.webp", kind:"zone", badge:"ZONE", x:75, y:30,
     rows:[["운영","싸다싸 골프(티타임·예약처) + 개꿀쇼핑(제휴·할인)"],["집계","제휴·정산 수치는 07:00 / 22:00 수익성 브리핑에서 집계"],["담당","공식 DB·제휴 웹폼·쇼핑 허브 운영"]],
     links:[["다음 스케줄","#sched"]], say:["골프 특가 스캔 중","제휴 정산 22시","티타임 감시 가동"] },
-  meet:{ name:"AI 회의실", short:"회의실", role:"오더 브리핑 · 5계정 회의", color:"#37e0c6", img:"assets/avatar_meet.webp", kind:"zone", badge:"ZONE", x:15, y:41.5,
+  meet:{ name:"AI 회의실", short:"회의실", role:"오더 브리핑 · 5계정 회의", color:"#37e0c6", img:"assets/avatar_meet.webp", kind:"zone", badge:"ZONE", x:27, y:76,
     rows:[["용도","오더 브리핑 · 계정 회의 · 수정 지시"],["참석","쩡이(총괄) · 쎄컨(부총괄) · 인스팅트 · 뮤즈 (부캐 3계정 원격)"],["원칙","3자 합동 최적화 · 변경점만 메일 허브로"]],
     links:[["결재라인 보기","#flowList"]], say:["모두 테라스로","오더 브리핑 시작","변경점만 메일로"] },
-  lounge:{ name:"라운지 · 브리핑 존", short:"라운지", role:"오늘 목표 · 브리핑", color:"#ffc36b", img:"assets/avatar_lounge.webp", kind:"zone", badge:"ZONE", x:6, y:48.5,
+  lounge:{ name:"라운지 · 브리핑 존", short:"라운지", role:"오늘 목표 · 브리핑", color:"#ffc36b", img:"assets/avatar_lounge.webp", kind:"zone", badge:"ZONE", x:9, y:69,
     rows:[["오늘","콘티팩 8편 · 테스트 2편 발주 · qa_gate 기준 적용"],["18:30","저녁 퇴근 브리핑"],["내일","04:00 메일 정리 → 04:10 사전 제작 → 06:10 표지 미러"]],
     links:[["다음 스케줄","#sched"]], say:["오늘 목표 확인","8편 사전 제작 완료","내일 04:10 즉시 공개"] }
 };
@@ -2113,19 +2455,19 @@ var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","instinct","muse","vooy","k
 
 /* 좌표: 장면 대비 % (바닥 기준점 · 캐릭터는 그 위에 서 있음) */
 var SPOT = {
-  museDesk:{ x:25, y:89 },
-  seconDesk:{ x:37, y:89 },
-  broDesk:{ x:49, y:92.5 },
-  instinctDesk:{ x:61, y:92.5 },
-  ceoSpot:{ x:71.5, y:89.5 },
-  meet:{ x:43, y:72 },
-  ninstinct:{ x:68.5, y:88 },
-  nsecon:{ x:31.5, y:88 },
-  nbro:{ x:43.5, y:86 }
+  museDesk:{ x:42, y:88 },
+  seconDesk:{ x:53, y:88 },
+  broDesk:{ x:63.5, y:88 },
+  instinctDesk:{ x:74, y:88 },
+  ceoSpot:{ x:81.5, y:88 },
+  meet:{ x:57.5, y:88 },
+  ninstinct:{ x:80, y:88 },
+  nsecon:{ x:47, y:88 },
+  nbro:{ x:57.5, y:88 }
 };
 var DESK_OF = { bro:"broDesk", secon:"seconDesk", instinct:"instinctDesk", muse:"museDesk" };
 var WALKER_IDS = ["bro","secon","instinct","muse"];
-var MEET_OFFSET = { bro:{x:-10,y:-8.6}, secon:{x:10,y:-8.6}, instinct:{x:-10,y:8.6}, muse:{x:10,y:8.6} };
+var MEET_OFFSET = { bro:{x:-13,y:0}, secon:{x:-4.5,y:0}, instinct:{x:4.5,y:0}, muse:{x:13,y:0} };
 
 /* =========================================================
    3. DOM 헬퍼
@@ -2137,7 +2479,7 @@ function el(tag, cls, html){
   return d;
 }
 function two(n){ return n < 10 ? "0"+n : ""+n; }
-function ent(id){ return PEOPLE[id] || ZONES[id]; }
+function ent(id){ return PEOPLE[id] || ZONES[id] || BOOTHS[id]; }
 
 /* =========================================================
    4. 장면 — 존 · 캐릭터
@@ -2174,17 +2516,22 @@ function buildStations(){
   });
 }
 
+var PLATE_META = {
+  bro:{ k:"총괄 · 대장", sub:"보고 · 지시 창구" },
+  secon:{ k:"부총괄", sub:"리텐션 · QA" },
+  instinct:{ k:"감사 · 검수", sub:"조립 · 업로드" },
+  muse:{ k:"제작 파트너", sub:"사진 · 목소리" }
+};
+function subOfPeople(id){ var m = PLATE_META[id] || PLATE_META.bro; return m.sub; }
+function keyOfPeople(id){ var m = PLATE_META[id] || PLATE_META.bro; return m.k; }
 function walkerHTML(id){
   var p = PEOPLE[id];
   var wrap = el("div", "walker");
   wrap.setAttribute("data-id", id);
   var body = el("div", "w-body");
 
-  var plate = el("div", "w-plate");
-  plate.appendChild(el("span", "w-name", p.name));
-  plate.appendChild(el("span", "w-st idle", "대기"));
-  plate.appendChild(el("span", "w-cue", "⛳ 티샷 연습 중"));
-  body.appendChild(plate);
+  /* v4.0 — 상태 칩은 머리 위, 이름판은 발밑(필드 명패) */
+  body.appendChild(el("span", "w-st idle", "대기"));
 
   var fig = el("div", "w-fig");
   fig.appendChild(el("span", "w-shadow"));
@@ -2197,6 +2544,12 @@ function walkerHTML(id){
   fig.appendChild(el("span", "w-doc",
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><b>Drive</b>'));
   body.appendChild(fig);
+
+  var plate = el("div", "w-plate");
+  plate.appendChild(el("span", "w-role", keyOfPeople(id)));
+  plate.appendChild(el("b", "w-name", p.name));
+  plate.appendChild(el("span", "w-sub", subOfPeople(id)));
+  body.appendChild(plate);
 
   var bub = el("div", "w-bubble");
   body.appendChild(bub);
@@ -2348,8 +2701,9 @@ function renderPanel(id){
     (id === "ceo" ? '<button class="btn ok panel-appr" id="panelAppr" type="button" aria-haspopup="dialog">✅ 최종 승인 대기 '+(DATA.decisions.length - decCount())+'건 결정하기</button>' : '');
 }
 
-function select(id){
+function select(id, open){
   renderPanel(id);
+  if (open !== false) openPanel();
   var pins = document.querySelectorAll(".station");
   for (var i=0;i<pins.length;i++) pins[i].classList.toggle("sel", pins[i].getAttribute("data-id") === id);
   var chips = document.querySelectorAll(".chip");
@@ -3818,7 +4172,7 @@ renderSys();
 renderToday();
 renderPreview();
 renderFlow(0, false);
-select("bro");
+select("bro", false);
 tickSched();
 tickClock();
 initParallax();
@@ -3859,6 +4213,146 @@ if (STILL){
   setInterval(idleTick, 1500);
   setInterval(strollTick, 6500);
 }
+/* =========================================================
+   v4.0.0 — 풀스크린 골프장 무대
+   부스 4 · 실사 골퍼 라이브 캠 4종 · 상세 드로어 · 히어로 날짜
+   (data/live-status.json 로더와 결재 엔진은 위 v3.9.28 로직 그대로)
+   ========================================================= */
+
+/* ── 부스 4 ── */
+var BOOTHS = {
+  stock:{ name:"주식 트래커", short:"주식", role:"관심 종목 · 지수 · 수익 요약", color:"#5aa2ff", kind:"booth", badge:"BOOTH", initials:"주",
+    rows:[["무엇","관심 종목·지수·환율을 한 화면에서 확인하는 부스"],
+          ["갱신","자동 갱신(06:30·12:30·20:30 KST)과 같은 회차에 맞춰 확인"],
+          ["연결","네이버 금융 시세 페이지"]],
+    links:[["네이버 금융 열기","https://finance.naver.com/"],["실적·수익 요약","#bars"]] },
+  cart:{ name:"골프카트", short:"카트", role:"티타임 · 카트 이동 동선", color:"#4ade80", kind:"booth", badge:"BOOTH", initials:"카",
+    rows:[["무엇","티타임과 카트 이동 동선을 관리하는 부스"],
+          ["연결","싸다싸 골프 — 티타임·예약처 (바로가기 모음)"],
+          ["필드 영상","라이브 캠 ① 골프카트 이동"]],
+    links:[["바로가기 모음","#quick"],["골프랩 채널","https://www.youtube.com/@골프랩_GolfLab"]] },
+  insure:{ name:"내보험사용법", short:"보험", role:"1분 쇼츠 시리즈", color:"#ffd166", kind:"booth", badge:"BOOTH", initials:"보",
+    rows:[["무엇","보험 사용법을 1분 쇼츠로 정리하는 시리즈"],
+          ["제작","AI 자동 쇼츠 제작기로 대본·자막·9:16 저장"],
+          ["검수","제작물 미리보기에서 편별 승인"]],
+    links:[["AI 자동 쇼츠","shorts.html"],["제작물 미리보기","#prev"]] },
+  insta:{ name:"인스타그램", short:"인스타", role:"@pparkdoo · 1분 콘텐츠 배포", color:"#ff8ac2", kind:"booth", badge:"BOOTH", initials:"인",
+    rows:[["계정","@pparkdoo"],
+          ["무엇","골프·꿀팁·경제 1분 콘텐츠를 올리는 배포 채널"],
+          ["연결","인스타그램 프로필"]],
+    links:[["인스타그램 열기","https://www.instagram.com/pparkdoo/"],["바로가기 모음","#quick"]] }
+};
+
+function buildBooths(){
+  var host = document.getElementById("booths");
+  if (!host) return;
+  host.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== host && !(t.getAttribute && t.getAttribute("data-booth"))) t = t.parentNode;
+    if (t && t !== host) select(t.getAttribute("data-booth"));
+  });
+}
+
+/* ── 상세 드로어 ── */
+function openPanel(){ document.body.classList.add("panel-open"); }
+function closePanel(){ document.body.classList.remove("panel-open"); }
+(function(){
+  var x = document.getElementById("panelX"), sc = document.getElementById("scrim");
+  if (x) x.addEventListener("click", closePanel);
+  if (sc) sc.addEventListener("click", closePanel);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closePanel(); });
+})();
+
+/* ── 필드 라이브 캠 — 실사 여성 골퍼 4종 ── */
+var CLIPS = [
+  { file:"assets/videos/cart.mp4",   name:"① 골프카트 이동", x:3.4, y:33, w:31.5 },
+  { file:"assets/videos/driver.mp4", name:"② 드라이버 스윙", x:4.2, y:35, w:32.5 },
+  { file:"assets/videos/iron.mp4",   name:"③ 아이언 스윙",   x:3.0, y:32, w:31.0 },
+  { file:"assets/videos/putt.mp4",   name:"④ 퍼팅",          x:4.6, y:34, w:30.5 }
+];
+(function(){
+  var pane = document.getElementById("live");
+  if (!pane) return;
+  var vids = [].slice.call(pane.querySelectorAll("video.lv"));
+  var tabs = [].slice.call(document.querySelectorAll("#liveTabs button"));
+  var nameEl = document.getElementById("liveName");
+  var idx = -1, timer = null, userHold = 0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function paint(i){
+    vids.forEach(function(v, j){
+      v.classList.toggle("on", j === i);
+      if (j !== i){ try { v.pause(); } catch(e){} }
+    });
+    tabs.forEach(function(b, j){
+      b.classList.toggle("on", j === i);
+      b.setAttribute("aria-selected", j === i ? "true" : "false");
+    });
+    if (nameEl) nameEl.textContent = CLIPS[i].name;
+    pane.style.setProperty("--lx", CLIPS[i].x + "%");
+    pane.style.setProperty("--ly", CLIPS[i].y + "%");
+    pane.style.setProperty("--lw", CLIPS[i].w + "%");
+  }
+  function play(i){
+    i = (i + CLIPS.length) % CLIPS.length;
+    idx = i;
+    var v = vids[i];
+    if (!v) return;
+    if (!v.getAttribute("src")) v.setAttribute("src", CLIPS[i].file);
+    paint(i);
+    if (reduce) return;               /* 모션 최소화: 포스터 유지, 누를 때만 재생 */
+    v.muted = true; v.defaultMuted = true;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function(){ /* 자동재생 차단 → 포스터 프레임 유지 */ });
+  }
+  function next(){
+    if (document.hidden) return;
+    if (Date.now() < userHold) return;
+    play(idx + 1);
+  }
+  function arm(){
+    clearInterval(timer);
+    timer = setInterval(next, 9000);
+  }
+  tabs.forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(b.getAttribute("data-clip"), 10) || 0;
+      userHold = Date.now() + 30000;   /* 직접 고른 뒤 30초는 자동 전환 멈춤 */
+      play(i); arm();
+    });
+  });
+  pane.addEventListener("click", function(ev){
+    if (ev.target.closest && ev.target.closest(".live-tabs")) return;
+    userHold = Date.now() + 30000;
+    play(idx + 1); arm();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden){ try { vids[idx] && vids[idx].pause(); } catch(e){} }
+    else { try { idx >= 0 && vids[idx].play().catch(function(){}); } catch(e){} }
+  });
+  play(0); arm();
+})();
+
+/* ── 히어로 날짜 · 대표 승인 대기 수 ── */
+function tickHeroDate(){
+  var d = new Date(), e = document.getElementById("heroDate");
+  if (e) e.textContent = two(d.getMonth()+1) + "-" + two(d.getDate());
+}
+tickHeroDate();
+setInterval(tickHeroDate, 60000);
+(function(){
+  var apn = document.getElementById("apprPillN");
+  function sync(){
+    var c = document.getElementById("ceoChipN");
+    if (c && apn) c.textContent = apn.textContent;
+  }
+  sync();
+  if (apn && window.MutationObserver){
+    try { new MutationObserver(sync).observe(apn, { childList:true, subtree:true, characterData:true }); } catch(e){}
+  }
+})();
+buildBooths();
+
 </script>
 </body>
 </html>
