@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-04T01:46:37Z",
- "generatedAtKst": "2026-12-04 10:46 KST",
+ "generatedAt": "2026-12-04T01:50:31Z",
+ "generatedAtKst": "2026-12-04 10:50 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 4,
    "total": 4,
-   "at": "2026-12-04T01:46:37Z"
+   "at": "2026-12-04T01:50:31Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-04T01:46:37Z"
+   "at": "2026-12-04T01:50:31Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-04T01:46:37Z"
+   "at": "2026-12-04T01:50:31Z"
   }
  },
  "team": [
@@ -258,16 +258,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "abad2c327bb07e75a0eafcca9098793189f1904c",
-    "date": "2026-12-02T01:31:45Z",
-    "message": "feat(egypt): 내장 문구와 같은 입력은 정확한 이집트 구어체로 즉시 응답(무료 모드 품질 보강)"
+    "sha": "267783a09151eae7c4a2e4bf9783969414ba5d21",
+    "date": "2026-12-04T01:48:42Z",
+    "message": "feat(office): v3.9.28 — 12-04 실측 스냅샷 · 무인 자동 갱신(GitHub Actions) · 팀 구조 최신화"
    },
-   "pushedAt": "2026-12-02T01:31:47Z",
+   "pushedAt": "2026-12-04T01:48:43Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-02T01:32:28Z"
+    "updatedAt": "2026-12-04T01:49:27Z"
    },
    "ok": true
   },
