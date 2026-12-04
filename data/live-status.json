@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-04T01:55:50Z",
- "generatedAtKst": "2026-12-04 10:55 KST",
+ "generatedAt": "2026-12-04T03:34:01Z",
+ "generatedAtKst": "2026-12-04 12:34 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 4,
    "total": 4,
-   "at": "2026-12-04T01:55:50Z"
+   "at": "2026-12-04T03:34:01Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-04T01:55:50Z"
+   "at": "2026-12-04T03:34:01Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-04T01:55:50Z"
+   "at": "2026-12-04T03:34:01Z"
   }
  },
  "team": [
@@ -241,16 +241,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "f9d524f0adee7bef12730bc98d2bc8cbbca3c58c",
-    "date": "2026-12-03T23:24:53Z",
-    "message": "data: 2026-12-04 08:24 KST 오사카 수집 — ECOS 거시지표 실데이터(기준금리 3.25%·물가 2.7%·원/달러 1,326.10원)"
+    "sha": "4ed3072b2661c7bb4fcbab3f9051983c9969ce49",
+    "date": "2026-12-04T03:20:29Z",
+    "message": "data: 2026-12-04 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-03T23:24:56Z",
+   "pushedAt": "2026-12-04T03:20:34Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-03T23:25:27Z"
+    "updatedAt": "2026-12-04T03:21:02Z"
    },
    "ok": true
   },
@@ -258,16 +258,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "e85c3d3bf74ab433f569d634db428e92fba804ea",
-    "date": "2026-12-04T01:54:31Z",
-    "message": "fix(office): 지침 헤더 v1.6.45 · 협업 파트너 4인 표기 · 길동 타일 경로"
+    "sha": "50e52e4f52daf738cb709f5247af9c6519fd7ebe",
+    "date": "2026-12-04T01:55:57Z",
+    "message": "chore(live): 자동 갱신 2026-12-04 01:55 UTC"
    },
-   "pushedAt": "2026-12-04T01:54:33Z",
+   "pushedAt": "2026-12-04T01:55:59Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-04T01:55:16Z"
+    "updatedAt": "2026-12-04T01:56:40Z"
    },
    "ok": true
   },
