@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""ai-office 무인 자동 갱신 — 실측 조회만 한다(가짜 값 0건).
+
+소스
+  · 유튜브 4채널 공개 RSS   : https://www.youtube.com/feeds/videos.xml?channel_id=...
+  · 블로그 3곳 RSS          : 블로그스팟 · 티스토리 · 네이버
+  · GitHub public API       : pdy1124-cyber 주요 public 저장소 최신 커밋 · 워크플로 상태
+
+출력
+  data/live-status.json — index.html 의 '자동 갱신 현황' 카드가 페이지 로드 때 읽는다.
+  실패한 소스는 직전 값(기존 JSON)을 그대로 두고 ok=false / stale=true 로 표시한다.
+
+실행
+  python3 _tools/auto_update.py
+  (GitHub Actions: .github/workflows/auto-update.yml — 매일 06:30·12:30·20:30 KST)
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone, timedelta
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "data", "live-status.json")
+KST = timezone(timedelta(hours=9))
+UA = "ai-office-live/1.0 (+https://pdy1124-cyber.github.io/ai-office/)"
+TIMEOUT = 25
+
+# ── 채널·블로그·저장소 정의(공개 정보만) ────────────────────────────────────
+YT = [
+    {"name": "골프랩", "handle": "@골프랩_GolfLab",
+     "cid": "UCqiyKQ2dq3A1pp5wRg6fdhQ",
+     "url": "https://www.youtube.com/@골프랩_GolfLab"},
+    {"name": "꿀팁랩", "handle": "@꿀팁랩_TipsLab",
+     "cid": "UCC9TLbY1o-oGzKlRxUcRKuQ",
+     "url": "https://www.youtube.com/@꿀팁랩_TipsLab"},
+    {"name": "1분 용어사전", "handle": "@1분사전_1minDict",
+     "cid": "UCCp0KdJ5ctszBv4ehth61CQ",
+     "url": "https://www.youtube.com/@1분사전_1minDict"},
+    {"name": "사운드랩", "handle": "@사운드랩_SoundLab",
+     "cid": "UCJ2jrQVaTTwOwbkm47oR6JQ",
+     "url": "https://www.youtube.com/@사운드랩_SoundLab"},
+]
+
+BLOGS = [
+    {"name": "블로그스팟", "url": "https://pparkdoo.blogspot.com",
+     "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10"},
+    {"name": "티스토리", "url": "https://pdy1124.tistory.com",
+     "feed": "https://pdy1124.tistory.com/rss"},
+    {"name": "네이버", "url": "https://blog.naver.com/pparkdoo",
+     "feed": "https://rss.blog.naver.com/pparkdoo.xml"},
+]
+
+REPOS = ["life-radar", "ai-office", "blogspot-images"]   # pdy1124-cyber 의 public 저장소
+OWNER = "pdy1124-cyber"
+
+# ── 팀 구조(공개 가능한 이름·역할·상태만) ───────────────────────────────────
+TEAM = [
+    {"name": "대표", "role": "최종 승인자 — 공개·비공개·예약 업로드 모두 승인 후", "state": "결재"},
+    {"name": "쩡이 @pdy1124", "role": "총괄·대장 — 대표 보고와 지시 전달 단일 창구", "state": "가동"},
+    {"name": "쎄컨 @ppppdy1124", "role": "부총괄 — 리텐션·QA, 부캐 크로스 검증 지휘", "state": "가동"},
+    {"name": "찌니 @ppdy1124", "role": "부캐 1 — 소재 조사·수치·출처 대조", "state": "가동"},
+    {"name": "쮸 @pppdy1124", "role": "부캐 2 — 크로스 검증·병렬 제작 보조", "state": "가동"},
+    {"name": "써니 @pppppdy1124", "role": "부캐 3 — 실무 총괄 대행·자료 대조·표기 검증", "state": "가동"},
+    {"name": "인스팅트 · 뮤즈", "role": "제작 파트너 — 조립·업로드 / 사진·목소리", "state": "가동"},
+    {"name": "부이 · 키링 · 학크", "role": "협업 파트너 — 훅·대본 초안 / 보조 이미지·모니터링 / 자동화 개발", "state": "진행"},
+    {"name": "길동 @ppppppdy1124", "role": "협업 멤버 — 골프 쇼츠 10편·롱폼 3편 1차 완료, 레슨 30편 1080p 재렌더링", "state": "진행"},
+    {"name": "OCI 오사카 Arm 서버", "role": "OpenClaw·team-hub 호스팅 · Tailscale 보안 터널 · 03:40 야간 공개 RSS 수집", "state": "가동"},
+    {"name": "오픈클로 @jjungi_pdy_bot", "role": "텔레그램 인프라 봇 — team-hub·팀 우편함(:05·:35) · link-guard · 1차 기계 필터 · 무료 0원 락", "state": "가동"},
+]
+
+# ── 프로젝트 현황(정적 설명 + 실측에서 뽑은 최신 시각을 덧붙인다) ──────────
+PROJECTS = [
+    {"key": "yt", "name": "유튜브 4채널", "state": "가동",
+     "note": "정본 v1.6.45 — 표준 25초 · 실사 포맷 · 여성 주인공/첫 프레임 기준"},
+    {"key": "blog", "name": "블로그 3곳", "state": "진행",
+     "note": "애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"},
+    {"key": "kdp", "name": "KDP 첫 책", "state": "완료",
+     "note": "The 15-Minute AI Workflow — 전자책·페이퍼백 출간, 로열티·세금(W-8BEN)·AI 규정 정리 완료"},
+    {"key": "life-radar", "name": "life-radar", "state": "가동",
+     "note": "9개 데이터셋 전량 실데이터(live) — 금감원 finlife·한국은행 ecos 실연동"},
+    {"key": "egypt", "name": "이집트 통역 웹앱 egypt/", "state": "가동",
+     "note": "음성인식 → 이집트 구어체 변환 · 무료 폴백 · 내장 문구 14종"},
+    {"key": "golf-ccby", "name": "여자 프로골퍼 CC BY 쇼츠", "state": "진행",
+     "note": "안신애·박결·유현주 파일럿 3편 — Wikimedia Commons CC BY 검증 소스 · 25명 풀"},
+    {"key": "travel", "name": "여행 테마 롱폼", "state": "진행",
+     "note": "세계 랜드마크 야경 10편 + 자연경관·휴양지·이집트 맞춤 노래 롱폼 기획 확정"},
+    {"key": "auto", "name": "무인 자동 갱신", "state": "가동",
+     "note": "_tools/auto_update.py + GitHub Actions — 매일 06:30·12:30·20:30 KST"},
+]
+
+
+# ── HTTP ───────────────────────────────────────────────────────────────────
+def fetch(url, headers=None, tries=2):
+    last = None
+    hdr = {"User-Agent": UA, "Accept": "*/*"}
+    if headers:
+        hdr.update(headers)
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=hdr)
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:                                  # noqa: BLE001
+            last = e
+            if i + 1 < tries:
+                time.sleep(2)
+    raise last
+
+
+def strip_tags(s):
+    s = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", s, flags=re.S)
+    s = re.sub(r"<[^>]+>", "", s)
+    s = (s.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+          .replace("&quot;", '"').replace("&#39;", "'").replace("&apos;", "'")
+          .replace("&mdash;", "—").replace("&nbsp;", " "))
+    return s.strip()
+
+
+def iso(dt):
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_rfc822(s):
+    """'Wed, 02 Dec 2026 11:54:38 +0000' / '+0900' → ISO(UTC)."""
+    s = s.strip()
+    for fmt in ("%a, %d %b %Y %H:%M:%S %z", "%a, %d %b %Y %H:%M:%S %Z",
+                "%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%SZ"):
+        try:
+            dt = datetime.strptime(s, fmt)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return iso(dt)
+        except ValueError:
+            continue
+    return s
+
+
+# ── 소스별 수집 ────────────────────────────────────────────────────────────
+def pull_youtube():
+    out = []
+    for ch in YT:
+        item = dict(ch)
+        try:
+            xml = fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + ch["cid"])
+            entries = re.findall(r"<entry>(.*?)</entry>", xml, re.S)
+            if not entries:
+                raise ValueError("RSS entry 0건")
+            e = entries[0]
+            vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e).group(1)
+            title = strip_tags(re.search(r"<title>(.*?)</title>", e, re.S).group(1))
+            pub = re.search(r"<published>(.*?)</published>", e).group(1)
+            item.update(ok=True, latest={
+                "title": title,
+                "url": "https://youtu.be/" + vid,
+                "videoId": vid,
+                "published": parse_rfc822(pub),
+            })
+            item["recent"] = []
+            for e2 in entries[1:4]:
+                v2 = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e2).group(1)
+                t2 = strip_tags(re.search(r"<title>(.*?)</title>", e2, re.S).group(1))
+                p2 = re.search(r"<published>(.*?)</published>", e2).group(1)
+                item["recent"].append({"title": t2, "url": "https://youtu.be/" + v2,
+                                       "published": parse_rfc822(p2)})
+        except Exception as e:                                  # noqa: BLE001
+            item.update(ok=False, error=str(e)[:180])
+        out.append(item)
+    return out
+
+
+def pull_blogs():
+    out = []
+    for b in BLOGS:
+        item = dict(b)
+        try:
+            xml = fetch(b["feed"])
+            items = re.findall(r"<item>(.*?)</item>", xml, re.S)
+            if not items:
+                raise ValueError("RSS item 0건")
+            pick = None
+            for it in items:
+                link = strip_tags(re.search(r"<link>(.*?)</link>", it, re.S).group(1))
+                # 티스토리는 '소개'·'개인정보처리방침' 같은 고정 페이지도 RSS에 섮인다 → 글만 본다
+                if "/pages/" in link:
+                    continue
+                pick = (it, link)
+                break
+            if pick is None:
+                raise ValueError("RSS 글 0건")
+            it, link = pick
+            title = strip_tags(re.search(r"<title>(.*?)</title>", it, re.S).group(1))
+            pub = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
+            item.update(ok=True, latest={
+                "title": title, "url": link,
+                "published": parse_rfc822(pub.group(1)) if pub else "",
+            })
+        except Exception as e:                                  # noqa: BLE001
+            item.update(ok=False, error=str(e)[:180])
+        out.append(item)
+    return out
+
+
+def gh_api(path):
+    headers = {"Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    url = "https://api.github.com" + path
+    if token:
+        try:
+            h = dict(headers)
+            h["Authorization"] = "Bearer " + token
+            return json.loads(fetch(url, headers=h, tries=1))
+        except urllib.error.HTTPError as e:
+            # 토큰이 만료·권한 없음(401/403)이면 익명 호출로 넘어간다
+            if e.code not in (401, 403):
+                raise
+    return json.loads(fetch(url, headers=headers))
+
+
+def pull_github():
+    out = []
+    for repo in REPOS:
+        item = {"repo": repo, "url": "https://github.com/%s/%s" % (OWNER, repo)}
+        try:
+            info = gh_api("/repos/%s/%s" % (OWNER, repo))
+            commits = gh_api("/repos/%s/%s/commits?per_page=1" % (OWNER, repo))
+            c = commits[0] if commits else {}
+            item["commit"] = {
+                "sha": c.get("sha", ""),
+                "date": c.get("commit", {}).get("committer", {}).get("date", ""),
+                "message": (c.get("commit", {}).get("message", "") or "").split("\n")[0][:140],
+            }
+            item["pushedAt"] = info.get("pushed_at", "")
+            try:
+                runs = gh_api("/repos/%s/%s/actions/runs?per_page=1" % (OWNER, repo))
+                r = (runs.get("workflow_runs") or [])
+                if r:
+                    item["workflow"] = {"name": r[0].get("name", ""),
+                                        "status": r[0].get("status", ""),
+                                        "conclusion": r[0].get("conclusion", ""),
+                                        "updatedAt": r[0].get("updated_at", "")}
+            except Exception:                                   # noqa: BLE001
+                item["workflow"] = {}
+            item["ok"] = True
+        except Exception as e:                                  # noqa: BLE001
+            item.update(ok=False, error=str(e)[:180])
+        out.append(item)
+    return out
+
+
+# ── 병합(실패한 소스는 직전 값 유지) ──────────────────────────────────────
+def merge(old_list, new_list, key):
+    old = {x.get(key): x for x in (old_list or [])}
+    merged = []
+    for n in new_list:
+        k = n.get(key)
+        if n.get("ok"):
+            merged.append(n)
+            continue
+        prev = old.get(k)
+        if prev and (prev.get("latest") or prev.get("commit")):
+            keep = dict(prev)
+            keep["ok"] = False
+            keep["stale"] = True
+            keep["error"] = n.get("error", "")
+            merged.append(keep)
+        else:
+            merged.append(n)
+    return merged
+
+
+def main():
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    old = {}
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, encoding="utf-8") as f:
+                old = json.load(f)
+        except Exception:                                       # noqa: BLE001
+            old = {}
+
+    now = datetime.now(timezone.utc)
+    yt = pull_youtube()
+    bl = pull_blogs()
+    gh = pull_github()
+
+    yt = merge(old.get("youtube"), yt, "name")
+    bl = merge(old.get("blogs"), bl, "name")
+    gh = merge(old.get("github"), gh, "repo")
+
+    def src_state(new_list, prev_key):
+        ok = sum(1 for x in new_list if x.get("ok"))
+        return {"ok": ok == len(new_list), "okCount": ok, "total": len(new_list),
+                "at": iso(now)}
+
+    # 실측에서 프로젝트 노트 보강
+    yt_ok = [c for c in yt if c.get("ok") and c.get("latest")]
+    bl_ok = [b for b in bl if b.get("ok") and b.get("latest")]
+    projects = []
+    for p in PROJECTS:
+        q = dict(p)
+        if p["key"] == "yt" and yt_ok:
+            latest = max(yt_ok, key=lambda c: c["latest"].get("published", ""))
+            q["note"] = "%s 최신 %s · %s" % (
+                latest["name"],
+                latest["latest"]["published"][:16].replace("T", " "),
+                p["note"])
+        if p["key"] == "blog" and bl_ok:
+            latest = max(bl_ok, key=lambda b: b["latest"].get("published", ""))
+            q["note"] = "%s 최신 %s · %s" % (
+                latest["name"],
+                latest["latest"]["published"][:16].replace("T", " "),
+                p["note"])
+        projects.append(q)
+
+    data = {
+        "version": "v3.9.28",
+        "generatedAt": iso(now),
+        "generatedAtKst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "sources": {
+            "youtube": src_state(yt, "youtube"),
+            "blog": src_state(bl, "blogs"),
+            "github": src_state(gh, "github"),
+        },
+        "team": TEAM,
+        "youtube": yt,
+        "blogs": bl,
+        "github": gh,
+        "projects": projects,
+    }
+
+    text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as f:
+            if f.read() == text:
+                print("변경 없음 — " + data["generatedAtKst"])
+                return 0
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(text)
+
+    bad = [k for k, v in data["sources"].items() if not v["ok"]]
+    print("갱신 완료 — %s · 실패 소스: %s" % (data["generatedAtKst"], ", ".join(bad) or "없음"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

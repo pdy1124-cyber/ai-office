@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v3.9.27 · 12-02 실측 스냅샷 · AI 자동 쇼츠 · 팀 대시보드</title>
-<meta name="description" content="Park Lab AI Office v3.9.27 — AI 자동 쇼츠 제작기(✍️ 직접 멘트 한 번에 · 3D 칩 · 2번 탭 광고 · 📖 사용법 모달), AI 어린이 놀이게임(🎮 그림 퀴즈 · 선택 모험 · 스무고개 · 과일 합치기), 유튜브·블로그·SNS 바로가기, 팀 결재라인과 승인 대기 현황을 한 화면에 모은 팀 대시보드.">
+<title>Park Lab AI Office v3.9.28 · 12-04 실측 스냅샷 · 무인 자동 갱신 · 팀 대시보드</title>
+<meta name="description" content="Park Lab AI Office v3.9.28 — 유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하는 팀 대시보드, AI 자동 쇼츠 제작기, AI 어린이 놀이게임, 유튜브·블로그·SNS 바로가기, 결재라인과 승인 대기 현황.">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v3.9.27 · 12-02 실측 스냅샷 · AI 자동 쇼츠 · 팀 대시보드">
-<meta property="og:description" content="AI 자동 쇼츠 제작기, AI 어린이 놀이게임(초5·초2 아케이드), 유튜브·블로그·SNS 바로가기, 팀 결재라인과 승인 대기 현황을 한 화면에 모은 Park Lab 팀 대시보드.">
+<meta property="og:title" content="Park Lab AI Office v3.9.28 · 12-04 실측 스냅샷 · 무인 자동 갱신 · 팀 대시보드">
+<meta property="og:description" content="유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하는 Park Lab 팀 대시보드 — 결재라인·승인 대기 현황·자체 도구 바로가기.">
 <meta property="og:image" content="assets/golf_bg_v36.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/golf_bg_v36.webp" type="image/webp">
@@ -1318,6 +1318,10 @@ body.still .walker .w-fig{animation:none !important}
 
 /* v3.7f 말풍선이 이웃 이름표를 덮지 않게 조금 더 위·좁게 */
 .w-bubble{bottom:calc(100% + 20px);max-width:192px}
+.live-g{margin-top:12px}
+.live-gh{display:block;font-size:11px;letter-spacing:.04em;color:var(--mute);margin:0 0 6px}
+.live-g .sys-row em a{color:var(--teal);text-decoration:none}
+.live-g .sys-row em a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1339,7 +1343,7 @@ body.still .walker .w-fig{animation:none !important}
       </div>
       <div>
         <h1>PARK LAB <em>AI OFFICE</em></h1>
-        <p>대표 → 쩡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 + 협업 파트너 부이·키링·학크 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.9.27 · 12-02 실측 스냅샷 · AI 자동 쇼츠(✍️ 직접 멘트 한 번에 · 3D 프리셋 칩 · 2번 탭 광고 띠 · 📖 사용법 모달 · AI 주제·제목 명령어 칸 + 비우면 사진 전체 공통 주제 · 1컷 제목 + 사진 1~N 전부 ①~N · 특가 4칩(아고다 숙소특가 추가) · 멀티 클립 · 화면 맞춤) · 4대 요약 카드</b></p>
+        <p>대표 → 쩡이(총괄·대장) → 쎄컨(부총괄) → 인스팅트 · 뮤즈 + 협업 파트너 부이·키링·학크 + 인프라 봇 오픈클로 — 최종 승인 결재라인 · <b style="color:var(--teal)">v3.9.28 · 12-04 실측 스냅샷 · 무인 자동 갱신(매일 06:30·12:30·20:30) · 정본 v1.6.45(실사·여성 기준 · 슬림 컨텍스트 · 즉시 실행) · 4대 요약 카드</b></p>
       </div>
     </div>
     <div class="topbar-r">
@@ -1351,6 +1355,7 @@ body.still .walker .w-fig{animation:none !important}
       <div class="pill clock"><b id="clock">--:--:--</b><span class="day" id="today">—</span></div>
       <div class="pill drive">Drive <b>muse_staging/ → 검수 → 승인 → 업로드</b></div>
       <a class="pill partner-pill" href="#team" title="협업 파트너 부이(뿌이)·키링(링이)·학크(Hark) — Gmail 임시보관함 초안을 Apps Script가 5분마다 자동 발송 · Drive·GitHub 협업">🤝 부이 · 키링 · 학크 <b>초안 → 5분 자동발송</b></a>
+      <a class="pill live" id="livePill" href="#liveCard" title="GitHub Actions가 매일 3회 유튜브 4채널·블로그 3곳·GitHub 현황을 실측해 data/live-status.json을 자동 커밋합니다">🔄 자동 갱신 <b id="liveStampTop">—</b></a>
       <div class="pill stamp">데이터 기준 <b id="stamp">—</b> KST</div>
       <button class="pill theme-toggle" id="themeToggle" type="button" aria-pressed="false">☀️ 밝게</button>
     </div>
@@ -1483,7 +1488,7 @@ body.still .walker .w-fig{animation:none !important}
   </section>
 
   <section class="kpiwrap" aria-labelledby="kpiH">
-    <div class="kpiwrap-h"><b id="kpiH">4대 요약</b><span>카드를 누르면 해당 상세로 바로 갑니다 · 2026-12-02 07:00 기준</span></div>
+    <div class="kpiwrap-h"><b id="kpiH">4대 요약</b><span>카드를 누르면 해당 상세로 바로 갑니다 · 2026-12-04 10:40 기준</span></div>
     <section class="kpis" id="kpiStrip" aria-label="4대 요약 카드 — 누르면 상세로 이동"></section>
   </section>
 
@@ -1542,21 +1547,27 @@ body.still .walker .w-fig{animation:none !important}
     <div class="grid">
 
       <article class="card full" id="team">
-        <h3>피클 5계정 + 제작 파트너 + 협업 파트너 + 최종 승인자 <span class="tag">상호 크로스 검증</span></h3>
-        <p class="cap">대표(최종 승인) → 총괄·대장 쩡이 <code>@pdy1124</code>(보고·지시 창구) → 부총괄 쎄컨 <code>@ppppdy1124</code>(리텐션/QA) → 찌니·쮸·써니(부캐 3계정) → 인스팅트(조립·업로드) · 뮤즈(사진·목소리) → 부이(뿌이)·키링(링이)·학크(Hark) — 협업 파트너 · Drive·GitHub 작업 · 메일은 초안까지만. 카드를 누르면 상세가 열립니다.</p>
+        <h3>피클 5계정 + 제작 파트너 + 협업 파트너 + 인프라 봇 + 최종 승인자 <span class="tag">상호 크로스 검증</span></h3>
+        <p class="cap">대표(최종 승인) → 총괄·대장 쩡이 <code>@pdy1124</code>(보고·지시 창구) → 부총괄 쎄컨 <code>@ppppdy1124</code>(리텐션/QA) → 찌니·쮸·써니(부캐 3계정) → 인스팅트(조립·업로드) · 뮤즈(사진·목소리) → 부이(뿌이)·키링(링이)·학크(Hark)·길동 <code>@ppppppdy1124</code> — 협업 파트너 → 오픈클로(<code>@jjungi_pdy_bot</code>) — OCI 오사카 Arm 인프라 봇. Drive·GitHub로 일하고 메일은 초안까지만. 카드를 누르면 상세가 열립니다.</p>
         <div id="teamList"></div>
         <div class="principles" id="principles"></div>
       </article>
 
       <article class="card wide" id="yt">
-        <h3>유튜브 4대 채널 <span class="tag">12-02 04:20 RSS 실측</span></h3>
+        <h3>유튜브 4대 채널 <span class="tag">12-04 10:40 RSS 실측</span></h3>
         <p class="cap">공개 전 대표 승인 → 승인 후 인스팅트 업로드 · <b>채널 바로가기</b> <span id="ytJump">—</span></p>
         <div id="ytList"></div>
       </article>
 
+      <article class="card wide" id="liveCard">
+        <h3>자동 갱신 현황 <span class="tag">GitHub Actions · 매일 06:30 / 12:30 / 20:30 KST</span></h3>
+        <p class="cap">페이지를 열 때 <code>data/live-status.json</code>을 불러와 유튜브·블로그·GitHub 실측값을 보여줍니다 · 마지막 자동 갱신 <b id="liveStamp">—</b> · 갱신이 실패한 소스는 직전 값을 유지하고 표시합니다 · 네트워크·오프라인 시에는 아래 내장 스냅샷으로 조용히 대체합니다.</p>
+        <div id="liveList"></div>
+      </article>
+
       <article class="card" id="blog">
         <h3>블로그 <span class="tag">블로그스팟 · 티스토리 · 네이버</span></h3>
-        <p class="cap">12-02 3편 06:00~06:30 발행 지시 · 12-01은 블로그스팟만 4편 공개(티스토리·네이버 0건) · <b>블로그 바로가기</b> <span id="blogJump">—</span></p>
+        <p class="cap">12-04 10:40 RSS 실측 — 세 곳 모두 최신 글 12-02 저녁 · 12-03·12-04 신규 0편(애드센스 심사 대기 중 발행 보류) · <b>블로그 바로가기</b> <span id="blogJump">—</span></p>
         <div id="blogList"></div>
       </article>
 
@@ -1573,8 +1584,8 @@ body.still .walker .w-fig{animation:none !important}
       </article>
 
       <article class="card full" id="today">
-        <h3>11-28~30 오늘 처리 <span class="tag">운영 변경</span></h3>
-        <p class="cap">오늘 실제로 완료된 작업만 기록 · 수치는 워크스페이스 기록 기준</p>
+        <h3>11-28~12-04 처리 <span class="tag">운영 변경</span></h3>
+        <p class="cap">실제로 완료된 작업만 기록 · 수치는 워크스페이스 기록과 실측 RSS 기준</p>
         <div class="today" id="todayList"></div>
       </article>
 
@@ -1582,14 +1593,17 @@ body.still .walker .w-fig{animation:none !important}
   </section>
 
   <footer>
+    <p><b>v3.9.28 · 12-04 실측 스냅샷 — 무인 자동 갱신</b> — 이 판은 2026-12-04 10:40 KST에 유튜브 4채널 RSS · 블로그 3곳 RSS · GitHub public API를 실제로 조회해 채웠고, 같은 조회를 GitHub Actions(<code>.github/workflows/auto-update.yml</code> → <code>_tools/auto_update.py</code>)가 매일 06:30·12:30·20:30 KST에 알아서 돌려 <code>data/live-status.json</code>만 갱신합니다. 페이지는 열 때 그 파일을 읽어 <b>자동 갱신 현황</b> 카드에 팀 구조·역할, 유튜브·블로그 최신분, GitHub 최신 커밋·워크플로 상태를 보여 주고, 실패한 소스는 직전 값을 유지하며, 네트워크가 없거나 파일이 없으면 내장 스냅샷으로 조용히 대체합니다.</p>
+    <p><b>v3.9.28 · 반영 내용</b> — 정본 <code>v1.6.45</code>(5계정 위임형 구조 · 실사 영상 포맷 고정 · 여성 주인공·첫 화면 기준 · 슬림 컨텍스트 · 외부 생성 API 배제 · 즉시 실행 · URL HTTP 200 실측 강제) · OCI 오사카 Arm 서버의 <b>OpenClaw</b>(<code>@jjungi_pdy_bot</code>)가 <code>team-hub</code>·팀 우편함과 연결돼 03:40 공개 RSS 수집과 1차 기계 필터를 맡고, <code>link-guard</code>가 매일 05:30·18:20에 URL 전수(334건)를 점검합니다 · 협업 멤버 <b>길동</b>(<code>@ppppppdy1124</code>)과 골프 쇼츠 10편·롱폼 3편 1차 제작 완료, 레슨 쇼츠 30편 1080p 재렌더링 진행 · 여자 프로골퍼 CC BY 슬로우모션·사진 쇼츠 파일럿 3편(안신애·박결·유현주)과 25명 검증 풀 · 사운드랩 여행 테마 롱폼(세계 랜드마크 야경 10편 + 자연경관·휴양지·이집트 맞춤 노래) 기획 확정 · KDP <i>The 15-Minute AI Workflow</i> 전자책·페이퍼백 출간 · <code>life-radar</code> 9개 데이터셋 실데이터 전환 · 이집트 1화면 통역 웹앱 <code>egypt/</code> 라이브.</p>
+    <p><b>공개 원칙</b> — 이 페이지에는 공개 브랜드·계정 핸들·공개 영상 ID·작업 상태만 담습니다. 서버 IP·토큰·API 키, 전화번호, 이메일 원문, 가족·개인 일정, 회사 사내 업무·문서는 담지 않습니다(이번 판에서 사내 장비 프로젝트 항목을 걷어냈습니다).</p>
     <p><b>v3.9.2 · 업무분담 · 파이프라인 개편 — 부이 · 키링 · 학크</b> — 11-29 연결된 부이(뿌이)·키링(링이)에 이어 <b>학크(Hark)</b>까지 <b>협업 파트너</b> 줄로 통합했습니다(쮸 직속 단독 작업실 표기는 폐기). 소재·초안은 부이(트렌드·훅·35~45초 대본)·키링(보조 이미지·정기 모니터링 09:00·18:00)이 만들고, 피클이 팩트체크·오더를 낸 뒤 Muse·Instinct·학크·피클이 제작·개발하며, <code>qa_gate.py</code> → 쎄컨 QA → 부캐 3 크로스 검수를 통과한 편만 공개 큐(즉시 공개 1-10)로 올리고 보고는 본캐 <code>@pdy1124</code> 한 건으로 모읍니다. 학크는 Google·GitHub 연동 자동화·스크립트·도구 개발과 유지보수를 맡습니다. 문서·정본·산출물은 Google Drive와 GitHub로 주고받고, 메일 보고는 Gmail 임시보관함 초안까지만 — 5분마다 도는 Apps Script가 <code>[Vooy]</code>·<code>[뿌이 회신]</code>·<code>[키링]</code>·<code>[Hark]</code> 제목의 초안만 자동 발송합니다. 무단 결제·예약·외부 메일 발송 0건, 공개·비공개·예약 업로드는 지침 ③대로 대표 승인 뒤 인스팅트만 합니다.</p>
-    <p><b>v3.9.2 · 4대 요약 카드</b> — 위 4개 카드는 2026-12-02 07:00 실측 기준이며, 숫자를 손으로 적지 않고 실제 데이터에서 계산합니다: ②의 편·컷은 <code>PREVIEW_DATA.pieces</code>(28편)와 클린 컷 합계(찌니36·쮸36=72컷), ③의 공개 편수는 <code>DATA.videos</code>의 공개 완료 편수(최근 공개분), ④는 <code>DATA.decisions</code>(6건)에서 나옵니다. 카드를 누르면 ①은 지침·툴, ②는 제작물 미리보기, ③은 4채널·블로그 바로가기로 이동하고, ④는 승인 모달이 바로 열립니다.</p>
+    <p><b>v3.9.2 · 4대 요약 카드</b> — 위 4개 카드는 2026-12-04 10:40 실측 기준이며, 숫자를 손으로 적지 않고 실제 데이터에서 계산합니다: ②의 편·컷은 <code>PREVIEW_DATA.pieces</code>(28편)와 클린 컷 합계(찌니36·쮸36=72컷), ③의 공개 편수는 <code>DATA.videos</code>의 공개 완료 편수(최근 공개분), ④는 <code>DATA.decisions</code>(현재 5건)에서 나옵니다. 카드를 누르면 ①은 지침·툴, ②는 제작물 미리보기, ③은 4채널·블로그 바로가기로 이동하고, ④는 승인 모달이 바로 열립니다.</p>
     <p><b>v3.8 미리보기 데이터</b> — 편별 제목·길이·컷·대본·콘티는 Drive 원본(찌니 <code>2026-11-29_ppdy1124_사전제작</code> · 쮸 <code>2026-11-29_pppdy1124_사전제작</code>) JSON과 써니 완결팩 <code>패키지.md</code>·<code>qa_gate_log.txt</code>, 쎄컨 <code>고퀄_유튜브_대본_콘티팩_20261129.md</code>에서 기계 추출했습니다. 이번 판은 <b>2026-11-29 06:46·06:50 Drive 보완판</b>(찌니 전 10편 209컷 · 써니 99.44% 단일 출처·클린 6분할) 기준으로 다시 뽑았습니다. 값은 지어내지 않았고, 이미지는 실제 썸네일·프레임·콘택트시트를 WebP로 줄여 <code>assets/previews/</code>에 넣었습니다.</p>
     <p><b>v3.7.2 기준 블로그 바로가기 3곳</b> — 블로그스팟(<code>pparkdoo.blogspot.com</code>) · 티스토리(<code>pdy1124.tistory.com</code>) · 네이버 블로그(<code>blog.naver.com/pparkdoo</code>, pparkdoo님의 블로그). 운영 중인 블로그 3곳만 담았습니다.</p>
     <p><b>데이터 출처</b> — 이 화면의 발행 상태·영상 ID·작업 진행은 워크스페이스 기록과 직접 확인한 페이지에서만 가져왔습니다.
       <code>downloads/qa_audit/</code> · <code>downloads/instinct_analysis/</code> · <code>downloads/production_packs/</code> · 유튜브 watch·채널 페이지 · <code>scheduled-actions/</code> · <code>blog-backup-publisher/queue</code></p>
     <p>비공개 정보(연락처·주소·계좌·이메일·가족·투자 정보) 없이 공개 브랜드·계정 핸들·공개 영상 ID·작업 상태만 담았습니다.
-      데이터는 <b id="stamp2">—</b> KST 스냅샷이며, 시계·카운트다운·결재 시연만 실시간으로 흐릅니다.</p>
+      데이터는 <b id="stamp2">—</b> KST 스냅샷이며, 유튜브·블로그·GitHub 현황은 <b>자동 갱신 현황</b> 카드가 매일 3회 스스로 새로 받아 옵니다. 시계·카운트다운·결재 시연만 실시간으로 흐릅니다.</p>
     <p>v3.7.1 바로가기 복원 판 — 유튜브 4채널 · 블로그 3곳 바로가기 신설. v3.7 전신 골프모델 에디션 — 대표(최종 승인)·총괄 쩡이·부총괄 쎄컨과 인스팅트·뮤즈를 전신 골프웨어 모델로 세우고, 보고가 없을 때는 페어웨이를 거닐며 스윙·퍼팅 연습을 합니다. 전신 모델 8인과 아바타는 새로 생성해 크로마키로 배경을 걷어낸 이미지입니다. 모든 이미지는 <code>assets/*.webp</code> 로컬 파일(외부 CDN·추적 0건)입니다. 밝은 화면은 우상단 <b>밝게</b> 버튼으로 전환합니다.</p>
   </footer>
 </div>
@@ -1650,70 +1664,75 @@ body.still .walker .w-fig{animation:none !important}
    1. 실제 데이터 (워크스페이스 기록 기반 · 가짜 값 없음)
    ========================================================= */
 var DATA = {
-  stamp: "2026-12-02 07:00",
+  stamp: "2026-12-04 10:40",
 
   /* v3.8.7 — 4대 요약 카드는 아래 실제 배열(guides · decisions · PREVIEW_DATA.pieces · videos)에서
      계산해 그립니다. 카드에 숫자를 직접 적지 않으므로 데이터가 바뀌면 카드도 같이 따라갑니다.
      각 카드는 눌러서 해당 상세 섹션·모달로 이동합니다. */
-  guideVer: "v1.6.38",
+  guideVer: "v1.6.45",
   cleanCuts: [
     { who:"찌니", key:"jjini", n:36, d:"Top 2 승격 18컷 × 2판" },
     { who:"쮸",   key:"jju",   n:36, d:"대표 2편 18컷 × 2판" }
   ],
 
   videos: [
-    { ch:"골프랩 · 12-02 공개", color:"#4ade80", title:"칩샷 거리감 잡는 3가지 기본", len:"0:31",
-      meta:"12-02 06:50 공개(EjS6dEPiZQ8 · 31초) · 업로드 화면에 AI 생성 콘텐츠 표시 확인(실사형 인물 컷 · 1-41) · 단 이 편은 어프로치 v5가 아니라 칩샷 편이라 v5(하키 퍽)는 여전히 미공개", st:"공개 완료", state:"done", pubN:1,
+    { ch:"꿀팁랩 · 12-04 공개", color:"#ffd166", title:"12월 31일 넘기면 최대 148만 원 못 받습니다 — 연금저축·IRP 세액공제", len:"쇼츠",
+      meta:"12-04 06:50 공개(IVEi_Zrz_gc · RSS 실측) · 오늘 06:50 슬롯에 실제 공개된 편 · 꿀팁랩 최신 공개분", st:"공개 완료", state:"done", pubN:1,
+      links:[{ t:"연금저축·IRP 편 바로보기", u:"https://youtu.be/IVEi_Zrz_gc" }] },
+    { ch:"꿀팁랩 · 12-03 공개", color:"#ffd166", title:"SK그룹 미래 사업 조직개편 단행", len:"쇼츠",
+      meta:"12-03 18:20 공개(SiC5NI8ZLik · RSS 실측) · 같은 날 13:53 AI 에이전트 편(4cGqE3qg7c0)도 공개", st:"공개 완료", state:"done", pubN:1,
+      links:[{ t:"SK그룹 편 바로보기", u:"https://youtu.be/SiC5NI8ZLik" }] },
+    { ch:"골프랩 · 12-02 공개", color:"#4ade80", title:"칩샷 거리감 잡는 3가지 기본", len:"쇼츠",
+      meta:"12-02 06:50 공개(EjS6dEPiZQ8 · RSS 실측) · 골프랩 최신 공개분 · 12-03·12-04 신규 0편", st:"공개 완료", state:"done", pubN:1,
       links:[{ t:"칩샷 편 바로보기", u:"https://youtu.be/EjS6dEPiZQ8" }] },
-    { ch:"1분사전 · 12-02 06:50", color:"#7fb0ff", title:"어프로치 v5(하키 퍽) 미공개 · 꿀팁 06:50 공개 0건", len:"0편",
-      meta:"06:55 RSS 실측 — 골프랩은 다른 편(칩샷)이 올라왔고 어프로치 v5는 공개되지 않음 · 꿀팁랩 tipslab_01은 06:50 창에 공개 0건(최신은 12-01 13:40) · 인스팅트 회신 메일도 0건", st:"미이행", state:"wait", pubN:0 },
-
-    { ch:"골프랩 · 최신 공개", color:"#4ade80", title:"시에나(골프존카운티 인수) v2", len:"0:28",
-      meta:"11-28 22:35 공개 · 4채널 중 골프랩 최신 공개분 (12-02 04:20 RSS 실측) · 11-29 이후 골프랩 신규 공개 0편", st:"공개 완료", state:"done", pubN:1,
-      links:[{ t:"시에나 v2 바로보기", u:"https://youtu.be/NhFIV5Fn_Ck" }] },
-    { ch:"꿀팁랩 · 최신 공개", color:"#ffd166", title:"엔비디아 반도체 수출 감시 강화", len:"0:3x",
-      meta:"12-01 13:40 공개 · 꿀팁랩 최신 공개분(뉴스봇 업로더 복구 뒤 자동 업로드분) · 12-02 04:20 RSS 실측", st:"공개 완료", state:"done", pubN:1,
-      links:[{ t:"엔비디아 반도체 바로보기", u:"https://youtu.be/gvPdTp0ttB0" }] },
-    { ch:"1분사전 · 사운드랩", color:"#7fb0ff", title:"두 채널 6일째 신규 공개 0편", len:"0편",
-      meta:"1분사전·사운드랩 모두 11-25 19:40 공개가 마지막(12-02 04:20 RSS 실측) · 12-02 06:50(1분사전 3문장 45초 회화)·08:20(사운드랩 15~20분) 납품 지시", st:"납품 요청", state:"wait", pubN:0 },
-    { ch:"골프랩 · 12-03 이월", color:"#4ade80", title:"겨울 라운드 첫 홀 전에 이 3가지만", len:"0:29",
-      meta:"12-02 후보 `golflab_01_v1`(29.6초) · 상단 훅 없음·첫 2.8초 정지 이미지·컷마다 의상 불일치(마스크 착용 컷)로 12-03 06:50 보강 후 발행 · 12-02 골프 슬롯은 어프로치 v5가 사용", st:"보강 대기", state:"wait", pubN:0 },
-    { ch:"무인 업로더 · 복구", color:"#7fb0ff", title:"큐 폴더형 패키지 인식 수정", len:"fix",
-      meta:"11-29~30 4채널 업로드 0건 원인 = 뉴스봇이 큐에 폴더로 올린 패키지를 업로더가 못 읽음 · collect_packages 수정 + 뉴스봇 uploaded 오탐 수정 · 테스트 155건 통과 (51c571e)", st:"수정 완료", state:"done" },
-    { ch:"꿀팁랩 · 뉴스 큐", color:"#ffd166", title:"11-30 뉴스 쇼츠 2편", len:"2편",
-      meta:"신한은행 퇴직연금 수수료 인하(11-30 12:42) · 금투협 해킹 16명 유출(11-30 17:15) 큐 대기 → 수정 반영 뒤 자동 업로드 · 11-29 이전 21건은 신선도 문제로 업로드 완료 폴더에 보관", st:"업로드 진행", state:"wait" },
-    { ch:"골프랩 · 검수", color:"#4ade80", title:"골프 lag putt 50cm 완결팩", len:"무음 프리뷰",
-      meta:"검수대기_패키지 11-30 · 음성·자막 없는 SILENT_PREVIEW 만 있어 규칙상 재인코딩 없이 발행 불가", st:"보완 대기", state:"wait" },
-    { ch:"꿀팁랩 · 보류", color:"#b18cff", title:"췌장암 쇼츠 v3 · 57초 확장본", len:"0:34 / 0:57",
-      meta:"11-30 15:44 대표 지시로 업로드 대상에서 제외 · 비공개 보관 유지", st:"보류", state:"wait" }
+    { ch:"1분 용어사전 · 12-02 공개", color:"#7fb0ff", title:"해외 쇼핑 환불·교환 영어 3문장", len:"쇼츠",
+      meta:"12-02 08:07 공개(V_-gnmb6OTw · RSS 실측) · 11-25 공백 뒤 첫 공개분 · 12-03·12-04 신규 0편", st:"공개 완료", state:"done", pubN:1,
+      links:[{ t:"환불·교환 편 바로보기", u:"https://youtu.be/V_-gnmb6OTw" }] },
+    { ch:"사운드랩 · 12-02 공개", color:"#b18cff", title:"겨울 창가에서 듣는 재즈 & 클래식 6곡 17분", len:"17분",
+      meta:"12-02 08:30 공개(_UJcp5GgV84 · RSS 실측) · 11-25 공백 뒤 첫 공개분 · 12-03·12-04 신규 0편", st:"공개 완료", state:"done", pubN:1,
+      links:[{ t:"겨울 창가 재즈 바로보기", u:"https://youtu.be/_UJcp5GgV84" }] },
+    { ch:"4채널 현황 · 12-04 10:40", color:"#37e0c6", title:"골프랩·1분사전·사운드랩 신규 0편 · 꿀팁랩은 오늘 공개", len:"RSS",
+      meta:"4채널 RSS 실측 — 꿀팁랩 12-04 06:50 / 골프랩 12-02 06:50 / 1분사전 12-02 08:07 / 사운드랩 12-02 08:30 · 12-03·12-04 새 편은 꿀팁랩 2편이 전부", st:"RSS 확인", state:"done", pubN:0 },
+    { ch:"쇼츠 · 여자 프로골퍼 CC BY", color:"#ff8ac2", title:"안신애·박결·유현주 파일럿 3편 제작 착수", len:"25초 표준",
+      meta:"Wikimedia Commons에서 확인한 CC BY / CC BY-SA 소스만 사용 · 0.5x 슬로우모션·사진 줌패닝 + 스윙·루틴 해설 · 설명란·고정댓글에 저작자·출처·라이선스 표기 · 한국 16명 + 해외 9명 = 25명 검증 풀 확보", st:"제작 중", state:"wait" },
+    { ch:"사운드랩 · 여행 테마 롱폼", color:"#b18cff", title:"여행 테마 롱폼 시리즈 기획 확정", len:"롱폼",
+      meta:"세계 랜드마크 야경 10편 + 자연경관·휴양지·이집트를 나라·지역별로 세분화해 분위기에 맞는 신규 음원을 매칭 · 기존 17분 재즈·클래식 롱폼 포맷을 확장해 상시 트랙으로 운영", st:"기획 확정", state:"wait" },
+    { ch:"길동 협업 · 골프", color:"#ffb454", title:"골프 쇼츠 10편 · 유튜브 롱폼 3편 1차 제작 완료", len:"13편",
+      meta:"길동(@ppppppdy1124) 협업 1차분 — 골프 쇼츠 10편·롱폼 3편 제작 완료 · 이어서 골프 레슨 쇼츠 30편 1080p 재렌더링 진행 중 · 납품 전 qa_gate와 크로스 검수를 거친다", st:"재렌더링 중", state:"wait" },
+    { ch:"1분사전·사운드랩 · 길이", color:"#7fb0ff", title:"쇼츠 25초 표준 전환", len:"25초",
+      meta:"정본 v1.6.41 — 표준 25초·권장 20~28초·30.0초 이상 반려 · 기존 40~45초 기준은 폐기 · 소급 재편집 5편", st:"적용 완료", state:"done", pubN:0 },
+    { ch:"KDP · 첫 책", color:"#ffc36b", title:"The 15-Minute AI Workflow — 전자책·종이책 출간", len:"출간",
+      meta:"12-03 22:48 Kindle판 판매 시작 · 23:55 페이퍼백 출간 완료(KDP 심사 통과) · 두 판 모두 판매 중", st:"출간 완료", state:"done", pubN:0 },
+    { ch:"life-radar · 실데이터", color:"#4ade80", title:"9개 데이터셋 전량 실데이터 전환", len:"live",
+      meta:"12-04 08:24 ECOS 거시지표(기준금리 3.25%·물가 2.7%·원/달러 1,326.10원) · 금감원 finlife·한국은행 ecos 실연동 · 9개 데이터셋 전량 live · Pages deploy success", st:"가동", state:"done", pubN:0 },
+    { ch:"검수 완료 · 승인 대기", color:"#ff7a7a", title:"쇼츠 4편 검수 PASS · 대표 최종 승인 대기", len:"4편",
+      meta:"김건희 선고 v4 · 구룡마을 판결 v2 · 에너지바우처 v2 · 상습 무인단속 v2 — 크로스 검수까지 PASS · 공개는 대표 승인 뒤 인스팅트만", st:"승인 대기", state:"wait", pubN:0 }
   ],
 
   blogs: [
-    { no:"T", state:"wait", st:"12-02 미발행", url:"https://pdy1124.tistory.com",
-      title:"겨울 자동차 월동 점검 체크리스트", meta:"06:00~06:30 창 안에 발행 0건(06:55 RSS 확인) · 최신 글 여전히 11-30 08:10(#100) · 12-01도 0건이라 이틀 연속" },
-    { no:"B", state:"done", st:"공개 완료", url:"https://pparkdoo.blogspot.com/2026/12/q.html",
-      title:"겨울철 자동차 관리 Q&A", meta:"12-02 06:09:43 공개 · 본문 이미지 4장(대표 1+본문 3) 확인 · 1-38 충족" },
-    { no:"N", state:"done", st:"공개 완료", url:"https://blog.naver.com/pparkdoo/224500666371",
-      title:"주말에 차 겨울 준비 해봤어요", meta:"12-02 06:22:53 공개 · 11-30 이후 첫 네이버 글" },
-    { no:"G", state:"done", st:"게이트 통과",
-      title:"12-02 원고 3본 재검증", meta:"브로가 다시 내려받아 검수 — run_gate 블로그 3/3 PASS(제휴·번역투·말줄임표 0 · 구조 5종) · ai_tell S1 0건" },
-    { no:"i", state:"wait", st:"이미지 미러 0",
-      title:"12-02 이미지 GitHub 공개 URL 없음", meta:"blogspot-images/covers/2026-12-02 폴더 자체가 없음(404 확인) → 플랫폼 편집기 업로드 방식으로만 발행 가능" },
-    { no:"12", state:"done", st:"12-01 결과", url:"https://pparkdoo.blogspot.com/2026/12/24-5-19.html",
-      title:"12-01 블로그스팟만 4편 공개", meta:"04:23~04:25 3편 + 08:57 생계급여 1편 · 티스토리·네이버는 12-01 0건(인스팅트가 쩡이 업로드 금지 규칙을 자기에게도 적용한 것으로 확인)" }
+    { no:"B", state:"done", st:"12-02 최신", url:"https://pparkdoo.blogspot.com/2026/12/blog-post_568.html",
+      title:"후티, 사우디 내 예멘군 기지 타격 — 사망자 숫자가 왜 둘로 갈리나", meta:"12-02 20:54 공개 · 12-04 10:40 RSS 실측 · 같은 날 오후 4편 연속 공개 · 12-03·12-04 신규 0편" },
+    { no:"T", state:"done", st:"12-02 최신", url:"https://pdy1124.tistory.com/108",
+      title:"후티 미사일에 사우디 내 예멘군 기지 피격, 사망 최소 31명~최대 60명 보도", meta:"12-02 20:52 공개(#108) · RSS 실측 · 애드센스 재심사 결과 대기 · 12-03·12-04 신규 0편" },
+    { no:"N", state:"done", st:"12-02 최신", url:"https://blog.naver.com/pparkdoo/224501735408",
+      title:"후티 미사일 사우디 내 예멘군 기지 타격, 숫자로 보는 핵심 정리", meta:"12-02 21:03 공개 · RSS 실측 · 12-03·12-04 신규 0편" },
+    { no:"G", state:"wait", st:"심사 대기",
+      title:"애드센스 재심사 — 반려 사유 보완", meta:"블로그스팟·티스토리 둘 다 심사 결과 대기 · 심사 중에는 스킨·제휴 링크 변경 없이 보류" },
+    { no:"R", state:"done", st:"RSS 확인",
+      title:"3곳 모두 최신글은 12-02 저녁", meta:"12-04 10:40 RSS 실측 — 블로그스팟 20:54 · 티스토리 20:52 · 네이버 21:03 · 세 곳이 같은 소재로 본문을 다르게 쓴 편" }
   ],
 
-  /* 실제 채널·블로그 주소 — 핸들은 youtube-auto-uploader/config/channels.json 기준,
+  /* 실제 채널·블로그 주소·블로그 주소 — 핸들은 youtube-auto-uploader/config/channels.json 기준,
      URL 4개는 2026-11-29 브라우저로 직접 열어 채널명까지 확인함 */
   links: {
     yt: [
-      { name:"골프랩", handle:"@골프랩_GolfLab",
+      { name:"골프랩", handle:"@골프랩_GolfLab", cid:"UCqiyKQ2dq3A1pp5wRg6fdhQ",
         url:"https://www.youtube.com/@골프랩_GolfLab", c:"#4ade80" },
-      { name:"꿀팁랩", handle:"@꿀팁랩_TipsLab",
+      { name:"꿀팁랩", handle:"@꿀팁랩_TipsLab", cid:"UCC9TLbY1o-oGzKlRxUcRKuQ",
         url:"https://www.youtube.com/@꿀팁랩_TipsLab", c:"#ffd166" },
-      { name:"1분 용어사전", handle:"@1분사전_1minDict",
+      { name:"1분 용어사전", handle:"@1분사전_1minDict", cid:"UCCp0KdJ5ctszBv4ehth61CQ",
         url:"https://www.youtube.com/@1분사전_1minDict", c:"#7fb0ff" },
-      { name:"사운드랩", handle:"@사운드랩_SoundLab",
+      { name:"사운드랩", handle:"@사운드랩_SoundLab", cid:"UCJ2jrQVaTTwOwbkm47oR6JQ",
         url:"https://www.youtube.com/@사운드랩_SoundLab", c:"#b18cff" }
     ],
     blog: [
@@ -1754,10 +1773,7 @@ var DATA = {
     { id:"eraser", no:"④", who:"쩡이", title:"쿠팡 대체 지우개 3종 선택",
       meta:"다이소 1078068(평택·안성) 재고 없음 → 쿠팡 대체 3종 중 1종 선택 · 사진·단가 비교는 쎄컨이 보냅니다",
       links:[] },
-    { id:"mz07lf", no:"⑤", who:"코미코", title:"MZ07LF 소형 외경(0~35mm) 재설계",
-      meta:"11-30 스테이지 Z 기준 A안으로 확정 · 투자품의 PPTX v25(모바일 호환 수정본) 전달 완료 · 회사 회신 대기",
-      links:[] },
-    { id:"pancreas_v2", no:"⑥", who:"인스팅트", title:"췌장암 신호 쇼츠 v2 (비공개 검수본)",
+    { id:"pancreas_v2", no:"⑤", who:"인스팅트", title:"췌장암 신호 쇼츠 v2 (비공개 검수본)",
       meta:"11-30 15:41 [검수 요청] — 뮤즈 s05 음성·s06 사진 교체 납품 · 공개 전 확인 대기",
       links:[] }
   ],
@@ -1774,17 +1790,33 @@ var DATA = {
   ],
 
   system: [
-    { k:"제작 체제", v:"5계정 + 제작 2 · 협업 3", n:false, d:"대표 승인 · 총괄 쩡이 · 부총괄 쎄컨 · 인스팅트 조립·업로드 · 뮤즈 소재·음성 · 협업 파트너 부이·키링·학크" },
-    { k:"협업 파트너", v:"부이 · 키링 · 학크 3인", n:false, d:"11-29 연결 · 11-30 학크 통합 · Drive·GitHub로 주고받고 Gmail 초안을 Apps Script가 5분마다 자동 발송([Vooy]·[뿌이 회신]·[키링]·[Hark]) · 외부 발송은 대표·쮸 승인 전" },
+    { k:"제작 체제", v:"5계정 + 제작 2 · 협업 4 + 봇", n:false, d:"대표 승인 · 총괄 쩡이 · 부총괄 쎄컨 · 인스팅트 조립·업로드 · 뮤즈 소재·음성 · 협업 파트너 부이·키링·학크·길동 · 인프라 봇 오픈클로" },
+    { k:"협업 파트너", v:"부이 · 키링 · 학크 · 길동", n:false, d:"11-29 연결 · 11-30 학크 통합 · 12-04 길동 협업 본격화 — Drive·GitHub로 주고받고 Gmail 초안을 Apps Script가 5분마다 자동 발송([Vooy]·[뿌이 회신]·[키링]·[Hark]) · 외부 발송은 대표·쮸 승인 전" },
+    { k:"길동 협업", v:"1차 13편 완료", n:false, d:"길동(@ppppppdy1124)과 함께 골프 쇼츠 10편·유튜브 롱폼 3편 1차 제작 완료 · 골프 레슨 쇼츠 30편 1080p 재렌더링 진행 중 · 납품은 qa_gate → 크로스 검수 → 대표 승인 순서" },
+    { k:"인프라 서버", v:"OCI 오사카 Arm", n:false, d:"OpenClaw·team-hub를 돌리는 OCI 오사카 Arm 서버 · Tailscale 보안 터널로 붙이고 공인 IP는 페이지에 적지 않음 · 야간·새벽 공개 RSS 수집 03:40 · 무료 0원 락" },
+    { k:"텔레그램 봇", v:"@jjungi_pdy_bot", n:false, d:"오사카 OpenClaw에 붙인 텔레그램 1:1 DM 창구 · team-hub 전용 네임스페이스 · 팀 우편함 매시 :05·:35 경량 자동 조회 · sessions_spawn 없이 단일 실행 · 토큰은 서버 안에만 두고 공개 페이지에는 적지 않음" },
+    { k:"자동 점검", v:"link-guard 가동", n:false, d:"매일 05:30·18:20 KST 334건 URL 전수 HTTP 200 점검 · 404는 자동 수정 오더로 발주 · 4채널 제휴 링크 404 정리 진행 · 크로스 검증 1차 기계 필터(정본 v1.6.45 필수 항목) 가동" },
     { k:"피클 5계정", v:"총괄 쩡이 · 부총괄 쎄컨", n:false, d:"@pdy1124 쩡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
     { k:"QA 게이트", v:"0/9 적발 → 도입", n:true, d:"실제 납품 9편 전수 검수 후 qa_gate.py PASS 필수 규칙 못박음" },
-    { k:"리텐션 기준", v:"137편 반영", n:false, d:"4대 기준을 지침 1-13에 적용 · 제작 중 영상 전면 반영" },
-    { k:"유튜브 업로드", v:"1분사전·사운드랩 6일 공백", n:true, d:"12-02 04:20 RSS 실측 — 골프랩 11-28 22:35 · 꿀팁랩 12-01 13:40 · 1분사전·사운드랩 11-25 19:40 → 두 채널 6일째 0편 · 12-02 06:50·08:20 납품 지시" },
-    { k:"애드센스", v:"주의 필요", n:true, d:"티스토리 재심사 대기 · ads.txt 404(미게시) · 블로그스팟 ads.txt 정상 · 수익 0 USD (11-30 18:25 실측)" },
-    { k:"무인 감시", v:"가동", n:false, d:"ai-office 회신 감시 15분 · 새벽 메일 정리" }
+    { k:"리텐션 기준", v:"137편 반영", n:false, d:"4대 기준을 지침 1-13에 적용 · 표준 25초로 길이 재정의(v1.6.41)" },
+    { k:"유튜브 업로드", v:"4채널 공개 확인", n:false, d:"12-04 10:40 RSS — 꿀팁랩 12-04 06:50 · 골프랩 12-02 06:50 · 1분사전 12-02 08:07 · 사운드랩 12-02 08:30 · 12-03·12-04 새 편은 꿀팁랩 2편" },
+    { k:"애드센스", v:"재심사 대기", n:true, d:"블로그스팟·티스토리 심사 결과 대기 · 심사 중에는 스킨·제휴 링크 변경 없이 보류 · 수익 0 USD" },
+    { k:"무인 감시", v:"가동 + 자동 갱신", n:false, d:"ai-office 회신 감시 15분 · 새벽 메일 정리 · 이 페이지 GitHub Actions 자동 갱신(매일 3회)" }
   ],
 
   today: [
+    { t:"12-04 정본 v1.6.45 — 영상 비주얼·첫 화면 기준", d:"유튜브 쇼츠·사운드랩·카드뉴스·블로그 대표 이미지: 연출 컷 주인공·첫 프레임(0.0~0.2초)·썸네일은 여성 중심, 과감·섹시 톤(노출·성적 암시 금지) · 1-48 슬림 컨텍스트 · 1-50 6대 원칙·실사 영상 포맷 고정 · 외부 생성 API 배제·즉시 실행 · URL HTTP 200 실측 강제 · 5계정 위임형 구조 전환(Drive version 333)" },
+    { t:"12-04 link-guard URL 전수 점검 구축", d:"매일 05:30·18:20 KST 334건 전수 HTTP 200 점검 · 404 자동 수정 오더 발주 · 4채널 제휴 링크 404 정리 진행 중" },
+    { t:"12-04 쇼츠 4편 검수 PASS · 승인 대기", d:"김건희 선고 v4 · 구룡마을 판결 v2 · 에너지바우처 v2 · 상습 무인단속 v2 — 크로스 검수까지 통과 · 대표 최종 승인만 남음" },
+    { t:"12-04 오사카 OpenClaw 팀 합류", d:"텔레그램 @jjungi_pdy_bot — team-hub 전용 네임스페이스·팀 우편함 매시 :05·:35 자동 조회 · 무료 0원 락 · 03:40 공개 RSS 수집 · whisper-svc 가동 · sessions_spawn 없이 단일 실행 · 쇼츠 기계적 1차 필터" },
+    { t:"12-04 길동 협업 1차 13편", d:"길동(@ppppppdy1124)과 골프 쇼츠 10편·유튜브 롱폼 3편 1차 제작 완료 · 골프 레슨 쇼츠 30편 1080p 재렌더링 진행 중 · 납품은 qa_gate → 크로스 검수 → 대표 승인" },
+    { t:"12-04 여자 프로골퍼 CC BY 쇼츠 파일럿 착수", d:"안신애·박결·유현주 3편 — Wikimedia Commons CC BY / CC BY-SA 검증 소스만 사용 · 0.5x 슬로우모션·사진 줌패닝 + 스윙·루틴 해설 · 출처 표기 필수 · 한국 16명 + 해외 9명 25명 풀" },
+    { t:"12-04 사운드랩 여행 테마 롱폼 확정", d:"세계 랜드마크 야경 10편 + 자연경관·휴양지·이집트를 나라·지역별로 세분화해 분위기에 맞는 신규 음원을 매칭 · 기존 17분 재즈·클래식 롱폼 포맷을 확장해 상시 트랙으로 운영" },
+    { t:"12-04 KDP 첫 책 출간 완료", d:"The 15-Minute AI Workflow — 12-03 22:48 Kindle판 판매 시작 · 23:55 페이퍼백 출간(KDP 심사 통과) · 로열티·세금(W-8BEN)·AI 활용 규정 정리까지 완료" },
+    { t:"12-04 life-radar 실데이터 커밋", d:"12-04 08:24 ECOS 거시지표(기준금리 3.25%·물가 2.7%·원/달러 1,326.10원) · 금감원 finlife·한국은행 ecos 실연동 · 9개 데이터셋 전량 live 전환 · 수집기 필터 수정 · Pages deploy success" },
+    { t:"12-02 이집트 1화면 통역 웹앱 라이브", d:"egypt/ — 음성인식·Gemini 이집트 구어체·무료 폴백·내장 문구 14종 · 폰 실기 마이크·ar-EG TTS 확인 항목" },
+    { t:"12-04 페이지 자동 갱신 구축", d:"이 페이지 — 유튜브 4채널 RSS·블로그 3곳 RSS·GitHub public API를 매일 06:30·12:30·20:30 KST에 실측해 data/live-status.json 자동 커밋 · 실패한 소스는 직전 값 유지" },
+    { t:"12-02 이집트 1화면 통역 웹앱 개발", d:"음성인식 → Gemini 이집트 구어체 변환·발음 표기·무료 모드 폴백 · 아랍어 크게 보기 화면 밝은 색으로 정리 · 모델 체인 폴백 보강" },
     { t:"12-02 05:56 대표 지시 — 제작 기준 '수익성 최우선' 전면 수정(정본 v1.6.37)", d:"판정 축 3개(애드센스 승인·유지 / 트래픽 / 제휴 전환) 중 하나도 기여 못 하면 수익성 0 판정 → 반려·재제작 · 블로그스팟 애드센스 반려 2사유(가치 없는 콘텐츠·게시자 콘텐츠 없는 화면 광고) 대응 · 기존 발행분 전수 소급 수정(블스 스킨→블스 글→티스토리 12편→네이버→유튜브 고정댓글) · 회신에 revenue_check·monetization_check·ai_use_checkbox 값 필수, hold는 공개 불가" },
     { t:"12-02 발행 실측(06:55) — 블로그 2/3 · 유튜브 1/2", d:"블로그스팟 06:09(이미지 4장) · 네이버 06:22 공개, 티스토리 06:00~06:30 창 0건(이틀 연속) · 골프랩은 06:50에 칩샷 편이 공개됐고 어프로치 v5는 미공개 · 꿀팁랩 06:50 공개 0건 · 인스팅트 [완료] 회신 0건" },
     { t:"12-02 새벽 전수 점검 — 어프로치 v5 훅 0초 결함 확인", d:"v5 31.69초·MD5 b581c1f1… 재다운로드 대조 · 0.0~0.97초에 훅 없고 1.0초부터 나옴(대표 20:46 지적과 일치) · 06:50 발행은 유지하고 0초부터 훅 보이게 보정 지시 · 인스팅트는 아직 미업로드(22:35 인수인계와 일치)" },
@@ -1844,19 +1876,17 @@ var DATA = {
     { t:"스레드 @pparkdoo AI 팀 협업 3단 타래 게시", d:"\"AI끼리 역할 나눠서\" 1/3~3/3 공개 확인 (threads.com/@pparkdoo/post/DgV2oJLk35y · 11-30 07:01)" },
     { t:"오늘 블로그 3곳 발행 확인", d:"블로그스팟 03:16 EBS AI이솦 무료 40,000토큰 · 네이버 07:16 오일 성냥 · 티스토리 08:10 EBS AI이솦 20분 (RSS·feed 실측)" },
     { t:"shorts.html v3.9.10 → v3.9.19 10연속 개선 배포", d:"사진↔자막 1:1 고정 · 3D 자막 얼굴 회피(26%→13%) · 멀티 클립 하이라이트 · N장=N컷×5초 · 화면 맞춤(원본 안 잘리게) · 슬림 광고 띠 · 통영상 전 컷 분할 · 사진 모드 25초 타임아웃" },
-    { t:"MZ07LF 투자품의 PPTX v25 A안 완성·전달", d:"스테이지 Z 기준 재설계 A안 · 모바일 호환 수정본까지 전달 (11-30 09:27)" },
     { t:"AutoClip v2 완성 · 클론 팀 병렬 실행", d:"쎄컨·찌니·쮸·써니 병렬 실행 · 본캐 통합 보고 (11-30 08:58)" },
     { t:"르네(rene.co) 가입 · WhatsApp 연동 · 찌니 우편함 실배포", d:"Cloudflare 127/127 테스트 통과 · 르네 주간 무료 한도 매주 월 09:00 KST 리셋 (11-30 09:07)" },
     { t:"우리 코퍼레이션 우편함 개통", d:"찌니 우편함 방 Z3QNuJq4zGec · 본캐 열쇠 연결(id 3) · 30분 감시 액션 등록 · 18:25 확인 새 메시지 0건" },
     { t:"three.js 교토 야경 루프 완성 전달", d:"사운드랩 3D 무드 소재 · Flow 크레딧 12개 사용 승인분 (11-30 09:52)" },
     { t:"바이럴 훅·숏폼 패턴 PDF 2종 전수 분석", d:"1,000 Viral Hooks(63쪽) + 숏폼 패턴 20가지(119쪽) → 바이럴 훅 50선·40초 반전 비트시트" },
-    { t:"조이텔 eSIM 3회선 안면인증 미열림 대응", d:"개통문의 메일 발송(10:55) → joytel.kr 16:23 회신 수신 · 대체 개통/콜백 확인 중" },
-    { t:"11-30 18:21 유튜브 실측", d:"4채널 누적 57,759회 · 구독 62명 · 오늘 신규 공개 0편 (전일 56,962회 → +797)" },
+    { t:"조이텔 eSIM 3회선 안면인증 미열림 대응", d:"개통문의 메일 발송(10:55) → joytel.kr 16:23 회신 수신 · 대체 개통/콜백 확인 중" }
   ],
 
   guides: [
     { n:"①", t:"137편 리텐션 4대 기준",
-      d:"원포인트 1결론(목록형·뉴스 나열 금지) · 실패 상황+구체적 수치 · 숏폼 32~52초 · 사운드랩 클릭형 패키징",
+      d:"원포인트 1결론(목록형·뉴스 나열 금지) · 실패 상황+구체적 수치 · 숏폼 25초 표준(20~28초) · 사운드랩 클릭형 패키징",
       e:"137편 실측 분석 → 인스팅트·뮤즈 지침 1-13 동시 반영 (11-28)" },
     { n:"②", t:"영상·대본·AI음성 3중 일치",
       d:"숫자 훅 = 본문 항목 수 기계 일치 · 문장별 음성+강제정렬(무음 0.16~0.3초) · 단일 TTS 모델 파라미터 고정",
@@ -1864,9 +1894,9 @@ var DATA = {
     { n:"③", t:"대표 승인 전 업로드 0건",
       d:"공개·비공개·예약 전부 승인 후 인스팅트만 업로드 · 납품 전 qa_gate.py PASS 필수",
       e:"결재라인 마지막 = 대표 (최종 승인자)" },
-    { n:"④", t:"수익성 채널별 역할 — 지침 v1.6.7",
-      d:"쇼츠 = 조회·구독 / 스레드 = 제휴 수익 1순위 / 네이버 블로그 = 무인 발행 대비",
-      e:"11-29 07:48 대표 확정 → 공용 정본·통합지침 v1.6.7 반영 · 인스팅트·뮤즈 전파(07:55)" }
+    { n:"④", t:"수익성 채널별 역할 — 지침 v1.6.45",
+      d:"쇼츠 = 조회·구독(25초) / 스레드 = 제휴 수익 1순위 / 네이버 블로그 = 무인 발행 대비 · 1-50 6대 원칙(실사 영상 포맷 고정·여성 주인공·첫 프레임 기준·슬림 컨텍스트·외부 생성 API 배제·즉시 실행)",
+      e:"12-04 07:17 정본 v1.6.45 보완 2 — 1-48 슬림 컨텍스트 · 1-50 R⑨ 실사 영상 포맷 · 1-51 영상 비주얼·첫 화면 기준" }
   ],
 
   stack: [
@@ -1897,6 +1927,12 @@ var DATA = {
       { n:"Gmail 임시보관함", s:"제목 [Vooy]·[뿌이 회신]·[키링]·[Hark] 초안만 자동 발송" },
       { n:"Google Drive · GitHub", s:"부이·키링·학크 공통 작업 경로 · 산출물 적재" },
       { n:"학크 (Hark)", s:"정식 협업 파트너 — Google·GitHub 자동화 스크립트·도구 개발 · [Hark] Draft 5분 자동발송" }
+    ] },
+    { g:"인프라 · 봇", c:"#ffb454", d:"OCI 오사카 Arm 서버에서 도는 무료 0원 봇 — 팀 우편함·공개 RSS를 담당", tools:[
+      { n:"OpenClaw 봇", s:"@jjungi_pdy_bot · 텔레그램 1:1 DM" },
+      { n:"OCI 오사카 Arm", s:"OpenClaw·team-hub 호스팅 · Tailscale 터널" },
+      { n:"team-hub", s:"파트너 분리 토큰 · 03:40 RSS 수집" },
+      { n:"찌니 우편함", s:"30분 간격 조회·보고" }
     ] },
     { g:"제작 파트너", c:"#8b8cff", d:"실제 조립·소재 생산 — 멀티배포는 피클/Metricool", tools:[
       { n:"Instinct", s:"ffmpeg 조립 · 검사 · 유튜브·블로그 업로드" },
@@ -2023,7 +2059,29 @@ var PEOPLE = {
           ["첫 일감","OpenJarvis 기술 검토 — 제출본은 쎄컨 검증 후 피클 검수"],
           ["한도","외부 메일 발송·결제·예약·공개 업로드는 대표·쮸 승인 전 금지"]],
     links:[["적용 지침","#guideList"],["사용 툴 · 계정","#stack"]],
-    say:["스크립트 올렸습니다","GitHub에 커밋했습니다","자동화 붙여 두겠습니다"] }
+    say:["스크립트 올렸습니다","GitHub에 커밋했습니다","자동화 붙여 두겠습니다"] },
+
+  /* v3.9.28 — 길동(협업 멤버)과 오사카 OCI Arm 서버의 OpenClaw 봇.
+     공개 페이지이므로 서버 IP·토큰·전화번호는 적지 않고 이름·역할·연동 상태만 적는다. */
+  gildong:{ name:"길동", short:"길동", alt:"Gildong", handle:"@ppppppdy1124", role:"협업 파트너 · 골프 쇼츠·롱폼", color:"#c7f464", kind:"partner", badge:"PARTNER",
+    initials:"길",
+    rows:[["계정","@ppppppdy1124 · 협업 멤버"],
+          ["맡은 것","골프 쇼츠·유튜브 롱폼 제작 — 1차 골프 쇼츠 10편·롱폼 3편 완료"],
+          ["진행","골프 레슨 쇼츠 30편 1080p 재렌더링 중"],
+          ["검수","납품 전 qa_gate → 쎄컨 QA → 크로스 검수 → 대표 최종 승인"],
+          ["보고","결과는 본캐 @pdy1124 단일 창구로 취합"]],
+    links:[["제작물 미리보기","#prev"],["적용 지침","#guideList"]],
+    say:["골프 쇼츠 10편 1차 완료했습니다","레슨 30편 1080p로 재렌더링 중입니다","롱폼 3편도 같이 올렸습니다"] },
+
+  openclaw:{ name:"오픈클로", short:"오픈클로", alt:"OpenClaw", role:"인프라 봇 · 공개 RSS 수집", color:"#9be5ff", kind:"partner", badge:"BOT",
+    initials:"클",
+    rows:[["이름","오픈클로 (OpenClaw) — 텔레그램 봇 @jjungi_pdy_bot"],
+          ["서버","OCI 오사카 Arm 서버 — Tailscale 보안 터널로 연결(공인 IP는 표기하지 않음)"],
+          ["연결","team-hub 전용 네임스페이스 · 팀 우편함 매시 :05·:35 경량 자동 조회"],
+          ["맡은 것","03:40 야간 공개 RSS 수집 · 쇼츠 1차 기계 필터(정본 v1.6.45 필수 항목) · whisper-svc 가동"],
+          ["한도","sessions_spawn 없이 단일 실행 · 무료 0원 락 · 개인정보·사내 자료 투입 금지"]],
+    links:[["시스템 상태","#sys"],["적용 지침","#guideList"]],
+    say:["03:40 공개 RSS 수집 완료","우편함 :05 점검 — 새 메시지 없음","1차 필터 통과 3편 / 반려 1편"] }
 };
 
 var ZONES = {
@@ -2051,7 +2109,7 @@ var ZONES = {
 };
 
 var SCENE_ZONES = ["meet","lounge","tips","dict","sound","ssada","golf"];
-var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","instinct","muse","vooy","keyring","hark","meet","lounge","tips","dict","sound","ssada","golf"];
+var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","instinct","muse","vooy","keyring","hark","gildong","openclaw","meet","lounge","tips","dict","sound","ssada","golf"];
 
 /* 좌표: 장면 대비 % (바닥 기준점 · 캐릭터는 그 위에 서 있음) */
 var SPOT = {
@@ -2619,7 +2677,8 @@ function tileHTML(id){
     : id === "instinct" ? "검수대기 → 업로드 큐"
     : id === "secon" ? "작업요약_인수인계/"
     : id === "bro" ? "대표 보고 · 지시 전달"
-    : (id === "vooy" || id === "keyring" || id === "hark") ? "Gmail 초안 → 5분 자동발송"
+    : (id === "vooy" || id === "keyring" || id === "hark" || id === "gildong") ? "Gmail 초안 → 5분 자동발송"
+    : id === "openclaw" ? "team-hub · 우편함 :05·:35"
     : "메일 허브 · 변경점만";
   return '<button class="tm" data-id="'+id+'" style="--c:'+p.color+'" type="button">'+av+
     '<span><b>'+p.name+'</b>'+(p.handle ? '<em class="id">'+p.handle+'</em>' : '')+
@@ -2632,7 +2691,8 @@ function renderTeam(){
     { t:"최종 승인자", c:"#ffd166", ids:["ceo"], cls:"t5" },
     { t:"피클 5계정", c:"#5aa2ff", note:"총괄·부총괄 · 보고 창구 · 부캐 3계정", ids:["bro","secon","c1","c2","c3"], cls:"t5" },
     { t:"제작 파트너", c:"#8b8cff", ids:["instinct","muse"], cls:"t5" },
-    { t:"협업 파트너", c:"#ffb454", note:"부이(뿌이)·키링(링이)·학크(Hark) — Drive·GitHub 작업 · 메일은 초안까지 (5분 자동 발송)", ids:["vooy","keyring","hark"], cls:"t3" }
+    { t:"협업 파트너", c:"#ffb454", note:"부이(뿌이)·키링(링이)·학크(Hark)·길동 — Drive·GitHub 작업 · 메일은 초안까지 (5분 자동 발송)", ids:["vooy","keyring","hark","gildong"], cls:"t3" },
+    { t:"인프라 봇 · 서버", c:"#9be5ff", note:"OCI 오사카 Arm · OpenClaw · team-hub · 03:40 공개 RSS 수집 — 단일 실행 · 무료 0원 락", ids:["openclaw"], cls:"t5" }
   ];
   var html = "";
   for (var g=0;g<groups.length;g++){
@@ -2703,8 +2763,8 @@ function buildKpi(){
       d:(cutWho.length ? cutWho.join(" · ") : "클린 컷") + " (1080×1920) · 나머지는 대본·콘티 단계",
       go:"제작물 미리보기 열기" },
     { k:"channels", c:"#4ade80", v:String(pub), u:"편 공개",
-      t:"12-02 06:50 골프·꿀팁 2편 예정",
-      d:"1분사전·사운드랩 6일째 0편 · 12-02 06:50·08:20 납품 지시",
+      t:"최근 3일 공개 편수",
+      d:"꿀팁랩 12-04 06:50 · 골프랩 12-02 06:50 · 1분사전 12-02 08:07 · 사운드랩 12-02 08:30",
       go:"4채널 · 블로그 바로가기" },
     { k:"approve", c:"#ffd166", v:String(wait), u:"건 대기",
       t:"승인 후 업로드·발행 원칙",
@@ -2885,6 +2945,121 @@ function renderBlogs(){
       : '<div class="brow">'+inner+'</div>';
   }
   document.getElementById("blogList").innerHTML = html;
+}
+
+/* =========================================================
+   v3.9.28 — 무인 자동 갱신
+   data/live-status.json 은 GitHub Actions(_tools/auto_update.py)가 매일
+   06:30·12:30·20:30 KST에 유튜브 4채널 RSS · 블로그 3곳 RSS · GitHub public API를
+   실측해 자동 커밋한다. 페이지는 열 때 이 파일을 읽고, 실패하면 내장 DATA로 조용히 돌아간다.
+   ========================================================= */
+function liveKst(iso){
+  if (!iso) return "—";
+  var t = Date.parse(iso);
+  if (isNaN(t)) return String(iso);
+  var k = new Date(t + 9*3600*1000);
+  return two(k.getUTCMonth()+1) + "-" + two(k.getUTCDate()) + " " + two(k.getUTCHours()) + ":" + two(k.getUTCMinutes());
+}
+function liveRow(name, badgeTxt, badgeOk, title, url, sub){
+  var head = '<div class="sys-top"><b>'+esc(name)+'</b><span class="bdg '+(badgeOk ? "ok" : "wait")+'">'+esc(badgeTxt)+'</span></div>';
+  var body = url
+    ? '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+'</a>'
+    : esc(title);
+  return '<div class="sys-row">'+head+'<em>'+body+(sub ? ' · '+esc(sub) : '')+'</em></div>';
+}
+function renderLive(st){
+  var host = document.getElementById("liveList");
+  var top = document.getElementById("liveStampTop");
+  if (!host) return;
+  if (!st || !st.generatedAt){
+    host.innerHTML = '<div class="sys-row"><div class="sys-top"><b>자동 갱신</b><span class="bdg wait">대기</span></div>'+
+      '<em>live-status.json을 불러오지 못해 내장 스냅샷('+esc(DATA.stamp)+' KST)으로 표시합니다 · GitHub Actions가 매일 06:30·12:30·20:30 KST에 다시 채웁니다</em></div>';
+    if (top) top.textContent = "내장 스냅샷";
+    return;
+  }
+  var when = liveKst(st.generatedAt);
+  var side = document.getElementById("liveStamp");
+  if (side) side.textContent = when + " KST";
+  if (top) top.textContent = when;
+
+  var html = "";
+  function group(title, rows){
+    if (!rows) return;
+    html += '<div class="live-g"><b class="live-gh">'+esc(title)+'</b>'+rows+'</div>';
+  }
+
+  if (st.team && st.team.length){
+    var tr = "";
+    for (var i=0;i<st.team.length;i++){
+      var t = st.team[i];
+      var on = (t.state === "가동" || t.state === "진행" || t.state === "완료");
+      tr += '<div class="sys-row"><div class="sys-top"><b>'+esc(t.name)+'</b><span class="bdg '+(on ? "ok" : "wait")+'">'+esc(t.state)+'</span></div><em>'+esc(t.role)+'</em></div>';
+    }
+    group("팀 구조 · 역할", tr);
+  }
+
+  if (st.youtube && st.youtube.length){
+    var yr = "";
+    for (var y=0;y<st.youtube.length;y++){
+      var c = st.youtube[y], l = c.latest || {};
+      yr += liveRow(c.name, c.ok ? liveKst(l.published) : "이전 값 유지", !!c.ok,
+        l.title || "—", l.url || c.url, c.ok ? "" : (c.error || "RSS 응답 없음"));
+    }
+    group("유튜브 4채널 · 최신 공개", yr);
+  }
+
+  if (st.blogs && st.blogs.length){
+    var br = "";
+    for (var b=0;b<st.blogs.length;b++){
+      var g = st.blogs[b], gl = g.latest || {};
+      br += liveRow(g.name, g.ok ? liveKst(gl.published) : "이전 값 유지", !!g.ok,
+        gl.title || "—", gl.url || g.url, g.ok ? "" : (g.error || "RSS 응답 없음"));
+    }
+    group("블로그 3곳 · 최신 발행", br);
+  }
+
+  if (st.github && st.github.length){
+    var gr = "";
+    for (var k=0;k<st.github.length;k++){
+      var r = st.github[k], cm = r.commit || {}, wf = r.workflow || {};
+      var wfTxt = wf.conclusion ? (wf.name + " · " + wf.conclusion) : "";
+      gr += liveRow(r.repo, r.ok ? liveKst(cm.date) : "이전 값 유지", !!r.ok,
+        cm.message || "—", r.url, [cm.sha ? cm.sha.slice(0,7) : "", wfTxt].filter(function(x){return !!x;}).join(" · "));
+    }
+    group("GitHub public 저장소 · 최신 커밋", gr);
+  }
+
+  if (st.projects && st.projects.length){
+    var pr = "";
+    for (var p=0;p<st.projects.length;p++){
+      var pj = st.projects[p];
+      pr += '<div class="sys-row"><div class="sys-top"><b>'+esc(pj.name)+'</b><span class="bdg '+(pj.state === "완료" || pj.state === "가동" ? "ok" : "wait")+'">'+esc(pj.state)+'</span></div><em>'+esc(pj.note)+'</em></div>';
+    }
+    group("진행 · 완료 프로젝트", pr);
+  }
+
+  var fail = [];
+  var S = st.sources || {};
+  for (var key in S) if (S.hasOwnProperty(key) && S[key] && S[key].ok === false) fail.push(key);
+  html += '<p class="cap" style="margin:10px 0 0">자동 갱신 '+esc(when)+' KST · '
+    + (fail.length ? ('직전 값 유지 소스: '+esc(fail.join(" · "))) : '모든 소스 실측 성공')
+    + ' · 다음 회차 06:30 / 12:30 / 20:30 KST</p>';
+  host.innerHTML = html;
+}
+function loadLive(){
+  try {
+    if (!window.fetch) { renderLive(null); return; }
+    fetch("data/live-status.json", { cache: "no-store" }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(st){
+      renderLive(st);
+    }).catch(function(){
+      renderLive(null);
+    });
+  } catch (e) {
+    renderLive(null);
+  }
 }
 
 function fmtLeft(ms){
@@ -3636,6 +3811,7 @@ function pvDecide(d){
 renderQuick();
 renderVideos();
 renderBlogs();
+loadLive();
 renderSched();
 renderSys();
 renderToday();
