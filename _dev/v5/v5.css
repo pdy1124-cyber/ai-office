@@ -3,7 +3,7 @@
    ══════════════════════════════════════════════════════════ */
 .hero{--mint:#7ff0d4;--teal2:#37e0c6}
 .hero .world{
-  position:absolute;inset:0;z-index:2;transform-origin:0 0;
+  position:absolute;inset:0;z-index:2;transform-origin:0 0;overflow:hidden;
   transition:transform 1.7s cubic-bezier(.42,.03,.26,1);
   will-change:transform;
 }
