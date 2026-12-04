@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v5.0.0 · 12-04 필드 라운드 대시보드 · 무인 자동 갱신</title>
-<meta name="description" content="Park Lab AI Office v5.0.0 — 필드 위 캐릭터가 직접 티샷·카트 이동·아이언·퍼팅·보고까지 5단계 라운드를 도는 팀 대시보드. 유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하고, 결재라인·승인 대기 현황을 한 화면에 보여줍니다.">
+<title>Park Lab AI Office v6.0.0 · 12-04 실사 라운드 대시보드 · 무인 자동 갱신</title>
+<meta name="description" content="Park Lab AI Office v6.0.0 — 실제 Google Flow 실사 영상으로 티샷·카트 이동·아이언·퍼팅·보고까지 5단계 라운드를 도는 팀 대시보드. 유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하고, 결재라인·승인 대기 현황을 한 화면에 보여줍니다.">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v5.0.0 · 12-04 필드 라운드 대시보드">
+<meta property="og:title" content="Park Lab AI Office v6.0.0 · 12-04 실사 라운드 대시보드">
 <meta property="og:description" content="유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하는 Park Lab 팀 대시보드 — 결재라인·승인 대기 현황·자체 도구 바로가기.">
 <meta property="og:image" content="assets/golf_bg_v5.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
@@ -1941,8 +1941,39 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   .hero .gd-bag{display:none}
   .hero .hero-foot{order:4}
 }
+/* ══ v6.0 — 실사 Flow 5단계 영상 무대 ══ */
+.hero.v6 .world .bg,.hero.v6 .marks,.hero.v6 .cart,.hero.v6 .walkers,.hero.v6 .ceo,.hero.v6 .fx{display:none !important}
+.hero .stagev{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0a0f14}
+.hero .stagev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  opacity:0;transition:opacity 1s ease;filter:saturate(1.06) contrast(1.05) brightness(.97)}
+.hero .stagev video.on{opacity:1;animation:svDrift 26s ease-in-out infinite alternate}
+@keyframes svDrift{0%{transform:scale(1.02)}100%{transform:scale(1.075)}}
+/* ── v6 캐릭터 · 캐디 명패 도크 ── */
+.hero .castdock{position:absolute;z-index:9;left:50%;transform:translateX(-50%);bottom:max(44px,6.2vh);
+  display:flex;align-items:center;gap:3px;padding:5px 6px;border-radius:13px;max-width:calc(100% - 330px);
+  background:rgba(7,12,19,.5);border:1px solid rgba(255,255,255,.14);overflow-x:auto;scrollbar-width:none;
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 20px 40px -28px #000,inset 0 1px 0 rgba(255,255,255,.06)}
+.hero .castdock::-webkit-scrollbar{display:none}
+.hero .castdock button{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding:4px 9px 4px 5px;border-radius:9px;
+  border:1px solid transparent;background:transparent;color:#e6eefa;font-family:inherit;font-size:10.5px;font-weight:700;
+  cursor:pointer;transition:.16s;white-space:nowrap}
+.hero .castdock button:hover{background:rgba(255,255,255,.12);border-color:rgba(127,240,212,.4);color:#fff}
+.hero .castdock i{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+  font-size:8px;font-weight:800;color:#06121d;background:var(--c,#7ff0d4);flex:0 0 auto}
+.hero .castdock b{font-weight:800}
+.hero .castdock em{font-style:normal;font-size:8.5px;font-weight:600;color:#9fb0c6}
+.hero .castdock button.caddy em{color:#9ff5e4}
+.hero .castdock .cw{width:1px;height:16px;background:rgba(255,255,255,.16);margin:0 2px;flex:0 0 auto}
+@media (max-width:1180px){.hero .castdock{max-width:calc(100% - 300px)}.hero .castdock em{display:none}}
+@media (max-width:860px){
+  .hero .castdock{left:8px;right:8px;transform:none;bottom:52px;max-width:none;padding:4px 5px;gap:2px}
+  .hero .castdock button{font-size:10px;padding:3px 7px 3px 4px}
+}
+
 @media (prefers-reduced-motion:reduce){
   .hero .world,.hero .walker,.hero .cart{transition:none !important}
+  .hero .stagev video{animation:none !important;transition:none !important}
   .hero .walker.walking .w-fig,.hero .cart.rolling .wheel,.hero .putt-svg path{animation:none !important}
   .hero .grain{display:none}
 }
@@ -1951,8 +1982,15 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 </head>
 <body>
   <!-- ══ v5.0 필드 위 라운드 무대 ══ -->
-  <header class="hero" id="scene">
+  <header class="hero v6" id="scene">
     <div class="world" id="world">
+      <div class="stagev" id="stagev" aria-hidden="true">
+        <video class="sv on" data-ph="0" src="assets/videos/v6_ph1.mp4" muted loop playsinline preload="auto"></video>
+        <video class="sv" data-ph="1" src="assets/videos/v6_ph2.mp4" muted loop playsinline preload="auto"></video>
+        <video class="sv" data-ph="2" src="assets/videos/v6_ph3.mp4" muted loop playsinline preload="auto"></video>
+        <video class="sv" data-ph="3" src="assets/videos/v6_ph4.mp4" muted loop playsinline preload="auto"></video>
+        <video class="sv" data-ph="4" src="assets/videos/v6_ph5.mp4" muted loop playsinline preload="auto"></video>
+      </div>
       <img class="bg" id="bg" src="assets/golf_bg_v5.webp" alt="햇살 좋은 야외 골프장 — 클럽하우스 테라스, 페어웨이, 퍼팅 그린" width="1672" height="941" decoding="async">
       <div class="grade" aria-hidden="true"></div>
       <div class="marks" aria-hidden="true">
@@ -2033,10 +2071,12 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       </span>
     </button>
 
+    <div class="castdock" id="castdock" aria-label="캐릭터 · 캐디 명패 — 누르면 상세가 열립니다"></div>
+
     <div class="hero-foot">
       <div class="fstamp">데이터 기준 <b id="stamp">—</b> <span class="sep">KST</span><span class="sep">·</span><span id="today">—</span></div>
       <div class="fhud"><span id="hudK">⛳ 1/5</span><b id="hudPath">티샷 · 쓩 드라이버</b><span class="fclock" id="clock">--:--:--</span></div>
-      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v5.0.0</span></div>
+      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v6.0.0</span></div>
     </div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2463,6 +2503,7 @@ var DATA = {
   ],
 
   today: [
+    { t:"12-04 실사 Flow 무대 전면 개편 (v6.0.0)", d:"index.html 첫 화면 — 2D 정지 캐릭터·SVG 카트를 걷어내고 Google Flow 실사 영상 5편(① 티샷 → ② 카트 이동 → ③ 아이언 → ④ 퍼팅 홀인 → ⑤ 보고·감싸주기)이 무대 전면에서 부드럽게 교차 전환·루프 재생 · 진행 레일·스킵·정지·단계 점프와 영상 재생 완전 동기화 · 하단 캐릭터·캐디 길동 명패 도크(클릭 시 상세 드로어) · H.264 1280×720 무음 최적화(assets/videos/v6_ph1~5.mp4) · 기존 부스 4·존 칩 7·승인 모달·data/live-status.json 자동 갱신 유지" },
     { t:"12-04 필드 라운드 전면 개편 (v5.0.0)", d:"index.html 첫 화면 — 별도 LIVE 영상 박스 제거, 필드 위 캐릭터가 직접 치는 5단계 라운드(① 티샷 → ② 카트 이동 → ③ 세컨샷 → ④ 퍼팅 → ⑤ 보고, 자동 루프·단계 스킵·진행 레일) · 4인 + 길동 캐디 + 대표(보고 수신) · 누끼 정리한 전신 캐릭터 6종(assets/full/v5) · SVG 골프카트(탑승·주행·바퀴 회전) · 공 궤적·임팩트 버스트·그린 리딩 라인·홀컵 · 원거리 깃대 제거 후 직접 그린 깃대 · data/live-status.json 로더·승인 모달·상세 드로어·부스 4·존 칩 유지" },
     { t:"12-04 필드 라운드 전면 개편 (v5.0.0)", d:"index.html 첫 화면 — 별도 LIVE 영상 박스 제거, 필드 위 캐릭터가 직접 치는 5단계 라운드(① 티샷 → ② 카트 이동 → ③ 세컨샷 → ④ 퍼팅 → ⑤ 보고, 자동 루프·단계 스킵·진행 레일) · 4인 + 길동 캐디 + 대표(보고 수신) · 누끼 정리한 전신 캐릭터 6종(assets/full/v5) · SVG 골프카트(탑승·주행·바퀴 회전) · 공 궤적·임팩트 버스트·그린 리딩 라인·홀컵 · 원거리 깃대 제거 후 직접 그린 깃대 · data/live-status.json 로더·승인 모달·상세 드로어·부스 4·존 칩 유지" },
     { t:"12-04 첫 화면 풀스크린 골프장 개편 (v4.0.0)", d:"index.html 첫 화면을 100vh 야외 필드 무대로 교체 — AI OFFICE · 12-04 · 도구 3종 · 다크 글래스 부스 4(주식 트래커·골프카트·내보험사용법·인스타그램) · 캐릭터 명패 · data/ 기준 시각 · 실사 여성 골퍼 영상 4종(카트·드라이버·아이언·퍼팅)을 필드 라이브 캠으로 적용(H.264 960×540·무음·루프·총 1.8MB) · data/live-status.json 로더·승인 모달·기존 링크 로직 유지" },
@@ -3309,6 +3350,8 @@ function confettiAt(x, y){
 /* ── 카메라 ── */
 var curCam = null;
 function setCam(pt, ms){
+  /* v6 — 무대는 실사 영상이 전면을 채우므로 카메라 줌 변환 없음 */
+  if (stage && stage.classList.contains("v6")) return;
   var W = world.clientWidth, H = world.clientHeight;
   if (!W || !H) return;
   var s = pt.s || 1.2;
@@ -3492,10 +3535,41 @@ function goPhase(i){
   var holeEl = document.getElementById("railHole");
   if (holeEl) holeEl.textContent = (i+1) + "/5";
   renderFlow(pt.tl, false);
+  if (VIDS.length) showVid(i);
   PH_RUN[pt.id]();
   if (roundOn){
     phTimer = setTimeout(function(){ goPhase(i + 1); }, pt.dur);
   }
+}
+
+/* ── v6 — 실사 영상 5단계 전환·재생 동기화 ── */
+var VIDS = [];
+function collectVids(){ VIDS = [].slice.call(document.querySelectorAll("#stagev video")); }
+function playVid(v){ if (!v) return; try { var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+function showVid(i){
+  if (!VIDS.length) return;
+  for (var k=0;k<VIDS.length;k++){
+    var v = VIDS[k], on = k === i;
+    v.classList.toggle("on", on);
+    if (on){ try { v.currentTime = 0; } catch(e){} playVid(v); }
+    else { try { v.pause(); } catch(e){} }
+  }
+}
+function buildCastDock(){
+  var host = document.getElementById("castdock"); if (!host) return;
+  var ids = TOUR.concat(["ceo"]);
+  ids.forEach(function(id){
+    var c = id === "ceo" ? { name:"대표", role:"최종 승인자", color:"#ffd166" } : CAST[id];
+    if (!c) return;
+    if (id === "ceo"){ var z = document.createElement("span"); z.className = "cw"; host.appendChild(z); }
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("data-id", id);
+    if (id === "gildong") b.className = "caddy";
+    b.style.setProperty("--c", c.color);
+    b.innerHTML = '<i aria-hidden="true">'+(id === "ceo" ? "代" : c.name.slice(0,1))+'</i><b>'+c.name+'</b><em>'+c.role+'</em>';
+    b.addEventListener("click", function(){ select(id); });
+    host.appendChild(b);
+  });
 }
 
 function startRound(){
@@ -3522,6 +3596,10 @@ function setRoundOn(on){
     auto.setAttribute("aria-pressed", roundOn ? "true" : "false");
   }
   clearTimeout(phTimer);
+  if (VIDS.length){
+    if (roundOn && curPh >= 0) playVid(VIDS[curPh]);
+    else for (var k=0;k<VIDS.length;k++){ try { VIDS[k].pause(); } catch(e){} }
+  }
   if (roundOn && curPh >= 0){
     phTimer = setTimeout(function(){ goPhase(curPh + 1); }, 1400);
   }
@@ -4108,7 +4186,8 @@ document.getElementById("boardStamp").textContent = "스냅샷 " + DATA.stamp + 
 document.getElementById("ceoDesk").addEventListener("click", function(){ select("ceo"); });
 
 buildStations();
-buildActors();
+if (stage && stage.classList.contains("v6")){ collectVids(); buildCastDock(); }
+else buildActors();
 buildChips();
 renderStack();
 renderTeam();
