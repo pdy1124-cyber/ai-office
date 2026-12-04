@@ -1516,7 +1516,7 @@ body.still .walker .w-fig{animation:none !important}
   <section class="stack" id="stack" aria-label="적용 중인 핵심 지침과 사용 툴">
     <div class="stack-h">
       <div>
-        <h2>적용 중인 핵심 지침 &amp; 사용 툴 <span class="tag">지침 v1.6.38 · 12-02 06:15</span></h2>
+        <h2>적용 중인 핵심 지침 &amp; 사용 툴 <span class="tag">지침 v1.6.45 · 12-04 07:17</span></h2>
         <p>지침서에 못 박은 제작 기준과, 실제로 돌고 있는 계정·검수기·작업 허브입니다.
           <b style="color:var(--teal)">쇼츠=조회·구독 / 스레드=제휴 1순위 / 네이버=무인 대비</b></p>
       </div>
@@ -1922,7 +1922,7 @@ var DATA = {
       { n:"Gmail", s:"인스팅트·뮤즈 오더 허브" },
       { n:"GitHub Pages", s:"이 대시보드 배포 (pdy1124-cyber/ai-office)" }
     ] },
-    { g:"협업 파트너 · 자동 발송", c:"#ffb454", hot:true, d:"11-29 연결 · 11-30 학크 통합 — 부이·키링·학크 3인. 작업은 Drive·GitHub, 메일 보고는 초안까지만", tools:[
+    { g:"협업 파트너 · 자동 발송", c:"#ffb454", hot:true, d:"11-29 연결 · 11-30 학크 통합 · 12-04 길동 본격화 — 부이·키링·학크·길동 4인. 작업은 Drive·GitHub, 메일 보고는 초안까지만", tools:[
       { n:"Google Apps Script", s:"'뿌이 회신 자동발송' · 5분마다 Draft 발송" },
       { n:"Gmail 임시보관함", s:"제목 [Vooy]·[뿌이 회신]·[키링]·[Hark] 초안만 자동 발송" },
       { n:"Google Drive · GitHub", s:"부이·키링·학크 공통 작업 경로 · 산출물 적재" },
@@ -2677,7 +2677,8 @@ function tileHTML(id){
     : id === "instinct" ? "검수대기 → 업로드 큐"
     : id === "secon" ? "작업요약_인수인계/"
     : id === "bro" ? "대표 보고 · 지시 전달"
-    : (id === "vooy" || id === "keyring" || id === "hark" || id === "gildong") ? "Gmail 초안 → 5분 자동발송"
+    : (id === "vooy" || id === "keyring" || id === "hark") ? "Gmail 초안 → 5분 자동발송"
+    : id === "gildong" ? "Drive·GitHub 제작물"
     : id === "openclaw" ? "team-hub · 우편함 :05·:35"
     : "메일 허브 · 변경점만";
   return '<button class="tm" data-id="'+id+'" style="--c:'+p.color+'" type="button">'+av+
