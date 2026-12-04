@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+  body{margin:0;background:#8fbf6a;font-family:sans-serif}
+  .cart{position:absolute;left:40px;top:30px;width:760px;height:640px}
+  .cart svg{width:100%;height:100%;display:block}
+</style></head><body>
+<div class="cart">
+<svg viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#eff3f0"/>
+      <stop offset=".82" stop-color="#cdd6d0"/><stop offset="1" stop-color="#a4b0a9"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#e6ebe7"/><stop offset="1" stop-color="#bfc9c2"/>
+    </linearGradient>
+    <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8faf8"/><stop offset="1" stop-color="#c0cac4"/>
+    </linearGradient>
+    <radialGradient id="sh"><stop offset="0" stop-color="rgba(0,0,0,.5)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="rgba(220,244,255,.5)"/><stop offset="1" stop-color="rgba(150,200,232,.3)"/>
+    </linearGradient>
+    <clipPath id="cab"><rect x="60" y="60" width="286" height="150"/></clipPath>
+  </defs>
+
+  <ellipse cx="200" cy="308" rx="180" ry="11" fill="url(#sh)"/>
+
+
+  <!-- 뒷바퀴 -->
+  <g>
+    <circle cx="112" cy="272" r="34" fill="#171b20"/>
+    <circle cx="112" cy="272" r="34" fill="none" stroke="#31383f" stroke-width="5"/>
+    <circle cx="112" cy="272" r="16" fill="#d3dbe1"/>
+    <path d="M112 256v32M96 272h32M100 260l24 24M124 260l-24 24" stroke="#9fadb8" stroke-width="2"/>
+    <circle cx="112" cy="272" r="4.5" fill="#77838d"/>
+  </g>
+
+  <!-- 하부 차체 -->
+  <path d="M62 214h250c9 0 16 6 19 14l4 11c3 8-3 14-11 14H78c-9 0-15-6-13-15l3-13c1-7 0-11-6-11z" fill="url(#body)" stroke="#9eaaa3" stroke-width="1.2"/>
+  <path d="M74 234h236" stroke="#37e0c6" stroke-width="2.6" opacity=".8"/>
+  <path d="M76 241h230" stroke="#7e8b84" stroke-width="1" opacity=".45"/>
+
+  <!-- 앞바퀴 -->
+  <g>
+    <circle cx="292" cy="272" r="34" fill="#171b20"/>
+    <circle cx="292" cy="272" r="34" fill="none" stroke="#31383f" stroke-width="5"/>
+    <circle cx="292" cy="272" r="16" fill="#d3dbe1"/>
+    <path d="M292 256v32M276 272h32M280 260l24 24M304 260l-24 24" stroke="#9fadb8" stroke-width="2"/>
+    <circle cx="292" cy="272" r="4.5" fill="#77838d"/>
+  </g>
+
+  <!-- 뒷좌석 등받이 -->
+  <rect x="76" y="150" width="12" height="52" rx="6" fill="url(#seat)" stroke="#a6b1aa" stroke-width="1"/>
+
+  <!-- 뒷줄 탑승자 -->
+  <g clip-path="url(#cab)">
+    <image href="../../assets/full/v5/instinct.webp" x="122" y="116" width="62" height="148" opacity=".86"/>
+    <image href="../../assets/full/v5/secon.webp" x="98" y="110" width="70" height="168"/>
+  </g>
+  <!-- 뒷좌석 쿠션 -->
+  <rect x="82" y="200" width="92" height="13" rx="5" fill="url(#seat)" stroke="#a6b1aa" stroke-width="1"/>
+
+  <!-- 앞좌석 등받이 -->
+  <rect x="194" y="150" width="12" height="52" rx="6" fill="url(#seat)" stroke="#a6b1aa" stroke-width="1"/>
+
+  <!-- 앞줄 탑승자 -->
+  <g clip-path="url(#cab)">
+    <image href="../../assets/full/v5/muse.webp" x="240" y="116" width="62" height="148" opacity=".86"/>
+    <image href="../../assets/full/v5/bro.webp" x="216" y="110" width="70" height="168"/>
+  </g>
+  <!-- 앞좌석 쿠션 -->
+  <rect x="200" y="200" width="92" height="13" rx="5" fill="url(#seat)" stroke="#a6b1aa" stroke-width="1"/>
+
+  <!-- 대시보드 -->
+  <rect x="292" y="196" width="30" height="10" rx="4" fill="#dfe5e1" stroke="#a6b1aa" stroke-width="1"/>
+
+  <!-- 기둥 -->
+  <rect x="58" y="62" width="6" height="154" fill="#eef2ee" stroke="#9eaaa3" stroke-width=".8"/>
+  <rect x="330" y="62" width="6" height="152" fill="#eef2ee" stroke="#9eaaa3" stroke-width=".8"/>
+
+  <!-- 지붕 -->
+  <path d="M44 62c0-9 5-14 14-14h264c9 0 14 5 14 14v8c0 4-3 7-7 7H51c-4 0-7-3-7-7z" fill="url(#roof)" stroke="#9eaaa3" stroke-width="1.2"/>
+  <path d="M50 60h280" stroke="#fff" stroke-width="2" opacity=".9"/>
+
+  <!-- 앞유리 -->
+  <path d="M330 68h8l8 96h-10z" fill="url(#glass)" stroke="rgba(255,255,255,.75)" stroke-width="1"/>
+  <!-- 헤드라이트 -->
+  <rect x="326" y="216" width="12" height="8" rx="3.5" fill="#fff7d6" stroke="#c8bd8c"/>
+</svg>
+</div>
+</body></html>

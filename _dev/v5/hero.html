@@ -1,0 +1,99 @@
+  <!-- ══ v5.0 필드 위 라운드 무대 ══ -->
+  <header class="hero" id="scene">
+    <div class="world" id="world">
+      <img class="bg" id="bg" src="assets/golf_bg_v5.webp" alt="햇살 좋은 야외 골프장 — 클럽하우스 테라스, 페어웨이, 퍼팅 그린" width="1672" height="941" decoding="async">
+      <div class="grade" aria-hidden="true"></div>
+      <div class="marks" aria-hidden="true">
+        <span class="tee-mat" id="teeMat"></span>
+        <span class="tee-peg" id="teePeg"></span>
+        <span class="pin-ring" id="pinRing"></span>
+        <span class="pin" id="pin" aria-hidden="true"><i class="cup"></i><i class="stick"></i><b class="cloth"></b></span>
+        <svg class="putt-svg" id="puttSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path id="puttPath" d="M0 0" vector-effect="non-scaling-stroke"></path>
+        </svg>
+      </div>
+      <div class="cart" id="cart" aria-hidden="true"></div>
+      <div class="walkers" id="walkers"></div>
+      <div class="fx" id="fx" aria-hidden="true"></div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="hero-top">
+      <div class="hero-id">
+        <div class="hero-badge">AI OFFICE <span class="sep">·</span> <b id="heroDate">12-04</b></div>
+        <p class="hero-sub">필드 위 캐릭터·부스를 누르면 상세가 열립니다 · 보고가 없으면 스윙 연습 중</p>
+        <nav class="hero-tools" aria-label="도구 바로가기">
+          <a class="htool cad" href="./cad.html" title="AI CAD 스튜디오 — 2D 도면 · 3D 파라메트릭 · AGV 시뮬레이션">📐 CAD</a>
+          <a class="htool shorts" href="./shorts.html" title="AI 자동 쇼츠 제작기 — 하이라이트 · 훅 · 자막 자동 생성">✨ 쇼츠</a>
+          <a class="htool kids" href="./kids-play.html" title="AI 어린이 놀이게임 — 그림 퀴즈 · 모험 · 스무고개">🎮 놀이게임</a>
+          <button class="htool appr" id="apprPill" type="button" aria-haspopup="dialog" aria-controls="apprModal">✅ 승인 대기 <b id="apprPillN">5</b></button>
+        </nav>
+      </div>
+
+      <div class="booths" id="booths" aria-label="부스 4 — 누르면 상세가 열립니다">
+        <button class="booth" type="button" data-booth="stock" style="--bc:#5aa2ff">
+          <span class="bico" aria-hidden="true">📈</span>
+          <span class="btx"><b>주식 트래커</b><em><i class="dot info"></i>관심 종목 · 지수</em></span>
+        </button>
+        <button class="booth" type="button" data-booth="cart" style="--bc:#4ade80">
+          <span class="bico" aria-hidden="true">🛺</span>
+          <span class="btx"><b>골프카트</b><em><i class="dot"></i>티타임 · 이동</em></span>
+        </button>
+        <button class="booth" type="button" data-booth="insure" style="--bc:#ffd166">
+          <span class="bico" aria-hidden="true">🛡️</span>
+          <span class="btx"><b>내보험사용법</b><em><i class="dot warn"></i>쇼츠 시리즈</em></span>
+        </button>
+        <button class="booth" type="button" data-booth="insta" style="--bc:#ff8ac2">
+          <span class="bico" aria-hidden="true">📸</span>
+          <span class="btx"><b>인스타그램</b><em><i class="dot"></i>@pparkdoo</em></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="rail" id="rail" aria-label="라운드 진행 — 5단계, 눌러서 이동">
+      <div class="rail-h"><i aria-hidden="true"></i>ROUND 1 · 4번 홀<b id="railHole">1/5</b></div>
+      <button class="rstep" type="button" data-ph="0"><i>1</i>티샷<em>드라이버</em></button>
+      <button class="rstep" type="button" data-ph="1"><i>2</i>카트<em>180m</em></button>
+      <button class="rstep" type="button" data-ph="2"><i>3</i>아이언<em>168m</em></button>
+      <button class="rstep" type="button" data-ph="3"><i>4</i>퍼팅<em>4.2m</em></button>
+      <button class="rstep" type="button" data-ph="4"><i>5</i>보고<em>승인 5</em></button>
+      <div class="rail-ctl">
+        <button id="btnSkip" type="button" title="다음 단계로 넘어갑니다">⏭ 스킵</button>
+        <button id="btnPlay" type="button" aria-pressed="true" title="라운드 자동 진행 정지/재개">⏸ 정지</button>
+      </div>
+    </nav>
+
+    <div class="stations" id="stations"></div>
+
+    <button class="ceo" id="ceoDesk" style="--x:88.5%;--y:93.4%" data-id="ceo" aria-label="대표 최종 승인자 — 승인 데스크">
+      <span class="ceo-chip" id="ceoChip">승인 대기 <b id="ceoChipN">5</b>건</span>
+      <span class="ceo-fig">
+        <span class="ceo-shadow"></span>
+        <img class="ceo-full" src="assets/full/v5/ceo.webp" alt="대표 전신 골프 모델" width="265" height="640" decoding="async">
+        <span class="ceo-ball"></span>
+        <span class="ceo-stamp">승인</span>
+      </span>
+      <span class="ceo-plate">
+        <span class="ceo-k">최종 승인자</span>
+        <b>대표</b>
+        <span class="ceo-st" id="ceoSt">대기</span>
+      </span>
+    </button>
+
+    <div class="hero-foot">
+      <div class="fstamp">데이터 기준 <b id="stamp">—</b> <span class="sep">KST</span><span class="sep">·</span><span id="today">—</span></div>
+      <div class="fhud"><span id="hudK">⛳ 1/5</span><b id="hudPath">티샷 · 쓩 드라이버</b><span class="fclock" id="clock">--:--:--</span></div>
+      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v5.0.0</span></div>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="trailGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="rgba(127,240,212,0)"></stop>
+          <stop offset=".45" stop-color="rgba(200,255,240,.95)"></stop>
+          <stop offset="1" stop-color="rgba(127,240,212,0)"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+  </header>
