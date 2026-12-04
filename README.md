@@ -5,7 +5,7 @@
 - 라이브: https://pdy1124-cyber.github.io/ai-office/
 - 정적 페이지: `index.html` · `cad.html` · `shorts.html` · `kids-play.html` + `assets/*.webp`·`*.svg` (외부 라이브러리·CDN·폰트 0개, 오프라인에서도 동작)
 - GitHub Pages — `main` 브랜치 `/ (root)` 에서 그대로 서빙 (빌드 없음, Actions minutes 미사용)
-- 자동 갱신 — `.github/workflows/auto-update.yml` → `_tools/auto_update.py` → `data/live-status.json` (매일 06:30·12:30·20:30 KST + 수동 `workflow_dispatch`)
+- 자동 갱신 — `_tools/auto_update.py` → `data/live-status.json` (매일 06:30·12:30·20:30 KST 무인 실행 + `workflow_dispatch`용 `.github/workflows/auto-update.yml` 준비분 별도 보관)
 
 ## v3.9.28 12-04 실측 스냅샷 — 무인 자동 갱신 · 팀 구조 최신화 (2026-12-04)
 
@@ -17,7 +17,7 @@
 - **정본**: `DATA.guideVer` → `v1.6.45` (5계정 위임형 · 실사 영상 포맷 고정 · 여성 주인공/첫 화면 · 슬림 컨텍스트 · 외부 생성 API 배제 · 즉시 실행 · URL HTTP 200 강제).
 - **프로젝트**: 길동 협업 골프 쇼츠 10편·롱폼 3편 완료 및 레슨 30편 1080p 재렌더링 · 여자 프로골퍼 CC BY 파일럿 3편 + 25명 풀 · 여행 테마 롱폼(랜드마크 야경 10편 + 자연경관·휴양지·이집트) · KDP `The 15-Minute AI Workflow` 전자책·페이퍼백 · `life-radar` 9개 데이터셋 실데이터 · `egypt/` 이집트 통역 웹앱 라이브.
 - **공개 원칙**: 서버 IP·토큰·전화번호·이메일 원문·가족 일정·사내 업무/문서 미포함(이번 판에서 사전에 있던 사내 장비 프로젝트 항목을 걷어냈습니다).
-- **검증**: 인라인 스크립트 QuickJS 구문 검사 통과 · `_tools/auto_update.py` 실제 1회 실행(소스 3/3 OK) · Actions 수동 실행으로 성공 확인.
+- **검증**: 인라인 스크립트 QuickJS 구문 검사 통과 · `_tools/auto_update.py` 실제 1회 실행(소스 3/3 OK) · 무인 러너 실푸시 확인.
 
 ## v3.9.27 12-02 실측 스냅샷 — 어프로치 v5 훅 0초·1분사전·사운드랩 6일 공백 (2026-12-02)
 

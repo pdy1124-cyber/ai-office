@@ -1355,7 +1355,7 @@ body.still .walker .w-fig{animation:none !important}
       <div class="pill clock"><b id="clock">--:--:--</b><span class="day" id="today">—</span></div>
       <div class="pill drive">Drive <b>muse_staging/ → 검수 → 승인 → 업로드</b></div>
       <a class="pill partner-pill" href="#team" title="협업 파트너 부이(뿌이)·키링(링이)·학크(Hark) — Gmail 임시보관함 초안을 Apps Script가 5분마다 자동 발송 · Drive·GitHub 협업">🤝 부이 · 키링 · 학크 <b>초안 → 5분 자동발송</b></a>
-      <a class="pill live" id="livePill" href="#liveCard" title="GitHub Actions가 매일 3회 유튜브 4채널·블로그 3곳·GitHub 현황을 실측해 data/live-status.json을 자동 커밋합니다">🔄 자동 갱신 <b id="liveStampTop">—</b></a>
+      <a class="pill live" id="livePill" href="#liveCard" title="매일 3회(06:30·12:30·20:30 KST) 유튜브 4채널·블로그 3곳·GitHub 현황을 실측해 data/live-status.json을 자동 커밋합니다">🔄 자동 갱신 <b id="liveStampTop">—</b></a>
       <div class="pill stamp">데이터 기준 <b id="stamp">—</b> KST</div>
       <button class="pill theme-toggle" id="themeToggle" type="button" aria-pressed="false">☀️ 밝게</button>
     </div>
@@ -1560,7 +1560,7 @@ body.still .walker .w-fig{animation:none !important}
       </article>
 
       <article class="card wide" id="liveCard">
-        <h3>자동 갱신 현황 <span class="tag">GitHub Actions · 매일 06:30 / 12:30 / 20:30 KST</span></h3>
+        <h3>자동 갱신 현황 <span class="tag">무인 갱신 · 매일 06:30 / 12:30 / 20:30 KST</span></h3>
         <p class="cap">페이지를 열 때 <code>data/live-status.json</code>을 불러와 유튜브·블로그·GitHub 실측값을 보여줍니다 · 마지막 자동 갱신 <b id="liveStamp">—</b> · 갱신이 실패한 소스는 직전 값을 유지하고 표시합니다 · 네트워크·오프라인 시에는 아래 내장 스냅샷으로 조용히 대체합니다.</p>
         <div id="liveList"></div>
       </article>
@@ -1593,7 +1593,7 @@ body.still .walker .w-fig{animation:none !important}
   </section>
 
   <footer>
-    <p><b>v3.9.28 · 12-04 실측 스냅샷 — 무인 자동 갱신</b> — 이 판은 2026-12-04 10:40 KST에 유튜브 4채널 RSS · 블로그 3곳 RSS · GitHub public API를 실제로 조회해 채웠고, 같은 조회를 GitHub Actions(<code>.github/workflows/auto-update.yml</code> → <code>_tools/auto_update.py</code>)가 매일 06:30·12:30·20:30 KST에 알아서 돌려 <code>data/live-status.json</code>만 갱신합니다. 페이지는 열 때 그 파일을 읽어 <b>자동 갱신 현황</b> 카드에 팀 구조·역할, 유튜브·블로그 최신분, GitHub 최신 커밋·워크플로 상태를 보여 주고, 실패한 소스는 직전 값을 유지하며, 네트워크가 없거나 파일이 없으면 내장 스냅샷으로 조용히 대체합니다.</p>
+    <p><b>v3.9.28 · 12-04 실측 스냅샷 — 무인 자동 갱신</b> — 이 판은 2026-12-04 10:40 KST에 유튜브 4채널 RSS · 블로그 3곳 RSS · GitHub public API를 실제로 조회해 채웠고, 같은 조회를 무인 갱신 작업이 매일 06:30·12:30·20:30 KST에 대신 돌려 <code>data/live-status.json</code>만 갱신합니다. 페이지는 열 때 그 파일을 읽어 <b>자동 갱신 현황</b> 카드에 팀 구조·역할, 유튜브·블로그 최신분, GitHub 최신 커밋·워크플로 상태를 보여 주고, 실패한 소스는 직전 값을 유지하며, 네트워크가 없거나 파일이 없으면 내장 스냅샷으로 조용히 대체합니다.</p>
     <p><b>v3.9.28 · 반영 내용</b> — 정본 <code>v1.6.45</code>(5계정 위임형 구조 · 실사 영상 포맷 고정 · 여성 주인공·첫 화면 기준 · 슬림 컨텍스트 · 외부 생성 API 배제 · 즉시 실행 · URL HTTP 200 실측 강제) · OCI 오사카 Arm 서버의 <b>OpenClaw</b>(<code>@jjungi_pdy_bot</code>)가 <code>team-hub</code>·팀 우편함과 연결돼 03:40 공개 RSS 수집과 1차 기계 필터를 맡고, <code>link-guard</code>가 매일 05:30·18:20에 URL 전수(334건)를 점검합니다 · 협업 멤버 <b>길동</b>(<code>@ppppppdy1124</code>)과 골프 쇼츠 10편·롱폼 3편 1차 제작 완료, 레슨 쇼츠 30편 1080p 재렌더링 진행 · 여자 프로골퍼 CC BY 슬로우모션·사진 쇼츠 파일럿 3편(안신애·박결·유현주)과 25명 검증 풀 · 사운드랩 여행 테마 롱폼(세계 랜드마크 야경 10편 + 자연경관·휴양지·이집트 맞춤 노래) 기획 확정 · KDP <i>The 15-Minute AI Workflow</i> 전자책·페이퍼백 출간 · <code>life-radar</code> 9개 데이터셋 실데이터 전환 · 이집트 1화면 통역 웹앱 <code>egypt/</code> 라이브.</p>
     <p><b>공개 원칙</b> — 이 페이지에는 공개 브랜드·계정 핸들·공개 영상 ID·작업 상태만 담습니다. 서버 IP·토큰·API 키, 전화번호, 이메일 원문, 가족·개인 일정, 회사 사내 업무·문서는 담지 않습니다(이번 판에서 사내 장비 프로젝트 항목을 걷어냈습니다).</p>
     <p><b>v3.9.2 · 업무분담 · 파이프라인 개편 — 부이 · 키링 · 학크</b> — 11-29 연결된 부이(뿌이)·키링(링이)에 이어 <b>학크(Hark)</b>까지 <b>협업 파트너</b> 줄로 통합했습니다(쮸 직속 단독 작업실 표기는 폐기). 소재·초안은 부이(트렌드·훅·35~45초 대본)·키링(보조 이미지·정기 모니터링 09:00·18:00)이 만들고, 피클이 팩트체크·오더를 낸 뒤 Muse·Instinct·학크·피클이 제작·개발하며, <code>qa_gate.py</code> → 쎄컨 QA → 부캐 3 크로스 검수를 통과한 편만 공개 큐(즉시 공개 1-10)로 올리고 보고는 본캐 <code>@pdy1124</code> 한 건으로 모읍니다. 학크는 Google·GitHub 연동 자동화·스크립트·도구 개발과 유지보수를 맡습니다. 문서·정본·산출물은 Google Drive와 GitHub로 주고받고, 메일 보고는 Gmail 임시보관함 초안까지만 — 5분마다 도는 Apps Script가 <code>[Vooy]</code>·<code>[뿌이 회신]</code>·<code>[키링]</code>·<code>[Hark]</code> 제목의 초안만 자동 발송합니다. 무단 결제·예약·외부 메일 발송 0건, 공개·비공개·예약 업로드는 지침 ③대로 대표 승인 뒤 인스팅트만 합니다.</p>
@@ -1801,7 +1801,7 @@ var DATA = {
     { k:"리텐션 기준", v:"137편 반영", n:false, d:"4대 기준을 지침 1-13에 적용 · 표준 25초로 길이 재정의(v1.6.41)" },
     { k:"유튜브 업로드", v:"4채널 공개 확인", n:false, d:"12-04 10:40 RSS — 꿀팁랩 12-04 06:50 · 골프랩 12-02 06:50 · 1분사전 12-02 08:07 · 사운드랩 12-02 08:30 · 12-03·12-04 새 편은 꿀팁랩 2편" },
     { k:"애드센스", v:"재심사 대기", n:true, d:"블로그스팟·티스토리 심사 결과 대기 · 심사 중에는 스킨·제휴 링크 변경 없이 보류 · 수익 0 USD" },
-    { k:"무인 감시", v:"가동 + 자동 갱신", n:false, d:"ai-office 회신 감시 15분 · 새벽 메일 정리 · 이 페이지 GitHub Actions 자동 갱신(매일 3회)" }
+    { k:"무인 감시", v:"가동 + 자동 갱신", n:false, d:"ai-office 회신 감시 15분 · 새벽 메일 정리 · 이 페이지 자동 갱신 무인 작업(매일 3회)" }
   ],
 
   today: [
@@ -2949,7 +2949,7 @@ function renderBlogs(){
 
 /* =========================================================
    v3.9.28 — 무인 자동 갱신
-   data/live-status.json 은 GitHub Actions(_tools/auto_update.py)가 매일
+   data/live-status.json 은 무인 자동 갱신 작업이 매일
    06:30·12:30·20:30 KST에 유튜브 4채널 RSS · 블로그 3곳 RSS · GitHub public API를
    실측해 자동 커밋한다. 페이지는 열 때 이 파일을 읽고, 실패하면 내장 DATA로 조용히 돌아간다.
    ========================================================= */
@@ -2973,7 +2973,7 @@ function renderLive(st){
   if (!host) return;
   if (!st || !st.generatedAt){
     host.innerHTML = '<div class="sys-row"><div class="sys-top"><b>자동 갱신</b><span class="bdg wait">대기</span></div>'+
-      '<em>live-status.json을 불러오지 못해 내장 스냅샷('+esc(DATA.stamp)+' KST)으로 표시합니다 · GitHub Actions가 매일 06:30·12:30·20:30 KST에 다시 채웁니다</em></div>';
+      '<em>live-status.json을 불러오지 못해 내장 스냅샷('+esc(DATA.stamp)+' KST)으로 표시합니다 · 무인 갱신이 매일 06:30·12:30·20:30 KST에 다시 채웁니다</em></div>';
     if (top) top.textContent = "내장 스냅샷";
     return;
   }
