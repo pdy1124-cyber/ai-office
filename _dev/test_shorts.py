@@ -70,8 +70,8 @@ T('채널 샘플 채우기', function(){
   if (s.innerHTML.indexOf('그립') < 0) throw new Error('골프랩 샘플 없음');
   applySample('0');
   if (document.getElementById('hook1').value !== '그립, 그렇게 잡으면') throw new Error('샘플 미입력: ' + document.getElementById('hook1').value);
-  document.getElementById('channel').value = '1분용어사전'; applyChannel(); applySample('0');
-  if (!document.getElementById('hook2').value) throw new Error('1분용어사전 샘플 없음');
+  document.getElementById('channel').value = '1분회화'; applyChannel(); applySample('0');
+  if (!document.getElementById('hook2').value) throw new Error('1분회화 샘플 없음');
 });
 T('40초 비트 계산', function(){
   videoFile = { name:'t.mp4' }; vid.duration = 40; vid.readyState = 2; vid.videoWidth = 1280; vid.videoHeight = 720;
@@ -128,9 +128,9 @@ T('프롬프트에 규칙 반영', function(){
   });
   const p2 = buildPrompt(120);
   if (p2.indexOf('38~42초 구간') < 0) throw new Error('긴 영상 규칙 누락');
-  document.getElementById('channel').value = '1분용어사전'; applyChannel();
+  document.getElementById('channel').value = '1분회화'; applyChannel();
   const p3 = buildPrompt(40);
-  if (p3.indexOf('3문장') < 0) throw new Error('1분용어사전 가이드 누락');
+  if (p3.indexOf('3문장') < 0) throw new Error('1분회화 가이드 누락');
   if (p3.indexOf('훅 톤 예시') < 0) throw new Error('훅 예시 누락');
 });
 

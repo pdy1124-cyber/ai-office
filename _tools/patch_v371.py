@@ -129,7 +129,7 @@ rep(
         url:"https://www.youtube.com/@골프랩_GolfLab", c:"#4ade80" },
       { name:"꿀팁랩", handle:"@꿀팁랩_TipsLab",
         url:"https://www.youtube.com/@꿀팁랩_TipsLab", c:"#ffd166" },
-      { name:"1분 용어사전", handle:"@1분사전_1minDict",
+      { name:"1분회화", handle:"@1분사전_1minDict",
         url:"https://www.youtube.com/@1분사전_1minDict", c:"#7fb0ff" },
       { name:"사운드랩", handle:"@사운드랩_SoundLab",
         url:"https://www.youtube.com/@사운드랩_SoundLab", c:"#b18cff" }

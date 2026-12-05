@@ -26,7 +26,7 @@ VIDEOS = '''  videos: [
     { ch:"골프랩 · 12-02 공개", color:"#4ade80", title:"칩샷 거리감 잡는 3가지 기본", len:"쇼츠",
       meta:"12-02 06:50 공개(EjS6dEPiZQ8 · RSS 실측) · 골프랩 최신 공개분 · 12-03·12-04 신규 0편", st:"공개 완료", state:"done", pubN:1,
       links:[{ t:"칩샷 편 바로보기", u:"https://youtu.be/EjS6dEPiZQ8" }] },
-    { ch:"1분 용어사전 · 12-02 공개", color:"#7fb0ff", title:"해외 쇼핑 환불·교환 영어 3문장", len:"쇼츠",
+    { ch:"1분회화 · 12-02 공개", color:"#7fb0ff", title:"해외 쇼핑 환불·교환 영어 3문장", len:"쇼츠",
       meta:"12-02 08:07 공개(V_-gnmb6OTw · RSS 실측) · 11-25 공백 뒤 첫 공개분 · 12-03·12-04 신규 0편", st:"공개 완료", state:"done", pubN:1,
       links:[{ t:"환불·교환 편 바로보기", u:"https://youtu.be/V_-gnmb6OTw" }] },
     { ch:"사운드랩 · 12-02 공개", color:"#b18cff", title:"겨울 창가에서 듣는 재즈 & 클래식 6곡 17분", len:"17분",
