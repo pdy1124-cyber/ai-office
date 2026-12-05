@@ -38,7 +38,7 @@ YT = [
     {"name": "꿀팁랩", "handle": "@꿀팁랩_TipsLab",
      "cid": "UCC9TLbY1o-oGzKlRxUcRKuQ",
      "url": "https://www.youtube.com/@꿀팁랩_TipsLab"},
-    {"name": "1분 용어사전", "handle": "@1분사전_1minDict",
+    {"name": "1분회화", "handle": "@1분사전_1minDict",
      "cid": "UCCp0KdJ5ctszBv4ehth61CQ",
      "url": "https://www.youtube.com/@1분사전_1minDict"},
     {"name": "사운드랩", "handle": "@사운드랩_SoundLab",

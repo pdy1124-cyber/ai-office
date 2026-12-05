@@ -65,7 +65,7 @@ def table_map(md, header_kw):
             return heads, rows
     return [], []
 
-CH = {'golf': '골프-랩', 'tips': '꿀팁-랩', 'conv': '1분 용어사전', 'soundlab': '사운드랩'}
+CH = {'golf': '골프-랩', 'tips': '꿀팁-랩', 'conv': '1분회화', 'soundlab': '사운드랩'}
 
 # ─────────────────────────────── 써니 완결팩 1편
 def build_sunny():
