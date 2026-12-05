@@ -2009,8 +2009,13 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 .ql.soon:hover,.ql.soon:focus-visible{border-color:var(--qc);background:rgba(255,255,255,.06)}
 .ql.soon .qst{background:rgba(255,194,71,.12);border-color:rgba(255,194,71,.32);color:#ffe0a3}
 @media (max-width:760px){
-  /* 좁은 화면에서는 배지가 타일 이름칸을 먹어 이름이 잘리므로 배지를 잠시 접는다(상세 드로어에 URL 확인 중 표기) */
+  /* 좁은 화면에서는 배지가 타일 이름칸을 먹어 이름이 잘리므로 배지를 잠시 접는다(상세 드로어에 표기) */
   .ql.soon .qst{display:none}
+}
+@media (max-width:430px){
+  /* 390px 2열에서 5채널 이름이 말 줄임표로 잘리지 않게: 배지 접고 두 줄 허용 */
+  .qrows.q5 .qst{display:none}
+  .qrows.q5 .ql b{white-space:normal;line-height:1.25}
 }
 
 /* ══════ v7.0.0 — 비밀번호 잠금 영역 (우리 코퍼레이션) ══════ */
