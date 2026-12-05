@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-05T19:01:31Z",
- "generatedAtKst": "2026-12-06 04:01 KST",
+ "generatedAt": "2026-12-05T21:32:00Z",
+ "generatedAtKst": "2026-12-06 06:32 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 5,
    "total": 5,
-   "at": "2026-12-05T19:01:31Z"
+   "at": "2026-12-05T21:32:00Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-05T19:01:31Z"
+   "at": "2026-12-05T21:32:00Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-05T19:01:31Z"
+   "at": "2026-12-05T21:32:00Z"
   }
  },
  "team": [
@@ -117,12 +117,17 @@
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
    "ok": true,
    "latest": {
-    "title": "슬리핑 퀸즈 게임 방법 3분 완벽 정리 | 가족 카드게임 룰 설명",
-    "url": "https://youtu.be/oFJ0px8KueE",
-    "videoId": "oFJ0px8KueE",
-    "published": "2026-12-05T12:40:07Z"
+    "title": "오픈AI 성장 둔화 소식에 코스피 급락 (KOSPI AI stock plunge) #shorts",
+    "url": "https://youtu.be/goSfryLe8sQ",
+    "videoId": "goSfryLe8sQ",
+    "published": "2026-12-05T21:25:03Z"
    },
    "recent": [
+    {
+     "title": "슬리핑 퀸즈 게임 방법 3분 완벽 정리 | 가족 카드게임 룰 설명",
+     "url": "https://youtu.be/oFJ0px8KueE",
+     "published": "2026-12-05T12:40:07Z"
+    },
     {
      "title": "정부 AI 에이전트 장터 오픈 (AI agent marketplace) #shorts",
      "url": "https://youtu.be/L2wRJ4cx5XA",
@@ -132,11 +137,6 @@
      "title": "구룡마을 판잣집 \"비주택\" 판결…이주대책 대상 아냐 #shorts",
      "url": "https://youtu.be/QLfsYuI53lw",
      "published": "2026-12-04T10:40:17Z"
-    },
-    {
-     "title": "무인단속 세 번이면 최대 100만 원! 2027년 6월 3일부터 달라지는 가중 과태료",
-     "url": "https://youtu.be/3b8zbUSFRlc",
-     "published": "2026-12-04T10:39:46Z"
     }
    ]
   },
@@ -256,16 +256,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "481263e0f2a2d41b3907185e1992cb251ab75b2a",
-    "date": "2026-12-05T06:11:37Z",
-    "message": "data: 2026-12-05 15:11 KST 자동 수집(오사카)"
+    "sha": "eaf7af80ed1904fee6c0b7ed17ed342e15b34b80",
+    "date": "2026-12-05T21:20:28Z",
+    "message": "data: 2026-12-06 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-05T06:11:42Z",
+   "pushedAt": "2026-12-05T21:20:33Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-05T06:12:07Z"
+    "updatedAt": "2026-12-05T21:21:03Z"
    },
    "ok": true
   },
@@ -273,16 +273,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "91af7bff70e700b036682c70528672fb42d959a9",
-    "date": "2026-12-05T07:48:53Z",
-    "message": "chore(channel): 3번째 유튜브 채널 표기 1분 용어사전 → 1분회화 일괄 변경"
+    "sha": "fcb10fabb343ea9b4547431ad3fb83f2c10179aa",
+    "date": "2026-12-05T19:30:50Z",
+    "message": "chore(v1.6.57): 공용 정본 v1.6.57 반영 — 정본 표기 통일·키즈 핸들 유지·1분 용어사전 잔여 정리"
    },
-   "pushedAt": "2026-12-05T07:48:57Z",
+   "pushedAt": "2026-12-05T19:30:53Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-05T07:49:37Z"
+    "updatedAt": "2026-12-05T19:31:34Z"
    },
    "ok": true
   },
@@ -303,7 +303,7 @@
    "key": "yt",
    "name": "유튜브 5채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-05 12:59 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.57 — 표준 25초 · 1-59-1 즉시 공개 복귀 · 1-60 로그인 벽·가입 절차 · 실사 포맷 · 여성 주인공/첫 프레임 기준"
+   "note": "꿀팁랩 최신 2026-12-05 21:25 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.57 — 표준 25초 · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-59-1 즉시 공개 복귀 · 1-60 로그인 벽"
   },
   {
    "key": "blog",
