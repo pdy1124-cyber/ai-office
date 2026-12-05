@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v6.1.0 · 12-05 선별 모델 5단계 전면 재제작 · 무인 자동 갱신</title>
-<meta name="description" content="Park Lab AI Office v6.1.0 — 실제 Google Flow 실사 영상으로 티샷·카트 이동·아이언·퍼팅·보고까지 5단계 라운드를 도는 팀 대시보드. 유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하고, 결재라인·승인 대기 현황을 한 화면에 보여줍니다.">
+<title>Park Lab AI Office v7.0.0 · 유튜브 5채널(빠지와 친구들) · 팀 피드 잠금 · 무인 자동 갱신</title>
+<meta name="description" content="Park Lab AI Office v7.0.0 — 실제 Google Flow 실사 영상으로 티샷·카트 이동·아이언·퍼팅·보고까지 5단계 라운드를 도는 팀 대시보드. 유튜브 5채널(골프랩·꿀팁랩·1분 용어사전·사운드랩·빠지와 친구들)·블로그 3곳·GitHub를 매일 3회 자동 갱신하고, 결재라인·승인 대기 현황·비밀번호 잠금 팀 피드를 한 화면에 보여줍니다.">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v6.1.0 · 12-05 선별 모델 5단계 전면 재제작">
-<meta property="og:description" content="유튜브 4채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하는 Park Lab 팀 대시보드 — 결재라인·승인 대기 현황·자체 도구 바로가기.">
+<meta property="og:title" content="Park Lab AI Office v7.0.0 · 유튜브 5채널 · 팀 피드 잠금">
+<meta property="og:description" content="유튜브 5채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하는 Park Lab 팀 대시보드 — 결재라인·승인 대기 현황·자체 도구 바로가기·잠금 팀 피드.">
 <meta property="og:image" content="assets/golf_bg_v5.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/golf_bg_v5.webp" type="image/webp">
@@ -1983,6 +1983,85 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   .hero .grain{display:none}
 }
 
+/* ══════ v7.0.0 — 상단 결재·진행 핵심 요약 ══════ */
+.topline{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:stretch}
+.tl{
+  display:flex;align-items:center;gap:9px;text-align:left;min-width:0;cursor:pointer;font-family:inherit;
+  padding:9px 11px;border-radius:12px;color:inherit;
+  background:linear-gradient(180deg,rgba(19,27,42,.78),rgba(11,17,27,.7));
+  border:1px solid var(--line);transition:.16s ease;
+}
+.tl:hover,.tl:focus-visible{border-color:var(--tc,var(--line2));background:rgba(24,34,52,.86);transform:translateY(-1px);outline:none}
+.tl .ico{width:26px;height:26px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;font-size:12px;
+  background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1.4px var(--tc,var(--line2));color:var(--tc,var(--ink2))}
+.tl .tx{min-width:0;flex:1 1 auto}
+.tl b{display:block;font-size:13px;font-weight:800;color:#f1f7ff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl b i{font-style:normal;font-size:9.5px;font-weight:650;color:var(--mute);margin-left:3px}
+.tl em{display:block;font-style:normal;font-size:9.5px;font-weight:650;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl.warn{background:linear-gradient(180deg,rgba(52,40,14,.62),rgba(11,17,27,.7));border-color:rgba(255,209,102,.28)}
+.tl.lock{flex:0 0 auto;--tc:#b18cff;border-color:rgba(177,140,255,.34);background:rgba(32,24,52,.6)}
+@media (max-width:980px){ .topline{grid-template-columns:repeat(2,minmax(0,1fr))} .tl.lock{grid-column:span 2} }
+.qrows.q5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1200px){ .qrows.q5{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:1020px){ .qrows.q5{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.ql.soon{width:100%;text-align:left;font-family:inherit;cursor:pointer;border-style:dashed;background:rgba(255,255,255,.02)}
+.ql.soon b{color:var(--ink2)}
+.ql.soon:hover,.ql.soon:focus-visible{border-color:var(--qc);background:rgba(255,255,255,.06)}
+.ql.soon .qst{background:rgba(255,194,71,.12);border-color:rgba(255,194,71,.32);color:#ffe0a3}
+
+/* ══════ v7.0.0 — 비밀번호 잠금 영역 (우리 코퍼레이션) ══════ */
+.lockbox{
+  margin-top:12px;border-radius:var(--r2);padding:14px 15px 15px;
+  background:linear-gradient(180deg,rgba(30,22,48,.72),rgba(10,15,24,.72));
+  border:1px solid rgba(177,140,255,.3);box-shadow:0 18px 44px -32px rgba(0,0,0,.95);
+  scroll-margin-top:12px;transition:border-color .3s ease,box-shadow .3s ease;
+}
+.lockbox.flash{border-color:rgba(177,140,255,.9);box-shadow:0 0 0 2px rgba(177,140,255,.4),0 0 32px rgba(177,140,255,.22)}
+.lock-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lock-h h2{margin:0;font-size:13.5px;font-weight:750;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lock-h p{margin:5px 0 0;font-size:10.5px;color:var(--mute);line-height:1.55;max-width:760px}
+.lock-form{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:11px}
+.lock-form input{
+  font-family:inherit;font-size:12.5px;color:#f1f7ff;background:rgba(8,12,20,.85);
+  border:1px solid var(--line2);border-radius:10px;padding:9px 11px;min-width:min(280px,62vw);outline:none;transition:.15s ease;
+}
+.lock-form input:focus{border-color:rgba(177,140,255,.75);box-shadow:0 0 0 3px rgba(177,140,255,.16)}
+.lock-form input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,122,122,.16)}
+.lock-msg{font-size:10.5px;font-weight:650;color:var(--mute)}
+.lock-msg.err{color:#ffb3b3}
+.lock-msg.ok{color:#a9f5cd}
+.lock-badge{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:750;color:#e6d9ff;
+  padding:3px 8px;border-radius:999px;background:rgba(177,140,255,.14);border:1px solid rgba(177,140,255,.34)}
+.lock-body{margin-top:12px;display:grid;gap:10px}
+.lock-pins{display:grid;gap:6px}
+.lock-pin{display:flex;gap:7px;align-items:flex-start;font-size:11px;line-height:1.55;color:#dbe6f7;
+  padding:8px 10px;border-radius:9px;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.22)}
+.lock-pin b{flex:0 0 auto;font-size:10px;color:#ffe6b0}
+.lock-sec-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:2px}
+.lock-sec-h b{font-size:11.5px;font-weight:750;color:var(--ink2)}
+.lock-sec-h em{font-style:normal;font-size:9.5px;color:var(--mute2)}
+.feeds{display:grid;gap:6px}
+.feed-row{display:grid;grid-template-columns:74px 1fr;gap:9px;padding:8px 10px;border-radius:9px;
+  background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.07)}
+.feed-row .ft{font-size:9.5px;font-weight:750;color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
+.feed-row .fb{min-width:0}
+.feed-row .fb b{font-size:10.5px;font-weight:750;color:#e8effb;margin-right:6px}
+.feed-row .fb .tg{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.02em;color:#08111f;background:#9fe6d6;
+  border-radius:5px;padding:1px 5px;margin-right:5px;vertical-align:1px}
+.feed-row .fb p{margin:3px 0 0;font-size:11.5px;line-height:1.55;color:#cdd9ea}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.op{padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.07)}
+.op b{display:block;font-size:10px;font-weight:750;color:var(--mute);letter-spacing:.03em}
+.op .ov{font-size:11.5px;font-weight:750;color:#eaf2fd;margin-top:2px}
+.op p{margin:3px 0 0;font-size:10.5px;line-height:1.5;color:#b9c7da}
+.lock-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.lock-foot .note{font-size:9.5px;color:var(--mute2)}
+@media (max-width:760px){
+  .ops{grid-template-columns:1fr}
+  .feed-row{grid-template-columns:60px 1fr;gap:7px}
+  .lockbox{padding:12px 12px 13px}
+}
+
 </style>
 </head>
 <body>
@@ -2081,7 +2160,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
     <div class="hero-foot">
       <div class="fstamp">데이터 기준 <b id="stamp">—</b> <span class="sep">KST</span><span class="sep">·</span><span id="today">—</span></div>
       <div class="fhud"><span id="hudK">⛳ 1/5</span><b id="hudPath">티샷 · 쓩 드라이버</b><span class="fclock" id="clock">--:--:--</span></div>
-      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v6.1.0</span></div>
+      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v7.0.0</span></div>
     </div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2097,6 +2176,28 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 
 <div class="wrap">
 
+  <section class="topline" id="topline" aria-label="결재·진행 핵심 요약 — 누르면 상세로 이동">
+    <button class="tl warn" type="button" data-tl="appr" style="--tc:#ffd166">
+      <span class="ico" aria-hidden="true">✅</span>
+      <span class="tx"><b><span id="tlAppr">5</span>건 대기 <i>대표 결정</i></b><em>누르면 승인 모달이 바로 열립니다</em></span>
+    </button>
+    <button class="tl" type="button" data-tl="ch" style="--tc:#4ade80">
+      <span class="ico" aria-hidden="true">▶</span>
+      <span class="tx"><b>유튜브 5채널 <i>4 가동 · 1 준비</i></b><em>골프랩 · 꿀팁랩 · 1분 용어사전 · 사운드랩 · 빠지와 친구들</em></span>
+    </button>
+    <button class="tl" type="button" data-tl="prev" style="--tc:#5aa2ff">
+      <span class="ico" aria-hidden="true">🎬</span>
+      <span class="tx"><b><span id="tlPrev">28</span>편 검수 <i>제작물 미리보기</i></b><em>누르면 올리기 전 검수 목록이 열립니다</em></span>
+    </button>
+    <button class="tl" type="button" data-tl="live" style="--tc:#37e0c6">
+      <span class="ico" aria-hidden="true">🔄</span>
+      <span class="tx"><b><span id="tlLive">—</span> <i>자동 갱신 KST</i></b><em>매일 06:30 · 12:30 · 20:30</em></span>
+    </button>
+    <button class="tl lock" type="button" data-tl="corp" style="--tc:#b18cff">
+      <span class="ico" aria-hidden="true">🔒</span>
+      <span class="tx"><b>팀 피드 <i>잠금</i></b><em>비밀번호로 열기</em></span>
+    </button>
+  </section>
 
   <div class="scrim" id="scrim" aria-hidden="true"></div>
   <button class="panel-x" id="panelX" type="button" aria-label="상세 닫기">✕</button>
@@ -2104,10 +2205,10 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 
   <nav class="chips" id="chips" aria-label="멤버·워크스테이션 바로가기"></nav>
 
-  <section class="quick" id="quick" aria-label="유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · AI CAD 스튜디오 · AI 자동 쇼츠 제작기 바로가기">
+  <section class="quick" id="quick" aria-label="유튜브 5채널 · 블로그 3곳 · 틱톡·인스타·페북 · AI CAD 스튜디오 · AI 자동 쇼츠 제작기 바로가기">
     <div class="quick-h">
-      <h2>바로가기 <span class="tag">유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · 📐 CAD · ✨ 쇼츠 · 🎮 놀이게임</span></h2>
-      <p>탭하면 새 창에서 바로 열립니다 · 유튜브 4채널 · 블로그 3곳 · 틱톡·인스타·페북 · 📐 CAD · ✨ 쇼츠 · 🎮 놀이게임</p>
+      <h2>바로가기 <span class="tag">유튜브 5채널 · 블로그 3곳 · 틱톡·인스타·페북 · 📐 CAD · ✨ 쇼츠 · 🎮 놀이게임</span></h2>
+      <p>탭하면 새 창에서 바로 열립니다 · 유튜브 5채널 · 블로그 3곳 · 틱톡·인스타·페북 · 📐 CAD · ✨ 쇼츠 · 🎮 놀이게임</p>
     </div>
     <div class="qg">
       <div class="qg-h"><b>📐</b> 자체 도구</div>
@@ -2135,8 +2236,8 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       </div>
     </div>
     <div class="qg">
-      <div class="qg-h"><b>▶</b> 유튜브 4채널</div>
-      <div class="qrows" id="quickYt"></div>
+      <div class="qg-h"><b>▶</b> 유튜브 5채널</div>
+      <div class="qrows q5" id="quickYt"></div>
     </div>
     <div class="qg">
       <div class="qg-h"><b>✎</b> 블로그 3곳</div>
@@ -2146,6 +2247,25 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       <div class="qg-h"><b>↗</b> 틱톡 · 인스타 · 페이스북</div>
       <div class="qrows" id="quickSns"></div>
     </div>
+  </section>
+
+  <section class="lockbox" id="corp" aria-labelledby="corpH">
+    <div class="lock-h">
+      <div>
+        <h2 id="corpH">🔒 우리 코퍼레이션 <span class="lock-badge">팀 대화 피드 · 내부 운영</span></h2>
+        <p>팀 협업 피드와 내부 운영 상세는 공개 저장소에 <b>AES-256-GCM 암호문</b>으로만 올라갑니다.
+          비밀번호를 넣으면 이 브라우저 안에서만 복호화되어 표시되고, 입력한 비밀번호도 피드 내용도 서버로 보내지 않습니다.
+          <b>15분</b> 동안 입력이 없으면 자동으로 다시 잠깁니다.</p>
+      </div>
+      <span class="lock-badge" id="lockState">🔒 잠김</span>
+    </div>
+    <form class="lock-form" id="lockForm">
+      <input type="password" id="lockPw" name="lockPw" placeholder="잠금 비밀번호" autocomplete="current-password" spellcheck="false" aria-label="잠금 비밀번호">
+      <button class="btn ok" type="submit" id="lockBtn">잠금 해제</button>
+      <button class="btn ghost" type="button" id="lockAgain" hidden>🔒 다시 잠그기</button>
+      <span class="lock-msg" id="lockMsg" role="status" aria-live="polite">비밀번호는 쩡이(@pdy1124) 측과 대표에게만 전달됩니다.</span>
+    </form>
+    <div class="lock-body" id="lockBody" hidden></div>
   </section>
 
   <section class="bars" id="bars" aria-label="11-28 실적 요약 · 일레븐랩스 만료 리마인드">
@@ -2257,7 +2377,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       </article>
 
       <article class="card wide" id="yt">
-        <h3>유튜브 4대 채널 <span class="tag">12-04 10:40 RSS 실측</span></h3>
+        <h3>유튜브 5대 채널 <span class="tag">4채널 RSS 실측 · 5채널 준비</span></h3>
         <p class="cap">공개 전 대표 승인 → 승인 후 인스팅트 업로드 · <b>채널 바로가기</b> <span id="ytJump">—</span></p>
         <div id="ytList"></div>
       </article>
@@ -2296,6 +2416,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   </section>
 
   <footer>
+    <p><b>v7.0.0 · 유튜브 5채널 + 팀 피드 잠금</b> — 2026-12-05 12:00 KST 개편. ① 신규 5번째 채널 <b>빠지와 친구들 (Ellie &amp; Pals)</b>(아동 영어공부 시리즈 · 영어 대사 + 영어·한글 이중자막 · 제미나이 TTS · 하루 3~4편)을 바로가기·존·현황 카드·상세 드로우어에 넣었습니다. 유튜브 채널 URL 은 확인되는 대로 연결하며 지금은 링크를 만들지 않고 상세만 엽니다. ② 맨 위에 결재·진행 핵심 요약(대기 결정 / 5채널 / 검수 편수 / 자동 갱신) 스트립을 넣었습니다. ③ <b>우리 코퍼레이션</b> 잠금 영역 — 팀 대화 피드와 내부 운영 상세를 브라우저에서 비밀번호로 풀어 보는 영역입니다. 피드는 공개 저장소에 <b>AES-256-GCM 암호문</b>(<code>data/private-feed.enc.json</code> — salt·iv·ciphertext 만)으로만 올라가고, 비밀번호는 PBKDF2-SHA256 250,000회로 그 자리에서 키를 유도해 복호화합니다. 비밀번호·피드 원문·개인정보·서버 주소는 저장소 어느 곳에도 남기지 않습니다.</p>
     <p><b>v3.9.28 · 12-04 실측 스냅샷 — 무인 자동 갱신</b> — 이 판은 2026-12-04 10:40 KST에 유튜브 4채널 RSS · 블로그 3곳 RSS · GitHub public API를 실제로 조회해 채웠고, 같은 조회를 무인 갱신 작업이 매일 06:30·12:30·20:30 KST에 대신 돌려 <code>data/live-status.json</code>만 갱신합니다. 페이지는 열 때 그 파일을 읽어 <b>자동 갱신 현황</b> 카드에 팀 구조·역할, 유튜브·블로그 최신분, GitHub 최신 커밋·워크플로 상태를 보여 주고, 실패한 소스는 직전 값을 유지하며, 네트워크가 없거나 파일이 없으면 내장 스냅샷으로 조용히 대체합니다.</p>
     <p><b>v3.9.28 · 반영 내용</b> — 정본 <code>v1.6.45</code>(5계정 위임형 구조 · 실사 영상 포맷 고정 · 여성 주인공·첫 화면 기준 · 슬림 컨텍스트 · 외부 생성 API 배제 · 즉시 실행 · URL HTTP 200 실측 강제) · OCI 오사카 Arm 서버의 <b>OpenClaw</b>(<code>@jjungi_pdy_bot</code>)가 <code>team-hub</code>·팀 우편함과 연결돼 03:40 공개 RSS 수집과 1차 기계 필터를 맡고, <code>link-guard</code>가 매일 05:30·18:20에 URL 전수(334건)를 점검합니다 · 협업 멤버 <b>길동</b>(<code>@ppppppdy1124</code>)과 골프 쇼츠 10편·롱폼 3편 1차 제작 완료, 레슨 쇼츠 30편 1080p 재렌더링 진행 · 여자 프로골퍼 CC BY 슬로우모션·사진 쇼츠 파일럿 3편(안신애·박결·유현주)과 25명 검증 풀 · 사운드랩 여행 테마 롱폼(세계 랜드마크 야경 10편 + 자연경관·휴양지·이집트 맞춤 노래) 기획 확정 · KDP <i>The 15-Minute AI Workflow</i> 전자책·페이퍼백 출간 · <code>life-radar</code> 9개 데이터셋 실데이터 전환 · 이집트 1화면 통역 웹앱 <code>egypt/</code> 라이브.</p>
     <p><b>공개 원칙</b> — 이 페이지에는 공개 브랜드·계정 핸들·공개 영상 ID·작업 상태만 담습니다. 서버 IP·토큰·API 키, 전화번호, 이메일 원문, 가족·개인 일정, 회사 사내 업무·문서는 담지 않습니다(이번 판에서 사내 장비 프로젝트 항목을 걷어냈습니다).</p>
@@ -2379,6 +2500,8 @@ var DATA = {
   ],
 
   videos: [
+    { ch:"빠지와 친구들 · 신규 5채널", color:"#ffc247", title:"EP01 Johny Johny 리메이크 v12 — 최종 렌더 중", len:"키즈 영어",
+      meta:"아동용 영어공부 시리즈 — 영어 대사 + 영어/한글 이중자막 · 제미나이 TTS · 하루 3~4편 · 캐릭터 빠찌(남)·마찌(여)·멍이(여)·아지(여) · 유튜브 채널 URL 확인되는 대로 연결", st:"렌더 중", state:"wait", pubN:0 },
     { ch:"꿀팁랩 · 12-04 공개", color:"#ffd166", title:"12월 31일 넘기면 최대 148만 원 못 받습니다 — 연금저축·IRP 세액공제", len:"쇼츠",
       meta:"12-04 06:50 공개(IVEi_Zrz_gc · RSS 실측) · 오늘 06:50 슬롯에 실제 공개된 편 · 꿀팁랩 최신 공개분", st:"공개 완료", state:"done", pubN:1,
       links:[{ t:"연금저축·IRP 편 바로보기", u:"https://youtu.be/IVEi_Zrz_gc" }] },
@@ -2394,8 +2517,8 @@ var DATA = {
     { ch:"사운드랩 · 12-02 공개", color:"#b18cff", title:"겨울 창가에서 듣는 재즈 & 클래식 6곡 17분", len:"17분",
       meta:"12-02 08:30 공개(_UJcp5GgV84 · RSS 실측) · 11-25 공백 뒤 첫 공개분 · 12-03·12-04 신규 0편", st:"공개 완료", state:"done", pubN:1,
       links:[{ t:"겨울 창가 재즈 바로보기", u:"https://youtu.be/_UJcp5GgV84" }] },
-    { ch:"4채널 현황 · 12-04 10:40", color:"#37e0c6", title:"골프랩·1분사전·사운드랩 신규 0편 · 꿀팁랩은 오늘 공개", len:"RSS",
-      meta:"4채널 RSS 실측 — 꿀팁랩 12-04 06:50 / 골프랩 12-02 06:50 / 1분사전 12-02 08:07 / 사운드랩 12-02 08:30 · 12-03·12-04 새 편은 꿀팁랩 2편이 전부", st:"RSS 확인", state:"done", pubN:0 },
+    { ch:"채널 현황 · 12-05", color:"#37e0c6", title:"5채널 체제 — 4채널 가동 · 빠지와 친구들 준비", len:"RSS",
+      meta:"4채널 RSS 실측(꿀팁랩 12-04 06:50 · 골프랩 12-02 06:50 · 1분사전 12-02 08:07 · 사운드랩 12-02 08:30) + 신규 키즈 채널 빠지와 친구들(EP01 Johny Johny 리메이크 v12 렌더 중 · 유튜브 URL 확인 중)", st:"5채널", state:"done", pubN:0 },
     { ch:"쇼츠 · 여자 프로골퍼 CC BY", color:"#ff8ac2", title:"안신애·박결·유현주 파일럿 3편 제작 착수", len:"25초 표준",
       meta:"Wikimedia Commons에서 확인한 CC BY / CC BY-SA 소스만 사용 · 0.5x 슬로우모션·사진 줌패닝 + 스윙·루틴 해설 · 설명란·고정댓글에 저작자·출처·라이선스 표기 · 한국 16명 + 해외 9명 = 25명 검증 풀 확보", st:"제작 중", state:"wait" },
     { ch:"사운드랩 · 여행 테마 롱폼", color:"#b18cff", title:"여행 테마 롱폼 시리즈 기획 확정", len:"롱폼",
@@ -2436,7 +2559,10 @@ var DATA = {
       { name:"1분 용어사전", handle:"@1분사전_1minDict", cid:"UCCp0KdJ5ctszBv4ehth61CQ",
         url:"https://www.youtube.com/@1분사전_1minDict", c:"#7fb0ff" },
       { name:"사운드랩", handle:"@사운드랩_SoundLab", cid:"UCJ2jrQVaTTwOwbkm47oR6JQ",
-        url:"https://www.youtube.com/@사운드랩_SoundLab", c:"#b18cff" }
+        url:"https://www.youtube.com/@사운드랩_SoundLab", c:"#b18cff" },
+      /* 5번째 채널 — 유튜브 채널 URL 은 확인되는 대로 넣는다(미확정 URL 임의 생성 금지) */
+      { name:"빠지와 친구들", handle:"Ellie & Pals · 아동 영어", c:"#ffc247", ic:"🎈",
+        soon:true, st:"URL 확인 중", zone:"kids" }
     ],
     blog: [
       { name:"블로그스팟", handle:"pparkdoo.blogspot.com", c:"#ff9f43",
@@ -2496,7 +2622,7 @@ var DATA = {
     { k:"제작 체제", v:"5계정 + 제작 2 · 협업 4 + 봇", n:false, d:"대표 승인 · 총괄 쩡이 · 부총괄 쎄컨 · 인스팅트 조립·업로드 · 뮤즈 소재·음성 · 협업 파트너 부이·키링·학크·길동 · 인프라 봇 오픈클로" },
     { k:"협업 파트너", v:"부이 · 키링 · 학크 · 길동", n:false, d:"11-29 연결 · 11-30 학크 통합 · 12-04 길동 협업 본격화 — Drive·GitHub로 주고받고 Gmail 초안을 Apps Script가 5분마다 자동 발송([Vooy]·[뿌이 회신]·[키링]·[Hark]) · 외부 발송은 대표·쮸 승인 전" },
     { k:"길동 협업", v:"1차 13편 완료", n:false, d:"길동(@ppppppdy1124)과 함께 골프 쇼츠 10편·유튜브 롱폼 3편 1차 제작 완료 · 골프 레슨 쇼츠 30편 1080p 재렌더링 진행 중 · 납품은 qa_gate → 크로스 검수 → 대표 승인 순서" },
-    { k:"인프라 서버", v:"OCI 오사카 Arm", n:false, d:"OpenClaw·team-hub를 돌리는 OCI 오사카 Arm 서버 · Tailscale 보안 터널로 붙이고 공인 IP는 페이지에 적지 않음 · 야간·새벽 공개 RSS 수집 03:40 · 무료 0원 락" },
+    { k:"인프라 서버", v:"OCI 오사카 Arm", n:false, d:"OpenClaw·team-hub를 돌리는 OCI 오사카 Arm 서버 · 보안 전용망 터널로 붙이고 공인 IP는 페이지에 적지 않음 · 야간·새벽 공개 RSS 수집 03:40 · 무료 0원 락" },
     { k:"텔레그램 봇", v:"@jjungi_pdy_bot", n:false, d:"오사카 OpenClaw에 붙인 텔레그램 1:1 DM 창구 · team-hub 전용 네임스페이스 · 팀 우편함 매시 :05·:35 경량 자동 조회 · sessions_spawn 없이 단일 실행 · 토큰은 서버 안에만 두고 공개 페이지에는 적지 않음" },
     { k:"자동 점검", v:"link-guard 가동", n:false, d:"매일 05:30·18:20 KST 334건 URL 전수 HTTP 200 점검 · 404는 자동 수정 오더로 발주 · 4채널 제휴 링크 404 정리 진행 · 크로스 검증 1차 기계 필터(정본 v1.6.45 필수 항목) 가동" },
     { k:"피클 5계정", v:"총괄 쩡이 · 부총괄 쎄컨", n:false, d:"@pdy1124 쩡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
@@ -2508,6 +2634,7 @@ var DATA = {
   ],
 
   today: [
+    { t:"12-05 유튜브 5채널·팀 피드 잠금 개편 (v7.0.0)", d:"신규 5번째 키즈 채널 빠지와 친구들(Ellie & Pals)을 바로가기·존 스테이션·존 칩·현황 카드·상세 드로우어에 반영(채널 URL 미확정 — 링크 미생성, 타일은 상세만 열림) · 맨 위 결재·진행 핵심 요약 스트립 신설 · 우리 코퍼레이션 잠금 영역(PBKDF2-SHA256 250,000회 + AES-256-GCM, salt·iv·ciphertext 만 커밋, 비밀번호는 브라우저에서만 키 유도·15분 자동 잠금) · 기존 5단계 실사 무대·부스 4·도구 3·승인 모달·자동 갱신 로더 유지" },
     { t:"12-05 선별 모델 5단계 전면 재제작 (v6.1.0)", d:"사용자 선별 기준컷(v2_01·v2_08·v2_07·cand_03·cand_02)과 대표님 공식 기준컷으로 Google Flow Omni 1.2 Flash 5단계 영상을 전편 새로 제작 — ① 제주 오션뷰 티박스 드라이버 티샷 + 네이비 캐디복 캐디 보좌 ② 오션뷰 카트로 이동(블랙 홀터·핫핑크 오프숄더) ③ 페어웨이 아이언 세컨샷 ④ 그린 퍼팅·두 손 퍼터 스트로크·하이파이브(전 구간 얼굴 높이 전신 프레이밍으로 교체) ⑤ 태블릿 성과 보고 후 카메라로 다가와 양손 하이파이브·손흔들기 피날레 · 전 단계 의상 핏을 ultra-fitted·body-hugging으로 고정 · H.264 1280×720·24fps·무음(각 8.0초) · 사용 크레딧 144(24×6, 정책 거부 5건은 전액 환불)", },
     { t:"12-05 4·5단계 Flow 재제작 (v6.0.1)", d:"④ 퍼팅 홀인 — 장갑 낀 두 손 퍼터 그립·실제 퍼팅 스트로크 → 공이 그린을 굴러 홀컵에 드롭(컵·18번 깃대 프레임 유지) → 환호·팀원 하이파이브 · ⑤ 보고·피날레 — 클럽하우스 테라스 골든아워에서 태블릿 성과 보고 → 태블릿 내리고 정면 응시 → 두 팔 벌려 카메라로 걸어와 포옹으로 마무리 · 의상 기준을 정책 통과 한도 내 과감한 프리미엄 골프웨어(크롭 슬리브리스 + 초미니 플리츠)로 상향 · H.264 1280×720·24fps·무음(각 8.0초) · v6_ph1~3 유지" },
     { t:"12-04 실사 Flow 무대 전면 개편 (v6.0.0)", d:"index.html 첫 화면 — 2D 정지 캐릭터·SVG 카트를 걷어내고 Google Flow 실사 영상 5편(① 티샷 → ② 카트 이동 → ③ 아이언 → ④ 퍼팅 홀인 → ⑤ 보고·감싸주기)이 무대 전면에서 부드럽게 교차 전환·루프 재생 · 진행 레일·스킵·정지·단계 점프와 영상 재생 완전 동기화 · 하단 캐릭터·캐디 길동 명패 도크(클릭 시 상세 드로어) · H.264 1280×720 무음 최적화(assets/videos/v6_ph1~5.mp4) · 기존 부스 4·존 칩 7·승인 모달·data/live-status.json 자동 갱신 유지" },
@@ -2639,7 +2766,7 @@ var DATA = {
     ] },
     { g:"인프라 · 봇", c:"#ffb454", d:"OCI 오사카 Arm 서버에서 도는 무료 0원 봇 — 팀 우편함·공개 RSS를 담당", tools:[
       { n:"OpenClaw 봇", s:"@jjungi_pdy_bot · 텔레그램 1:1 DM" },
-      { n:"OCI 오사카 Arm", s:"OpenClaw·team-hub 호스팅 · Tailscale 터널" },
+      { n:"OCI 오사카 Arm", s:"OpenClaw·team-hub 호스팅 · 보안 전용망 터널" },
       { n:"team-hub", s:"파트너 분리 토큰 · 03:40 RSS 수집" },
       { n:"찌니 우편함", s:"30분 간격 조회·보고" }
     ] },
@@ -2787,7 +2914,7 @@ var PEOPLE = {
   openclaw:{ name:"오픈클로", short:"오픈클로", alt:"OpenClaw", role:"인프라 봇 · 공개 RSS 수집", color:"#9be5ff", kind:"partner", badge:"BOT",
     initials:"클",
     rows:[["이름","오픈클로 (OpenClaw) — 텔레그램 봇 @jjungi_pdy_bot"],
-          ["서버","OCI 오사카 Arm 서버 — Tailscale 보안 터널로 연결(공인 IP는 표기하지 않음)"],
+          ["서버","OCI 오사카 Arm 서버 — 보안 전용망 터널로 연결(공인 IP는 표기하지 않음)"],
           ["연결","team-hub 전용 네임스페이스 · 팀 우편함 매시 :05·:35 경량 자동 조회"],
           ["맡은 것","03:40 야간 공개 RSS 수집 · 쇼츠 1차 기계 필터(정본 v1.6.45 필수 항목) · whisper-svc 가동"],
           ["한도","sessions_spawn 없이 단일 실행 · 무료 0원 락 · 개인정보·사내 자료 투입 금지"]],
@@ -2816,11 +2943,18 @@ var ZONES = {
     links:[["결재라인 보기","#flowList"]], say:["모두 테라스로","오더 브리핑 시작","변경점만 메일로"] },
   lounge:{ name:"라운지 · 브리핑 존", short:"라운지", role:"오늘 목표 · 브리핑", color:"#ffc36b", img:"assets/avatar_lounge.webp", kind:"zone", badge:"ZONE", x:9, y:69,
     rows:[["오늘","콘티팩 8편 · 테스트 2편 발주 · qa_gate 기준 적용"],["18:30","저녁 퇴근 브리핑"],["내일","04:00 메일 정리 → 04:10 사전 제작 → 06:10 표지 미러"]],
-    links:[["다음 스케줄","#sched"]], say:["오늘 목표 확인","8편 사전 제작 완료","내일 04:10 즉시 공개"] }
+    links:[["다음 스케줄","#sched"]], say:["오늘 목표 확인","8편 사전 제작 완료","내일 04:10 즉시 공개"] },
+  kids:{ name:"빠지와 친구들", short:"빠지", role:"아동 영어 · 이중자막", color:"#ffc247", img:"assets/avatar_ellie.svg", kind:"zone", badge:"ZONE", x:85, y:52,
+    rows:[["채널","빠지와 친구들 (Ellie & Pals) — 아동용 영어공부 시리즈 (신규 5번째 채널)"],
+          ["컨셉","영어 대사 + 영어·한글 이중자막 · 제미나이 TTS · 하루 3~4편"],
+          ["캐릭터","빠찌(남) · 마찌(여) · 멍이(여) · 아지(여)"],
+          ["진행","EP01 Johny Johny 리메이크 v12 최종 렌더 중"],
+          ["연결","유튜브 채널 URL 은 확인되는 대로 연결 (미확정 URL 미사용)"]],
+    links:[["바로가기 모음","#quick"]], say:["EP01 렌더 중","영어·한글 이중자막","하루 3~4편"] }
 };
 
-var SCENE_ZONES = ["meet","lounge","tips","dict","sound","ssada","golf"];
-var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","instinct","muse","vooy","keyring","hark","gildong","openclaw","meet","lounge","tips","dict","sound","ssada","golf"];
+var SCENE_ZONES = ["meet","lounge","tips","dict","sound","ssada","golf","kids"];
+var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","instinct","muse","vooy","keyring","hark","gildong","openclaw","meet","lounge","tips","dict","sound","ssada","golf","kids"];
 
 /* 좌표: 장면 대비 % (바닥 기준점 · 캐릭터는 그 위에 서 있음) */
 var SPOT = {
@@ -3776,7 +3910,7 @@ function buildKpi(){
     { k:"channels", c:"#4ade80", v:String(pub), u:"편 공개",
       t:"최근 3일 공개 편수",
       d:"꿀팁랩 12-04 06:50 · 골프랩 12-02 06:50 · 1분사전 12-02 08:07 · 사운드랩 12-02 08:30",
-      go:"4채널 · 블로그 바로가기" },
+      go:"5채널 · 블로그 바로가기" },
     { k:"approve", c:"#ffd166", v:String(wait), u:"건 대기",
       t:"승인 후 업로드·발행 원칙",
       d:"공개·비공개·예약 모두 대표 승인 뒤 · 지금 바로 결정",
@@ -3808,7 +3942,7 @@ function kpiJump(kind){
   setTimeout(function(){ el.classList.remove("kpi-flash"); }, 2800);
   toast(kind === "guide" ? "적용 중인 지침 · 사용 툴로 이동"
       : kind === "preview" ? "제작물 미리보기 " + pvPieceCount() + "편으로 이동"
-      : "유튜브 4채널 · 블로그 3곳으로 이동");
+      : "유튜브 5채널 · 블로그 3곳으로 이동");
 }
 function renderKpi(){
   var host = document.getElementById("kpiStrip");
@@ -3892,6 +4026,12 @@ function renderQuick(){
     var badge = o.st
       ? '<span class="qst '+(o.off ? "off" : "")+'">'+o.st+'</span>'
       : '<span class="go" aria-hidden="true">↗</span>';
+    /* URL 이 아직 없는 채널(신규 키즈 채널)은 링크를 만들지 않고, 누르면 상세 드로어만 연다 */
+    if (!o.url){
+      return '<button class="ql soon" type="button" data-zone="'+esc(o.zone || "")+'" style="--qc:'+o.c+'" title="'+o.name+' · '+o.handle+' — 상세 열기">'+
+        '<span class="ico" aria-hidden="true">'+ico+'</span>'+
+        '<span class="tx"><b>'+o.name+'</b><em>'+o.handle+'</em></span>'+badge+'</button>';
+    }
     return '<a class="ql'+(o.off ? " off" : "")+'" href="'+o.url+'" target="_blank" rel="noopener"'+
       ' style="--qc:'+o.c+'" title="'+o.name+' · '+o.handle+'">'+
       '<span class="ico" aria-hidden="true">'+ico+'</span>'+
@@ -3909,12 +4049,26 @@ function renderQuick(){
   if (qb) qb.innerHTML = b;
   if (qs) qs.innerHTML = s;
 
+  /* URL 없는 채널 타일(키즈 채널)을 누르면 상세 드로어를 연다 */
+  if (qy){
+    qy.addEventListener("click", function(ev){
+      var t = ev.target;
+      while (t && t !== qy && !(t.getAttribute && t.getAttribute("data-zone"))) t = t.parentNode;
+      if (t && t !== qy){
+        var zid = t.getAttribute("data-zone");
+        if (zid && ZONES[zid]) select(zid);
+      }
+    });
+  }
+
   function jump(list, host){
     var out = "";
     for (var k=0;k<list.length;k++){
       var o = list[k];
-      out += (k ? ' · ' : '') + '<a href="'+o.url+'" target="_blank" rel="noopener">'
-        + (o.off ? o.name + '(' + o.st + ')' : o.name) + '</a>' + (host && o.handle ? ' <span style="color:var(--mute2);font-size:9.5px">'+o.handle+'</span>' : '');
+      out += (k ? ' · ' : '') + (o.url
+        ? '<a href="'+o.url+'" target="_blank" rel="noopener">' + (o.off ? o.name + '(' + o.st + ')' : o.name) + '</a>'
+        : o.name + ' <span style="color:var(--mute2);font-size:9.5px">(URL 확인 중)</span>')
+        + (host && o.handle ? ' <span style="color:var(--mute2);font-size:9.5px">'+o.handle+'</span>' : '');
     }
     return out;
   }
@@ -3986,12 +4140,16 @@ function renderLive(st){
     host.innerHTML = '<div class="sys-row"><div class="sys-top"><b>자동 갱신</b><span class="bdg wait">대기</span></div>'+
       '<em>live-status.json을 불러오지 못해 내장 스냅샷('+esc(DATA.stamp)+' KST)으로 표시합니다 · 무인 갱신이 매일 06:30·12:30·20:30 KST에 다시 채웁니다</em></div>';
     if (top) top.textContent = "내장 스냅샷";
+    var ys = document.getElementById("liveStamp");
+    if (ys) ys.textContent = DATA.stamp + " KST";
+    if (typeof renderTopline === "function") renderTopline();
     return;
   }
   var when = liveKst(st.generatedAt);
   var side = document.getElementById("liveStamp");
   if (side) side.textContent = when + " KST";
   if (top) top.textContent = when;
+  if (typeof renderTopline === "function") renderTopline();
 
   var html = "";
   function group(title, rows){
@@ -4010,13 +4168,20 @@ function renderLive(st){
   }
 
   if (st.youtube && st.youtube.length){
-    var yr = "";
+    var yr = "", hasKids = false;
     for (var y=0;y<st.youtube.length;y++){
       var c = st.youtube[y], l = c.latest || {};
+      if (/빠지/.test(c.name || "")) hasKids = true;
       yr += liveRow(c.name, c.ok ? liveKst(l.published) : "이전 값 유지", !!c.ok,
         l.title || "—", l.url || c.url, c.ok ? "" : (c.error || "RSS 응답 없음"));
     }
-    group("유튜브 4채널 · 최신 공개", yr);
+    /* 5번째 키즈 채널은 유튜브 URL·RSS 가 생기기 전까지 정적 행으로 보여준다.
+       (data/live-status.json 이 자동 갱신으로 다시 써도 이 행은 사라지지 않는다) */
+    if (!hasKids){
+      yr += '<div class="sys-row"><div class="sys-top"><b>빠지와 친구들 (Ellie &amp; Pals)</b><span class="bdg wait">채널 준비</span></div>'+
+        '<em>EP01 Johny Johny 리메이크 v12 최종 렌더 중 · 유튜브 채널 URL 확인 중 · 아동 영어공부 시리즈(영어·한글 이중자막 · 제미나이 TTS · 하루 3~4편)</em></div>';
+    }
+    group("유튜브 5채널 · 최신 공개", yr);
   }
 
   if (st.blogs && st.blogs.length){
@@ -4934,6 +5099,174 @@ setInterval(tickHeroDate, 60000);
   }
 })();
 buildBooths();
+
+/* =========================================================
+   v7.0.0 — 상단 결재·진행 핵심 요약
+   ========================================================= */
+function renderTopline(){
+  var a = document.getElementById("tlAppr");
+  if (a) a.textContent = String(DATA.decisions.length - ((typeof DEC !== "undefined" && DEC) ? decCount() : 0));
+  var p = document.getElementById("tlPrev");
+  if (p) p.textContent = String(pvPieceCount());
+  var l = document.getElementById("tlLive");
+  if (l){
+    var s = document.getElementById("liveStamp");
+    var v = (s && s.textContent && s.textContent !== "—") ? s.textContent : (DATA.stamp + " KST");
+    l.textContent = v.replace(/\s*KST\s*$/, "");
+  }
+}
+renderTopline();
+
+(function(){
+  var tl = document.getElementById("topline");
+  if (!tl) return;
+  tl.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== tl && !(t.getAttribute && t.getAttribute("data-tl"))) t = t.parentNode;
+    if (!t || t === tl) return;
+    var k = t.getAttribute("data-tl");
+    if (k === "appr"){ openDecisions(); return; }
+    if (k === "prev"){ kpiJump("preview"); return; }
+    var id = k === "ch" ? "quick" : k === "live" ? "liveCard" : "corp";
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior:"smooth", block:"start" });
+    var cls = id === "corp" ? "flash" : "kpi-flash";
+    el.classList.add(cls);
+    setTimeout(function(){ el.classList.remove(cls); }, 2600);
+    if (k === "corp"){
+      var pw = document.getElementById("lockPw");
+      if (pw && !pw.hidden) setTimeout(function(){ try { pw.focus({ preventScroll:true }); } catch(e){} }, 420);
+    }
+  });
+})();
+
+/* =========================================================
+   v7.0.0 — 잠금 영역 (우리 코퍼레이션 팀 피드)
+   data/private-feed.enc.json 은 salt · iv · ciphertext 만 담은 AES-256-GCM 암호문이다.
+   비밀번호는 브라우저 안에서만 PBKDF2(250,000회, SHA-256) 키로 유도되고,
+   어디에도 저장하거나 전송하지 않는다(메모리에만 보관, 새로고침·다시 잠그기 시 소멸).
+   ========================================================= */
+var LOCK_ITER = 250000;
+var LOCK_IDLE_MS = 15 * 60 * 1000;
+var CORP = { unlocked:false, busy:false, timer:null };
+
+function b64bytes(s){
+  var bin = atob(String(s || "")), out = new Uint8Array(bin.length);
+  for (var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function lockMsg(kind, text){
+  var m = document.getElementById("lockMsg");
+  if (!m) return;
+  m.className = "lock-msg" + (kind ? " " + kind : "");
+  m.textContent = text;
+}
+function lockStateTxt(t){
+  var s = document.getElementById("lockState");
+  if (s) s.textContent = t;
+}
+function renderCorp(d){
+  var body = document.getElementById("lockBody");
+  if (!body || !d) return;
+  var h = "";
+  if (d.pinned && d.pinned.length){
+    h += '<div class="lock-pins">';
+    for (var i=0;i<d.pinned.length;i++) h += '<div class="lock-pin"><b>고정</b><span>' + esc(d.pinned[i]) + '</span></div>';
+    h += '</div>';
+  }
+  var f = d.feed || [];
+  h += '<div class="lock-sec-h"><b>팀 대화 피드</b><em>' + esc(d.updated || "") + ' · ' + f.length + '건</em></div><div class="feeds">';
+  for (var k=0;k<f.length;k++){
+    var e = f[k];
+    h += '<div class="feed-row"><span class="ft">' + esc(e.t) + '</span><div class="fb">' +
+      (e.tag ? '<span class="tg">' + esc(e.tag) + '</span>' : '') +
+      '<b>' + esc(e.from) + '</b><p>' + esc(e.text) + '</p></div></div>';
+  }
+  h += '</div>';
+  var o = d.ops || [];
+  if (o.length){
+    h += '<div class="lock-sec-h"><b>내부 운영 상세</b><em>' + o.length + '항목</em></div><div class="ops">';
+    for (var j=0;j<o.length;j++){
+      h += '<div class="op"><b>' + esc(o[j].k) + '</b><div class="ov">' + esc(o[j].v) + '</div><p>' + esc(o[j].d) + '</p></div>';
+    }
+    h += '</div>';
+  }
+  if (d.notice) h += '<p class="note" style="margin:2px 0 0;font-size:9.5px;color:var(--mute2);line-height:1.55">' + esc(d.notice) + '</p>';
+  body.innerHTML = h;
+  body.hidden = false;
+}
+function corpShowUnlocked(on){
+  var pw = document.getElementById("lockPw"), btn = document.getElementById("lockBtn"), ag = document.getElementById("lockAgain");
+  if (!pw || !btn || !ag) return;
+  pw.hidden = on; btn.hidden = on; ag.hidden = !on;
+  if (on){ pw.value = ""; }
+}
+function corpTouch(){
+  if (!CORP.unlocked) return;
+  clearTimeout(CORP.timer);
+  CORP.timer = setTimeout(function(){ corpLock("15분 동안 입력이 없어 자동으로 다시 잠갔습니다."); }, LOCK_IDLE_MS);
+}
+function corpLock(msg){
+  CORP.unlocked = false;
+  clearTimeout(CORP.timer);
+  var body = document.getElementById("lockBody");
+  if (body){ body.innerHTML = ""; body.hidden = true; }
+  corpShowUnlocked(false);
+  lockStateTxt("🔒 잠김");
+  var pw = document.getElementById("lockPw");
+  if (pw){ pw.classList.remove("bad"); }
+  if (msg){ lockMsg("ok", msg); }
+  else { lockMsg("", "비밀번호는 쩡이(@pdy1124) 측과 대표에게만 전달됩니다."); }
+}
+async function corpUnlock(pw){
+  if (!pw || CORP.busy) return;
+  var input = document.getElementById("lockPw") || {}, btn = document.getElementById("lockBtn");
+  CORP.busy = true;
+  if (btn){ btn.disabled = true; btn.textContent = "푸는 중…"; }
+  if (input.classList) input.classList.remove("bad");
+  lockMsg("", "암호문을 불러와 복호화하는 중입니다…");
+  try {
+    if (!(window.crypto && crypto.subtle && crypto.subtle.importKey))
+      throw new Error("이 브라우저에서는 Web Crypto 를 쓸 수 없습니다. https 주소로 다시 열어 주세요.");
+    var r = await fetch("data/private-feed.enc.json", { cache: "no-store" });
+    if (!r.ok) throw new Error("암호문 파일을 불러오지 못했습니다 (HTTP " + r.status + ")");
+    var box = await r.json();
+    var salt = b64bytes(box.salt), iv = b64bytes(box.iv), ct = b64bytes(box.ciphertext);
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey(
+      { name:"PBKDF2", salt:salt, iterations:LOCK_ITER, hash:"SHA-256" },
+      base, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
+    var pt = await crypto.subtle.decrypt({ name:"AES-GCM", iv:iv, tagLength:128 }, key, ct);
+    var d = JSON.parse(new TextDecoder("utf-8").decode(pt));
+    renderCorp(d);
+    CORP.unlocked = true;
+    corpShowUnlocked(true);
+    lockStateTxt("🔓 열림 · 15분 후 자동 잠금");
+    lockMsg("ok", "복호화 완료 — " + (d.updated || "") + " 기준 " + ((d.feed || []).length) + "건");
+    corpTouch();
+  } catch (err){
+    var wrong = err && (err.name === "OperationError" || /operation ?error/i.test(String(err.name) + " " + String(err.message)));
+    if (input.classList) input.classList.add("bad");
+    if (wrong) lockMsg("err", "비밀번호가 맞지 않습니다. 다시 확인해 주세요.");
+    else lockMsg("err", (err && err.message) ? err.message : "잠금을 풀지 못했습니다.");
+    if (input.focus) try { input.focus({ preventScroll:true }); input.select && input.select(); } catch(e){}
+  } finally {
+    CORP.busy = false;
+    if (btn){ btn.disabled = false; btn.textContent = "잠금 해제"; }
+  }
+}
+(function initCorp(){
+  var form = document.getElementById("lockForm"), pw = document.getElementById("lockPw"), ag = document.getElementById("lockAgain"), box = document.getElementById("corp");
+  if (!form || !pw) return;
+  form.addEventListener("submit", function(ev){ ev.preventDefault(); corpUnlock(pw.value.trim()); });
+  if (ag) ag.addEventListener("click", function(){ corpLock("다시 잠겼습니다."); });
+  if (box){
+    box.addEventListener("keydown", corpTouch);
+    box.addEventListener("click", corpTouch);
+  }
+  corpLock();
+})();
 
 </script>
 </body>

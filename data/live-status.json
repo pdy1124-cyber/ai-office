@@ -70,7 +70,7 @@
   },
   {
    "name": "OCI 오사카 Arm 서버",
-   "role": "OpenClaw·team-hub 호스팅 · Tailscale 보안 터널 · 03:40 야간 공개 RSS 수집",
+   "role": "OpenClaw·team-hub 호스팅 · 보안 전용망 터널 · 03:40 야간 공개 RSS 수집",
    "state": "가동"
   },
   {

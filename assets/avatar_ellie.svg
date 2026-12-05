@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="빠지와 친구들">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd979"/>
+      <stop offset=".55" stop-color="#ffc247"/>
+      <stop offset="1" stop-color="#ff9f43"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".34" cy=".28" r=".8">
+      <stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff6dc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="48" cy="48" r="46" fill="url(#bg)"/>
+  <circle cx="48" cy="48" r="46" fill="url(#glow)"/>
+  <circle cx="48" cy="48" r="45" fill="none" stroke="#0a1018" stroke-opacity=".45" stroke-width="2"/>
+  <!-- 귀 -->
+  <circle cx="26" cy="28" r="11" fill="#b96a1e"/>
+  <circle cx="70" cy="28" r="11" fill="#b96a1e"/>
+  <circle cx="26" cy="28" r="6" fill="#ffd9a8"/>
+  <circle cx="70" cy="28" r="6" fill="#ffd9a8"/>
+  <!-- 얼굴 -->
+  <ellipse cx="48" cy="54" rx="31" ry="28" fill="#fff3d6"/>
+  <ellipse cx="48" cy="54" rx="31" ry="28" fill="none" stroke="#b96a1e" stroke-opacity=".55" stroke-width="1.6"/>
+  <!-- 눈 -->
+  <ellipse cx="37" cy="49" rx="4.4" ry="5.2" fill="#20160c"/>
+  <ellipse cx="59" cy="49" rx="4.4" ry="5.2" fill="#20160c"/>
+  <circle cx="35.6" cy="47" r="1.6" fill="#fff"/>
+  <circle cx="57.6" cy="47" r="1.6" fill="#fff"/>
+  <!-- 볼 -->
+  <ellipse cx="30.5" cy="60" rx="5" ry="3.2" fill="#ff9f8f" opacity=".55"/>
+  <ellipse cx="65.5" cy="60" rx="5" ry="3.2" fill="#ff9f8f" opacity=".55"/>
+  <!-- 주둥이 -->
+  <ellipse cx="48" cy="63" rx="12.5" ry="9.5" fill="#fff8e8"/>
+  <ellipse cx="48" cy="59.6" rx="3.4" ry="2.6" fill="#3a2412"/>
+  <path d="M48 62.4v3.2M48 65.6c-1.6 2.6-6.4 2.6-7.4-.4M48 65.6c1.6 2.6 6.4 2.6 7.4-.4"
+        fill="none" stroke="#3a2412" stroke-width="1.9" stroke-linecap="round"/>
+</svg>

@@ -69,7 +69,7 @@ TEAM = [
     {"name": "인스팅트 · 뮤즈", "role": "제작 파트너 — 조립·업로드 / 사진·목소리", "state": "가동"},
     {"name": "부이 · 키링 · 학크", "role": "협업 파트너 — 훅·대본 초안 / 보조 이미지·모니터링 / 자동화 개발", "state": "진행"},
     {"name": "길동 @ppppppdy1124", "role": "협업 멤버 — 골프 쇼츠 10편·롱폼 3편 1차 완료, 레슨 30편 1080p 재렌더링", "state": "진행"},
-    {"name": "OCI 오사카 Arm 서버", "role": "OpenClaw·team-hub 호스팅 · Tailscale 보안 터널 · 03:40 야간 공개 RSS 수집", "state": "가동"},
+    {"name": "OCI 오사카 Arm 서버", "role": "OpenClaw·team-hub 호스팅 · 보안 전용망 터널 · 03:40 야간 공개 RSS 수집", "state": "가동"},
     {"name": "오픈클로 @jjungi_pdy_bot", "role": "텔레그램 인프라 봇 — team-hub·팀 우편함(:05·:35) · link-guard · 1차 기계 필터 · 무료 0원 락", "state": "가동"},
 ]
 
