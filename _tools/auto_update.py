@@ -45,7 +45,7 @@ YT = [
      "cid": "UCJ2jrQVaTTwOwbkm47oR6JQ",
      "url": "https://www.youtube.com/@사운드랩_SoundLab"},
     # 5번째 — 아동 영어 채널. 첫 편 공개 전에는 pending 으로 두어 소스 실패로 세지 않는다.
-    {"name": "빠지와 친구들", "handle": "@빠지와친구들_ElliePals",
+    {"name": "빳찌와 친구들", "handle": "@빠지와친구들_ElliePals",
      "cid": "UCw1QES0qp71Flg7QdFhdqnQ",
      "url": "https://www.youtube.com/@빠지와친구들_ElliePals",
      "pending_note": "EP01 Johny Johny 리메이크 최종 렌더 중 — 공개 전"},
@@ -81,7 +81,7 @@ TEAM = [
 # ── 프로젝트 현황(정적 설명 + 실측에서 뽑은 최신 시각을 덧붙인다) ──────────
 PROJECTS = [
     {"key": "yt", "name": "유튜브 5채널", "state": "가동",
-     "note": "빠지와 친구들(아동 영어) 포함 · 정본 v1.6.45 — 표준 25초 · 실사 포맷 · 여성 주인공/첫 프레임 기준"},
+     "note": "빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.45 — 표준 25초 · 실사 포맷 · 여성 주인공/첫 프레임 기준"},
     {"key": "blog", "name": "블로그 3곳", "state": "진행",
      "note": "애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"},
     {"key": "kdp", "name": "KDP 첫 책", "state": "완료",

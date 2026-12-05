@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v7.0.0 · 유튜브 5채널(빠지와 친구들) · 팀 피드 잠금 · 무인 자동 갱신</title>
-<meta name="description" content="Park Lab AI Office v7.0.0 — 실제 Google Flow 실사 영상으로 티샷·카트 이동·아이언·퍼팅·보고까지 5단계 라운드를 도는 팀 대시보드. 유튜브 5채널(골프랩·꿀팁랩·1분회화·사운드랩·빠지와 친구들)·블로그 3곳·GitHub를 매일 3회 자동 갱신하고, 결재라인·승인 대기 현황·비밀번호 잠금 팀 피드를 한 화면에 보여줍니다.">
+<title>Park Lab AI Office v7.0.0 · 유튜브 5채널(빳찌와 친구들) · 팀 피드 잠금 · 무인 자동 갱신</title>
+<meta name="description" content="Park Lab AI Office v7.0.0 — 실제 Google Flow 실사 영상으로 티샷·카트 이동·아이언·퍼팅·보고까지 5단계 라운드를 도는 팀 대시보드. 유튜브 5채널(골프랩·꿀팁랩·1분회화·사운드랩·빳찌와 친구들)·블로그 3곳·GitHub를 매일 3회 자동 갱신하고, 결재라인·승인 대기 현황·비밀번호 잠금 팀 피드를 한 화면에 보여줍니다.">
 <meta name="theme-color" content="#06090f">
 <meta property="og:title" content="Park Lab AI Office v7.0.0 · 유튜브 5채널 · 팀 피드 잠금">
 <meta property="og:description" content="유튜브 5채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하는 Park Lab 팀 대시보드 — 결재라인·승인 대기 현황·자체 도구 바로가기·잠금 팀 피드.">
@@ -2194,7 +2194,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
     </button>
     <button class="tl" type="button" data-tl="ch" style="--tc:#4ade80">
       <span class="ico" aria-hidden="true">▶</span>
-      <span class="tx"><b>유튜브 5채널 <i>전부 연결</i></b><em>골프랩 · 꿀팁랩 · 1분회화 · 사운드랩 · 빠지와 친구들</em></span>
+      <span class="tx"><b>유튜브 5채널 <i>전부 연결</i></b><em>골프랩 · 꿀팁랩 · 1분회화 · 사운드랩 · 빳찌와 친구들</em></span>
     </button>
     <button class="tl" type="button" data-tl="prev" style="--tc:#5aa2ff">
       <span class="ico" aria-hidden="true">🎬</span>
@@ -2437,8 +2437,8 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   </section>
 
   <footer>
-    <p><b>12-05 14:35 현황 최신화</b> — 빠지와 친구들 <b>EP01 Johny Johny v18</b> 「Did You Eat a Snack?」가 13:34에 공개 완료되었고, 골프랩 <b>숏드라마 EP01</b> 「그녀의 드라이버 — 첫 티샷의 비밀」도 13:17에 공개되었습니다. 토스쇼핑 쉐어링크 연동과 <code>deals.html</code> 특가 4종·5대 채널 반영, 제미나이 TTS(<code>gemini-3.8-flash-tts</code>) 전 채널 표준 전환, 사운드랩 <b>NIGHT ATLAS</b> 롱폼(20분 편 포함) 진행 상황을 공개 현황과 잠금 팀 피드 양쪽에 함께 반영했습니다. 바로가기에는 <b>🛒 특가·추천 허브</b>(<a href="./deals.html">deals.html</a>)와 <b>📡 생활경제 레이더</b>(<code>life-radar</code>)를 추가했고, 유튜브 5채널·블로그 3곳·GitHub 최신 값은 14:35 실측으로 갱신했습니다. 잠금 피드는 같은 비밀번호로 열리는 <b>AES-256-GCM 암호문</b>을 다시 만들어 교체했습니다.</p>
-    <p><b>v7.0.0 · 유튜브 5채널 + 팀 피드 잠금</b> — 2026-12-05 12:00 KST 개편. ① 신규 5번째 채널 <b>빠지와 친구들 (Ellie &amp; Pals)</b>(아동 영어공부 시리즈 · 영어 대사 + 영어·한글 이중자막 · 제미나이 TTS · 하루 3~4편)을 바로가기·존·현황 카드·상세 드로어에 넣고, 확정된 유튜브 채널(<code>@빠지와친구들_ElliePals</code> · 아동용 · 대한민국)로 바로가기를 연결했습니다. ② 맨 위에 결재·진행 핵심 요약(대기 결정 / 5채널 / 검수 편수 / 자동 갱신) 스트립을 넣었습니다. ③ <b>우리 코퍼레이션</b> 잠금 영역 — 팀 대화 피드와 내부 운영 상세를 브라우저에서 비밀번호로 풀어 보는 영역입니다. 피드는 공개 저장소에 <b>AES-256-GCM 암호문</b>(<code>data/private-feed.enc.json</code> — salt·iv·ciphertext 만)으로만 올라가고, 비밀번호는 PBKDF2-SHA256 250,000회로 그 자리에서 키를 유도해 복호화합니다. 비밀번호·피드 원문·개인정보·서버 주소는 저장소 어느 곳에도 남기지 않습니다.</p>
+    <p><b>12-05 14:35 현황 최신화</b> — 빳찌와 친구들 <b>EP01 Johny Johny v18</b> 「Did You Eat a Snack?」가 13:34에 공개 완료되었고, 골프랩 <b>숏드라마 EP01</b> 「그녀의 드라이버 — 첫 티샷의 비밀」도 13:17에 공개되었습니다. 토스쇼핑 쉐어링크 연동과 <code>deals.html</code> 특가 4종·5대 채널 반영, 제미나이 TTS(<code>gemini-3.8-flash-tts</code>) 전 채널 표준 전환, 사운드랩 <b>NIGHT ATLAS</b> 롱폼(20분 편 포함) 진행 상황을 공개 현황과 잠금 팀 피드 양쪽에 함께 반영했습니다. 바로가기에는 <b>🛒 특가·추천 허브</b>(<a href="./deals.html">deals.html</a>)와 <b>📡 생활경제 레이더</b>(<code>life-radar</code>)를 추가했고, 유튜브 5채널·블로그 3곳·GitHub 최신 값은 14:35 실측으로 갱신했습니다. 잠금 피드는 같은 비밀번호로 열리는 <b>AES-256-GCM 암호문</b>을 다시 만들어 교체했습니다.</p>
+    <p><b>v7.0.0 · 유튜브 5채널 + 팀 피드 잠금</b> — 2026-12-05 12:00 KST 개편. ① 신규 5번째 채널 <b>빳찌와 친구들 (Ellie &amp; Pals)</b>(아동 영어공부 시리즈 · 영어 대사 + 영어·한글 이중자막 · 제미나이 TTS · 하루 3~4편)을 바로가기·존·현황 카드·상세 드로어에 넣고, 확정된 유튜브 채널(<code>@빠지와친구들_ElliePals</code> · 아동용 · 대한민국)로 바로가기를 연결했습니다. ② 맨 위에 결재·진행 핵심 요약(대기 결정 / 5채널 / 검수 편수 / 자동 갱신) 스트립을 넣었습니다. ③ <b>우리 코퍼레이션</b> 잠금 영역 — 팀 대화 피드와 내부 운영 상세를 브라우저에서 비밀번호로 풀어 보는 영역입니다. 피드는 공개 저장소에 <b>AES-256-GCM 암호문</b>(<code>data/private-feed.enc.json</code> — salt·iv·ciphertext 만)으로만 올라가고, 비밀번호는 PBKDF2-SHA256 250,000회로 그 자리에서 키를 유도해 복호화합니다. 비밀번호·피드 원문·개인정보·서버 주소는 저장소 어느 곳에도 남기지 않습니다.</p>
     <p><b>v3.9.28 · 12-04 실측 스냅샷 — 무인 자동 갱신</b> — 이 판은 2026-12-04 10:40 KST에 유튜브 4채널 RSS · 블로그 3곳 RSS · GitHub public API를 실제로 조회해 채웠고, 같은 조회를 무인 갱신 작업이 매일 06:30·12:30·20:30 KST에 대신 돌려 <code>data/live-status.json</code>만 갱신합니다. 페이지는 열 때 그 파일을 읽어 <b>자동 갱신 현황</b> 카드에 팀 구조·역할, 유튜브·블로그 최신분, GitHub 최신 커밋·워크플로 상태를 보여 주고, 실패한 소스는 직전 값을 유지하며, 네트워크가 없거나 파일이 없으면 내장 스냅샷으로 조용히 대체합니다.</p>
     <p><b>v3.9.28 · 반영 내용</b> — 정본 <code>v1.6.45</code>(5계정 위임형 구조 · 실사 영상 포맷 고정 · 여성 주인공·첫 화면 기준 · 슬림 컨텍스트 · 외부 생성 API 배제 · 즉시 실행 · URL HTTP 200 실측 강제) · OCI 오사카 Arm 서버의 <b>OpenClaw</b>(<code>@jjungi_pdy_bot</code>)가 <code>team-hub</code>·팀 우편함과 연결돼 03:40 공개 RSS 수집과 1차 기계 필터를 맡고, <code>link-guard</code>가 매일 05:30·18:20에 URL 전수(334건)를 점검합니다 · 협업 멤버 <b>길동</b>(<code>@ppppppdy1124</code>)과 골프 쇼츠 10편·롱폼 3편 1차 제작 완료, 레슨 쇼츠 30편 1080p 재렌더링 진행 · 여자 프로골퍼 CC BY 슬로우모션·사진 쇼츠 파일럿 3편(안신애·박결·유현주)과 25명 검증 풀 · 사운드랩 여행 테마 롱폼(세계 랜드마크 야경 10편 + 자연경관·휴양지·이집트 맞춤 노래) 기획 확정 · KDP <i>The 15-Minute AI Workflow</i> 전자책·페이퍼백 출간 · <code>life-radar</code> 9개 데이터셋 실데이터 전환 · 이집트 1화면 통역 웹앱 <code>egypt/</code> 라이브.</p>
     <p><b>공개 원칙</b> — 이 페이지에는 공개 브랜드·계정 핸들·공개 영상 ID·작업 상태만 담습니다. 서버 IP·토큰·API 키, 전화번호, 이메일 원문, 가족·개인 일정, 회사 사내 업무·문서는 담지 않습니다(이번 판에서 사내 장비 프로젝트 항목을 걷어냈습니다).</p>
@@ -2522,9 +2522,9 @@ var DATA = {
   ],
 
   videos: [
-    { ch:"빠지와 친구들 · 12-05 공개", color:"#ffc247", title:"EP01 Johny Johny v18 — 「Did You Eat a Snack?」 공개 완료", len:"키즈 영어",
-      meta:"12-05 13:34 공개(emGoxark8rc · RSS 실측 · 조회 4) · 아동용 영어공부 시리즈 — 영어 대사 + 영어/한글 이중자막 · 제미나이 TTS · 하루 3~4편 · 캐릭터 빠찌(남)·마찌(여)·멍이(여)·아지(여) · 채널 ID UCw1QES0qp71Flg7QdFhdqnQ", st:"공개 완료", state:"done", pubN:1,
-      links:[{ t:"EP01 편 바로보기", u:"https://youtube.com/shorts/emGoxark8rc" },{ t:"빠지와 친구들 채널 바로가기", u:"https://www.youtube.com/@빠지와친구들_ElliePals" }] },
+    { ch:"빳찌와 친구들 · 12-05 공개", color:"#ffc247", title:"EP01 Johny Johny v18 — 「Did You Eat a Snack?」 공개 완료", len:"키즈 영어",
+      meta:"12-05 13:34 공개(emGoxark8rc · RSS 실측 · 조회 4) · 아동용 영어공부 시리즈 — 영어 대사 + 영어/한글 이중자막 · 제미나이 TTS · 하루 3~4편 · 캐릭터 빳찌(Ppatji, 남)·마찌(여)·멍이(여)·아지(여) · 채널 ID UCw1QES0qp71Flg7QdFhdqnQ", st:"공개 완료", state:"done", pubN:1,
+      links:[{ t:"EP01 편 바로보기", u:"https://youtube.com/shorts/emGoxark8rc" },{ t:"빳찌와 친구들 채널 바로가기", u:"https://www.youtube.com/@빠지와친구들_ElliePals" }] },
     { ch:"골프랩 · 12-05 공개", color:"#4ade80", title:"숏드라마 EP01 「그녀의 드라이버 — 첫 티샷의 비밀」 공개 완료", len:"쇼츠",
       meta:"12-05 13:17 공개(V6XvUPSlfHI · RSS 실측) · 숏드라마 라인 첫 편 · AI 생성 화면·음성 포함(설명란 고지) · 같은 날 06:50 안신애 스윙 편(f_kDtLAsZ2Y)도 공개", st:"공개 완료", state:"done", pubN:1,
       links:[{ t:"숏드라마 EP01 바로보기", u:"https://youtube.com/shorts/V6XvUPSlfHI" },{ t:"골프랩 채널 바로가기", u:"https://www.youtube.com/@골프랩_GolfLab" }] },
@@ -2544,12 +2544,12 @@ var DATA = {
       meta:"12-02 08:30 공개(_UJcp5GgV84 · RSS 실측) · 11-25 공백 뒤 첫 공개분 · 12-03·12-04 신규 0편", st:"공개 완료", state:"done", pubN:1,
       links:[{ t:"겨울 창가 재즈 바로보기", u:"https://youtu.be/_UJcp5GgV84" }] },
     { ch:"채널 현황 · 12-05 14:35", color:"#37e0c6", title:"5채널 체제 — 5채널 전부 연결·전부 공개 확인", len:"RSS",
-      meta:"5채널 RSS 실측 — 빠지와 친구들 12-05 13:34(EP01 v18) · 골프랩 12-05 13:17(숏드라마 EP01) · 꿀팁랩 12-04 19:40 · 1분회화 12-02 08:07 · 사운드랩 12-02 08:30", st:"5채널", state:"done", pubN:0 },
+      meta:"5채널 RSS 실측 — 빳찌와 친구들 12-05 13:34(EP01 v18) · 골프랩 12-05 13:17(숏드라마 EP01) · 꿀팁랩 12-04 19:40 · 1분회화 12-02 08:07 · 사운드랩 12-02 08:30", st:"5채널", state:"done", pubN:0 },
     { ch:"토스쇼핑 · 제휴 연동", color:"#3182f6", title:"토스쇼핑 쉐어링크 연동 완료 — deals.html 특가 4종 · 5대 채널 반영", len:"제휴",
       meta:"deals.html 라이브 — 쿠팡 골드박스·개꿀쇼핑 최저가 허브·알리 천원샵·아고다 숙소특가 4종 + 토스쇼핑 특가 4종(선착순·홈·오아시스 새벽배송·뷰티) · 대가성 고지(링크 구매 시 일정 수수료 지급) 표기 · 유튜브 5대 채널 카드까지 반영 · 바로가기에 🛒 특가·추천 허브 연결", st:"연동 완료", state:"done", pubN:0,
       links:[{ t:"특가·추천 허브 열기", u:"./deals.html" }] },
     { ch:"전 채널 · TTS 표준", color:"#37e0c6", title:"제미나이 TTS gemini-3.8-flash-tts — 전 채널 표준 전환", len:"TTS",
-      meta:"5채널 공통 음성 표준을 gemini-3.8-flash-tts로 전환 · 영어 대사·한글 이중자막을 쓰는 키즈 채널(빠지와 친구들)까지 전 채널 적용 · 새 제작분부터 이 표준으로 렌더", st:"적용 완료", state:"done", pubN:0 },
+      meta:"5채널 공통 음성 표준을 gemini-3.8-flash-tts로 전환 · 영어 대사·한글 이중자막을 쓰는 키즈 채널(빳찌와 친구들)까지 전 채널 적용 · 새 제작분부터 이 표준으로 렌더", st:"적용 완료", state:"done", pubN:0 },
     { ch:"쇼츠 · 여자 프로골퍼 CC BY", color:"#ff8ac2", title:"안신애·박결·유현주 파일럿 3편 제작 착수", len:"25초 표준",
       meta:"Wikimedia Commons에서 확인한 CC BY / CC BY-SA 소스만 사용 · 0.5x 슬로우모션·사진 줌패닝 + 스윙·루틴 해설 · 설명란·고정댓글에 저작자·출처·라이선스 표기 · 한국 16명 + 해외 9명 = 25명 검증 풀 확보", st:"제작 중", state:"wait" },
     { ch:"사운드랩 · NIGHT ATLAS 롱폼", color:"#b18cff", title:"NIGHT ATLAS 롱폼 — 세계의 야경 20분 편 포함 제작·업로드 진행", len:"롱폼",
@@ -2592,7 +2592,7 @@ var DATA = {
       { name:"사운드랩", handle:"@사운드랩_SoundLab", cid:"UCJ2jrQVaTTwOwbkm47oR6JQ",
         url:"https://www.youtube.com/@사운드랩_SoundLab", c:"#b18cff" },
       /* 5번째 채널 — 2026-12-05 11:5x 유튜브 채널 URL·채널 ID 확정 */
-      { name:"빠지와 친구들", handle:"@빠지와친구들_ElliePals", cid:"UCw1QES0qp71Flg7QdFhdqnQ",
+      { name:"빳찌와 친구들", handle:"@빠지와친구들_ElliePals", cid:"UCw1QES0qp71Flg7QdFhdqnQ",
         url:"https://www.youtube.com/@빠지와친구들_ElliePals", c:"#ffc247", ic:"🎈", st:"신규" }
     ],
     blog: [
@@ -2659,14 +2659,14 @@ var DATA = {
     { k:"피클 5계정", v:"총괄 쩡이 · 부총괄 쎄컨", n:false, d:"@pdy1124 쩡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
     { k:"QA 게이트", v:"0/9 적발 → 도입", n:true, d:"실제 납품 9편 전수 검수 후 qa_gate.py PASS 필수 규칙 못박음" },
     { k:"리텐션 기준", v:"137편 반영", n:false, d:"4대 기준을 지침 1-13에 적용 · 표준 25초로 길이 재정의(v1.6.41)" },
-    { k:"유튜브 업로드", v:"5채널 공개 확인", n:false, d:"12-05 14:35 RSS — 빠지와 친구들 13:34(EP01 v18) · 골프랩 13:17(숏드라마 EP01) · 꿀팁랩 12-04 19:40 · 1분회화 12-02 08:07 · 사운드랩 12-02 08:30" },
+    { k:"유튜브 업로드", v:"5채널 공개 확인", n:false, d:"12-05 14:35 RSS — 빳찌와 친구들 13:34(EP01 v18) · 골프랩 13:17(숏드라마 EP01) · 꿀팁랩 12-04 19:40 · 1분회화 12-02 08:07 · 사운드랩 12-02 08:30" },
     { k:"애드센스", v:"재심사 대기", n:true, d:"블로그스팟·티스토리 심사 결과 대기 · 심사 중에는 스킨·제휴 링크 변경 없이 보류 · 수익 0 USD" },
     { k:"무인 감시", v:"가동 + 자동 갱신", n:false, d:"ai-office 회신 감시 15분 · 새벽 메일 정리 · 이 페이지 자동 갱신 무인 작업(매일 3회)" }
   ],
 
   today: [
-    { t:"12-05 14:35 현황 최신화 · 특가·레이더 바로가기 신설", d:"빠지와 친구들 EP01 Johny Johny v18 「Did You Eat a Snack?」 13:34 공개 완료 · 골프랩 숏드라마 EP01 「그녀의 드라이버」 13:17 공개 완료 · 토스쇼핑 쉐어링크 연동 및 deals.html 특가 4종·5대 채널 반영 · 제미나이 TTS(gemini-3.8-flash-tts) 전 채널 표준 전환 · 사운드랩 NIGHT ATLAS 롱폼(20분 편 포함) 진행 · 바로가기에 🛒 특가·추천 허브(deals.html)·📡 생활경제 레이더(life-radar) 추가 · 유튜브·블로그·GitHub live-status 실측 갱신 · 잠금 팀 피드는 같은 비밀번호로 재암호화" },
-    { t:"12-05 유튜브 5채널·팀 피드 잠금 개편 (v7.0.0)", d:"신규 5번째 키즈 채널 빠지와 친구들(Ellie & Pals)을 바로가기·존 스테이션·존 칩·현황 카드·상세 드로우어에 반영 · 유튜브 채널 개설 확정(@빠지와친구들_ElliePals · ID UCw1QES0qp71Flg7QdFhdqnQ · 아동용·대한민국)으로 바로가기 링크 연결 · 맨 위 결재·진행 핵심 요약 스트립 신설 · 우리 코퍼레이션 잠금 영역(PBKDF2-SHA256 250,000회 + AES-256-GCM, salt·iv·ciphertext 만 커밋, 비밀번호는 브라우저에서만 키 유도·15분 자동 잠금) · 기존 5단계 실사 무대·부스 4·도구 3·승인 모달·자동 갱신 로더 유지" },
+    { t:"12-05 14:35 현황 최신화 · 특가·레이더 바로가기 신설", d:"빳찌와 친구들 EP01 Johny Johny v18 「Did You Eat a Snack?」 13:34 공개 완료 · 골프랩 숏드라마 EP01 「그녀의 드라이버」 13:17 공개 완료 · 토스쇼핑 쉐어링크 연동 및 deals.html 특가 4종·5대 채널 반영 · 제미나이 TTS(gemini-3.8-flash-tts) 전 채널 표준 전환 · 사운드랩 NIGHT ATLAS 롱폼(20분 편 포함) 진행 · 바로가기에 🛒 특가·추천 허브(deals.html)·📡 생활경제 레이더(life-radar) 추가 · 유튜브·블로그·GitHub live-status 실측 갱신 · 잠금 팀 피드는 같은 비밀번호로 재암호화" },
+    { t:"12-05 유튜브 5채널·팀 피드 잠금 개편 (v7.0.0)", d:"신규 5번째 키즈 채널 빳찌와 친구들(Ellie & Pals)을 바로가기·존 스테이션·존 칩·현황 카드·상세 드로우어에 반영 · 유튜브 채널 개설 확정(@빠지와친구들_ElliePals · ID UCw1QES0qp71Flg7QdFhdqnQ · 아동용·대한민국)으로 바로가기 링크 연결 · 맨 위 결재·진행 핵심 요약 스트립 신설 · 우리 코퍼레이션 잠금 영역(PBKDF2-SHA256 250,000회 + AES-256-GCM, salt·iv·ciphertext 만 커밋, 비밀번호는 브라우저에서만 키 유도·15분 자동 잠금) · 기존 5단계 실사 무대·부스 4·도구 3·승인 모달·자동 갱신 로더 유지" },
     { t:"12-05 선별 모델 5단계 전면 재제작 (v6.1.0)", d:"사용자 선별 기준컷(v2_01·v2_08·v2_07·cand_03·cand_02)과 대표님 공식 기준컷으로 Google Flow Omni 1.2 Flash 5단계 영상을 전편 새로 제작 — ① 제주 오션뷰 티박스 드라이버 티샷 + 네이비 캐디복 캐디 보좌 ② 오션뷰 카트로 이동(블랙 홀터·핫핑크 오프숄더) ③ 페어웨이 아이언 세컨샷 ④ 그린 퍼팅·두 손 퍼터 스트로크·하이파이브(전 구간 얼굴 높이 전신 프레이밍으로 교체) ⑤ 태블릿 성과 보고 후 카메라로 다가와 양손 하이파이브·손흔들기 피날레 · 전 단계 의상 핏을 ultra-fitted·body-hugging으로 고정 · H.264 1280×720·24fps·무음(각 8.0초) · 사용 크레딧 144(24×6, 정책 거부 5건은 전액 환불)", },
     { t:"12-05 4·5단계 Flow 재제작 (v6.0.1)", d:"④ 퍼팅 홀인 — 장갑 낀 두 손 퍼터 그립·실제 퍼팅 스트로크 → 공이 그린을 굴러 홀컵에 드롭(컵·18번 깃대 프레임 유지) → 환호·팀원 하이파이브 · ⑤ 보고·피날레 — 클럽하우스 테라스 골든아워에서 태블릿 성과 보고 → 태블릿 내리고 정면 응시 → 두 팔 벌려 카메라로 걸어와 포옹으로 마무리 · 의상 기준을 정책 통과 한도 내 과감한 프리미엄 골프웨어(크롭 슬리브리스 + 초미니 플리츠)로 상향 · H.264 1280×720·24fps·무음(각 8.0초) · v6_ph1~3 유지" },
     { t:"12-04 실사 Flow 무대 전면 개편 (v6.0.0)", d:"index.html 첫 화면 — 2D 정지 캐릭터·SVG 카트를 걷어내고 Google Flow 실사 영상 5편(① 티샷 → ② 카트 이동 → ③ 아이언 → ④ 퍼팅 홀인 → ⑤ 보고·감싸주기)이 무대 전면에서 부드럽게 교차 전환·루프 재생 · 진행 레일·스킵·정지·단계 점프와 영상 재생 완전 동기화 · 하단 캐릭터·캐디 길동 명패 도크(클릭 시 상세 드로어) · H.264 1280×720 무음 최적화(assets/videos/v6_ph1~5.mp4) · 기존 부스 4·존 칩 7·승인 모달·data/live-status.json 자동 갱신 유지" },
@@ -2976,10 +2976,10 @@ var ZONES = {
   lounge:{ name:"라운지 · 브리핑 존", short:"라운지", role:"오늘 목표 · 브리핑", color:"#ffc36b", img:"assets/avatar_lounge.webp", kind:"zone", badge:"ZONE", x:9, y:69,
     rows:[["오늘","콘티팩 8편 · 테스트 2편 발주 · qa_gate 기준 적용"],["18:30","저녁 퇴근 브리핑"],["내일","04:00 메일 정리 → 04:10 사전 제작 → 06:10 표지 미러"]],
     links:[["다음 스케줄","#sched"]], say:["오늘 목표 확인","8편 사전 제작 완료","내일 04:10 즉시 공개"] },
-  kids:{ name:"빠지와 친구들", short:"빠지", role:"아동 영어 · 이중자막", color:"#ffc247", img:"assets/avatar_ellie.svg", kind:"zone", badge:"ZONE", x:85, y:52,
-    rows:[["채널","빠지와 친구들 (Ellie & Pals) — 아동용 영어공부 시리즈 (신규 5번째 채널)"],
+  kids:{ name:"빳찌와 친구들", short:"빳찌", role:"아동 영어 · 이중자막", color:"#ffc247", img:"assets/avatar_ellie.svg", kind:"zone", badge:"ZONE", x:85, y:52,
+    rows:[["채널","빳찌와 친구들 (Ellie & Pals) — 아동용 영어공부 시리즈 (신규 5번째 채널)"],
           ["컨셉","영어 대사 + 영어·한글 이중자막 · 제미나이 TTS · 하루 3~4편"],
-          ["캐릭터","빠찌(남) · 마찌(여) · 멍이(여) · 아지(여)"],
+          ["캐릭터","빳찌(Ppatji, 남) · 마찌(여) · 멍이(여) · 아지(여)"],
           ["진행","EP01 Johny Johny v18 「Did You Eat a Snack?」 12-05 13:34 공개 완료"],
           ["유튜브","@빠지와친구들_ElliePals · 채널 ID UCw1QES0qp71Flg7QdFhdqnQ · 아동용 설정 · 대한민국"]],
     links:[["EP01 편 보기","https://youtube.com/shorts/emGoxark8rc"],["유튜브 채널 열기","https://www.youtube.com/@빠지와친구들_ElliePals"],["바로가기 모음","#quick"]], say:["EP01 13:34 공개","영어·한글 이중자막","하루 3~4편"] }
@@ -3941,7 +3941,7 @@ function buildKpi(){
       go:"제작물 미리보기 열기" },
     { k:"channels", c:"#4ade80", v:String(pub), u:"편 공개",
       t:"최근 공개 편수(5채널)",
-      d:"빠지와 친구들 12-05 13:34 · 골프랩 12-05 13:17 · 꿀팁랩 12-04 19:40 · 1분회화 12-02 08:07 · 사운드랩 12-02 08:30",
+      d:"빳찌와 친구들 12-05 13:34 · 골프랩 12-05 13:17 · 꿀팁랩 12-04 19:40 · 1분회화 12-02 08:07 · 사운드랩 12-02 08:30",
       go:"5채널 · 블로그 바로가기" },
     { k:"approve", c:"#ffd166", v:String(wait), u:"건 대기",
       t:"승인 후 업로드·발행 원칙",
@@ -4203,7 +4203,7 @@ function renderLive(st){
     var yr = "", hasKids = false;
     for (var y=0;y<st.youtube.length;y++){
       var c = st.youtube[y], l = c.latest || {}, isP = !!c.pending;
-      if (/빠지/.test(c.name || "")) hasKids = true;
+      if (/빳찌/.test(c.name || "")) hasKids = true;
       yr += liveRow(c.name, isP ? "공개 전" : (c.ok ? liveKst(l.published) : "이전 값 유지"), !!c.ok,
         l.title || (isP ? "공개 전 — 첫 편 준비 중" : "—"),
         l.url || c.url,
@@ -4212,7 +4212,7 @@ function renderLive(st){
     /* 5번째 키즈 채널은 유튜브 URL·RSS 가 생기기 전까지 정적 행으로 보여준다.
        (data/live-status.json 이 자동 갱신으로 다시 써도 이 행은 사라지지 않는다) */
     if (!hasKids){
-      yr += '<div class="sys-row"><div class="sys-top"><b>빠지와 친구들 (Ellie &amp; Pals)</b><span class="bdg ok">신규 채널</span></div>'+
+      yr += '<div class="sys-row"><div class="sys-top"><b>빳찌와 친구들 (Ellie &amp; Pals)</b><span class="bdg ok">신규 채널</span></div>'+
         '<em><a href="https://www.youtube.com/@빠지와친구들_ElliePals" target="_blank" rel="noopener">@빠지와친구들_ElliePals</a> · <a href="https://youtube.com/shorts/emGoxark8rc" target="_blank" rel="noopener">EP01 Johny Johny v18 공개 완료(12-05 13:34)</a> · 아동 영어공부 시리즈(영어·한글 이중자막 · 제미나이 TTS · 하루 3~4편)</em></div>';
     }
     group("유튜브 5채널 · 최신 공개", yr);
