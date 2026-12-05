@@ -2002,6 +2002,8 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
 .tl.lock{flex:0 0 auto;--tc:#b18cff;border-color:rgba(177,140,255,.34);background:rgba(32,24,52,.6)}
 @media (max-width:980px){ .topline{grid-template-columns:repeat(2,minmax(0,1fr))} .tl.lock{grid-column:span 2} }
 .qrows.q5{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* 데스크톱에서는 무대 아래 결재·진행 요약 스트립이 첫 화면에 보이도록 무대를 살짝 줄인다 (v7.0.0) */
+@media (min-width:861px){ .hero.v6{height:calc(100vh - 112px);min-height:560px;margin-bottom:14px} }
 @media (max-width:1200px){ .qrows.q5{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:1020px){ .qrows.q5{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .ql.soon{width:100%;text-align:left;font-family:inherit;cursor:pointer;border-style:dashed;background:rgba(255,255,255,.02)}
