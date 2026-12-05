@@ -67,6 +67,47 @@ h1 .ico{font-size:18px;line-height:1}
   margin:5px 0 0 24px;font-size:11.5px;font-weight:500;color:var(--mute);letter-spacing:.1px;
 }
 
+/* ── 상단 쿠팡 히어로 */
+.hero-sec{margin-top:13px}
+.hero{
+  position:relative;overflow:hidden;padding:18px 17px 16px;border-radius:24px;
+  border:1px solid rgba(255,150,90,.42);
+  background:
+    radial-gradient(130% 130% at 100% 0%, rgba(255,106,61,.30), transparent 58%),
+    linear-gradient(155deg, rgba(255,177,92,.16), rgba(255,106,61,.05) 48%, rgba(14,20,31,.94));
+  box-shadow:0 22px 44px -26px rgba(255,106,61,.6), var(--shadow);
+}
+.hero::before{
+  content:"";position:absolute;right:-42px;top:-54px;width:196px;height:196px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,159,67,.38), transparent 68%);pointer-events:none;
+}
+.hero-kicker{
+  position:relative;display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:800;letter-spacing:.35px;color:#ffd9b0;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(255,106,61,.16);border:1px solid rgba(255,150,90,.38);
+}
+.hero-kicker .dot{width:6px;height:6px;border-radius:50%;background:#ff6a3d;animation:heroPulse 2.4s infinite}
+@keyframes heroPulse{
+  0%{box-shadow:0 0 0 0 rgba(255,106,61,.55)}
+  70%{box-shadow:0 0 0 7px rgba(255,106,61,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,106,61,0)}
+}
+.hero h2{position:relative;margin:10px 0 0;font-size:23px;line-height:1.15;letter-spacing:-.6px;font-weight:900}
+.hero .hero-d{position:relative;margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#f3d3b6}
+.hero .cta{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:14px;min-height:52px;padding:0 18px;border-radius:16px;
+  font-size:15.5px;font-weight:900;letter-spacing:-.2px;color:#2a0d00;
+  background:linear-gradient(135deg,#ffd166 0%,#ffab3d 52%,#ff6a3d 100%);
+  box-shadow:0 14px 28px -16px rgba(255,159,67,.95), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .12s ease, filter .12s ease;
+}
+.hero .cta:active{transform:scale(.99);filter:brightness(1.04)}
+.hero .cta .arw{font-size:16px;transition:transform .12s ease}
+.hero .cta:hover .arw{transform:translateX(2px)}
+.hero-note{position:relative;margin:10px 0 0;font-size:10.5px;line-height:1.55;color:#f0cfb4;opacity:.94}
+
 /* ── 카드 */
 .card{
   display:flex;align-items:center;gap:12px;
@@ -129,16 +170,18 @@ a.card:active{transform:scale(.99);border-color:var(--line2)}
     <p class="aff-tag">제휴 포함</p>
   </header>
 
-  <section class="deals" aria-labelledby="aff-h">
+  <section class="hero-sec" aria-labelledby="hero-h">
+    <div class="hero">
+      <span class="hero-kicker"><span class="dot" aria-hidden="true"></span>오늘의 특가 · 쿠팡</span>
+      <h2 id="hero-h">쿠팡 골드박스</h2>
+      <p class="hero-d">매일 바뀌는 오늘의 특가 — 지금 가장 먼저 확인할 곳</p>
+      <a class="cta" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener sponsored">오늘의 특가 보러 가기 <span class="arw" aria-hidden="true">→</span></a>
+      <p class="hero-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </section>
 
-    <a class="card" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener sponsored">
-      <span class="badge" style="background:linear-gradient(135deg,#ffb15c,#ff6a3d);color:#231400" aria-hidden="true">⚡</span>
-      <span class="meta">
-        <span class="t">쿠팡 골드박스</span>
-        <span class="d">매일 바뀌는 오늘의 특가 모음</span>
-      </span>
-      <span class="go" aria-hidden="true">›</span>
-    </a>
+  <section class="deals" aria-labelledby="deals-h">
+    <div class="sec-h"><span class="ico" aria-hidden="true">🛒</span><h2 id="deals-h">특가·추천 더 보기</h2><span class="n">최저가 허브 · 알리 천원샵 · 여행 숙소특가</span></div>
 
     <a class="card" href="https://cshop.naver.com/gaekkul_shop" target="_blank" rel="noopener sponsored">
       <span class="badge nv" aria-hidden="true">🏷️</span>
@@ -168,6 +211,7 @@ a.card:active{transform:scale(.99);border-color:var(--line2)}
     </a>
 
     <p class="aff-note">
+      <b>링크프라이스 고지</b> — 아고다·링크프라이스 링크는 제휴마케팅이 포함된 광고로 커미션을 지급 받습니다.<br>
       <b>제휴 고지</b> — 이 페이지의 ‘추천 · 특가’ 링크는 제휴(어필리에이트) 링크이며,
       이 링크를 통해 구매하시면 판매처 기준에 따라 일정액의 수수료를 제공받습니다.
       구매 가격은 동일하며, 상품 선택과 구매 결정은 방문자 본인에게 있습니다.
