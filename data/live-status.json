@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-06T21:39:03Z",
- "generatedAtKst": "2026-12-07 06:39 KST",
+ "generatedAt": "2026-12-06T21:43:04Z",
+ "generatedAtKst": "2026-12-07 06:43 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 5,
    "total": 5,
-   "at": "2026-12-06T21:39:03Z"
+   "at": "2026-12-06T21:43:04Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-06T21:39:03Z"
+   "at": "2026-12-06T21:43:04Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-06T21:39:03Z"
+   "at": "2026-12-06T21:43:04Z"
   }
  },
  "team": [
@@ -273,16 +273,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "9e0714ca9ccea3b9d87802cb15addffcfe2101b1",
-    "date": "2026-12-06T21:35:37Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-07 06:30 KST)"
+    "sha": "7aa8840ec0ca9751c5753afe43b3657c1f4e3993",
+    "date": "2026-12-06T21:42:41Z",
+    "message": "chore(ci): auto-update.yml 끝 빈 줄 정리"
    },
-   "pushedAt": "2026-12-06T21:35:41Z",
+   "pushedAt": "2026-12-06T21:42:41Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-06T21:36:26Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-06T21:43:00Z"
    },
    "ok": true
   },
