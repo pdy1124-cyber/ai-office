@@ -1,0 +1,58 @@
+name: auto-update
+
+# 매일 06:30·12:30·20:30 KST 자동 갱신 (_tools/auto_update.py)
+# KST = UTC+9 → 06:30 KST = 21:30 UTC(전날) / 12:30 KST = 03:30 UTC / 20:30 KST = 11:30 UTC
+on:
+  schedule:
+    - cron: "30 21 * * *"
+    - cron: "30 3 * * *"
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 중복 실행 방지 — 앞선 런이 끝난 뒤 다음 런을 시작한다
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run auto_update.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 _tools/auto_update.py
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "변경 없음 — 커밋하지 않는다"
+            exit 0
+          fi
+          git config user.name "dooyoung Park"
+          git config user.email "pdy1124@gmail.com"
+          STAMP="$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git add -A data/live-status.json
+          git commit -m "chore: ai-office 자동 갱신 (${STAMP} KST)"
+          git push origin HEAD:main
+
+
+
+
+
+
