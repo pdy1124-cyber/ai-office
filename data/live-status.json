@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-05T21:32:00Z",
- "generatedAtKst": "2026-12-06 06:32 KST",
+ "generatedAt": "2026-12-06T21:35:19Z",
+ "generatedAtKst": "2026-12-07 06:35 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 5,
    "total": 5,
-   "at": "2026-12-05T21:32:00Z"
+   "at": "2026-12-06T21:35:19Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-05T21:32:00Z"
+   "at": "2026-12-06T21:35:19Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-05T21:32:00Z"
+   "at": "2026-12-06T21:35:19Z"
   }
  },
  "team": [
@@ -87,12 +87,17 @@
    "url": "https://www.youtube.com/@골프랩_GolfLab",
    "ok": true,
    "latest": {
-    "title": "그녀의 드라이버 EP01 | 첫 티샷의 비밀 ⛳",
-    "url": "https://youtu.be/V6XvUPSlfHI",
-    "videoId": "V6XvUPSlfHI",
-    "published": "2026-12-05T04:17:36Z"
+    "title": "캐디 없이 치면 더 쌀까? 노캐디 카트비 함정 ⛳",
+    "url": "https://youtu.be/x5vHkvS-f_A",
+    "videoId": "x5vHkvS-f_A",
+    "published": "2026-12-05T22:31:27Z"
    },
    "recent": [
+    {
+     "title": "그녀의 드라이버 EP01 | 첫 티샷의 비밀 ⛳",
+     "url": "https://youtu.be/V6XvUPSlfHI",
+     "published": "2026-12-05T04:17:36Z"
+    },
     {
      "title": "2017년 일본 검색 1위, 안신애 스윙에서 볼 건 하나",
      "url": "https://youtu.be/f_kDtLAsZ2Y",
@@ -102,11 +107,6 @@
      "title": "칩샷 거리감 잡는 3가지 기본, 공이 헤드에 붙게 (Chip Shot Distance: 3 Keys) #shorts",
      "url": "https://youtu.be/EjS6dEPiZQ8",
      "published": "2026-12-01T21:50:01Z"
-    },
-    {
-     "title": "더 시에나 그룹, 골프존카운티 지분 100% 인수 추진 (아직 완료 아님) #shorts",
-     "url": "https://youtu.be/NhFIV5Fn_Ck",
-     "published": "2026-11-28T22:35:45Z"
     }
    ]
   },
@@ -117,26 +117,26 @@
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
    "ok": true,
    "latest": {
-    "title": "오픈AI 성장 둔화 소식에 코스피 급락 (KOSPI AI stock plunge) #shorts",
-    "url": "https://youtu.be/goSfryLe8sQ",
-    "videoId": "goSfryLe8sQ",
-    "published": "2026-12-05T21:25:03Z"
+    "title": "범용 D램 기판값 15% 추가 인상 합의 (memory substrate price hike) #shorts",
+    "url": "https://youtu.be/D8y1Z6Ae_3Q",
+    "videoId": "D8y1Z6Ae_3Q",
+    "published": "2026-12-06T16:00:14Z"
    },
    "recent": [
     {
-     "title": "슬리핑 퀸즈 게임 방법 3분 완벽 정리 | 가족 카드게임 룰 설명",
-     "url": "https://youtu.be/oFJ0px8KueE",
-     "published": "2026-12-05T12:40:07Z"
+     "title": "SK하이닉스 고용량 D램 생산 중단 스마트폰 가격 영향 (SK Hynix DRAM memory) #shorts",
+     "url": "https://youtu.be/3IM0t5Gp_pY",
+     "published": "2026-12-06T10:56:59Z"
     },
     {
-     "title": "정부 AI 에이전트 장터 오픈 (AI agent marketplace) #shorts",
-     "url": "https://youtu.be/L2wRJ4cx5XA",
-     "published": "2026-12-05T07:55:08Z"
+     "title": "공장 안 지으면 관세 300퍼센트? 트럼프가 한국 콕 집었다",
+     "url": "https://youtu.be/gyBOhEMOvOA",
+     "published": "2026-12-05T22:46:21Z"
     },
     {
-     "title": "구룡마을 판잣집 \"비주택\" 판결…이주대책 대상 아냐 #shorts",
-     "url": "https://youtu.be/QLfsYuI53lw",
-     "published": "2026-12-04T10:40:17Z"
+     "title": "오픈AI 성장 둔화 소식에 코스피 급락 (KOSPI AI stock plunge) #shorts",
+     "url": "https://youtu.be/goSfryLe8sQ",
+     "published": "2026-12-05T21:25:03Z"
     }
    ]
   },
@@ -147,12 +147,17 @@
    "url": "https://www.youtube.com/@1분사전_1minDict",
    "ok": true,
    "latest": {
-    "title": "해외 쇼핑 환불·교환 영어 3문장, 여행 필수 표현 (Return & Exchange English) #shorts",
-    "url": "https://youtu.be/V_-gnmb6OTw",
-    "videoId": "V_-gnmb6OTw",
-    "published": "2026-12-01T23:07:14Z"
+    "title": "수하물 안 나올 때 영어 3문장 | 공항 수하물 분실 신고 (Baggage Claim English) #shorts",
+    "url": "https://youtu.be/3i95Shc_DvM",
+    "videoId": "3i95Shc_DvM",
+    "published": "2026-12-05T22:54:42Z"
    },
    "recent": [
+    {
+     "title": "해외 쇼핑 환불·교환 영어 3문장, 여행 필수 표현 (Return & Exchange English) #shorts",
+     "url": "https://youtu.be/V_-gnmb6OTw",
+     "published": "2026-12-01T23:07:14Z"
+    },
     {
      "title": "택시에서 바로 쓰는 영어 4문장, 공항 가기부터 팁까지 (Taxi English) #shorts",
      "url": "https://youtu.be/OBhoVFFuwWM",
@@ -162,11 +167,6 @@
      "title": "공항 영어 3문장이면 끝 | 체크인·입국심사·탑승구 (Airport English) #shorts",
      "url": "https://youtu.be/rg7Jkbu5C1g",
      "published": "2026-11-24T19:36:19Z"
-    },
-    {
-     "title": "호텔 체크인 영어 3문장 | \"I want to check in\" 대신 (Hotel Check-in English) #shorts",
-     "url": "https://youtu.be/yuGbYXPtgPU",
-     "published": "2026-11-23T19:51:21Z"
     }
    ]
   },
@@ -177,26 +177,26 @@
    "url": "https://www.youtube.com/@사운드랩_SoundLab",
    "ok": true,
    "latest": {
-    "title": "크리스마스 마켓의 밤 | 로파이 재즈 캐럴 메들리 20분 🎄",
-    "url": "https://youtu.be/neWx4BabA5k",
-    "videoId": "neWx4BabA5k",
-    "published": "2026-12-05T12:59:11Z"
+    "title": "뉴욕 맨해튼·자유의 여신상 야경 | 잠들지 않는 도시 🗽",
+    "url": "https://youtu.be/DEx3YmxOdCQ",
+    "videoId": "DEx3YmxOdCQ",
+    "published": "2026-12-06T09:20:31Z"
    },
    "recent": [
     {
-     "title": "NIGHT ATLAS EP.01 — 한강의 밤 (서울) | 20분 로파이 재즈 앰비언트",
-     "url": "https://youtu.be/HV-3EPLukKw",
-     "published": "2026-12-05T11:00:19Z"
+     "title": "로마 콜레세움 야경 | 2천 년의 밤이 남아 있다 🏛",
+     "url": "https://youtu.be/5XmbL2XXAr8",
+     "published": "2026-12-06T03:20:05Z"
     },
     {
-     "title": "겨울 창가에서 듣는 재즈 & 클래식 6곡 17분 | Winter Window Jazz & Classical",
-     "url": "https://youtu.be/_UJcp5GgV84",
-     "published": "2026-12-01T23:30:00Z"
+     "title": "런던 타워브리지·빅벤 야경 | 천 년의 종소리 🌉",
+     "url": "https://youtu.be/5ntkacr0ogA",
+     "published": "2026-12-05T23:20:23Z"
     },
     {
-     "title": "눈 오는 날 창가에서 듣는 카페 재즈 & 클래식 | Snowy Window Cafe Jazz & Classical",
-     "url": "https://youtu.be/ljGTeUpCHDw",
-     "published": "2026-11-25T19:40:30Z"
+     "title": "크리스마스 마켓의 밤 | 로파이 재즈 캐럴 메들리 20분 🎄",
+     "url": "https://youtu.be/neWx4BabA5k",
+     "published": "2026-12-05T12:59:11Z"
     }
    ]
   },
@@ -256,16 +256,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "eaf7af80ed1904fee6c0b7ed17ed342e15b34b80",
-    "date": "2026-12-05T21:20:28Z",
-    "message": "data: 2026-12-06 06:20 KST 자동 수집(오사카)"
+    "sha": "ca60da8cb610bc6a8ee7fb4202480e4939a0b02e",
+    "date": "2026-12-06T21:20:28Z",
+    "message": "data: 2026-12-07 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-05T21:20:33Z",
+   "pushedAt": "2026-12-06T21:20:33Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-05T21:21:03Z"
+    "updatedAt": "2026-12-06T21:20:56Z"
    },
    "ok": true
   },
@@ -273,16 +273,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "fcb10fabb343ea9b4547431ad3fb83f2c10179aa",
-    "date": "2026-12-05T19:30:50Z",
-    "message": "chore(v1.6.57): 공용 정본 v1.6.57 반영 — 정본 표기 통일·키즈 핸들 유지·1분 용어사전 잔여 정리"
+    "sha": "f3f465970c8f70429d43ab0f6e3f28423aef701c",
+    "date": "2026-12-06T19:16:54Z",
+    "message": "chore(v1.6.61): 공용 정본 v1.6.61 반영 — 쇼츠 30초 초과 반려 폐지·1-65 파일 관리·1-66 대표 상시 지시·1-67 키즈 오디오 기준"
    },
-   "pushedAt": "2026-12-05T19:30:53Z",
+   "pushedAt": "2026-12-06T19:16:58Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-05T19:31:34Z"
+    "updatedAt": "2026-12-06T19:17:37Z"
    },
    "ok": true
   },
@@ -303,7 +303,7 @@
    "key": "yt",
    "name": "유튜브 5채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-05 21:25 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
+   "note": "꿀팁랩 최신 2026-12-06 16:00 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리 · 1-66 대표 상시 지시 · 1-67 키즈 오디오 · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
   },
   {
    "key": "blog",
