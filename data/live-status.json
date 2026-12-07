@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-06T21:43:04Z",
- "generatedAtKst": "2026-12-07 06:43 KST",
+ "generatedAt": "2026-12-07T13:58:24Z",
+ "generatedAtKst": "2026-12-07 22:58 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 5,
    "total": 5,
-   "at": "2026-12-06T21:43:04Z"
+   "at": "2026-12-07T13:58:24Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-06T21:43:04Z"
+   "at": "2026-12-07T13:58:24Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-06T21:43:04Z"
+   "at": "2026-12-07T13:58:24Z"
   }
  },
  "team": [
@@ -87,12 +87,17 @@
    "url": "https://www.youtube.com/@골프랩_GolfLab",
    "ok": true,
    "latest": {
-    "title": "캐디 없이 치면 더 쌀까? 노캐디 카트비 함정 ⛳",
-    "url": "https://youtu.be/x5vHkvS-f_A",
-    "videoId": "x5vHkvS-f_A",
-    "published": "2026-12-05T22:31:27Z"
+    "title": "프로는 왜 천천히 쳐도 멀리 갈까? Why Pros Hit Far Without a Hard Swing",
+    "url": "https://youtu.be/moMVE7BS3rk",
+    "videoId": "moMVE7BS3rk",
+    "published": "2026-12-07T01:06:07Z"
    },
    "recent": [
+    {
+     "title": "캐디 없이 치면 더 쌀까? 노캐디 카트비 함정 ⛳",
+     "url": "https://youtu.be/x5vHkvS-f_A",
+     "published": "2026-12-05T22:31:27Z"
+    },
     {
      "title": "그녀의 드라이버 EP01 | 첫 티샷의 비밀 ⛳",
      "url": "https://youtu.be/V6XvUPSlfHI",
@@ -102,11 +107,6 @@
      "title": "2017년 일본 검색 1위, 안신애 스윙에서 볼 건 하나",
      "url": "https://youtu.be/f_kDtLAsZ2Y",
      "published": "2026-12-04T21:50:03Z"
-    },
-    {
-     "title": "칩샷 거리감 잡는 3가지 기본, 공이 헤드에 붙게 (Chip Shot Distance: 3 Keys) #shorts",
-     "url": "https://youtu.be/EjS6dEPiZQ8",
-     "published": "2026-12-01T21:50:01Z"
     }
    ]
   },
@@ -117,26 +117,26 @@
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
    "ok": true,
    "latest": {
-    "title": "범용 D램 기판값 15% 추가 인상 합의 (memory substrate price hike) #shorts",
-    "url": "https://youtu.be/D8y1Z6Ae_3Q",
-    "videoId": "D8y1Z6Ae_3Q",
-    "published": "2026-12-06T16:00:14Z"
+    "title": "국힘 강금실 한준호 임명 반대 청문회 논란 (confirmation hearing news) #shorts",
+    "url": "https://youtu.be/DBahWOntJhs",
+    "videoId": "DBahWOntJhs",
+    "published": "2026-12-07T12:03:48Z"
    },
    "recent": [
+    {
+     "title": "비트코인 나흘 만에 30% 급락, 2년 11개월 만의 최저 후 반등 | Bitcoin Falls 30% in 4 Days",
+     "url": "https://youtu.be/2NeT75xZPns",
+     "published": "2026-12-07T04:13:28Z"
+    },
+    {
+     "title": "범용 D램 기판값 15% 추가 인상 합의 (memory substrate price hike) #shorts",
+     "url": "https://youtu.be/D8y1Z6Ae_3Q",
+     "published": "2026-12-06T16:00:14Z"
+    },
     {
      "title": "SK하이닉스 고용량 D램 생산 중단 스마트폰 가격 영향 (SK Hynix DRAM memory) #shorts",
      "url": "https://youtu.be/3IM0t5Gp_pY",
      "published": "2026-12-06T10:56:59Z"
-    },
-    {
-     "title": "공장 안 지으면 관세 300퍼센트? 트럼프가 한국 콕 집었다",
-     "url": "https://youtu.be/gyBOhEMOvOA",
-     "published": "2026-12-05T22:46:21Z"
-    },
-    {
-     "title": "오픈AI 성장 둔화 소식에 코스피 급락 (KOSPI AI stock plunge) #shorts",
-     "url": "https://youtu.be/goSfryLe8sQ",
-     "published": "2026-12-05T21:25:03Z"
     }
    ]
   },
@@ -147,12 +147,17 @@
    "url": "https://www.youtube.com/@1분사전_1minDict",
    "ok": true,
    "latest": {
-    "title": "수하물 안 나올 때 영어 3문장 | 공항 수하물 분실 신고 (Baggage Claim English) #shorts",
-    "url": "https://youtu.be/3i95Shc_DvM",
-    "videoId": "3i95Shc_DvM",
-    "published": "2026-12-05T22:54:42Z"
+    "title": "호텔 에어컨 고장 났을 때 영어 3문장 | 직원 부르기·방 바꾸기 #shorts",
+    "url": "https://youtu.be/dVo7d_4tdD4",
+    "videoId": "dVo7d_4tdD4",
+    "published": "2026-12-06T21:46:02Z"
    },
    "recent": [
+    {
+     "title": "수하물 안 나올 때 영어 3문장 | 공항 수하물 분실 신고 (Baggage Claim English) #shorts",
+     "url": "https://youtu.be/3i95Shc_DvM",
+     "published": "2026-12-05T22:54:42Z"
+    },
     {
      "title": "해외 쇼핑 환불·교환 영어 3문장, 여행 필수 표현 (Return & Exchange English) #shorts",
      "url": "https://youtu.be/V_-gnmb6OTw",
@@ -162,11 +167,6 @@
      "title": "택시에서 바로 쓰는 영어 4문장, 공항 가기부터 팁까지 (Taxi English) #shorts",
      "url": "https://youtu.be/OBhoVFFuwWM",
      "published": "2026-11-25T19:40:29Z"
-    },
-    {
-     "title": "공항 영어 3문장이면 끝 | 체크인·입국심사·탑승구 (Airport English) #shorts",
-     "url": "https://youtu.be/rg7Jkbu5C1g",
-     "published": "2026-11-24T19:36:19Z"
     }
    ]
   },
@@ -177,26 +177,26 @@
    "url": "https://www.youtube.com/@사운드랩_SoundLab",
    "ok": true,
    "latest": {
-    "title": "뉴욕 맨해튼·자유의 여신상 야경 | 잠들지 않는 도시 🗽",
-    "url": "https://youtu.be/DEx3YmxOdCQ",
-    "videoId": "DEx3YmxOdCQ",
-    "published": "2026-12-06T09:20:31Z"
+    "title": "시드니 오페라하우스 야경 | 항구의 조개껍질 🐚",
+    "url": "https://youtu.be/ZL_OgjapI5Q",
+    "videoId": "ZL_OgjapI5Q",
+    "published": "2026-12-07T09:20:09Z"
    },
    "recent": [
     {
-     "title": "로마 콜레세움 야경 | 2천 년의 밤이 남아 있다 🏛",
-     "url": "https://youtu.be/5XmbL2XXAr8",
-     "published": "2026-12-06T03:20:05Z"
+     "title": "싱가포르 마리나베이샌즈 야경 | 물 위의 배 한 척 🌌",
+     "url": "https://youtu.be/ZItZVKOqnt0",
+     "published": "2026-12-07T03:20:06Z"
     },
     {
-     "title": "런던 타워브리지·빅벤 야경 | 천 년의 종소리 🌉",
-     "url": "https://youtu.be/5ntkacr0ogA",
-     "published": "2026-12-05T23:20:23Z"
+     "title": "두바이 부르즈 할리파 야경 | 하늘에 닿은 꿈 🏙",
+     "url": "https://youtu.be/49-u2tpdOuw",
+     "published": "2026-12-06T23:20:37Z"
     },
     {
-     "title": "크리스마스 마켓의 밤 | 로파이 재즈 캐럴 메들리 20분 🎄",
-     "url": "https://youtu.be/neWx4BabA5k",
-     "published": "2026-12-05T12:59:11Z"
+     "title": "뉴욕 맨해튼·자유의 여신상 야경 | 잠들지 않는 도시 🗽",
+     "url": "https://youtu.be/DEx3YmxOdCQ",
+     "published": "2026-12-06T09:20:31Z"
     }
    ]
   },
@@ -223,9 +223,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "겨울 실내 적정 온도 18~21℃, 습도 40~60% | 12월 주말 집 점검 7가지",
-    "url": "https://pparkdoo.blogspot.com/2026/12/1821-4060-12-7.html",
-    "published": "2026-12-04T20:50:15Z"
+    "title": "비트코인 나흘 만에 30% 급락, 숫자로 정리 (12월 7일 보도 기준)",
+    "url": "https://pparkdoo.blogspot.com/2026/12/30-12-7.html",
+    "published": "2026-12-07T04:17:48Z"
    }
   },
   {
@@ -234,9 +234,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "메타 뮤즈(Muse) 가입 안내 — 최신 초대코드 3B14OM",
-    "url": "https://pdy1124.tistory.com/notice/112",
-    "published": "2026-12-04T23:28:28Z"
+    "title": "2027 최저임금 10,700원, 주 40시간 월 223만 6,300원 계산표",
+    "url": "https://pdy1124.tistory.com/114",
+    "published": "2026-12-07T00:44:08Z"
    }
   },
   {
@@ -245,9 +245,9 @@
    "feed": "https://rss.blog.naver.com/pparkdoo.xml",
    "ok": true,
    "latest": {
-    "title": "후티 미사일 사우디 내 예멘군 기지 타격, 숫자로 보는 핵심 정리",
-    "url": "https://blog.naver.com/pparkdoo/224501735408?fromRss=true&trackingCode=rss",
-    "published": "2026-12-02T12:03:21Z"
+    "title": "비트코인 갑자기 30% 빠졌다는데, 무슨 일이에요? (12/7 보도 기준)",
+    "url": "https://blog.naver.com/pparkdoo/224507120408?fromRss=true&trackingCode=rss",
+    "published": "2026-12-07T04:23:01Z"
    }
   }
  ],
@@ -256,16 +256,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "ca60da8cb610bc6a8ee7fb4202480e4939a0b02e",
-    "date": "2026-12-06T21:20:28Z",
-    "message": "data: 2026-12-07 06:20 KST 자동 수집(오사카)"
+    "sha": "42e080ad363c8188b3916f52b3373d0a32c7ec61",
+    "date": "2026-12-07T03:20:30Z",
+    "message": "data: 2026-12-07 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-06T21:20:33Z",
+   "pushedAt": "2026-12-07T03:20:35Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-06T21:20:56Z"
+    "updatedAt": "2026-12-07T03:21:06Z"
    },
    "ok": true
   },
@@ -273,16 +273,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "7aa8840ec0ca9751c5753afe43b3657c1f4e3993",
-    "date": "2026-12-06T21:42:41Z",
-    "message": "chore(ci): auto-update.yml 끝 빈 줄 정리"
+    "sha": "5df612474f367fe5adba31a6ecf0bb57b6351cbf",
+    "date": "2026-12-06T21:43:09Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-07 06:43 KST)"
    },
-   "pushedAt": "2026-12-06T21:42:41Z",
+   "pushedAt": "2026-12-06T21:43:11Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-06T21:43:00Z"
+    "updatedAt": "2026-12-07T13:58:13Z"
    },
    "ok": true
   },
@@ -303,13 +303,13 @@
    "key": "yt",
    "name": "유튜브 5채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-06 16:00 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
+   "note": "꿀팁랩 최신 2026-12-07 12:03 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
   },
   {
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-04 23:28 · 애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"
+   "note": "네이버 최신 2026-12-07 04:23 · 애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"
   },
   {
    "key": "kdp",
