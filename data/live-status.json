@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-07T21:40:21Z",
- "generatedAtKst": "2026-12-08 06:40 KST",
+ "generatedAt": "2026-12-08T00:39:48Z",
+ "generatedAtKst": "2026-12-08 09:39 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 5,
    "total": 5,
-   "at": "2026-12-07T21:40:21Z"
+   "at": "2026-12-08T00:39:48Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-07T21:40:21Z"
+   "at": "2026-12-08T00:39:48Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-07T21:40:21Z"
+   "at": "2026-12-08T00:39:48Z"
   }
  },
  "team": [
@@ -94,11 +94,6 @@
    },
    "recent": [
     {
-     "title": "프로는 왜 천천히 쳐도 멀리 갈까? Why Pros Hit Far Without a Hard Swing",
-     "url": "https://youtu.be/moMVE7BS3rk",
-     "published": "2026-12-07T01:06:07Z"
-    },
-    {
      "title": "캐디 없이 치면 더 쌀까? 노캐디 카트비 함정 ⛳",
      "url": "https://youtu.be/x5vHkvS-f_A",
      "published": "2026-12-05T22:31:27Z"
@@ -107,6 +102,11 @@
      "title": "그녀의 드라이버 EP01 | 첫 티샷의 비밀 ⛳",
      "url": "https://youtu.be/V6XvUPSlfHI",
      "published": "2026-12-05T04:17:36Z"
+    },
+    {
+     "title": "2017년 일본 검색 1위, 안신애 스윙에서 볼 건 하나",
+     "url": "https://youtu.be/f_kDtLAsZ2Y",
+     "published": "2026-12-04T21:50:03Z"
     }
    ]
   },
@@ -177,12 +177,17 @@
    "url": "https://www.youtube.com/@사운드랩_SoundLab",
    "ok": true,
    "latest": {
-    "title": "시드니 오페라하우스 야경 | 항구의 조개껍질 🐚",
-    "url": "https://youtu.be/ZL_OgjapI5Q",
-    "videoId": "ZL_OgjapI5Q",
-    "published": "2026-12-07T09:20:09Z"
+    "title": "부다페스트 국회의사당 야경 | 다뉴브의 금빛 🏰",
+    "url": "https://youtu.be/K3TgUUZWvGU",
+    "videoId": "K3TgUUZWvGU",
+    "published": "2026-12-07T23:20:36Z"
    },
    "recent": [
+    {
+     "title": "시드니 오페라하우스 야경 | 항구의 조개껍질 🐚",
+     "url": "https://youtu.be/ZL_OgjapI5Q",
+     "published": "2026-12-07T09:20:09Z"
+    },
     {
      "title": "싱가포르 마리나베이샌즈 야경 | 물 위의 배 한 척 🌌",
      "url": "https://youtu.be/ZItZVKOqnt0",
@@ -192,11 +197,6 @@
      "title": "두바이 부르즈 할리파 야경 | 하늘에 닿은 꿈 🏙",
      "url": "https://youtu.be/49-u2tpdOuw",
      "published": "2026-12-06T23:20:37Z"
-    },
-    {
-     "title": "뉴욕 맨해튼·자유의 여신상 야경 | 잠들지 않는 도시 🗽",
-     "url": "https://youtu.be/DEx3YmxOdCQ",
-     "published": "2026-12-06T09:20:31Z"
     }
    ]
   },
@@ -234,9 +234,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "2027 최저임금 10,700원, 주 40시간 월 223만 6,300원 계산표",
-    "url": "https://pdy1124.tistory.com/114",
-    "published": "2026-12-07T00:44:08Z"
+    "title": "비트코인 4일 급락&middot;반등, 숫자로 보면 (12/7 보도 기준)",
+    "url": "https://pdy1124.tistory.com/116",
+    "published": "2026-12-07T22:30:52Z"
    }
   },
   {
@@ -273,16 +273,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "ab71cc260ff36d36d4cf4219c69952c5d1e90461",
-    "date": "2026-12-07T13:58:31Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-07 22:58 KST)"
+    "sha": "a08d06a0e990954da60ff54540b562b311712c3c",
+    "date": "2026-12-07T21:40:37Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-08 06:40 KST)"
    },
-   "pushedAt": "2026-12-07T13:58:32Z",
+   "pushedAt": "2026-12-07T21:40:40Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-07T13:59:31Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-08T00:39:43Z"
    },
    "ok": true
   },
@@ -303,13 +303,13 @@
    "key": "yt",
    "name": "유튜브 5채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-07 20:14 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
+   "note": "사운드랩 최신 2026-12-07 23:20 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
   },
   {
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "네이버 최신 2026-12-07 19:41 · 애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"
+   "note": "티스토리 최신 2026-12-07 22:30 · 애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"
   },
   {
    "key": "kdp",
