@@ -18,7 +18,8 @@
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get("w") || "390", 10), h = parseInt(q.get("h") || "844", 10);
   var f = document.getElementById("f");
-  f.width = w; f.height = h; f.src = "../index.html?preview=" + w;
+  var s = q.get("s");
+  f.width = w; f.height = h; f.src = "../index.html?preview=" + w + (s ? "#" + s : "");
   document.getElementById("lbl").textContent = w + " × " + h;
 </script>
 </body></html>
