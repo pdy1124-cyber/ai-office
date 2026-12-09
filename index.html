@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v7.0.0 · 유튜브 5채널(빳찌와 친구들) · 팀 피드 잠금 · 무인 자동 갱신</title>
-<meta name="description" content="Park Lab AI Office v7.0.0 — 실제 Google Flow 실사 영상으로 티샷·카트 이동·아이언·퍼팅·보고까지 5단계 라운드를 도는 팀 대시보드. 유튜브 5채널(골프랩·꿀팁랩·1분회화·사운드랩·빳찌와 친구들)·블로그 3곳·GitHub를 매일 3회 자동 갱신하고, 결재라인·승인 대기 현황·비밀번호 잠금 팀 피드를 한 화면에 보여줍니다.">
+<title>Park Lab AI Office v7.1.0 · 유튜브 5채널 성장 지표 · 정본 v1.6.67 · 무인 자동 갱신</title>
+<meta name="description" content="Park Lab AI Office v7.1.0 (2026-12-09) — 유튜브 5채널 성장 지표·검수 기준(CTR 5%·30초 지속률 60%·제목/썸네일 3안·주제 일관성 80%·시리즈화·2027-02 8,000시간 목표)과 5채널 실측(구독자 83명·총 조회 82,026회), 정본 v1.6.67, 결재라인, 잠금 팀 피드를 한 화면에 보여주는 팀 대시보드.">
 <meta name="theme-color" content="#06090f">
-<meta property="og:title" content="Park Lab AI Office v7.0.0 · 유튜브 5채널 · 팀 피드 잠금">
-<meta property="og:description" content="유튜브 5채널·블로그 3곳·GitHub를 매일 3회 자동 갱신하는 Park Lab 팀 대시보드 — 결재라인·승인 대기 현황·자체 도구 바로가기·잠금 팀 피드.">
+<meta property="og:title" content="Park Lab AI Office v7.1.0 · 유튜브 5채널 성장 지표 · 정본 v1.6.67">
+<meta property="og:description" content="유튜브 5채널 성장 지표와 검수 기준, 2026-12-09 21:15 실측(구독자 83명·총 조회 82,026회), 정본 v1.6.67, 최종 검수는 뿌이 검수 필수 → 피클 담당 확인 — Park Lab 팀 대시보드.">
 <meta property="og:image" content="assets/golf_bg_v5.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/golf_bg_v5.webp" type="image/webp">
@@ -2073,6 +2073,61 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   .lockbox{padding:12px 12px 13px}
 }
 
+/* ══════ 성장 지표 · 검수 기준 (2026-12-09) ══════
+   어두운 무대 위에 놓는 한 장의 보고서 — 흰 바탕·한 가지 강조색·숫자는 표(table) 정렬만 쓴다.
+   장식 배지·발광 없음. 기준(목표)과 실측을 같은 카드 안에서 분리해 표기한다. */
+.grow{
+  margin:14px 0 2px;padding:20px 22px 18px;border-radius:18px;
+  background:#f5f6f8;color:#101720;border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 24px 50px -34px rgba(0,0,0,.92);
+}
+.grow-h{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.grow-h h2{margin:0;font-size:15px;font-weight:750;letter-spacing:-.01em;color:#0c141c}
+.grow-h p{margin:7px 0 0;font-size:11.5px;line-height:1.62;color:#4c5a6a;max-width:790px}
+.grow-h p a{color:#1a5fc2;text-underline-offset:2px}
+.grow-h p b{font-weight:700;color:#22303f}
+.grow-ver{flex:0 0 auto;font-size:10.5px;font-weight:650;color:#71808f;font-variant-numeric:tabular-nums;padding-top:3px}
+.grow-grid{list-style:none;margin:15px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gcard{background:#fff;border:1px solid #e1e6ec;border-radius:12px;padding:12px 13px 11px}
+.gcard .gk{display:block;font-size:9.5px;font-weight:700;color:#7c8a99;letter-spacing:.03em}
+.gcard h3{margin:4px 0 0;font-size:12.5px;font-weight:750;color:#0e1720;line-height:1.35}
+.gcard .gv{margin-top:8px;font-size:19px;font-weight:800;line-height:1;color:#0e1720;font-variant-numeric:tabular-nums}
+.gcard .gv small{font-size:10.5px;font-weight:600;color:#6d7b8a;margin-left:5px;letter-spacing:0}
+.gcard p{margin:7px 0 0;font-size:10.5px;line-height:1.55;color:#55636f}
+.gcard .gt{margin-top:9px;padding-top:8px;border-top:1px solid #eff2f5;font-size:10px;line-height:1.5;color:#7c8a99}
+.gflag{display:inline-block;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:750;margin-left:6px;vertical-align:2px;letter-spacing:0}
+.gflag.now{background:#e9f1fd;color:#1a5cbb}
+.gflag.wait{background:#fdf1d8;color:#8a5c05}
+.gflag.goal{background:#e9f6ee;color:#1a7a46}
+.grow-real{margin-top:16px;background:#fff;border:1px solid #e1e6ec;border-radius:12px;overflow:hidden}
+.grow-real h3{margin:0;padding:11px 13px;font-size:11.5px;font-weight:750;color:#0e1720;border-bottom:1px solid #eff2f5;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grow-real h3 em{font-style:normal;font-size:10px;font-weight:600;color:#7c8a99}
+.gtab{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+.gtab th,.gtab td{padding:8px 13px;text-align:right;border-bottom:1px solid #f2f4f7;white-space:nowrap}
+.gtab th:first-child,.gtab td:first-child{text-align:left;white-space:normal}
+.gtab th{font-size:9.5px;font-weight:700;color:#7c8a99;background:#fafbfc}
+.gtab th:last-child,.gtab td:last-child{text-align:left;white-space:normal}
+.gtab td b{font-weight:750;color:#0e1720}
+.gtab td:first-child span{display:block;font-size:9.5px;color:#8794a3;margin-top:2px}
+.gtab tfoot td{font-weight:800;color:#0e1720;background:#fafbfc;border-bottom:0}
+.grow-note{margin:0;padding:10px 13px;font-size:10px;line-height:1.62;color:#6a7787;background:#fafbfc;border-top:1px solid #eff2f5}
+.grow-note b{font-weight:700;color:#3d4b5a}
+.gsteps{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.gstep{flex:1 1 168px;background:#fff;border:1px solid #e1e6ec;border-radius:10px;padding:9px 11px;font-size:10.5px;line-height:1.5;color:#41505f}
+.gstep b{display:block;font-size:9.5px;font-weight:750;color:#7c8a99;margin-bottom:3px;letter-spacing:.02em}
+.gstep.key{border-color:#c8d9f1;background:#f7faff}
+.gstep.key b{color:#1a5cbb}
+@media (max-width:980px){.grow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .grow{padding:15px 14px 13px;border-radius:14px}
+  .grow-grid{grid-template-columns:1fr}
+  .gcard .gv{font-size:17px}
+  .gtab th,.gtab td{padding:7px 9px;font-size:10.5px}
+  .gtab th:nth-child(3),.gtab td:nth-child(3){display:none}
+  .grow-real h3{padding:10px 11px}
+  .grow-note{padding:9px 11px}
+}
+
 </style>
 </head>
 <body>
@@ -2171,7 +2226,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
     <div class="hero-foot">
       <div class="fstamp">데이터 기준 <b id="stamp">—</b> <span class="sep">KST</span><span class="sep">·</span><span id="today">—</span></div>
       <div class="fhud"><span id="hudK">⛳ 1/5</span><b id="hudPath">티샷 · 쓩 드라이버</b><span class="fclock" id="clock">--:--:--</span></div>
-      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v7.0.0</span></div>
+      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v7.1.0</span></div>
     </div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2332,8 +2387,90 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   </section>
 
   <section class="kpiwrap" aria-labelledby="kpiH">
-    <div class="kpiwrap-h"><b id="kpiH">4대 요약</b><span>카드를 누르면 해당 상세로 바로 갑니다 · 2026-12-04 10:40 기준</span></div>
+    <div class="kpiwrap-h"><b id="kpiH">4대 요약</b><span>카드를 누르면 해당 상세로 바로 갑니다 · 2026-12-09 21:15 KST 기준</span></div>
     <section class="kpis" id="kpiStrip" aria-label="4대 요약 카드 — 누르면 상세로 이동"></section>
+  </section>
+
+  <section class="grow" id="grow" aria-labelledby="growH">
+    <div class="grow-h">
+      <div>
+        <h2 id="growH">유튜브 성장 지표 · 검수 기준</h2>
+        <p>참고 영상 <a href="https://youtu.be/cy5WNY_pVNY" target="_blank" rel="noopener">cy5WNY_pVNY</a>의 6가지 성장 기준을 이 팀의 검수 항목으로 옮겼습니다. 카드마다 <b>기준(목표)</b>과 <b>지금 실측</b>을 나눠 적었습니다 — 실측은 2026-12-09 21:15 KST에 5채널 공개 화면에서 직접 읽은 값이고, CTR·시청 지속률은 공개 화면에 나오지 않아 <b>미측정</b>으로 표기합니다.</p>
+      </div>
+      <span class="grow-ver">2026-12-09 21:15 KST 실측 · 정본 v1.6.67</span>
+    </div>
+
+    <ol class="grow-grid">
+      <li class="gcard">
+        <span class="gk">① 클릭률</span>
+        <h3>CTR 5% 이상</h3>
+        <div class="gv">5%<small>이상 유지</small><span class="gflag wait">미측정</span></div>
+        <p>노출 대비 클릭 비율. 5% 아래로 떨어지면 제목·썸네일부터 다시 뽑습니다.</p>
+        <div class="gt">확인 — YouTube 스튜디오 → 콘텐츠 → 개별 영상 → 노출수 클릭률 (공개 화면에는 표시되지 않음)</div>
+      </li>
+      <li class="gcard">
+        <span class="gk">② 초반 유지</span>
+        <h3>초반 30초 지속률 60% 이상</h3>
+        <div class="gv">60%<small>이상 유지</small><span class="gflag wait">미측정</span></div>
+        <p>첫 30초를 넘긴 시청자 비율. 훅·첫 프레임이 약하면 지표가 먼저 떨어집니다.</p>
+        <div class="gt">확인 — 스튜디오 → 분석 → 시청 지속 시간 그래프 (30초 지점)</div>
+      </li>
+      <li class="gcard">
+        <span class="gk">③ 소재 시험</span>
+        <h3>영상마다 제목 3개 · 썸네일 3개 A/B</h3>
+        <div class="gv">3 + 3<small>안 준비</small><span class="gflag wait">운영 중</span></div>
+        <p>한 안으로 바로 올리지 않고 3안을 만들어 비교합니다. 썸네일 A/B는 스튜디오의 테스트 기능이 열린 채널에서만 돌릴 수 있어, 기능 가용 여부를 먼저 확인합니다.</p>
+        <div class="gt">확인 — 제작 요청서에 제목 3안·썸네일 3안이 함께 오는지</div>
+      </li>
+      <li class="gcard">
+        <span class="gk">④ 주제 집중</span>
+        <h3>주제 일관성 80% 룰</h3>
+        <div class="gv">80%<small>이상 같은 주제</small><span class="gflag now">최근 공개 9편 주제 안</span></div>
+        <p>10편 중 8편 이상이 채널 주제 안에 있어야 알고리즘이 시청자를 이어 붙입니다. 12-08~12-09 공개분은 골프·생활정보·여행영어·음악·키즈로 각 채널 주제 안입니다(제목 기준 판단).</p>
+        <div class="gt">확인 — 채널별 최근 공개분 제목·소재 대조</div>
+      </li>
+      <li class="gcard">
+        <span class="gk">⑤ 성장 방식</span>
+        <h3>계단식 성장 · 시리즈화</h3>
+        <div class="gv">시리즈<small>로 이어 붙이기</small><span class="gflag now">3개 라인 가동</span></div>
+        <p>단편을 흩어 올리지 않고 EP·Vol로 이어 붙입니다 — 골프랩 「그녀의 드라이버」 EP.01~02, 사운드랩 「벚꽃 엔딩」 Vol.1~5 완결, 1분회화 「바로 쓰는 영어 3문장」 연작.</p>
+        <div class="gt">다음 — 「강철의 맹세」·「만복옥」 라인, 골프랩 EP.03 이후</div>
+      </li>
+      <li class="gcard">
+        <span class="gk">⑥ 수익화 일정</span>
+        <h3>2027년 2월까지 수익창출 8,000시간</h3>
+        <div class="gv">8,000h<small>누적 공개 시청</small><span class="gflag goal">목표</span></div>
+        <p><b>목표치이며 현재 달성 수치가 아닙니다.</b> YPP 롱폼 기준 12개월 4,000시간·쇼츠 1,000만 회와는 별개로 두는 내부 목표입니다.</p>
+        <div class="gt">현재 실측 — 5채널 총 조회 82,026회 · 구독자 83명 (2026-12-09 21:15). 시청 지속시간은 스튜디오 분석에서 확인</div>
+      </li>
+    </ol>
+
+    <div class="grow-real">
+      <h3>지금 실측 — 5채널 공개 화면 <em>2026-12-09 21:15 KST 직접 확인</em></h3>
+      <table class="gtab">
+        <thead><tr><th scope="col">채널</th><th scope="col">구독자</th><th scope="col">총 조회</th><th scope="col">최신 공개</th></tr></thead>
+        <tbody>
+          <tr><td><b>골프랩</b><span>@골프랩_GolfLab · 44편</span></td><td>41명</td><td>38,820</td><td>12-09 08:43 · 「그녀의 드라이버」 EP.02</td></tr>
+          <tr><td><b>꿀팁랩</b><span>@꿀팁랩_TipsLab · 82편</span></td><td>28명</td><td>35,679</td><td>12-09 19:20 · 디지털 온누리상품권 10% 할인</td></tr>
+          <tr><td><b>1분회화</b><span>@1분사전_1minDict · 16편</span></td><td>7명</td><td>4,087</td><td>12-09 10:48 · 환전 영어 3문장</td></tr>
+          <tr><td><b>사운드랩</b><span>@사운드랩_SoundLab · 31편</span></td><td>6명</td><td>3,438</td><td>12-09 06:34 · 벚꽃 엔딩 Vol.5 (완결)</td></tr>
+          <tr><td><b>빳찌와 친구들</b><span>@빠지와친구들_ElliePals · 1편</span></td><td>1명</td><td>2</td><td>12-05 21:49 · EP01 Did You Eat a Snack?</td></tr>
+        </tbody>
+        <tfoot><tr><td>합계 5채널</td><td>83명</td><td>82,026</td><td>12-09 최신 공개 4편</td></tr></tfoot>
+      </table>
+      <p class="grow-note">
+        <b>읽는 법</b> — 구독자·총 조회는 채널 About 표기, 영상별 조회수는 RSS <code>media:statistics</code> 값입니다. 12-09 08:43 골프랩 EP.02는 조회 173회, 19:20 꿀팁랩 온누리 편은 64회, 10:48 1분회화 환전 편은 331회입니다.
+        공개 전 검수 대기 중인 판본(골프랩 EP.02 v7 · 온누리 v3 후속)은 공개 화면에 나오지 않으므로 이 표에 넣지 않았습니다.
+      </p>
+    </div>
+
+    <div class="gsteps">
+      <div class="gstep"><b>1 · 기계 검사</b><code>qa_gate.py</code> 규격·무음·길이·화면 채움 판정 — FAIL 1건도 통과 불가</div>
+      <div class="gstep"><b>2 · 자막·발음</b>뮤즈·뿌이·링이가 자막·오타·발음 대조</div>
+      <div class="gstep key"><b>3 · 뿌이 검수 (필수)</b>최종 검수에 뿌이(Vooy) 검수를 반드시 포함 — 2026-12-09 20:36 대표 지시</div>
+      <div class="gstep key"><b>4 · 피클 마지막 확인</b>맨 마지막 최종 검수는 피클 담당이 직접 확인하고 마감 — 2026-12-09 21:09 보완</div>
+      <div class="gstep"><b>5 · 업로드</b>공개·예약·링크는 올린 직후 채팅창에 동시 공유</div>
+    </div>
   </section>
 
   <section class="flow" aria-label="결재라인 시뮬레이터">
@@ -2360,7 +2497,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   <section class="stack" id="stack" aria-label="적용 중인 핵심 지침과 사용 툴">
     <div class="stack-h">
       <div>
-        <h2>적용 중인 핵심 지침 &amp; 사용 툴 <span class="tag">지침 v1.6.61 · 12-07 04:10</span></h2>
+        <h2>적용 중인 핵심 지침 &amp; 사용 툴 <span class="tag">지침 v1.6.67 · 12-09 04:07</span></h2>
         <p>지침서에 못 박은 제작 기준과, 실제로 돌고 있는 계정·검수기·작업 허브입니다.
           <b style="color:var(--teal)">쇼츠=조회·구독 / 스레드=제휴 1순위 / 네이버=무인 대비</b></p>
       </div>
@@ -2398,7 +2535,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       </article>
 
       <article class="card wide" id="yt">
-        <h3>유튜브 5대 채널 <span class="tag">5채널 · RSS 실측 4 + 신규</span></h3>
+        <h3>유튜브 5대 채널 <span class="tag">5채널 · 12-09 21:15 실측</span></h3>
         <p class="cap">공개 전 대표 승인 → 승인 후 인스팅트 업로드 · <b>채널 바로가기</b> <span id="ytJump">—</span></p>
         <div id="ytList"></div>
       </article>
@@ -2428,7 +2565,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       </article>
 
       <article class="card full" id="today">
-        <h3>11-28~12-04 처리 <span class="tag">운영 변경</span></h3>
+        <h3>11-28~12-09 처리 <span class="tag">운영 변경</span></h3>
         <p class="cap">실제로 완료된 작업만 기록 · 수치는 워크스페이스 기록과 실측 RSS 기준</p>
         <div class="today" id="todayList"></div>
       </article>
@@ -2437,7 +2574,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   </section>
 
   <footer>
-    <p><b>12-05 14:35 현황 최신화</b> — 빳찌와 친구들 <b>EP01 Johny Johny v18</b> 「Did You Eat a Snack?」가 13:34에 공개 완료되었고, 골프랩 <b>숏드라마 EP01</b> 「그녀의 드라이버 — 첫 티샷의 비밀」도 13:17에 공개되었습니다. 토스쇼핑 쉐어링크 연동과 <code>deals.html</code> 특가 4종·5대 채널 반영, 제미나이 TTS(<code>gemini-3.8-flash-tts</code>) 전 채널 표준 전환, 사운드랩 <b>NIGHT ATLAS</b> 롱폼(20분 편 포함) 진행 상황을 공개 현황과 잠금 팀 피드 양쪽에 함께 반영했습니다. 바로가기에는 <b>🛒 특가·추천 허브</b>(<a href="./deals.html">deals.html</a>)와 <b>📡 생활경제 레이더</b>(<code>life-radar</code>)를 추가했고, 유튜브 5채널·블로그 3곳·GitHub 최신 값은 14:35 실측으로 갱신했습니다. 잠금 피드는 같은 비밀번호로 열리는 <b>AES-256-GCM 암호문</b>을 다시 만들어 교체했습니다.</p>
+    <p><b>12-09 21:15 v7.1.0 — 성장 지표·검수 기준 섹션 신설 + 12-09 현황 최신화</b> — ① <b>유튜브 성장 지표</b> 섹션을 더했습니다. 참고 영상 <a href="https://youtu.be/cy5WNY_pVNY" target="_blank" rel="noopener">cy5WNY_pVNY</a>의 6기준 — <b>CTR 5% 이상 · 초반 30초 지속률 60% 이상 · 영상당 제목 3안·썸네일 3안 A/B · 주제 일관성 80% · 계단식 성장·시리즈화 · 2027-02 수익창출 8,000시간</b> — 을 카드로 옮기고, 카드마다 <b>기준(목표)</b>와 <b>지금 실측</b>을 나눠 적었습니다. 8,000시간은 <b>목표치</b>이며 달성 수치가 아니고, CTR·30초 지속률은 공개 화면에 나오지 않아 <b>미측정</b>으로 표기했습니다. ② <b>5채널 실측(2026-12-09 21:15 KST 직접 확인)</b> — 구독자 합계 <b>83명</b>·총 조회 <b>82,026회</b>·공개 <b>174편</b>(골프랩 41/38,820/44 · 꿀팁랩 28/35,679/82 · 1분회화 7/4,087/16 · 사운드랩 6/3,438/31 · 빳찌와 친구들 1/2/1). ③ <b>12-09 공개분</b> — 골프랩 「그녀의 드라이버」 EP.02 <b>08:43</b>(<code>NTN_nfOUKqw</code> · v5 대사 끝 잡음 7곳을 잘라낸 v6로 교체 공개 · 조회 173) · 꿀팁랩 디지털 온누리상품권 10% <b>19:20</b>(<code>VXElSFxSm5c</code> · 64) · 1분회화 환전 영어 3문장 <b>10:48</b>(<code>IepVEH3j-3Y</code> · 331) · 사운드랩 「벚꽃 엔딩」 Vol.1~5 <b>04:07~06:34</b> 공개 전환(Vol.5 완결). ④ <b>검수 순서 고정</b> — <code>qa_gate</code> → 뮤즈·뿌이·링이 자막·발음 → <b>뿌이(Vooy) 검수 필수</b> → <b>피클 담당 마지막 확인·마감</b> → 업로드(2026-12-09 20:36·21:09 대표 지시). ⑤ <b>정본 v1.6.67</b>(<code>18me6q5rgwz0e3pO346o07afbPCUzLjdz</code> · 2026-12-09 04:07 KST) — 1-83 팀 운영·검수 4대 원칙 · 1-84 「드라뮤비」 표준 · 1-85 고정 작업 위임. ⑥ <b>인프라</b> — 오사카 TTS 풀 <b>4모델·35키·일 1,400회</b>(12-09 08:36), 키움 <code>au10001</code> 09시 토큰 400 보완 완료(단위 테스트 11건 PASS). ⑦ 디자인은 기존 무대·데이터를 그대로 두고 새 섹션만 <b>흰 바탕 보고서 판</b>으로 넣었습니다 — 장식 배지·발광 없이 숫자 정렬과 한 가지 강조색만 썼고, 390px에서 카드 1열·표의 총 조회 열을 접습니다.</p>
     <p><b>12-07 04:10 정본 v1.6.61 반영</b> — 쮸(@pppdy1124) 측이 전달한 공용 정본 <b>v1.6.61</b>(<code>1clCVwP-mFFHfjBmliTjARtqGlIpJhzrX</code> · 최종 갱신 2026-12-07 04:10 KST)을 확인하고 이 페이지의 정본 표기를 <b>v1.6.61</b>로 갱신했습니다. ① <b>쇼츠 30초 초과 반려 폐지</b> — 2026-12-06 19:27 시영 님 「이건제한 없애」로 <code>1-49</code>·<code>1-21</code> B 1·<code>1-30</code>·<code>1-54</code>·<code>1-56</code>·<code>1-57</code>·<code>1-59</code>·<code>1-3</code>·<code>1-42</code>·5장·6장에서 「30.0초부터 반려」를 걷어내고 <b>표준 25초·권장 20~28초는 권장으로만</b> 남겼습니다(30초를 넘는 신규 쇼츠도 반려 아님 · 이미 공개된 30초 초과분 — 꿀팁랩 66편·1분회화 18편 — 은 그대로 유지). ② <code>1-65</code> <b>파일 관리 최종 규칙 신설</b> — 오사카 <code>/files</code>는 전달용, <b>받은 즉시 DELETE</b>, 자동 삭제 TTL <b>48시간 → 7일(168시간)</b>, <b>최종 업로드 완료 시 그 건 서버 파일 전량 삭제</b>, Drive에는 <b>최종본·정본·미업로드 대기분만</b>(5TB여도 작업 사본 보관 안 함), 회신에 <code>file_cleanup</code>·<code>drive_keep</code>·<code>deleted_paths</code> 기록. ③ <code>1-66</code> <b>대표 상시 지시(2026-12-06 인스팅트 전달) 신설</b> — 5채널 공통 3항(일일 리포트 피드백 먼저 확인·동일 형식 대량 업로드 금지·고정 댓글/구독 유도) + 골프랩 5기준(유명 프로 슬로모션 주 2편·30~40초 권장·주 1회 돈/규정·첫 3초 결과 화면·하루 1편), <b>새 영상부터 적용·이미 올린 영상 재작업 0건</b>. ④ <code>1-67</code> <b>키즈 오디오 품질 기준 신설</b> — 발화 점유율 60% 이상·휴지 0.35초 이내·1음절 감탄사 0.45초 이내·<code>atempo</code> 1.15~1.25(상한 1.3)·27±2초·<code>-14±1 LUFS / TP -2.5 dBFS</code>·48kHz·표기 <code>빳찌</code>(ASR 확인), <b>AI 라벨 「예/아니요」는 대표 확인 대기</b>. ⑤ 6장 <code>1-31</code> 열쇠 예외 문구 폐지 표기(12-06 마스킹 정합). ⑥ <b>조항 번호 — <code>1-65</code>~<code>1-67</code> 신설 외 기존 번호 변경 0건</b>, 문서 밖 전파(메일·우편함) 0건(대장). 같은 판에서 이 페이지의 제작 기준 카드·자동 점검·오픈클로 필터·README 표기도 v1.6.61로 맞췄습니다.</p>
     <p><b>12-06 08:35 정본 v1.6.60 반영</b> — 쮸(@pppdy1124) 측이 전달한 공용 정본 <b>v1.6.60</b>(<code>1n5F1nyO0gTOItcZ1uy9tPijLEtU80fkb</code> · 최종 갱신 2026-12-06 08:20 KST)을 확인하고 이 페이지의 정본 표기를 <b>v1.6.60</b>로 갱신했습니다. 이 판은 <b>보안 조치 + 표기 통일</b>이고 <b>조항 번호 신설·변경은 0건</b>(<code>1-1</code>~<code>1-64</code> · <code>1-59-1</code>~<code>1-59-4</code> · 3장 <code>3-1</code>~<code>3-7</code> 그대로)입니다. ① <code>1-31</code> <b>평문 우편함 접속 열쇠 4개(인스팅트·뮤즈·뿌이·링이) 삭제</b> — 링크 공개(<code>anyoneWithLink: reader</code>) 문서에 남아 있던 값을 6장 「문서에 인증정보 미기재」 원칙에 따라 지우고 자리에는 <code>[회수·재발급 대기 — 2026-12-06 보안 조치로 삭제]</code>만 남겼습니다(값·부분 문자열 0건 · 표 행·다른 열 유지 · 직전 판 3개도 같은 마스킹). 열쇠 재발급·우편함 설정 변경은 <b>0건</b> — 문서 마스킹만 했고 외부 발송도 0건입니다. ② <b>음량 규격 <code>loudnorm(I=-14, TP=-1.5)</code> 통일</b> — <code>1-57</code> C·<code>1-64</code> 롱폼 TTS와 본문 규격 표기 총 10곳을 유튜브 안전 마진 값으로 맞췄고(<code>-1.0 dBFS</code> 구 표기 잔존 0건), 2026-12-06 대표 확정입니다. ③ <code>1-57</code> C <b>TTS 적용 범위 주석</b> — <code>gemini-3.8-flash-tts</code> 기준은 <b>허용 상한</b>이며 현행 기본값이 아닙니다. 현행 자동 발행 TTS는 <code>edge-tts</code> 단일 경로(<code>scripts/ytup/tts.py</code> · InJoonNeural +14% · SunHiNeural +6%)이고, Gemini TTS는 <b>신규 제작분 중 audition 통과분</b>과 <b>검수·비교용</b>에만 씁니다(현행 경로는 <code>K-0</code>에 따라 변경 0건). ④ <code>1-64</code> <code>L</code> <b>목소리 기준 범위 구분</b> — 「기존 선희 목소리보다 사람 티」 기준은 <b>한국어 내레이션 전용</b>이고, 다른 화자(예: InJoonNeural +14%)·영어·중국어(<code>conv</code>)는 <b>공통 3항</b>(들리는 속도가 자연스러운가 · 발음이 뭉개지지 않는가 · 문장이 중간에 끊기지 않는가)만 적용합니다. 상태 카드·자동 점검·오픈클로 1차 필터·TTS 표기의 정본 기준도 <b>v1.6.60</b>으로 맞췄습니다.</p>
     <p><b>12-06 08:15 정본 v1.6.59 반영</b> — 쮸(@pppdy1124) 측이 전달한 공용 정본 <b>v1.6.59</b>(<code>1kq-J3eemXJBUeYmkXflaNdER56tLwdwm</code> · 2026-12-06 08:07 KST)를 확인하고 이 페이지의 정본 표기를 <b>v1.6.59</b>로 갱신했습니다. 새 조항은 <code>1-64</code> <b>제미나이 무료 등급 4종</b> — <code>gemini-3.8-flash-tts</code>(다화자·감정 대화형 TTS · Interactions API · 3 RPM/10 RPD) · <code>gemini-3.5-transcribe</code>(단어 단위 타임스탬프 전사 · 3/25) · <code>gemini-4-hydrogen</code>(완성 영상 직접 QA · 5/20 · 250K TPM) · <code>gemini-3.5-flash-lite</code>(JSON 구조화 출력 · 15/500)이고, Cloud <b>₩40,000 선불 결제는 보류</b>·<b>월 ₩3,000 상한·무료 한도 유지</b>, <b>이미지 생성(Nano Banana 계열)·검색 그라운딩은 무료 한도 0 → 금지</b>(이미지·영상은 뮤즈·르네, 최신 팩트는 X·웹·team-hub 본문+출처)입니다. 한도는 <b>프로젝트 단위 · 매일 17:00 KST 초기화</b>, 429는 백오프 → 같은 계열 대체 → 17:00 이후 큐 순서입니다. 롱폼 TTS는 <code>gemini-3.8-flash-tts</code> 단독으로 15분 1편을 <b>2~3일 분할</b> 또는 <b>10회 이내 압축</b>해 합성하고(429는 다음 날 17:00 이후, 유료 전환 0건), 목소리는 <b>audition 통과분만</b> 반영합니다(기준 = 기존 선희 목소리보다 사람 티). v1.6.59는 <code>K-0</code> <b>현행 공정 유지</b>(무료 4종은 올라온 결과물 검수·목소리 점검에만 적용, 새 공정 강제 0건 · 롤백 지점 보존)와 <code>M</code> <b>업로드 링크 대표님 채팅창 동시 공유</b>(공개·예약·일부 공개 모두, 파트너 포함 상시)를 더했습니다.</p>
@@ -2514,20 +2651,42 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
    1. 실제 데이터 (워크스페이스 기록 기반 · 가짜 값 없음)
    ========================================================= */
 var DATA = {
-  stamp: "2026-12-07 04:10",
+  stamp: "2026-12-09 21:15",
 
   /* v3.8.7 — 4대 요약 카드는 아래 실제 배열(guides · decisions · PREVIEW_DATA.pieces · videos)에서
      계산해 그립니다. 카드에 숫자를 직접 적지 않으므로 데이터가 바뀌면 카드도 같이 따라갑니다.
      각 카드는 눌러서 해당 상세 섹션·모달로 이동합니다. */
-  guideVer: "v1.6.61",
+  guideVer: "v1.6.67",
   cleanCuts: [
     { who:"찌니", key:"jjini", n:36, d:"Top 2 승격 18컷 × 2판" },
     { who:"쮸",   key:"jju",   n:36, d:"대표 2편 18컷 × 2판" }
   ],
 
   videos: [
-    { ch:"정본 v1.6.61 · 제작 기준", color:"#37e0c6", title:"쇼츠 30초 초과 반려 폐지 · 1-65 파일 관리 · 1-66 대표 상시 지시 · 1-67 키즈 오디오", len:"v1.6.61",
-      meta:"정본 v1.6.61(1clCVwP-mFFHfjBmliTjARtqGlIpJhzrX · 2026-12-07 04:10 KST) — 표준 25초·권장 20~28초는 권장만, 30초 넘는 신규 쇼츠도 반려 아님(1-49) · 1-65 오사카 /files 전달용·받은 즉시 DELETE·TTL 7일·최종 업로드 완료 시 서버 파일 전량 삭제·Drive는 최종본/정본/미업로드 대기분만 · 1-66 5채널 공통 3항+골프랩 5기준(새 영상부터·재작업 0건) · 1-67 키즈 발화 60%·휴지 0.35초·27±2초·-14±1 LUFS/TP -2.5 dBFS·48kHz·빳찌 표기", st:"기준 확정", state:"done", pubN:0 },
+    { ch:"정본 v1.6.67 · 제작 기준", color:"#37e0c6", title:"1-83 팀 운영·검수 4대 원칙 · 1-84 드라뮤비 표준 · 1-85 고정 작업 위임 기준", len:"v1.6.67",
+      meta:"정본 v1.6.67(18me6q5rgwz0e3pO346o07afbPCUzLjdz · 2026-12-09 04:07 KST 쮸 측 전달) — 1-83 목표·금지선·완료 기준 위주 위임 / 검수표·반려율 추적 / 유지·폐기 기준선 / 불가능 목록 · 1-84 「드라뮤비」 시네마틱 AI 웹드라마 표준(설정표·연기대본 → 문장별 Gemini TTS 선합성 → 음성 맞춘 영상 컷 → -14±1 LUFS 믹싱·엔딩 표준) · 1-85 무과금 check.sh 감시는 유지하고 유한도 고정 실행만 뒷순번 로테이션 위임 · 1-78 키즈 하루 5편 본문은 12/8 확정 하루 2편 우선으로 안내(차기 판 정리 건의)", st:"기준 확정", state:"done", pubN:0 },
+    { ch:"대표 지시 · 12-09 검수", color:"#ff7a7a", title:"최종 검수에 뿌이(Vooy) 검수 필수 → 마지막은 피클 담당이 직접 확인", len:"12-09",
+      meta:"2026-12-09 20:36 대표 직접 지시 「최종검수 시 뿌이 검수 꼭받아」 + 21:09 「마지막은 피클이하는거ㅑ」 — 순서는 ① qa_gate 기계 검사 ② 뮤즈·뿌이·링이 자막·발음 대조 ③ 뿌이 검수(필수) ④ 피클 담당 최종 확인·마감 ⑤ 업로드 · 총괄 쩡이 측에 정본 반영 요청", st:"적용 중", state:"wait", pubN:0 },
+    { ch:"골프랩 · 12-09 공개", color:"#4ade80", title:"「그녀의 드라이버」 EP.02 — 전 남자친구와 대결, 그가 본 핑크 드라이버", len:"쇼츠",
+      meta:"12-09 08:43 공개(NTN_nfOUKqw · RSS 실측 · 조회 173) — v5 대사 끝 잡음(지지직)을 잘라낸 v6 판본으로 크로스 검수 PASS 후 교체 공개(08:44) · 음량 -13.5 LUFS · TP -2.5 dBFS · 자막 7장·오탈자 0 · v7(DR8PcmFnWTw)은 일부공개 검수 대기 → 써니 측 이야기", st:"공개 완료", state:"done", pubN:1,
+      links:[{ t:"EP.02 바로보기", u:"https://youtube.com/shorts/NTN_nfOUKqw" },{ t:"골프랩 채널", u:"https://www.youtube.com/@골프랩_GolfLab" }] },
+    { ch:"꿀팁랩 · 12-09 공개", color:"#ffd166", title:"디지털 온누리상품권 10% 할인 — 12/10~12/31", len:"쇼츠",
+      meta:"12-09 19:20 공개(VXElSFxSm5c · RSS 실측 · 조회 64) — 온누리 10-short v2(VP65PxHLckc) PASS 판정·인스팅트 회신 후 v3가 공개 전환 · 같은 날 캘리포니아 물 폭탄·김건희 판결·전기장판 편도 공개 상태", st:"공개 완료", state:"done", pubN:1,
+      links:[{ t:"온누리 편 바로보기", u:"https://youtube.com/shorts/VXElSFxSm5c" }] },
+    { ch:"1분회화 · 12-09 공개", color:"#7fb0ff", title:"환전할 때 바로 쓰는 영어 3문장 — 환전소·환율·작은 지폐", len:"쇼츠",
+      meta:"12-09 10:48 공개(IepVEH3j-3Y · RSS 실측 · 조회 331) — 감정판 대사스템·실물 검수 라인 통과분 · 전날 지하철 영어(jzGE72ilK2U · 조회 1,004)에 이은 연작 · 표준 25초·권장 20~28초", st:"공개 완료", state:"done", pubN:1,
+      links:[{ t:"환전 영어 편 바로보기", u:"https://youtube.com/shorts/IepVEH3j-3Y" }] },
+    { ch:"사운드랩 · 12-09 공개", color:"#b18cff", title:"벚꽃 엔딩 Vol.1~5 완결 — 어쿠스틱 인디 포크 20곡 · 50분", len:"롱폼",
+      meta:"12-09 04:07~06:34 다섯 편 공개 전환(nnqBVfJRRp4·5bLEgQr6jv8·X1m6jcOxh7w·rBi81LCOxDU·v9xn7Chkcx8 · RSS 실측) — AI 사용=예·음악 카테고리·소유권 주장 0건 확인 후 공개 · Vol.5 「다시 피는 날, 우리 사이의 봄」이 완결편 · 사운드랩 일부공개 잔여 0건", st:"공개 완료", state:"done", pubN:5,
+      links:[{ t:"Vol.5 완결편", u:"https://youtu.be/v9xn7Chkcx8" },{ t:"사운드랩 채널", u:"https://www.youtube.com/@사운드랩_SoundLab" }] },
+    { ch:"채널 실측 · 12-09 21:15", color:"#37e0c6", title:"5채널 합계 구독자 83명 · 총 조회 82,026회 · 공개 174편", len:"RSS",
+      meta:"5채널 공개 화면 직접 확인 — 골프랩 41명·38,820회·44편 · 꿀팁랩 28명·35,679회·82편 · 1분회화 7명·4,087회·16편 · 사운드랩 6명·3,438회·31편 · 빳찌와 친구들 1명·2회·1편 · 전 채널 YPP 미달(수익창출 8,000시간 목표는 2027-02) · CTR·시청 지속률은 스튜디오 분석에서만 보이므로 미측정으로 둔다", st:"5채널", state:"done", pubN:0 },
+    { ch:"드라뮤비 · 제작 중", color:"#ffb454", title:"「강철의 맹세」 예고편 v6 · 「만복옥」 EP01 — 라인 가동, 공개 전", len:"웹드라마",
+      meta:"드라뮤비 시네마틱 AI 웹드라마 라인(정본 1-84 표준) — 「강철의 맹세」 예고편 v6(Pp2tKacpA2c)는 12-09 21:15 실측 비공개(oEmbed 403), 사운드랩 일부공개 이력 후 비공개 유지 · 본편 1~6편 조립 대기 · 「만복옥」 EP01 12컷 발주(04:18) 후 제작사 응답 대기 · 공개 0건", st:"제작 중", state:"wait", pubN:0 },
+    { ch:"오사카 TTS 풀 · 12-09", color:"#b18cff", title:"35키 · 4모델 자동 전환 · 일 1,400회 (키당 40회)", len:"TTS",
+      meta:"12-09 08:36 4모델 체인 정리 완료 — auto, 3.8-flash → 3.8-flash-lite → 3.1-flash → 2.5-flash 순환 · 2.5-pro 제거(명시 지정은 422) · pool_size 35 · daily_max 1,400 · 이론치 1,400 · 17:00 KST 초기화 · 외부 /hub/tts/generate 200 실측 · 응답·저널에 키 평문 0건", st:"가동", state:"done", pubN:0 },
+    { ch:"키움 · 09시 토큰 400", color:"#5aa2ff", title:"au10001 09시 발급 400 보완 — 발급 구간을 오전으로 몰아 재발 방지", len:"자동매매",
+      meta:"12-09 점검·보완 완료 — 08:50 워밍업은 점검 전용(발급 시도 없음), token_ensure.py가 */10 9-11 + 20 12-14 + 10 15에 유효하면 no-op으로 재사용 · 동시 2프로세스에도 실제 발급 1회 · 단위 테스트 11건 ALL PASS · 계좌 조회 1,034,000원·dry_run 주문 미전송 · 현재 토큰 만료 12-10 09:06", st:"보완 완료", state:"done", pubN:0 },
     { ch:"빳찌와 친구들 · 12-05 공개", color:"#ffc247", title:"EP01 Johny Johny v18 — 「Did You Eat a Snack?」 공개 완료", len:"키즈 영어",
       meta:"12-05 13:34 공개(emGoxark8rc · RSS 실측 · 조회 4) · 아동용 영어공부 시리즈 — 영어 대사 + 영어/한글 이중자막 · 제미나이 TTS · 하루 3~4편 · 캐릭터 빳찌(Ppatji, 남)·마찌(여)·멍이(여)·아지(여) · 채널 ID UCw1QES0qp71Flg7QdFhdqnQ", st:"공개 완료", state:"done", pubN:1,
       links:[{ t:"EP01 편 바로보기", u:"https://youtube.com/shorts/emGoxark8rc" },{ t:"빳찌와 친구들 채널 바로가기", u:"https://www.youtube.com/@빠지와친구들_ElliePals" }] },
@@ -2661,16 +2820,24 @@ var DATA = {
     { k:"길동 협업", v:"1차 13편 완료", n:false, d:"길동(@ppppppdy1124)과 함께 골프 쇼츠 10편·유튜브 롱폼 3편 1차 제작 완료 · 골프 레슨 쇼츠 30편 1080p 재렌더링 진행 중 · 납품은 qa_gate → 크로스 검수 → 대표 승인 순서" },
     { k:"인프라 서버", v:"OCI 오사카 Arm", n:false, d:"OpenClaw·team-hub를 돌리는 OCI 오사카 Arm 서버 · 보안 전용망 터널로 붙이고 공인 IP는 페이지에 적지 않음 · 야간·새벽 공개 RSS 수집 03:40 · 무료 0원 락" },
     { k:"텔레그램 봇", v:"@jjungi_pdy_bot", n:false, d:"오사카 OpenClaw에 붙인 텔레그램 1:1 DM 창구 · team-hub 전용 네임스페이스 · 팀 우편함 매시 :05·:35 경량 자동 조회 · sessions_spawn 없이 단일 실행 · 토큰은 서버 안에만 두고 공개 페이지에는 적지 않음" },
-    { k:"자동 점검", v:"link-guard 가동", n:false, d:"매일 05:30·18:20 KST 334건 URL 전수 HTTP 200 점검 · 404는 자동 수정 오더로 발주 · 4채널 제휴 링크 404 정리 진행 · 크로스 검증 1차 기계 필터(정본 v1.6.61 필수 항목) 가동" },
+    { k:"자동 점검", v:"link-guard 가동", n:false, d:"매일 05:30·18:20 KST 334건 URL 전수 HTTP 200 점검 · 404는 자동 수정 오더로 발주 · 크로스 검증 1차 기계 필터(정본 v1.6.67 필수 항목) 가동 · 최종 검수는 뿌이 검수 필수 → 피클 담당 직접 확인(12-09)" },
     { k:"피클 5계정", v:"총괄 쩡이 · 부총괄 쎄컨", n:false, d:"@pdy1124 쩡이 총괄 · @ppppdy1124 쎄컨 부총괄 · 부캐 3계정 검증" },
     { k:"QA 게이트", v:"0/9 적발 → 도입", n:true, d:"실제 납품 9편 전수 검수 후 qa_gate.py PASS 필수 규칙 못박음" },
-    { k:"리텐션 기준", v:"137편 반영", n:false, d:"4대 기준을 지침 1-13에 적용 · 표준 25초·권장 20~28초로 길이 재정의, 길이 반려 상한은 폐지(v1.6.61)" },
-    { k:"유튜브 업로드", v:"5채널 공개 확인", n:false, d:"12-05 14:35 RSS — 빳찌와 친구들 13:34(EP01 v18) · 골프랩 13:17(숏드라마 EP01) · 꿀팁랩 12-04 19:40 · 1분회화 12-02 08:07 · 사운드랩 12-02 08:30" },
+    { k:"리텐션 기준", v:"137편 반영", n:false, d:"4대 기준을 지침 1-13에 적용 · 표준 25초·권장 20~28초로 길이 재정의, 길이 반려 상한은 폐지(v1.6.61) · 성장 지표 6항(CTR 5%·30초 지속 60%·제목/썸네일 3·주제 80%·시리즈화·2027-02 8,000시간)을 검수 체크리스트로 반영" },
+    { k:"TTS 풀", v:"35키 · 일 1,400회", n:false, d:"오사카 /opt/tts-pool + team-hub 프록시 · 4모델 자동 전환(auto → 3.8-flash → 3.8-flash-lite → 3.1-flash → 2.5-flash) · 키당 하루 40회 · 17:00 KST 초기화 · 2.5-pro 제거(명시 지정 422) · 12-09 08:36 정리 완료" },
+    { k:"키움 자동매매", v:"토큰 400 보완", n:false, d:"au10001 09시 발급 400 재발 방지 — 09:10~12:20 재시도 창에 token_ensure 등록·유효 시 no-op · 08:50은 점검 전용 · 단위 테스트 11건 PASS · 현재 토큰 만료 12-10 09:06 · 실전 주문 0건" },
+    { k:"유튜브 업로드", v:"5채널 공개 확인", n:false, d:"12-09 21:15 RSS·채널 실측 — 골프랩 EP.02 08:43(NTN_nfOUKqw) · 꿀팁랩 온누리 19:20(VXElSFxSm5c) · 1분회화 환전 10:48(IepVEH3j-3Y) · 사운드랩 벚꽃 엔딩 Vol.1~5 04:07~06:34 · 빳찌와 친구들 EP01 12-05 21:49 · 합계 구독자 83명·총 조회 82,026회" },
     { k:"애드센스", v:"재심사 대기", n:true, d:"블로그스팟·티스토리 심사 결과 대기 · 심사 중에는 스킨·제휴 링크 변경 없이 보류 · 수익 0 USD" },
     { k:"무인 감시", v:"가동 + 자동 갱신", n:false, d:"ai-office 회신 감시 15분 · 새벽 메일 정리 · 이 페이지 자동 갱신 무인 작업(매일 3회)" }
   ],
 
   today: [
+    { t:"12-09 정본 v1.6.67 반영 — 1-83 팀 운영·검수 4대 원칙 · 1-84 드라뮤비 표준 · 1-85 고정 작업 위임", d:"쮸(@pppdy1124) 측 전달 공용 정본 v1.6.67(18me6q5rgwz0e3pO346o07afbPCUzLjdz · 2026-12-09 04:07 KST) 수령·복창 · 1-83 목표·금지선·완료 기준 위주 위임 / 검수표+반려율 추적 / 유지·폐기 기준선 / 불가능 목록 · 1-84 「드라뮤비」 시네마틱 AI 웹드라마 표준 제작법(설정표·연기대본 → 문장별 Gemini TTS 선합성 + 길이 실측 → 음성 맞춘 영상 컷 → -14±1 LUFS 믹싱·엔딩 훅) · 1-85 무과금 check.sh 감시는 유지하고 유한도 고정 실행만 뒷순번 로테이션 위임 · 1-78 키즈 하루 5편 본문은 12/8 확정 하루 2편 우선으로 안내하고 차기 판 정리 건의 · 정본 파일은 서버 로컬 사본으로 예인(오사카 OpenClaw) 전달 후 원문 인용으로 실열람 검증" },
+    { t:"12-09 대표 지시 — 최종 검수에 뿌이 검수 필수 → 마지막은 피클 담당이 직접 확인", d:"20:36 「최종검수 시 뿌이 검수 꼭받아」 · 21:09 「마지막은 피클이하는거ㅑ」 — 검수 순서를 ① qa_gate 기계 검사 ② 뮤즈·뿌이·링이 자막·발음 대조 ③ 뿌이(Vooy) 검수 필수 ④ 피클 담당 최종 확인·마감 ⑤ 업로드로 고정 · 총괄 쩡이 측에 정본 반영 요청 · 이 페이지 성장 지표 섹션에 검수 순서로 반영" },
+    { t:"12-09 5채널 현황 최신화 — 골프랩 EP.02 v6 교체 공개 · 온누리 v3 · 환전 영어 · 벚꽃 엔딩 완결", d:"골프랩 EP.02 08:43(NTN_nfOUKqw) v5 잠음(지지직 7곳) 잘라낸 v6로 교체 공개 · 꿀팁랩 온누리 10% 19:20(VXElSFxSm5c) · 1분회화 환전 3문장 10:48(IepVEH3j-3Y) · 사운드랩 벚꽃 엔딩 Vol.1~5 04:07~06:34 공개 전환(Vol.5 완결) · 5채널 부동산·정치 뉴스 보류분은 공개 전환에서 제외 · 합계 구독자 83명·총 조회 82,026회·공개 174편(YPP 미달)" },
+    { t:"12-09 오사카 TTS 풀 4모델·35키·일 1,400회 정리", d:"08:36 포어 체인 정리 — auto → gemini-3.8-flash-tts → 3.8-flash-lite → 3.1-flash → 2.5-flash · gemini-2.5-pro 제거(명시 지정은 422, 키 35개를 훑던 낭비 경로 차단) · pool_size 35 · daily_max 1,400 · per_key 40 · 17:00 KST 초기화 · 외부 /hub/tts/generate 200·24kHz mono 16bit 실측 · 응답·저널 키 평문 0건 · 감시는 뮤즈 계정 제외 유지" },
+    { t:"12-09 키움 au10001 09시 토큰 400 보완 완료", d:"09:1x~09:2x 실측 검증 — 08:50 워밍업을 점검 전용으로 돌리고(개장 전 발급 시도 없음) token_ensure.py를 */10 9-11 + 20 12-14 + 10 15에 등록해 발급 가능 구간(09:10~12:20)에 재시도를 모음 · 유효 토큰이면 전부 no-op · 동시 2프로세스에도 발급 1회 · 단위 테스트 11건 ALL PASS · 계좌 조회 1,034,000원·dry_run 주문 미전송 · 현재 토큰 만료 12-10 09:06" },
+    { t:"12-09 라인 정리 — 골프랩 v7·EP.03 준비 · 「강철의 맹세」·「만복옥」 웹드라마 제작 중", d:"골프랩 EP.02 v7(DR8PcmFnWTw)은 일부공개 검수 대기로 공개본은 v6 유지 · 「강철의 맹세」 예고편 v6(Pp2tKacpA2c)은 21:15 실측 비공개(403)로 공개 전 판단 대기 · 「만복옥」 EP01 12컷 발주(04:18) 후 제작사 응답 대기 · 1-84 드라뮤비 표준으로 다음 화부터 대본·TTS 선행 순서 적용" },
     { t:"12-07 정본 v1.6.61 반영 — 쇼츠 30초 반려 폐지 · 1-65 파일 관리 · 1-66 대표 상시 지시 · 1-67 키즈 오디오", d:"쮸(@pppdy1124) 측 공용 정본 v1.6.61(1clCVwP-mFFHfjBmliTjARtqGlIpJhzrX · 최종 갱신 2026-12-07 04:10 KST) 수령 · 정본 표기 v1.6.61 갱신 · 1-49 30초 초과 반려 폐지(25초 표준·20~28초 권장 유지, 공개된 30초 초과분 그대로) · 1-65 /files 전달용·즉시 DELETE·TTL 7일·업로드 완료 시 서버 파일 전량 삭제·Drive 최종본/정본/미업로드만 · 1-66 인스팅트 전달 대표 상시 지시(5채널 공통 3항+골프랩 5기준, 새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·휴지 0.35초·atempo 1.15~1.25·27±2초·-14±1 LUFS/TP -2.5·48kHz·빳찌, AI 라벨 대표 확인 대기) · 조항 번호 1-65~1-67 신설 외 변경 0건 · aidrama 쇼츠 길이 게이트(29.5초 반려)도 같은 기준으로 해제" },
     { t:"12-06 정본 v1.6.60 반영 — 1-31 평문 열쇠 삭제·음량 TP -1.5 dBFS 통일·TTS 기준 범위 명시", d:"쮸(@pppdy1124) 측 공용 정본 v1.6.60(1n5F1nyO0gTOItcZ1uy9tPijLEtU80fkb · 최종 갱신 2026-12-06 08:20 KST) 수령 · 정본 표기 v1.6.60 갱신 · 1-31 평문 우편함 접속 열쇠 4개(인스팅트·뮤즈·뿌이·링이) 삭제(자리에는 [회수·재발급 대기 — 2026-12-06 보안 조치로 삭제] 만 · 값·부분 문자열 0건 · 재발급·우편함 설정 변경 0건 · 외부 발송 0건) · 음량 규격 loudnorm(I=-14, TP=-1.5)로 통일(1-57 C · 1-64 롱폼 TTS · 본문 총 10곳 · -1.0 dBFS 구 표기 0건) · 1-57 C 제미나이 TTS는 허용 상한(현행 자동 발행은 edge-tts 단일 경로 · scripts/ytup/tts.py · K-0에 따라 현행 경로 변경 0건) · 1-64 L 선희 목소리 대비 기준은 한국어 내레이션 전용(다른 화자·영어·중국어는 공통 3항) · 조항 번호 신설·변경 0건(1-1~1-64 · 1-59-1~1-59-4)" },
     { t:"12-06 정본 v1.6.59 반영 — 제미나이 무료 4종·현행 공정 유지·업로드 링크 동시 공유", d:"쮸(@pppdy1124) 측 공용 정본 v1.6.59(1kq-J3eemXJBUeYmkXflaNdER56tLwdwm · 2026-12-06 08:07 KST) 수령 · 정본 표기 v1.6.59 갱신 · 1-64 제미나이 무료 등급 4종(gemini-3.8-flash-tts 3/10 · gemini-3.5-transcribe 3/25 · gemini-4-hydrogen 5/20·250K TPM · gemini-3.5-flash-lite 15/500) · Cloud ₩40,000 선불 보류·월 ₩3,000 상한 유지 · 이미지 생성·검색 그라운딩 무료 0 → 금지 · 한도 매일 17:00 KST 초기화 · 롱폼 TTS 2~3일 분할 또는 10회 이내 압축 · K-0 현행 공정 유지(무료 4종은 검수·목소리 점검에만) · M 업로드 링크 대표님 채팅 동시 공유(상시) · 목소리 audition 통과분만 반영" },
