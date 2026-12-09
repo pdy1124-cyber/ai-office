@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>ai-office 폭 미리보기</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;background:#1b1f26}
+  .bar{font:12px/1.4 -apple-system,sans-serif;color:#cfd6e0;padding:8px 12px;display:flex;gap:12px;align-items:center}
+  .bar a{color:#cfd6e0}
+  .wrap{padding:0 12px 12px}
+  iframe{border:0;background:#fff;display:block;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+</style></head>
+<body>
+<div class="bar"><b>폭 미리보기</b><span id="lbl">—</span>
+  <a href="?w=390&amp;h=844">390</a><a href="?w=768&amp;h=1024">768</a><a href="?w=1440&amp;h=900">1440</a>
+</div>
+<div class="wrap"><iframe id="f" title="index 미리보기"></iframe></div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w") || "390", 10), h = parseInt(q.get("h") || "844", 10);
+  var f = document.getElementById("f");
+  f.width = w; f.height = h; f.src = "../index.html?preview=" + w;
+  document.getElementById("lbl").textContent = w + " × " + h;
+</script>
+</body></html>
