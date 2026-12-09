@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-09T12:21:59Z",
- "generatedAtKst": "2026-12-09 21:21 KST",
+ "generatedAt": "2026-12-09T17:10:01Z",
+ "generatedAtKst": "2026-12-10 02:10 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 5,
    "total": 5,
-   "at": "2026-12-09T12:21:59Z"
+   "at": "2026-12-09T17:10:01Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-09T12:21:59Z"
+   "at": "2026-12-09T17:10:01Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-09T12:21:59Z"
+   "at": "2026-12-09T17:10:01Z"
   }
  },
  "team": [
@@ -117,26 +117,26 @@
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
    "ok": true,
    "latest": {
-    "title": "디지털 온누리상품권 10% 할인 12/10~12/31 #꿀팁랩 #Shorts",
-    "url": "https://youtu.be/VXElSFxSm5c",
-    "videoId": "VXElSFxSm5c",
-    "published": "2026-12-09T10:20:40Z"
+    "title": "삼성전자 19조원 역대 최대 M&A 체결 (Samsung Electronics M&A) #shorts",
+    "url": "https://youtu.be/hdcgJrmip00",
+    "videoId": "hdcgJrmip00",
+    "published": "2026-12-09T15:32:52Z"
    },
    "recent": [
+    {
+     "title": "LG에너지솔루션 사이버 공격, 15곳 중 13곳 재가동 (LG cyber attack plants resume) #shorts",
+     "url": "https://youtu.be/ebcUgrZqvdM",
+     "published": "2026-12-09T15:02:08Z"
+    },
+    {
+     "title": "디지털 온누리상품권 10% 할인 12/10~12/31 #꿀팁랩 #Shorts",
+     "url": "https://youtu.be/VXElSFxSm5c",
+     "published": "2026-12-09T10:20:40Z"
+    },
     {
      "title": "전기장판 하루 8시간 틀면 전기요금 얼마? (1단계 vs 3단계)",
      "url": "https://youtu.be/zrMaBHqeW8k",
      "published": "2026-12-08T19:14:55Z"
-    },
-    {
-     "title": "김건희 매관매직 징역 5년 확정…대법원 상고 기각 #shorts",
-     "url": "https://youtu.be/dnCTuLxoHrE",
-     "published": "2026-12-08T19:10:35Z"
-    },
-    {
-     "title": "캘리포니아 물 폭탄, 벤투라카운티 2명 사망 #shorts",
-     "url": "https://youtu.be/mnwtg5AYrr0",
-     "published": "2026-12-08T19:09:25Z"
     }
    ]
   },
@@ -273,16 +273,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "25ec6cd05ace31b841d735458a5f6e8fff5712a8",
-    "date": "2026-12-09T12:21:51Z",
-    "message": "copy: 성장 지표 문구 정확화 — '9편' 추정 표현 제거, 12-09 공개분 기준으로 표기"
+    "sha": "d6be06bddbffd5bfa1723be10e067d20a7d1cb85",
+    "date": "2026-12-09T12:22:16Z",
+    "message": "chore(live): 자동 갱신 2026-12-09 21:21 KST — 5채널 RSS·블로그 3곳·GitHub 3곳 전 소스 성공(실패 0) · 골프랩 EP.02·꿀팁랩 온누리·1분회화 환전·사운드랩 Vol.5 반영"
    },
-   "pushedAt": "2026-12-09T12:21:52Z",
+   "pushedAt": "2026-12-09T12:22:18Z",
    "workflow": {
-    "name": "pages build and deployment",
+    "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-09T12:21:58Z"
+    "updatedAt": "2026-12-09T17:09:59Z"
    },
    "ok": true
   },
@@ -303,7 +303,7 @@
    "key": "yt",
    "name": "유튜브 5채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-09 10:20 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
+   "note": "꿀팁랩 최신 2026-12-09 15:32 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
   },
   {
    "key": "blog",
