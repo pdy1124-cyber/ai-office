@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-08T22:30:44Z",
- "generatedAtKst": "2026-12-09 07:30 KST",
+ "generatedAt": "2026-12-09T05:59:49Z",
+ "generatedAtKst": "2026-12-09 14:59 KST",
  "sources": {
   "youtube": {
-   "ok": true,
-   "okCount": 5,
+   "ok": false,
+   "okCount": 1,
    "total": 5,
-   "at": "2026-12-08T22:30:44Z"
+   "at": "2026-12-09T05:59:49Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-08T22:30:44Z"
+   "at": "2026-12-09T05:59:49Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-08T22:30:44Z"
+   "at": "2026-12-09T05:59:49Z"
   }
  },
  "team": [
@@ -85,7 +85,7 @@
    "handle": "@골프랩_GolfLab",
    "cid": "UCqiyKQ2dq3A1pp5wRg6fdhQ",
    "url": "https://www.youtube.com/@골프랩_GolfLab",
-   "ok": true,
+   "ok": false,
    "latest": {
     "title": "프로는 왜 천천히 쳐도 멀리 갈까? Why Pros Hit Far Without a Hard Swing",
     "url": "https://youtu.be/YI-Yo-1vG8Y",
@@ -108,7 +108,9 @@
      "url": "https://youtu.be/f_kDtLAsZ2Y",
      "published": "2026-12-04T21:50:03Z"
     }
-   ]
+   ],
+   "stale": true,
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "꿀팁랩",
@@ -145,7 +147,7 @@
    "handle": "@1분사전_1minDict",
    "cid": "UCCp0KdJ5ctszBv4ehth61CQ",
    "url": "https://www.youtube.com/@1분사전_1minDict",
-   "ok": true,
+   "ok": false,
    "latest": {
     "title": "지하철에서 바로 쓰는 영어 3문장: 몇 정거장, 환승, 출구",
     "url": "https://youtu.be/jzGE72ilK2U",
@@ -168,14 +170,16 @@
      "url": "https://youtu.be/V_-gnmb6OTw",
      "published": "2026-12-01T23:07:14Z"
     }
-   ]
+   ],
+   "stale": true,
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "사운드랩",
    "handle": "@사운드랩_SoundLab",
    "cid": "UCJ2jrQVaTTwOwbkm47oR6JQ",
    "url": "https://www.youtube.com/@사운드랩_SoundLab",
-   "ok": true,
+   "ok": false,
    "latest": {
     "title": "다시 피는 날, 우리 사이의 봄 🌸 어쿠스틱 인디 포크 20곡 · 50분 (Vol.5·완결)",
     "url": "https://youtu.be/v9xn7Chkcx8",
@@ -198,7 +202,9 @@
      "url": "https://youtu.be/5bLEgQr6jv8",
      "published": "2026-12-08T19:07:57Z"
     }
-   ]
+   ],
+   "stale": true,
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "빳찌와 친구들",
@@ -206,14 +212,16 @@
    "cid": "UCw1QES0qp71Flg7QdFhdqnQ",
    "url": "https://www.youtube.com/@빠지와친구들_ElliePals",
    "pending_note": "EP01 Johny Johny 리메이크 최종 렌더 중 — 공개 전",
-   "ok": true,
+   "ok": false,
    "latest": {
     "title": "[EP01] Did You Eat a Snack? | 간식 먹었어? 빳찌와 친구들 영어놀이",
     "url": "https://youtu.be/jm855rc7VJA",
     "videoId": "jm855rc7VJA",
     "published": "2026-12-05T12:49:38Z"
    },
-   "recent": []
+   "recent": [],
+   "stale": true,
+   "error": "HTTP Error 503: Service Unavailable"
   }
  ],
  "blogs": [
@@ -223,9 +231,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "2027년 건강보험료율 7.19% 동결, 장기요양보험료율 0.9994%: 월급별 내 부담은 얼마인가 Q&A",
-    "url": "https://pparkdoo.blogspot.com/2026/12/2027-719-09994-q.html",
-    "published": "2026-12-07T19:34:18Z"
+    "title": "연말정산 간소화 자료 일괄제공 | 1월 19일까지 동의해야 회사가 받는다",
+    "url": "https://pparkdoo.blogspot.com/2026/12/1-19.html",
+    "published": "2026-12-09T03:00:00Z"
    }
   },
   {
@@ -234,9 +242,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "비트코인 4일 급락&middot;반등, 숫자로 보면 (12/7 보도 기준)",
-    "url": "https://pdy1124.tistory.com/116",
-    "published": "2026-12-07T22:30:52Z"
+    "title": "연말정산 간소화 자료 일괄제공 | 1월 19일까지 동의해야 회사가 받는다",
+    "url": "https://pdy1124.tistory.com/118",
+    "published": "2026-12-09T03:17:02Z"
    }
   },
   {
@@ -245,9 +253,9 @@
    "feed": "https://rss.blog.naver.com/pparkdoo.xml",
    "ok": true,
    "latest": {
-    "title": "내년 건강보험료, 오르는 걸까요 안 오르는 걸까요?",
-    "url": "https://blog.naver.com/pparkdoo/224508010565?fromRss=true&trackingCode=rss",
-    "published": "2026-12-07T19:41:35Z"
+    "title": "연말정산 간소화 자료 일괄제공 | 1월 19일까지 동의해야 회사가 받는다",
+    "url": "https://blog.naver.com/pparkdoo/224509713988?fromRss=true&trackingCode=rss",
+    "published": "2026-12-09T03:24:03Z"
    }
   }
  ],
@@ -256,16 +264,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "d317729a7c6f997573a4de2737a5747a4ab50fc2",
-    "date": "2026-12-08T21:20:32Z",
-    "message": "data: 2026-12-09 06:20 KST 자동 수집(오사카)"
+    "sha": "63ad9395a0438090cbd7497a0aa71ff5bcbc59bc",
+    "date": "2026-12-09T03:20:58Z",
+    "message": "data: 2026-12-09 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-08T21:20:36Z",
+   "pushedAt": "2026-12-09T03:21:03Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-08T21:21:02Z"
+    "updatedAt": "2026-12-09T03:21:37Z"
    },
    "ok": true
   },
@@ -273,16 +281,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "ab9573a9029bb0b999d01df3e7a2f2c93e634a94",
-    "date": "2026-12-08T21:35:15Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-09 06:35 KST)"
+    "sha": "45230bec4c7918472a69cc801183ef276468cdd0",
+    "date": "2026-12-08T22:30:51Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-09 07:30 KST)"
    },
-   "pushedAt": "2026-12-08T21:35:16Z",
+   "pushedAt": "2026-12-08T22:30:52Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-08T22:30:40Z"
+    "updatedAt": "2026-12-09T05:59:50Z"
    },
    "ok": true
   },
@@ -303,13 +311,13 @@
    "key": "yt",
    "name": "유튜브 5채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-08 21:34 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
+   "note": "꿀팁랩 최신 2026-12-08 19:14 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
   },
   {
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-07 22:30 · 애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"
+   "note": "네이버 최신 2026-12-09 03:24 · 애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"
   },
   {
    "key": "kdp",
