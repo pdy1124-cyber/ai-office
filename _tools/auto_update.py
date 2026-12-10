@@ -3,7 +3,7 @@
 """ai-office 무인 자동 갱신 — 실측 조회만 한다(가짜 값 0건).
 
 소스
-  · 유튜브 4채널 공개 RSS   : https://www.youtube.com/feeds/videos.xml?channel_id=...
+  · 유튜브 6채널 공개 RSS   : https://www.youtube.com/feeds/videos.xml?channel_id=...
   · 블로그 3곳 RSS          : 블로그스팟 · 티스토리 · 네이버
   · GitHub public API       : pdy1124-cyber 주요 public 저장소 최신 커밋 · 워크플로 상태
 
@@ -49,6 +49,10 @@ YT = [
      "cid": "UCw1QES0qp71Flg7QdFhdqnQ",
      "url": "https://www.youtube.com/@빠지와친구들_ElliePals",
      "pending_note": "EP01 Johny Johny 리메이크 최종 렌더 중 — 공개 전"},
+    # 6번째 — 시네마틱 AI 웹드라마 채널(예고편 공개됨 · 2026-12-10 편입).
+    {"name": "드라뮤비", "handle": "@dramovie_kr",
+     "cid": "UCq7bPTAessrqfoc_80awzSw",
+     "url": "https://www.youtube.com/@dramovie_kr"},
 ]
 
 BLOGS = [
@@ -80,8 +84,8 @@ TEAM = [
 
 # ── 프로젝트 현황(정적 설명 + 실측에서 뽑은 최신 시각을 덧붙인다) ──────────
 PROJECTS = [
-    {"key": "yt", "name": "유튜브 5채널", "state": "가동",
-     "note": "빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"},
+    {"key": "yt", "name": "유튜브 6채널", "state": "가동",
+     "note": "드라뮤비(@dramovie_kr · 시네마틱 AI 웹드라마) 포함 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"},
     {"key": "blog", "name": "블로그 3곳", "state": "진행",
      "note": "애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"},
     {"key": "kdp", "name": "KDP 첫 책", "state": "완료",
@@ -328,7 +332,7 @@ def main():
         projects.append(q)
 
     data = {
-        "version": "v3.9.28",
+        "version": "v3.9.29",
         "generatedAt": iso(now),
         "generatedAtKst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
         "sources": {

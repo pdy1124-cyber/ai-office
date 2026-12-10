@@ -1,25 +1,25 @@
 {
- "version": "v3.9.28",
- "generatedAt": "2026-12-10T09:53:53Z",
- "generatedAtKst": "2026-12-10 18:53 KST",
+ "version": "v3.9.29",
+ "generatedAt": "2026-12-10T17:35:51Z",
+ "generatedAtKst": "2026-12-11 02:35 KST",
  "sources": {
   "youtube": {
    "ok": true,
-   "okCount": 5,
-   "total": 5,
-   "at": "2026-12-10T09:53:53Z"
+   "okCount": 6,
+   "total": 6,
+   "at": "2026-12-10T17:35:51Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-10T09:53:53Z"
+   "at": "2026-12-10T17:35:51Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-10T09:53:53Z"
+   "at": "2026-12-10T17:35:51Z"
   }
  },
  "team": [
@@ -117,10 +117,10 @@
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
    "ok": true,
    "latest": {
-    "title": "조희대 대법원장 탄핵소추안 발의, 41년 만 (12월 9일) #꿀팁랩 #Shorts",
-    "url": "https://youtu.be/AABzRLNALqA",
-    "videoId": "AABzRLNALqA",
-    "published": "2026-12-09T22:14:17Z"
+    "title": "미국 11월 소비자물가 전월 대비 0.1퍼센트 하락 (US inflation rate) #shorts",
+    "url": "https://youtu.be/K61nwAb5gAA",
+    "videoId": "K61nwAb5gAA",
+    "published": "2026-12-10T17:28:26Z"
    },
    "recent": [
     {
@@ -214,6 +214,20 @@
     "published": "2026-12-05T12:49:38Z"
    },
    "recent": []
+  },
+  {
+   "name": "드라뮤비",
+   "handle": "@dramovie_kr",
+   "cid": "UCq7bPTAessrqfoc_80awzSw",
+   "url": "https://www.youtube.com/@dramovie_kr",
+   "ok": true,
+   "latest": {
+    "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
+    "url": "https://youtu.be/ejEvjqSScok",
+    "videoId": "ejEvjqSScok",
+    "published": "2026-12-09T19:10:57Z"
+   },
+   "recent": []
   }
  ],
  "blogs": [
@@ -273,16 +287,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "e1b63ee0abbe84485957ac205b8f4c9c549b5887",
-    "date": "2026-12-10T01:47:42Z",
-    "message": "feat(muse): 메타 뮤즈 한국 정식 출시 반영 — links·deals에 https://muse.ai/join + 초대코드 WVNW2P 단일 (구 3종 코드·VPN 우회 안내 0건)"
+    "sha": "b617dded57ca62bd7f0bba2042e0a14b9e82cc57",
+    "date": "2026-12-10T09:54:00Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-10 18:53 KST)"
    },
-   "pushedAt": "2026-12-10T01:47:44Z",
+   "pushedAt": "2026-12-10T09:54:01Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-10T09:53:50Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-10T09:54:41Z"
    },
    "ok": true
   },
@@ -301,9 +315,9 @@
  "projects": [
   {
    "key": "yt",
-   "name": "유튜브 5채널",
+   "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-09 22:14 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
+   "note": "꿀팁랩 최신 2026-12-10 17:28 · 드라뮤비(@dramovie_kr · 시네마틱 AI 웹드라마) 포함 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
   },
   {
    "key": "blog",
