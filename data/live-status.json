@@ -1,25 +1,25 @@
 {
  "version": "v3.9.29",
- "generatedAt": "2026-12-10T17:35:51Z",
- "generatedAtKst": "2026-12-11 02:35 KST",
+ "generatedAt": "2026-12-10T18:43:14Z",
+ "generatedAtKst": "2026-12-11 03:43 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-10T17:35:51Z"
+   "at": "2026-12-10T18:43:14Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-10T17:35:51Z"
+   "at": "2026-12-10T18:43:14Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-10T17:35:51Z"
+   "at": "2026-12-10T18:43:14Z"
   }
  },
  "team": [
@@ -287,16 +287,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "b617dded57ca62bd7f0bba2042e0a14b9e82cc57",
-    "date": "2026-12-10T09:54:00Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-10 18:53 KST)"
+    "sha": "96a443b84b680bedd82943544dbc833f73c91fd0",
+    "date": "2026-12-10T17:38:22Z",
+    "message": "fix(v7.1.1): 현황판 유튜브 6채널 — 드라뮤비(@dramovie_kr) 누락 수정"
    },
-   "pushedAt": "2026-12-10T09:54:01Z",
+   "pushedAt": "2026-12-10T17:38:28Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-10T09:54:41Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-10T18:43:11Z"
    },
    "ok": true
   },
