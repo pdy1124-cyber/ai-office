@@ -1,25 +1,25 @@
 {
  "version": "v3.9.28",
- "generatedAt": "2026-12-10T01:38:42Z",
- "generatedAtKst": "2026-12-10 10:38 KST",
+ "generatedAt": "2026-12-10T09:53:53Z",
+ "generatedAtKst": "2026-12-10 18:53 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 5,
    "total": 5,
-   "at": "2026-12-10T01:38:42Z"
+   "at": "2026-12-10T09:53:53Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-10T01:38:42Z"
+   "at": "2026-12-10T09:53:53Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-10T01:38:42Z"
+   "at": "2026-12-10T09:53:53Z"
   }
  },
  "team": [
@@ -256,16 +256,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "43fc3da904f9c8fa74fd3986d1d59877b7553373",
-    "date": "2026-12-09T21:20:26Z",
-    "message": "data: 2026-12-10 06:20 KST 자동 수집(오사카)"
+    "sha": "4952155e6867606da0c5c885ab33295fbd073d6d",
+    "date": "2026-12-10T03:20:35Z",
+    "message": "data: 2026-12-10 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-09T21:20:31Z",
+   "pushedAt": "2026-12-10T03:20:40Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-09T21:21:00Z"
+    "updatedAt": "2026-12-10T03:21:07Z"
    },
    "ok": true
   },
@@ -273,16 +273,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "fb9a4e1a406c71735e6726c5ad0f74a615114195",
-    "date": "2026-12-09T21:33:53Z",
-    "message": "chore(live): 자동 갱신 2026-12-10 06:33 KST — 유튜브 5채널·블로그 3곳·GitHub 3곳 전 소스 성공(실패 0) · 골프랩 그녀의 드라이버 EP.02 신규(DR8PcmFnWTw)·꿀팁랩 LG에너지솔루션 재가동(vDrqp"
+    "sha": "e1b63ee0abbe84485957ac205b8f4c9c549b5887",
+    "date": "2026-12-10T01:47:42Z",
+    "message": "feat(muse): 메타 뮤즈 한국 정식 출시 반영 — links·deals에 https://muse.ai/join + 초대코드 WVNW2P 단일 (구 3종 코드·VPN 우회 안내 0건)"
    },
-   "pushedAt": "2026-12-09T21:33:55Z",
+   "pushedAt": "2026-12-10T01:47:44Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-10T01:38:39Z"
+    "updatedAt": "2026-12-10T09:53:50Z"
    },
    "ok": true
   },
