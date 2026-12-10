@@ -115,7 +115,9 @@ a.card:active{transform:scale(.99);border-color:var(--line2)}
 .badge.tool{background:linear-gradient(135deg,var(--teal),var(--blue));color:#04121a}
 .meta{min-width:0;flex:1}
 .meta .t{font-size:15px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
-.meta .d{font-size:12.5px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta .d{display:block;max-width:100%;font-size:12.5px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.is-soon{opacity:.62}
+.card.is-soon .soon{font-size:10.5px;font-weight:700;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;margin-left:2px}
 .go{flex:0 0 auto;color:var(--mute);font-size:16px}
 
 /* ── 제휴 */
@@ -210,7 +212,7 @@ footer a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
       <span class="go" aria-hidden="true">›</span>
     </a>
 
-    <a class="card" href="https://www.youtube.com/@빠지와친구들_ElliePals" target="_blank" rel="noopener">
+    <a class="card" href="https://www.youtube.com/@빳찌와친구들_ElliePals" target="_blank" rel="noopener">
       <span class="badge yt" aria-hidden="true">🎈</span>
       <span class="meta">
         <span class="t">빳찌와 친구들 (Ellie &amp; Pals)</span>
@@ -341,14 +343,14 @@ footer a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
       <span class="go" aria-hidden="true">›</span>
     </a>
 
-    <a class="card" href="https://s.click.aliexpress.com/e/_c4UG8Nfr" target="_blank" rel="noopener sponsored">
+    <!-- 알리 제휴 링크(https://s.click.aliexpress.com/e/_c4UG8Nfr)가 404라 새 링크 확정 전까지 비활성 (2026-12-11) -->
+    <div class="card is-soon" aria-disabled="true">
       <span class="badge" style="background:linear-gradient(135deg,#ff7a3c,#ff3d2e);color:#231400" aria-hidden="true">📦</span>
       <span class="meta">
-        <span class="t">알리 천원샵</span>
-        <span class="d">생활용품 1,000원부터 모아둔 알리 특가</span>
+        <span class="t">알리 천원샵 <span class="soon">준비 중</span></span>
+        <span class="d">제휴 링크 교체 중 — 새 링크가 확정되면 다시 연결합니다</span>
       </span>
-      <span class="go" aria-hidden="true">›</span>
-    </a>
+    </div>
 
     <a class="card" href="https://click.linkprice.com/click.php?m=agoda&amp;a=A100710839&amp;l=0000" target="_blank" rel="noopener sponsored">
       <span class="badge" style="background:linear-gradient(135deg,var(--blue),#2f6bff);color:#04121a" aria-hidden="true">🛏️</span>
@@ -479,7 +481,7 @@ footer a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
       "https://www.youtube.com/@꿀팁랩_TipsLab",
       "https://www.youtube.com/@1분사전_1minDict",
       "https://www.youtube.com/@사운드랩_SoundLab",
-      "https://www.youtube.com/@빠지와친구들_ElliePals",
+      "https://www.youtube.com/@빳찌와친구들_ElliePals",
       "https://www.youtube.com/@dramovie_kr",
       "https://pparkdoo.blogspot.com/",
       "https://pdy1124.tistory.com/",

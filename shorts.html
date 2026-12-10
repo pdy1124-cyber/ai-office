@@ -245,6 +245,7 @@
   .aff-tile { flex:1 1 calc(50% - 3px); min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; border:1px solid var(--line); border-radius:999px; padding:4px 8px; text-decoration:none; color:var(--txt); background:#f8fafc; }
   @media (min-width:560px) { .aff-tile { flex:1 1 0; } }
   .aff-tile:active { background:#eef2f7; }
+  .aff-tile.is-off { opacity:.55; background:#f1f5f9; cursor:default; }
   .aff-tile b { font-size:11px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; }
   .aff-note { margin:5px 0 0; font-size:9.5px; color:var(--sub); line-height:1.35; }
   /* ── Flow 일괄 작업 (전체 프롬프트 복사 · 영상 여러 개 한 번에) ── */
@@ -460,7 +461,7 @@
       <div class="aff-tiles">
         <a class="aff-tile" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener noreferrer"><b>🟠 쿠팡 골드박스</b></a>
         <a class="aff-tile" href="https://cshop.naver.com/gaekkul_shop" target="_blank" rel="noopener noreferrer"><b>🟢 네이버 개꿀쇼핑</b></a>
-        <a class="aff-tile" href="https://s.click.aliexpress.com/e/_c4UG8Nfr" target="_blank" rel="noopener noreferrer"><b>🟧 알리 천원샵</b></a>
+        <a class="aff-tile is-off" aria-disabled="true" title="제휴 링크 교체 중 — 새 링크가 확정되면 다시 연결합니다"><b>🟧 알리 천원샵 · 준비 중</b></a>
         <a class="aff-tile" href="https://click.linkprice.com/click.php?m=agoda&amp;a=A100710839&amp;l=0000" target="_blank" rel="noopener noreferrer"><b>🛏 아고다 숙소특가</b></a>
       </div>
       <p class="aff-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 알리익스프레스·네이버 쇼핑커넥트 링크도 같은 방식으로 수수료를 받습니다. 아고다·링크프라이스 링크는 제휴마케팅이 포함된 광고로 커미션을 지급 받습니다.</p>
@@ -633,7 +634,7 @@
       <div class="aff-tiles">
         <a class="aff-tile" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener noreferrer"><b>🟠 쿠팡 골드박스</b></a>
         <a class="aff-tile" href="https://cshop.naver.com/gaekkul_shop" target="_blank" rel="noopener noreferrer"><b>🟢 네이버 개꿀쇼핑</b></a>
-        <a class="aff-tile" href="https://s.click.aliexpress.com/e/_c4UG8Nfr" target="_blank" rel="noopener noreferrer"><b>🟧 알리 천원샵</b></a>
+        <a class="aff-tile is-off" aria-disabled="true" title="제휴 링크 교체 중 — 새 링크가 확정되면 다시 연결합니다"><b>🟧 알리 천원샵 · 준비 중</b></a>
         <a class="aff-tile" href="https://click.linkprice.com/click.php?m=agoda&amp;a=A100710839&amp;l=0000" target="_blank" rel="noopener noreferrer"><b>🛏 아고다 숙소특가</b></a>
       </div>
       <p class="aff-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 알리익스프레스·네이버 쇼핑커넥트 링크도 같은 방식으로 수수료를 받습니다. 아고다·링크프라이스 링크는 제휴마케팅이 포함된 광고로 커미션을 지급 받습니다.</p>
