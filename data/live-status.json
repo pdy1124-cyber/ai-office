@@ -1,25 +1,25 @@
 {
  "version": "v3.9.29",
- "generatedAt": "2026-12-10T21:39:11Z",
- "generatedAtKst": "2026-12-11 06:39 KST",
+ "generatedAt": "2026-12-11T03:36:46Z",
+ "generatedAtKst": "2026-12-11 12:36 KST",
  "sources": {
   "youtube": {
-   "ok": true,
-   "okCount": 6,
+   "ok": false,
+   "okCount": 5,
    "total": 6,
-   "at": "2026-12-10T21:39:11Z"
+   "at": "2026-12-11T03:36:46Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-10T21:39:11Z"
+   "at": "2026-12-11T03:36:46Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-10T21:39:11Z"
+   "at": "2026-12-11T03:36:46Z"
   }
  },
  "team": [
@@ -117,26 +117,26 @@
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
    "ok": true,
    "latest": {
-    "title": "미국 11월 소비자물가 전월 대비 0.1퍼센트 하락 (US inflation rate) #shorts",
-    "url": "https://youtu.be/K61nwAb5gAA",
-    "videoId": "K61nwAb5gAA",
-    "published": "2026-12-10T17:28:26Z"
+    "title": "조희대 대법원장 탄핵안 가결, 헌정사 첫 현직 대법원장 (12월 10일) #꿀팁랩 #Shorts",
+    "url": "https://youtu.be/7TcuHPixaMw",
+    "videoId": "7TcuHPixaMw",
+    "published": "2026-12-11T02:38:40Z"
    },
    "recent": [
     {
-     "title": "북한, 평양서 단거리 탄도미사일 수 발 쐈다 (12월 9일) #꿀팁랩 #Shorts",
-     "url": "https://youtu.be/FkYEH0Zx9F0",
-     "published": "2026-12-09T22:13:34Z"
+     "title": "미국 뉴트리불릿 블렌더 3,150만 대 리콜, 컵 테두리 확인하세요 (12월 10일) #꿀팁랩 #Shorts",
+     "url": "https://youtu.be/acP4g4_40O4",
+     "published": "2026-12-11T00:21:36Z"
     },
     {
-     "title": "미국 금리 인상과 국고채 하락 (Fed rate hike) #shorts",
-     "url": "https://youtu.be/QNU_bL0e1f0",
-     "published": "2026-12-09T21:46:12Z"
+     "title": "코스피 5351선 회복과 반도체주 상승 (KOSPI stock rebound) #shorts",
+     "url": "https://youtu.be/ir4AHhOjg2w",
+     "published": "2026-12-10T23:30:03Z"
     },
     {
-     "title": "LG에너지솔루션 사이버 공격, 15곳 중 13곳 재가동 (LG cyber attack plants resume) #shorts",
-     "url": "https://youtu.be/vDrqphanBDw",
-     "published": "2026-12-09T19:42:06Z"
+     "title": "미국 11월 소비자물가 전월 대비 0.1퍼센트 하락 (US inflation rate) #shorts",
+     "url": "https://youtu.be/K61nwAb5gAA",
+     "published": "2026-12-10T17:28:26Z"
     }
    ]
   },
@@ -220,14 +220,16 @@
    "handle": "@dramovie_kr",
    "cid": "UCq7bPTAessrqfoc_80awzSw",
    "url": "https://www.youtube.com/@dramovie_kr",
-   "ok": true,
+   "ok": false,
    "latest": {
     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
     "url": "https://youtu.be/ejEvjqSScok",
     "videoId": "ejEvjqSScok",
     "published": "2026-12-09T19:10:57Z"
    },
-   "recent": []
+   "recent": [],
+   "stale": true,
+   "error": "RSS entry 0건"
   }
  ],
  "blogs": [
@@ -270,16 +272,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "b6d2ecf149997196a439958b0f0d791515262215",
-    "date": "2026-12-10T21:20:53Z",
-    "message": "data: 2026-12-11 06:20 KST 자동 수집(오사카)"
+    "sha": "2569970c97e5d3892ab39efe953a13f3454482ed",
+    "date": "2026-12-11T03:20:31Z",
+    "message": "data: 2026-12-11 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-10T21:20:58Z",
+   "pushedAt": "2026-12-11T03:20:36Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-10T21:21:33Z"
+    "updatedAt": "2026-12-11T03:21:06Z"
    },
    "ok": true
   },
@@ -287,16 +289,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "f89ad12b68662605c1f5643eb2fc47c658686978",
-    "date": "2026-12-10T19:31:19Z",
-    "message": "fix(v7.1.1): 모바일 390px 넘침·중복 id·깨진 알리 링크·구버전 표기 정리"
+    "sha": "80e7ea1d42750e1bdb889f2097066bf7123c049e",
+    "date": "2026-12-10T23:46:52Z",
+    "message": "fix(canon): 1-114 삭제 + 1-115~1-117 반영 (쩡이 본캐 확정 4건)"
    },
-   "pushedAt": "2026-12-10T19:31:25Z",
+   "pushedAt": "2026-12-10T23:46:54Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-10T19:32:29Z"
+    "updatedAt": "2026-12-10T23:47:43Z"
    },
    "ok": true
   },
@@ -317,7 +319,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-10 17:28 · 드라뮤비(@dramovie_kr · 시네마틱 AI 웹드라마) 포함 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
+   "note": "꿀팁랩 최신 2026-12-11 02:38 · 드라뮤비(@dramovie_kr · 시네마틱 AI 웹드라마) 포함 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
   },
   {
    "key": "blog",
