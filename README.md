@@ -7,6 +7,20 @@
 - GitHub Pages — `main` 브랜치 `/ (root)` 에서 그대로 서빙 (빌드 없음, Actions minutes 미사용)
 - 자동 갱신 — `_tools/auto_update.py` → `data/live-status.json` (매일 06:30·12:30·20:30 KST 무인 실행 + `workflow_dispatch`용 `.github/workflows/auto-update.yml` 준비분 별도 보관)
 
+## 알리 제휴 링크 교체 — 404 해소 (2026-12-12)
+
+기존 `s.click.aliexpress.com/e/_c4UG8Nfr`가 404(`www.aliexpress.com/s/error/404`)로 떨어져 12-11 04:25에 ‘준비 중’으로 막아 둔 알리 카드를 **새 제휴 링크 2건**으로 다시 연결했습니다. 새 링크는 `portals.aliexpress.com` 기준 **HTTP 200**(`aff_platform=portals-tool`)으로 직접 확인했습니다.
+
+| 위치 | 링크 | 실제 랜딩 |
+|---|---|---|
+| 권장(한국몰·KRW) | `https://s.click.aliexpress.com/e/_c3wxouvL` | `ko.aliexpress.com` — 한국어·원화(KRW) 표시 |
+| 특가 모음 | `https://s.click.aliexpress.com/e/_c4Ks6Is1` | `best.aliexpress.com` — 오늘의 특가·베스트셀러 모음 |
+
+- **카드 4곳** — `deals.html`·`links.html`에 ‘알리 특가 · 한국몰’(권장)과 ‘알리 특가 모음’ 두 장. `rel="noopener sponsored"`와 대가성 고지 문구는 그대로입니다. `links.html` 제휴 표기는 4종 → 5종.
+- **특가 칩 2곳** — `shorts.html`의 두 특가 띠(`#affBox`·`#affBox2`)에 있던 ‘알리 천원샵 · 준비 중’ 비활성 칩을 ‘알리 특가’(`_c3wxouvL`)로 연결했습니다. **칩 수 4개·390px 2×2 배치·11px/4px 8px 규격은 그대로**이고 라벨만 짧아져 폭 여유는 늘었습니다.
+- **표기** — 종료된 ‘천원샵’ 이름을 `deals.html`·`links.html`의 메타 설명·OG/Twitter 카드·JSON-LD·섹션 부제에서 ‘알리 특가’로 정리했습니다(변경 이력의 과거 기록은 사실 보존을 위해 그대로 둡니다).
+- **검증 스크립트** — `_dev/test_aff_links_20261212.py`(옛 링크 0건 · 새 링크 2건 존재 · 라벨 · 비활성 잔존 0).
+
 ## v7.1.0 — 성장 지표·검수 기준 섹션 + 12-09 현황 최신화 (2026-12-09 21:15)
 
 - **유튜브 성장 지표 섹션 신설** — 참고 영상 `youtu.be/cy5WNY_pVNY`의 6기준(CTR 5% 이상 · 초반 30초 지속률 60% 이상 · 영상당 제목 3안·썸네일 3안 A/B · 주제 일관성 80% · 계단식 성장·시리즈화 · 2027-02 수익창출 8,000시간)을 카드로 옮기고, 카드마다 **기준(목표)**과 **지금 실측**을 분리 표기했다. 8,000시간은 **목표치**이며 달성 수치가 아니고, CTR·30초 지속률은 스튜디오 분석에서만 보이므로 **미측정**으로 남겼다.
