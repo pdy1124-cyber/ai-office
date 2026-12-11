@@ -14,7 +14,7 @@
 | 위치 | 링크 | 실제 랜딩 |
 |---|---|---|
 | 권장(한국몰·KRW) | `https://s.click.aliexpress.com/e/_c3wxouvL` | `ko.aliexpress.com` — 한국어·원화(KRW) 표시 |
-| 특가 모음 | `https://s.click.aliexpress.com/e/_c4Ks6Is1` | `best.aliexpress.com` — 오늘의 특가·베스트셀러 모음 |
+| 특가 모음 | `https://s.click.aliexpress.com/e/_c4Ks6Is1` | 특가·베스트 모음 페이지 — `best.aliexpress.com`, 접속 환경에 따라 `ko.aliexpress.com/gcp/…` 특가 캠페인으로 리다이렉트 |
 
 - **카드 4곳** — `deals.html`·`links.html`에 ‘알리 특가 · 한국몰’(권장)과 ‘알리 특가 모음’ 두 장. `rel="noopener sponsored"`와 대가성 고지 문구는 그대로입니다. `links.html` 제휴 표기는 4종 → 5종.
 - **특가 칩 2곳** — `shorts.html`의 두 특가 띠(`#affBox`·`#affBox2`)에 있던 ‘알리 천원샵 · 준비 중’ 비활성 칩을 ‘알리 특가’(`_c3wxouvL`)로 연결했습니다. **칩 수 4개·390px 2×2 배치·11px/4px 8px 규격은 그대로**이고 라벨만 짧아져 폭 여유는 늘었습니다.
