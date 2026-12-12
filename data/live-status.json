@@ -1,25 +1,25 @@
 {
  "version": "v3.9.29",
- "generatedAt": "2026-12-11T21:35:17Z",
- "generatedAtKst": "2026-12-12 06:35 KST",
+ "generatedAt": "2026-12-12T04:24:21Z",
+ "generatedAtKst": "2026-12-12 13:24 KST",
  "sources": {
   "youtube": {
    "ok": false,
    "okCount": 5,
    "total": 6,
-   "at": "2026-12-11T21:35:17Z"
+   "at": "2026-12-12T04:24:21Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-11T21:35:17Z"
+   "at": "2026-12-12T04:24:21Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-11T21:35:17Z"
+   "at": "2026-12-12T04:24:21Z"
   }
  },
  "team": [
@@ -117,25 +117,25 @@
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
    "ok": true,
    "latest": {
-    "title": "메타 뮤즈(Muse) 12월 10일 한국 정식 출시 (초대코드 HD2ZX4) #꿀팁랩 #Shorts",
-    "url": "https://youtu.be/oex8S0Wic2Q",
-    "videoId": "oex8S0Wic2Q",
-    "published": "2026-12-11T19:05:11Z"
+    "title": "토트넘·프랑스 주장 위고 요리스, 20년 현역 은퇴 #shorts",
+    "url": "https://youtu.be/hsAr9MxT2m8",
+    "videoId": "hsAr9MxT2m8",
+    "published": "2026-12-12T03:03:19Z"
    },
    "recent": [
     {
+     "title": "네이버 AI 에이전트 버드 이르면 다음 주 출시 (Naver AI agent Bird) #shorts",
+     "url": "https://youtu.be/alJy6f43FGY",
+     "published": "2026-12-11T23:55:30Z"
+    },
+    {
+     "title": "메타 뮤즈(Muse) 12월 10일 한국 정식 출시 (초대코드 HD2ZX4) #꿀팁랩 #Shorts",
+     "url": "https://youtu.be/oex8S0Wic2Q",
+     "published": "2026-12-11T19:05:11Z"
+    },
+    {
      "title": "겨울 난방비 줄이는 3가지, 오늘 바로 #꿀팁랩 #Shorts",
      "url": "https://youtu.be/3Ba8c4DeApI",
-     "published": "2026-12-11T19:05:07Z"
-    },
-    {
-     "title": "UCL 3경기 하이라이트 | 음바페 2골·이강인 출전 (12월 10일) #꿀팁랩 #Shorts",
-     "url": "https://youtu.be/_e9VeTijeEU",
-     "published": "2026-12-11T19:05:07Z"
-    },
-    {
-     "title": "샤워기 필터가 새까매져도, 녹물 아닐 수 있습니다",
-     "url": "https://youtu.be/jLsO2x4B_-0",
      "published": "2026-12-11T19:05:07Z"
     }
    ]
@@ -266,9 +266,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "메타 뮤즈(Muse) 한국 출시 | 12월 10일부터 무료, 가입 방법과 제휴 9곳",
-    "url": "https://pdy1124.tistory.com/122",
-    "published": "2026-12-10T19:17:08Z"
+    "title": "[공지] 메타 뮤즈 초대코드 HD2ZX4 안내",
+    "url": "https://pdy1124.tistory.com/notice/126",
+    "published": "2026-12-12T02:23:46Z"
    }
   },
   {
@@ -288,16 +288,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "2c19d5f93e68083e25852184e1ffbe35d40e4986",
-    "date": "2026-12-11T21:20:34Z",
-    "message": "data: 2026-12-12 06:20 KST 자동 수집(오사카)"
+    "sha": "c646f0ee72995ec72afa059e8d028452fccd43bc",
+    "date": "2026-12-12T03:20:56Z",
+    "message": "data: 2026-12-12 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-11T21:20:38Z",
+   "pushedAt": "2026-12-12T03:21:00Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-11T21:21:05Z"
+    "updatedAt": "2026-12-12T03:21:24Z"
    },
    "ok": true
   },
@@ -305,16 +305,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "9b36e7b8b3771352d17cabba80d0ec8050ca3b33",
-    "date": "2026-12-11T19:57:43Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-12 04:57 KST)"
+    "sha": "7e2afe9d2a753b8b2a40ea452c6157391515608d",
+    "date": "2026-12-12T00:56:23Z",
+    "message": "feat(sceneshot): 씬샷 개인정보처리방침 공개 호스팅 (/sceneshot-privacy.html, /sceneshot/privacy-policy.html)"
    },
-   "pushedAt": "2026-12-11T19:57:44Z",
+   "pushedAt": "2026-12-12T00:56:25Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-11T19:58:21Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-12T04:24:18Z"
    },
    "ok": true
   },
@@ -335,13 +335,13 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "빳찌와 친구들 최신 2026-12-11 19:08 · 드라뮤비(@dramovie_kr · 시네마틱 AI 웹드라마) 포함 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
+   "note": "꿀팁랩 최신 2026-12-12 03:03 · 드라뮤비(@dramovie_kr · 시네마틱 AI 웹드라마) 포함 · 빳찌와 친구들(아동 영어) 포함 · 정본 v1.6.61 — 표준 25초·권장 20~28초·길이 반려 상한 없음(30초 초과도 반려 아님) · 1-65 파일 관리(/files 즉시 DELETE·TTL 7일·업로드 완료 시 서버 전량 삭제·Drive 최종본/정본/미업로드만) · 1-66 대표 상시 지시(새 영상부터·재작업 0건) · 1-67 키즈 오디오(발화 60%·27±2초·TP -2.5 dBFS) · 실사 포맷 · 여성 주인공/첫 프레임 기준 · 1-64 제미나이 무료 4종(검수·목소리만) · K-0 현행 공정 유지 · M 업로드 링크 채팅 동시 공유 · 1-31 평문 우편함 열쇠 4개 삭제(보안 조치) · 음량 규격 loudnorm(I=-14, TP=-1.5) 통일 · 현행 자동 발행 TTS는 edge-tts 단일(제미나이 TTS는 허용 상한)"
   },
   {
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-11 10:04 · 애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"
+   "note": "티스토리 최신 2026-12-12 02:23 · 애드센스 재심사 대기 — 심사 중 스킨·제휴 링크 동결"
   },
   {
    "key": "kdp",
