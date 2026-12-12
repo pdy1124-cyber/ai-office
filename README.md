@@ -15,7 +15,7 @@
 - **예고편 링크** — 비공개(403) `ejEvjqSScok` → 공개 확인 **`KJ2nh9RzPaE`**(v12c)로 교체(index 카드·바로보기).
 - **드라뮤비 RSS 0건 폴백** — RSS entry 0건이면 채널 공개 목록(`/videos`·`/shorts`)·watch·oEmbed로 보완. `KJ2nh9RzPaE`(공개 목록) 확인, `TwVLmWOF2cQ`(목록 밖 링크 열람)도 `checked[]`에 기록.
 - **SNS `sns[]` 신설** — 틱톡 `@pparkdoo`(팔로워 2·게시물 13) · 인스타 `@pparkdoo`(공개 로그인 벽 `blocked_login`) · 페북 `61596027586016` 골프(팔로워 4) / `61596107832058` 꿀팁(팔로워 1). 차단돼도 크래시 0.
-- **실측표 동적 전환** — 성장 지표의 6채널 실측표(구독자 98명에서 멈춰 있던 구간)를 `live-status.json`의 `youtube[].stats`·`latest`로 렌더. 00:34 KST 실측 구독자 **109명**·총 조회 **102,779회**·공개 **207편**.
+- **실측표 동적 전환** — 성장 지표의 6채널 실측표(구독자 98명에서 멈춰 있던 구간)를 `live-status.json`의 `youtube[].stats`·`latest`로 렌더. 00:34 KST 실측 구독자 **109명**·총 조회 **95,779회**·공개 **207편**.
 - **페북 실링크** — `search/pages?q=` 2건 → `profile.php?id=61596027586016` / `61596107832058`.
 - **검증** — `_dev/verify_v723_local.py` · `verify_v723_live.py`(배포 후 HTTP 200·반영 확인).
 
