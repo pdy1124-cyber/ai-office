@@ -6,6 +6,9 @@
 <title>Park Lab AI Office v7.2.3 · 뮤즈 초대코드 HD2ZX4 · 피클 본캐 초대 · 정본 v1.6.74</title>
 <meta name="description" content="Park Lab AI Office v7.2.3 (2026-12-13) — 최상단에 뮤즈(Muse) 초대코드 HD2ZX4 공지와 피클 초대 링크(12/16까지 2배 이벤트). 유튜브 6채널(골프랩·꿀팁랩·1분회화·사운드랩·빳찌와 친구들·드라뮤비 @dramovie_kr) 성장 지표·검수 기준(CTR 5%·30초 지속률 60%·제목/썸네일 3안·주제 일관성 80%·시리즈화·2027-02 8,000시간 목표)과 6채널 실측표(data/live-status.json 자동 갱신), 정본 v1.6.74, 일부공개 전면 금지·3플랫폼 동시 업로드, 결재라인, 잠금 팀 피드를 한 화면에 보여주는 팀 대시보드.">
 <meta name="theme-color" content="#06090f">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta property="og:title" content="Park Lab AI Office v7.2.3 · 뮤즈 초대코드 HD2ZX4 · 피클 본캐 초대 · 정본 v1.6.74">
 <meta property="og:description" content="유튜브 6채널 성장 지표와 검수 기준, 6채널 실측표는 data/live-status.json 자동 갱신(06:30·12:30·20:30 KST)으로 매번 새로 그립니다 — 정본 v1.6.74, 일부공개 전면 금지·틱톡·인스타·페북 동시 업로드, 최종 검수는 뿌이 검수 필수 → 피클 담당 확인 — Park Lab 팀 대시보드.">
 <meta property="og:image" content="assets/golf_bg_v5.webp">
@@ -1555,10 +1558,18 @@ body{padding:0}
 }
 .fhud b{color:#e9f1fb;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .fhud .fclock{color:#9ff5e4;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.fcredit{display:inline-flex;align-items:center;gap:10px;color:rgba(226,236,248,.72);font-size:10.5px}
+.fcredit{display:inline-flex;align-items:center;gap:8px;row-gap:4px;flex-wrap:wrap;color:rgba(226,236,248,.72);font-size:10.5px}
+.fcredit>span{white-space:nowrap}
 .fcredit .fauto{display:inline-flex;align-items:center;gap:6px}
 .fcredit i.lv{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:livePulse 2s ease-in-out infinite}
 .fcredit b{color:#dff6ea;font-weight:700;font-variant-numeric:tabular-nums}
+.frefresh{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 9px;border-radius:999px;border:1px solid rgba(127,240,212,.4);background:rgba(127,240,212,.1);color:#bff7ec;font:inherit;font-size:10.5px;font-weight:800;white-space:nowrap;flex:0 0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media (max-width:520px){ .frefresh .lbl{display:none} }
+.frefresh:hover{background:rgba(127,240,212,.18)}
+.frefresh .ic{display:inline-block;font-size:12px;line-height:1}
+.frefresh.is-busy .ic{animation:rfspin .8s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+.fscreen{color:rgba(226,236,248,.6);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ── 상세 드로어(기존 #panel) ── */
 .chips{display:none}
@@ -2423,7 +2434,7 @@ body.light #corpFeed .vip-in[readonly]{color:#0b6b47;background:#f4fbf8}
     <div class="hero-foot">
       <div class="fstamp">데이터 기준 <b id="stamp">—</b> <span class="sep">KST</span><span class="sep">·</span><span id="todayStamp">—</span></div>
       <div class="fhud"><span id="hudK">⛳ 1/5</span><b id="hudPath">티샷 · 쓩 드라이버</b><span class="fclock" id="clock">--:--:--</span></div>
-      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v7.2.3</span></div>
+      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><button class="frefresh" id="liveRefresh" type="button" aria-label="최신 데이터로 새로고침" title="캐시를 쓰지 않고 최신 데이터를 다시 읽습니다"><span class="ic" aria-hidden="true">↻</span><span class="lbl">최신 데이터</span></button><span class="fscreen" id="screenStamp" aria-live="polite"></span><span>AI OFFICE v7.2.3</span></div>
     </div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -4986,23 +4997,44 @@ function renderLive(st){
   for (var key in S) if (S.hasOwnProperty(key) && S[key] && S[key].ok === false) fail.push(key);
   html += '<p class="cap" style="margin:10px 0 0">자동 갱신 '+esc(when)+' KST · '
     + (fail.length ? ('확인 실패·제한 소스: '+esc(fail.join(" · "))) : '모든 소스 실측 성공')
-    + ' · 다음 회차 06:30 / 12:30 / 20:30 KST</p>';
+    + ' · 다음 회차 06:30 / 12:30 / 20:30 KST · 페이지를 열 때마다 캐시 없이 다시 읽습니다</p>';
   host.innerHTML = html;
 }
+var LIVE_AT = 0;
 function loadLive(){
   try {
-    if (!window.fetch) { renderLive(null); return; }
-    fetch("data/live-status.json", { cache: "no-store" }).then(function(r){
+    if (!window.fetch) { renderLive(null); return null; }
+    var url = "data/live-status.json?t=" + Date.now();
+    return fetch(url, { cache: "no-store" }).then(function(r){
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function(st){
+      LIVE_AT = Date.now();
       renderLive(st);
     }).catch(function(){
       renderLive(null);
     });
   } catch (e) {
     renderLive(null);
+    return null;
   }
+}
+
+/* 수동 새로고침 · 화면 갱신 시각 — 접속·새로고침 때마다 캐시 없는 최신 JSON을 다시 읽는다 */
+function screenClock(){
+  var el = document.getElementById("screenStamp");
+  if (!el) return;
+  var d = new Date();
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  el.textContent = "· 화면 갱신 " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+}
+function refreshLive(){
+  var b = document.getElementById("liveRefresh");
+  if (b) { b.classList.add("is-busy"); }
+  var done = function(){ if (b) b.classList.remove("is-busy"); screenClock(); };
+  var p = loadLive();
+  if (p && p.then) { p.then(done, done); } else { setTimeout(done, 700); }
+  screenClock();
 }
 
 function fmtLeft(ms){
@@ -5756,6 +5788,19 @@ renderQuick();
 renderVideos();
 /* 블로그 목록은 loadLive() 가 live-status.json 을 읽은 뒤 renderBlogs() 로 그린다 */
 loadLive();
+
+/* 수동 새로고침 버튼 · 탭으로 돌아오면 5분 이상 지난 경우에만 다시 읽는다 */
+(function(){
+  var b = document.getElementById("liveRefresh");
+  if (b) {
+    b.addEventListener("click", refreshLive);
+  }
+  screenClock();
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState !== "visible") return;
+    if (!LIVE_AT || Date.now() - LIVE_AT > 5 * 60 * 1000) refreshLive();
+  });
+})();
 renderSched();
 renderSys();
 renderToday();
@@ -6003,7 +6048,7 @@ async function corpUnlock(pw){
   try {
     if (!(window.crypto && crypto.subtle && crypto.subtle.importKey))
       throw new Error("이 브라우저에서는 Web Crypto 를 쓸 수 없습니다. https 주소로 다시 열어 주세요.");
-    var r = await fetch("data/private-feed.enc.json", { cache: "no-store" });
+    var r = await fetch("data/private-feed.enc.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error("암호문 파일을 불러오지 못했습니다 (HTTP " + r.status + ")");
     var box = await r.json();
     var salt = b64bytes(box.salt), iv = b64bytes(box.iv), ct = b64bytes(box.ciphertext);
@@ -6272,7 +6317,7 @@ function vipCopyText(text, okText){
 
 async function vipLoad(){
   try {
-    var r = await fetch("vip-keys.json", { cache:"no-store" });
+    var r = await fetch("vip-keys.json?t=" + Date.now(), { cache:"no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
     var d = await r.json();
     VIP.data = vipNormalize(d);

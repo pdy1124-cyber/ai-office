@@ -6,6 +6,9 @@
 <title>추천 · 특가 | 개꿀쇼핑</title>
 <meta name="description" content="쿠팡 골드박스 · 개꿀쇼핑 최저가 허브 · 알리 특가 · 아고다 숙소특가 · 토스쇼핑 특가 — 오늘 바로 쓸 수 있는 특가 링크만 모은 페이지입니다. (제휴 링크 고지 포함)">
 <meta name="theme-color" content="#06090f">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://pdy1124-cyber.github.io/ai-office/deals.html">
 <meta property="og:type" content="website">
@@ -187,6 +190,25 @@ a.card:active{transform:scale(.99);border-color:var(--line2)}
 .muse-body{margin:0;padding:12px 13px;font-family:inherit;font-size:12.5px;line-height:1.62;color:var(--ink2);
   background:transparent;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:430px){ .nt-go{display:none} }
+
+/* ══ 2026-12-13 — 지금 환율 · 새로고침 ══ */
+.rfbtn{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:0 9px;margin-left:8px;border-radius:999px;
+  border:1px solid rgba(55,224,198,.42);background:rgba(55,224,198,.12);color:#bff7ec;font:inherit;font-size:11px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rfbtn:hover{background:rgba(55,224,198,.2)}
+.rfbtn .ic{display:inline-block;font-size:12px;line-height:1}
+.rfbtn.is-busy .ic{animation:rfspin .8s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+.screen-stamp{font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-sec{margin-top:20px}
+.fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fx{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);min-width:0}
+.fx .fx-k{font-size:11px;color:var(--mute);font-weight:700}
+.fx .fx-v{font-size:17px;font-weight:900;letter-spacing:-.3px;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx .fx-v.is-up{color:var(--red)}
+.fx .fx-v.is-down{color:var(--blue)}
+.fx .fx-s{font-size:10px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-note{margin:8px 2px 0;font-size:10.5px;line-height:1.55;color:var(--mute)}
+@media (min-width:430px){ .fx-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
 </style>
 </head>
 <body>
@@ -206,7 +228,7 @@ a.card:active{transform:scale(.99);border-color:var(--line2)}
 
   <header class="page-head">
     <h1 id="aff-h"><span class="ico" aria-hidden="true">🛒</span>추천 · 특가</h1>
-    <p class="aff-tag">제휴 포함 <span id="dealsLiveStamp" style="margin-left:6px;color:var(--teal);font-weight:700"></span></p>
+    <p class="aff-tag">제휴 포함 <span id="dealsLiveStamp" style="margin-left:6px;color:var(--teal);font-weight:700"></span><button class="rfbtn" id="dealsRefresh" type="button" aria-label="최신 데이터로 새로고침"><span class="ic" aria-hidden="true">↻</span>새로고침</button> <span class="screen-stamp" id="dealsScreenStamp" aria-live="polite"></span></p>
   </header>
 
   <section class="hero-sec" aria-labelledby="hero-h">
@@ -216,6 +238,16 @@ a.card:active{transform:scale(.99);border-color:var(--line2)}
       <p class="hero-d">매일 바뀌는 오늘의 특가 — 지금 가장 먼저 확인할 곳</p>
       <a class="cta" href="https://link.coupang.com/a/i5P7IOoDNk" target="_blank" rel="noopener sponsored">오늘의 특가 보러 가기 <span class="arw" aria-hidden="true">→</span></a>
       <p class="hero-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </section>
+
+  <section class="fx-sec" aria-labelledby="fx-h">
+    <div class="sec-h"><span class="ico" aria-hidden="true">💱</span><h2 id="fx-h">지금 환율</h2><span class="n" id="fxNote">불러오는 중…</span></div>
+    <div class="fx-grid" id="fxGrid">
+      <div class="fx"><span class="fx-k">원/달러</span><span class="fx-v" id="fxUsd">—</span><span class="fx-s" id="fxUsdSub">USD</span></div>
+      <div class="fx"><span class="fx-k">100엔</span><span class="fx-v" id="fxJpy">—</span><span class="fx-s">JPY</span></div>
+      <div class="fx"><span class="fx-k">원/위안</span><span class="fx-v" id="fxCny">—</span><span class="fx-s">CNY</span></div>
+      <div class="fx"><span class="fx-k">원/유로</span><span class="fx-v" id="fxEur">—</span><span class="fx-s">EUR</span></div>
     </div>
   </section>
 
@@ -408,7 +440,7 @@ https://muse.ai/join
   "url":"https://pdy1124-cyber.github.io/ai-office/deals.html",
   "inLanguage":"ko",
   "isPartOf":{"@type":"WebSite","name":"Park Lab","url":"https://pdy1124-cyber.github.io/ai-office/"},
-  "publisher":{"@type":"Person","name":"박시영","alternateName":["빡두","pparkdoo"]}
+  "publisher":{"@type":"Organization","name":"Park Lab","alternateName":["빡두","pparkdoo"]}
 }
 </script>
 
@@ -440,11 +472,13 @@ https://muse.ai/join
 })();
 
 /* data/live-status.json 연동 — 페이지 열 때마다 최신 갱신 시각·유튜브 최신 영상 자동 반영 */
-(function(){
-  fetch('data/live-status.json?t=' + Date.now(), {cache:'no-store'})
+var DEALS_LIVE_AT = 0;
+function loadDealsLive(){
+  return fetch('data/live-status.json?t=' + Date.now(), {cache:'no-store'})
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(d){
       if (!d) return;
+      DEALS_LIVE_AT = Date.now();
       var stamp = document.getElementById('dealsLiveStamp');
       if (stamp && d.generatedAtKst) stamp.textContent = '· 자동 갱신 ' + d.generatedAtKst;
       var chs = Array.isArray(d.youtube) ? d.youtube : ((d.youtube && d.youtube.channels) || []);
@@ -473,6 +507,82 @@ https://muse.ai/join
       });
     })
     .catch(function(){});
+}
+loadDealsLive();
+
+/* ── 실시간 환율: open.er-api → frankfurter → 생활경제 레이더(한국은행 매매기준율) 순 폴백 ── */
+function fmtFx(v, d){ if (v == null || isNaN(v)) return '—'; return Number(v).toLocaleString('ko-KR', {minimumFractionDigits:d, maximumFractionDigits:d}) + '원'; }
+function paintFx(usdKrw, jpy, cny, eur, note){
+  var a = document.getElementById('fxUsd'); if (a && usdKrw != null) a.textContent = fmtFx(usdKrw, 2);
+  var b = document.getElementById('fxJpy'); if (b && jpy != null) b.textContent = fmtFx(jpy, 2);
+  var c = document.getElementById('fxCny'); if (c && cny != null) c.textContent = fmtFx(cny, 2);
+  var e = document.getElementById('fxEur'); if (e && eur != null) e.textContent = fmtFx(eur, 2);
+  var n = document.getElementById('fxNote'); if (n && note) n.textContent = note;
+}
+function kstLabel(dt){
+  var d = new Date(dt.getTime() + 9 * 3600 * 1000);
+  function p(n){ return (n < 10 ? '0' : '') + n; }
+  return (d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ' KST';
+}
+function loadFx(){
+  var note = document.getElementById('fxNote');
+  return fetch('https://open.er-api.com/v6/latest/USD?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(d){
+      var rt = d && d.rates;
+      if (!rt || !rt.KRW || !rt.JPY) throw new Error('rates 없음');
+      var usdKrw = rt.KRW;
+      var ts = d.time_last_update_unix ? new Date(d.time_last_update_unix * 1000) : new Date();
+      paintFx(usdKrw, usdKrw / rt.JPY * 100, rt.CNY ? usdKrw / rt.CNY : null, rt.EUR ? usdKrw / rt.EUR : null,
+        '실시간 기준 ' + kstLabel(ts) + ' · open.er-api.com');
+    })
+    .catch(function(){
+      return fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW,JPY,CNY,EUR&t=' + Date.now(), {cache:'no-store'})
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(d){
+          var rt = d && d.rates;
+          if (!rt || !rt.KRW) throw new Error('rates 없음');
+          paintFx(rt.KRW, rt.JPY ? rt.KRW / rt.JPY * 100 : null, rt.CNY ? rt.KRW / rt.CNY : null, rt.EUR ? rt.KRW / rt.EUR : null,
+            '기준일 ' + (d.date || '—') + ' · 유럽중앙은행(ECB) 고시');
+        });
+    })
+    .catch(function(){
+      return fetch('https://pdy1124-cyber.github.io/life-radar/data/macro.json?t=' + Date.now(), {cache:'no-store'})
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(d){
+          var it = (d.items || []).filter(function(x){ return x.id === 'usdkrw'; })[0];
+          if (!it) throw new Error('환율 없음');
+          var v = Number(String(it.value).replace(/[^0-9.]/g, ''));
+          paintFx(v, null, null, null, '한국은행 ECOS · ' + (it.detail || '매매기준율') + ' (실시간 API 응답 없음)');
+        });
+    })
+    .catch(function(){ if (note) note.textContent = '환율 정보를 불러오지 못했습니다 — 새로고침을 눌러 다시 시도하세요.'; });
+}
+loadFx();
+
+/* ── 수동 새로고침 + 화면 갱신 시각 ── */
+function dealsClock(){
+  var el = document.getElementById('dealsScreenStamp');
+  if (!el) return;
+  var d = new Date();
+  function p(n){ return (n < 10 ? '0' : '') + n; }
+  el.textContent = '화면 갱신 ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
+function dealsRefresh(){
+  var b = document.getElementById('dealsRefresh');
+  if (b) b.classList.add('is-busy');
+  var done = function(){ if (b) b.classList.remove('is-busy'); dealsClock(); };
+  Promise.all([loadDealsLive() || null, loadFx() || null]).then(done, done);
+  dealsClock();
+}
+(function(){
+  var b = document.getElementById('dealsRefresh');
+  if (b) b.addEventListener('click', dealsRefresh);
+  dealsClock();
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState !== 'visible') return;
+    if (!DEALS_LIVE_AT || Date.now() - DEALS_LIVE_AT > 5 * 60 * 1000) dealsRefresh();
+  });
 })();
 </script>
 </body>
