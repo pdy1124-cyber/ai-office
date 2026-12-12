@@ -206,7 +206,7 @@ a.card:active{transform:scale(.99);border-color:var(--line2)}
 
   <header class="page-head">
     <h1 id="aff-h"><span class="ico" aria-hidden="true">🛒</span>추천 · 특가</h1>
-    <p class="aff-tag">제휴 포함</p>
+    <p class="aff-tag">제휴 포함 <span id="dealsLiveStamp" style="margin-left:6px;color:var(--teal);font-weight:700"></span></p>
   </header>
 
   <section class="hero-sec" aria-labelledby="hero-h">
@@ -437,6 +437,29 @@ https://muse.ai/join
       navigator.clipboard.writeText(v).then(done, function(){ b.textContent = v; });
     } else { b.textContent = v; }
   });
+})();
+
+/* data/live-status.json 연동 — 페이지 열 때마다 최신 갱신 시각·유튜브 최신 영상 자동 반영 */
+(function(){
+  fetch('data/live-status.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d) return;
+      var stamp = document.getElementById('dealsLiveStamp');
+      if (stamp && d.generatedAtKst) stamp.textContent = '· 자동 갱신 ' + d.generatedAtKst;
+      var chs = (d.youtube && d.youtube.channels) || [];
+      if (!chs.length) return;
+      var cards = document.querySelectorAll('.yt-sec a.card');
+      cards.forEach(function(card){
+        var href = card.getAttribute('href') || '';
+        var m = chs.find(function(c){ return c.url && href.indexOf(c.handle || c.url) !== -1; });
+        if (m && m.latestTitle){
+          var desc = card.querySelector('.meta .d');
+          if (desc) desc.textContent = '최신: ' + m.latestTitle;
+        }
+      });
+    })
+    .catch(function(){});
 })();
 </script>
 </body>
