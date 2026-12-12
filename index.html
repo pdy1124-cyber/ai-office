@@ -2465,9 +2465,24 @@ body.light #corpFeed .vip-in[readonly]{color:#0b6b47;background:#f4fbf8}
           <span class="tx"><b>특가·추천 허브</b><em>쿠팡 · 개꿀쇼핑 · 알리 · 아고다 · 토스쇼핑 특가</em></span>
           <span class="go" aria-hidden="true">↗</span>
         </a>
-        <a class="ql" href="https://pdy1124-cyber.github.io/life-radar/" target="_blank" rel="noopener" style="--qc:#4ade80" title="생활경제 레이더 · 금리·물가·실거래·청약·수출·오늘의 숫자·필드데이 대시보드">
+        <a class="ql" href="https://pdy1124-cyber.github.io/life-radar/" target="_blank" rel="noopener" style="--qc:#4ade80" title="생활경제 레이더 · 금리·물가·실거래·청약·수출·뉴스·코인·글로벌 대시보드">
           <span class="ico" aria-hidden="true">📡</span>
-          <span class="tx"><b>생활경제 레이더</b><em>금리 · 물가 · 실거래 · 청약 · 수출 · 오늘의 숫자</em></span>
+          <span class="tx"><b>생활경제 레이더</b><em>금리 · 물가 · 실거래 · 뉴스 · 코인 · 글로벌</em></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="ql" href="https://play.google.com/apps/internaltest/4701586173153114571" target="_blank" rel="noopener" style="--qc:#ff8ac2" title="씬샷 AI 카메라 v1.2.0 · 스노우 스타일 · 여권사진 · 실시간 뷰티·필터">
+          <span class="ico" aria-hidden="true">📸</span>
+          <span class="tx"><b>씬샷 AI 카메라 (v1.2.0)</b><em>Play Console 내부 테스트 · 삽화 가이드 · 필터</em></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="ql" href="https://chat.gonipro.app/a/4mWGbkZVdWd" target="_blank" rel="noopener" style="--qc:#5aa2ff" title="셋톡 2방(피클 실행·검수 본부) 실시간 허브">
+          <span class="ico" aria-hidden="true">💬</span>
+          <span class="tx"><b>셋톡 1·2방 팀 허브</b><em>오사카 team-hub · 피클 · 인스팅트 실시간 소통</em></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="ql" href="https://kdp.amazon.com/bookshelf" target="_blank" rel="noopener" style="--qc:#ffd166" title="Amazon KDP 출판 책장 — 1권(출간) · 2권(출간) · 3권 Say It Two Ways(전자책/종이책 심사 중)">
+          <span class="ico" aria-hidden="true">📚</span>
+          <span class="tx"><b>Amazon KDP 책장 (3권)</b><em>전자책·종이책 자동 출판 · 매주 일요일 09:10</em></span>
           <span class="go" aria-hidden="true">↗</span>
         </a>
       </div>
@@ -4197,11 +4212,28 @@ function showVid(i){
 }
 function buildCastDock(){
   var host = document.getElementById("castdock"); if (!host) return;
+  var extra = [
+    { id:"jjini", name:"찌니", role:"크로스 검수", color:"#f472b6" },
+    { id:"jju",   name:"쮸",   role:"정본 · QA",   color:"#a78bfa" },
+    { id:"sunny", name:"써니", role:"발송 · 검수", color:"#fbbf24" },
+    { id:"vooy",  name:"뿌이", role:"자막 · 오타", color:"#60a5fa" },
+    { id:"ring",  name:"키링", role:"기획 · 체크", color:"#34d399" },
+    { id:"yein",  name:"예인", role:"오사카 봇",   color:"#fb7185" }
+  ];
   var ids = TOUR.concat(["ceo"]);
   ids.forEach(function(id){
     var c = id === "ceo" ? { name:"대표", role:"최종 승인자", color:"#ffd166" } : CAST[id];
     if (!c) return;
-    if (id === "ceo"){ var z = document.createElement("span"); z.className = "cw"; host.appendChild(z); }
+    if (id === "ceo"){
+      extra.forEach(function(x){
+        var eb = document.createElement("button");
+        eb.type = "button"; eb.setAttribute("data-id", x.id);
+        eb.style.setProperty("--c", x.color);
+        eb.innerHTML = '<i aria-hidden="true">'+x.name.slice(0,1)+'</i><b>'+x.name+'</b><em>'+x.role+'</em>';
+        host.appendChild(eb);
+      });
+      var z = document.createElement("span"); z.className = "cw"; host.appendChild(z);
+    }
     var b = document.createElement("button");
     b.type = "button"; b.setAttribute("data-id", id);
     if (id === "gildong") b.className = "caddy";
