@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>씬샷(SceneShot) 개인정보처리방침 · Privacy Policy</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#161b26;--text:#eef1f6;--dim:#a9b2c3;--coral:#ff5c7a;--mint:#2ed6a1}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7}
+  main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:18px;margin:34px 0 8px;color:var(--mint)}
+  p,li{color:var(--dim);font-size:14.5px}
+  .meta{color:#6b7484;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid #2a3244;padding:9px 10px;text-align:left;vertical-align:top;color:var(--dim)}
+  th{color:var(--text);background:var(--panel)}
+  code{background:#1f2634;padding:1px 5px;border-radius:5px;font-size:12.5px;color:#dfe6f2}
+  a{color:var(--coral)}
+  .en{border-top:1px solid #2a3244;margin-top:48px;padding-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <h1>씬샷(SceneShot) 개인정보처리방침</h1>
+  <p class="meta">앱 이름: 씬샷 - AI 카메라 · 패키지: com.parklab.sceneshot · 시행일: 2026-12-12 · 제공자: Park Lab</p>
+
+  <p>씬샷은 카메라로 찍은 사진을 <strong>기기 안에서만</strong> 보정·저장하는 앱입니다. 회원가입이 없고, 사진 원본을 운영자 서버로 보내지 않습니다.</p>
+
+  <h2>1. 수집·이용하는 정보</h2>
+  <table>
+    <tr><th>구분</th><th>내용</th><th>처리 위치 / 보관</th></tr>
+    <tr>
+      <td>카메라 화면</td>
+      <td>미리보기 영상, 촬영 이미지</td>
+      <td>기기 내부에서만 처리. 저장 시 사용자의 갤러리(<code>Pictures/SceneShot</code>)에 저장되며 앱은 별도 사본을 보관하지 않습니다.</td>
+    </tr>
+    <tr>
+      <td>설정 값</td>
+      <td>선택한 필터·장면·뷰티 수치, 비율, 타이머, PRO/VIP 상태</td>
+      <td>기기 내부 저장소(SharedPreferences). 앱 삭제 시 함께 삭제됩니다.</td>
+    </tr>
+    <tr>
+      <td>보상형 광고 이용 기록</td>
+      <td>24시간 무료 사용 만료 시각, 저장 횟수(전면광고 빈도)</td>
+      <td>기기 내부 저장소. 개인 식별 정보 없음.</td>
+    </tr>
+    <tr>
+      <td>구매 정보</td>
+      <td>구독·평생 패스·아이템 구매 여부</td>
+      <td>Google Play 결제 시스템이 처리하고, 앱은 구매 영수증으로 권한만 확인합니다. 카드 정보는 앱이 보지 않습니다.</td>
+    </tr>
+    <tr>
+      <td>VIP(지인) 보안키</td>
+      <td>입력한 키의 SHA-256 해시, 부여된 표시 이름</td>
+      <td>기기 내부 저장소. 키 원문은 저장하지 않습니다. 원격 검증 시 해시만 비교합니다.</td>
+    </tr>
+  </table>
+
+  <h2>2. 광고 및 광고 식별자(Advertising ID)</h2>
+  <p>현재 배포본은 <strong>테스트 광고 모드</strong>로 동작하며, Google AdMob 등 외부 광고 SDK를 포함하지 않습니다. 따라서 광고 식별자(AD_ID)를 수집·이용하지 않습니다.</p>
+  <p>향후 실제 광고(보상형·전면·배너)를 연동하는 경우, Google AdMob가 광고 식별자와 기기 정보를 수집할 수 있으며, 그때는 ① 본 방침을 개정하고 ② Play 데이터 보안 항목에 광고 ID를 신고하고 ③ 앱 내 설정에서 광고 ID 재설정·맞춤 광고 해제 경로를 안내합니다.</p>
+
+  <h2>3. 권한</h2>
+  <table>
+    <tr><th>권한</th><th>이유</th></tr>
+    <tr><td><code>CAMERA</code></td><td>사진 촬영 및 실시간 미리보기. 거부해도 앱은 실행되지만 촬영할 수 없습니다.</td></tr>
+    <tr><td><code>INTERNET</code></td><td>VIP 보안키 원격 확인, 이벤트(할인) 설정 확인, (선택) AI 코칭 API 호출.</td></tr>
+    <tr><td><code>WRITE_EXTERNAL_STORAGE</code> (Android 9 이하만)</td><td>갤러리 저장. Android 10 이상은 MediaStore를 사용해 권한 없이 저장합니다.</td></tr>
+  </table>
+  <p>연락처·위치·마이크·통화 기록 등 다른 권한은 요청하지 않습니다.</p>
+
+  <h2>4. 제3자 제공 및 처리위탁</h2>
+  <ul>
+    <li><strong>Google Play Billing</strong>: 유료 상품 결제·영수증 검증.</li>
+    <li><strong>GitHub Pages</strong>: VIP 보안키 목록과 이벤트 설정 JSON 호스팅(공개 파일, 개인정보 없음).</li>
+    <li><strong>Google Gemini API (선택)</strong>: 사용자가 직접 API 키를 설정한 경우에만, 촬영한 사진 1장을 1줄 코칭 생성을 위해 전송합니다. 키를 설정하지 않으면 전송되지 않습니다.</li>
+  </ul>
+  <p>위 목적 외 판매·대여·공유하지 않습니다.</p>
+
+  <h2>5. 보관 기간과 삭제</h2>
+  <p>설정·권한 상태는 기기에만 있으며, 앱 삭제 시 즉시 사라집니다. 촬영 사진은 사용자의 갤러리에 저장되므로 사용자가 직접 삭제합니다. VIP 해제·PRO 해제는 앱의 <em>씬샷 PRO</em> 화면에서 언제든 할 수 있습니다.</p>
+
+  <h2>6. 아동의 개인정보</h2>
+  <p>씬샷은 만 14세 미만 아동을 주 대상으로 하지 않으며, 아동의 개인정보를 별도로 수집하지 않습니다. 보호자가 아이를 촬영한 사진은 기기 밖으로 전송되지 않습니다.</p>
+
+  <h2>7. 이용자의 권리</h2>
+  <p>앱 내에서 필터·장면·PRO·VIP 상태를 초기화할 수 있고, 앱 삭제로 모든 기기 저장 정보를 지울 수 있습니다. 문의는 아래로 연락 주세요.</p>
+
+  <h2>8. 문의</h2>
+  <p>이메일: <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a><br>
+     개발자: Park Lab (대한민국)</p>
+
+  <h2>9. 방침 변경</h2>
+  <p>내용이 바뀌면 이 페이지에 개정일과 함께 게시하며, 중요한 변경(광고 ID 수집 등)은 앱 업데이트 노트로도 알립니다.</p>
+
+  <div class="en">
+    <h1>Privacy Policy (English)</h1>
+    <p class="meta">SceneShot · com.parklab.sceneshot · Effective 2026-12-12 · Park Lab</p>
+    <p>SceneShot is an on-device camera app. Photos are processed and saved on your device (gallery folder <code>Pictures/SceneShot</code>); we do not upload your photos to our servers.</p>
+    <ul>
+      <li><strong>Camera</strong>: used for preview and capture only. Without it the app opens but cannot take photos.</li>
+      <li><strong>Local settings</strong>: filter/scene choices, PRO/VIP state and ad-reward timers are stored on device only and removed when you uninstall.</li>
+      <li><strong>Advertising ID</strong>: this build runs in test-ad mode and includes no ad SDK, so no advertising ID is collected. If real ads are added, this policy and the Play Data safety form will be updated first.</li>
+      <li><strong>Purchases</strong>: handled by Google Play Billing; we never see your card details.</li>
+      <li><strong>VIP keys</strong>: only a SHA-256 hash is stored; the plaintext key is never stored. A public JSON file (GitHub Pages) is checked for active/revoked keys.</li>
+      <li><strong>Optional Gemini coaching</strong>: only if you set your own API key, one photo is sent to Google's Gemini API for a one-line tip.</li>
+      <li><strong>Contact</strong>: pdy1124@gmail.com</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
