@@ -1,0 +1,16 @@
+      <div class="vip-step" id="vipVaultStep">
+        <div class="vip-step-h"><i>0</i> VIP 키 6종 · 원클릭 복사 <em id="vipVaultState">—</em></div>
+        <p class="vip-note" id="vipVaultLead">시영 님 <b>마스터키</b>와 지인 키는 <b>잠금을 푼 이 화면에서만</b> 열립니다. 키 값은 저장소·공개 페이지·<code>vip-keys.json</code> 어디에도 적지 않고, 잠금 피드(<code>data/private-feed.enc.json</code>)에 봉인된 값만 복호화해 <b>화면 메모리에</b> 올립니다 — 다시 잠그거나 새로고침하면 즉시 지워집니다. <b>[📋 복사]</b>를 누르면 클립보드로 들어갑니다.</p>
+        <div class="vip-vlist" id="vipVaultList"></div>
+        <div class="vip-vtool" id="vipVaultTools" hidden>
+          <button class="vip-btn ghost" type="button" id="vipVaultCopyAll">📋 6종 전체 복사</button>
+          <button class="vip-btn ghost" type="button" id="vipVaultRefresh">↻ 해시 다시 대조</button>
+        </div>
+        <details class="vip-vpaste" id="vipVaultPaste" hidden>
+          <summary>보관함이 비어 있습니다 — 키 직접 넣기(이번 화면에서만, 저장 안 함)</summary>
+          <div class="vip-vpaste-b">
+            <textarea id="vipVaultIn" class="vip-in" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="VIP 키 직접 입력(이번 화면에서만)" placeholder="키를 한 줄에 하나씩 붙여넣기 — 순서 무관, 해시로 grants[]와 자동 대조"></textarea>
+            <button class="vip-btn ok" type="button" id="vipVaultSet">확인</button>
+          </div>
+        </details>
+      </div>
