@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-12T15:37:09Z",
- "generatedAtKst": "2026-12-13 00:37 KST",
+ "generatedAt": "2026-12-12T15:39:04Z",
+ "generatedAtKst": "2026-12-13 00:39 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-12T15:37:09Z"
+   "at": "2026-12-12T15:39:04Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T15:37:09Z"
+   "at": "2026-12-12T15:39:04Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T15:37:09Z"
+   "at": "2026-12-12T15:39:04Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-12T15:37:09Z"
+   "at": "2026-12-12T15:39:04Z"
   }
  },
  "team": [
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 17,
-    "views": 5431
+    "views": 5432
    }
   },
   {
@@ -284,7 +284,8 @@
     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
     "url": "https://youtu.be/KJ2nh9RzPaE",
     "views": 1,
-    "published": "2026-12-11T00:00:00Z"
+    "published": "2026-12-11T00:00:00Z",
+    "dateOnly": true
    },
    "recent": [],
    "checked": [
@@ -294,6 +295,7 @@
      "url": "https://youtu.be/KJ2nh9RzPaE",
      "views": 1,
      "published": "2026-12-11T00:00:00Z",
+     "dateOnly": true,
      "listed": true
     },
     {
@@ -302,6 +304,7 @@
      "url": "https://youtu.be/TwVLmWOF2cQ",
      "views": 1,
      "published": "2026-12-09T00:00:00Z",
+     "dateOnly": true,
      "listed": false
     }
    ],
@@ -368,16 +371,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "023c2aa59c52531ee05664cf87616e528d0fc5fc",
-    "date": "2026-12-12T15:36:55Z",
-    "message": "feat(v7.2.3): 정본 v1.6.75→v1.6.74 정정 · 드라뮤비 예고편 KJ2nh9RzPaE · RSS 0건 폴백 · SNS(sns[]) 연동 · 6채널 실측표 동적 전환 · 페북 실ID"
+    "sha": "0eafbe036e4a1d712591c368dcbf31a8b91c9ca3",
+    "date": "2026-12-12T15:37:21Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-13 00:37 KST)"
    },
-   "pushedAt": "2026-12-12T15:36:57Z",
+   "pushedAt": "2026-12-12T15:37:22Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-12T15:37:06Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-12T15:38:05Z"
    },
    "ok": true
   },

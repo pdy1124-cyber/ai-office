@@ -230,7 +230,8 @@ def yt_watch_meta(vid):
             if d:
                 published = "%s-%02d-%02dT00:00:00Z" % (d.group(1), int(d.group(2)), int(d.group(3)))
         return {"videoId": vid, "title": title, "url": "https://youtu.be/" + vid,
-                "views": views, "published": published}
+                "views": views, "published": published,
+                "dateOnly": bool(published)}   # 날짜만 읽은 값 — 화면에서 시각을 지어내지 않게
     except Exception:                                           # noqa: BLE001
         return None
 

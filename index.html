@@ -4731,6 +4731,14 @@ function liveKst(iso){
   var k = new Date(t + 9*3600*1000);
   return two(k.getUTCMonth()+1) + "-" + two(k.getUTCDate()) + " " + two(k.getUTCHours()) + ":" + two(k.getUTCMinutes());
 }
+function liveWhenLabel(l){
+  if (!l || !l.published) return "";
+  if (l.dateOnly){
+    var m = String(l.published).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[2] + "-" + m[3];
+  }
+  return liveKst(l.published);
+}
 function liveRow(name, badgeTxt, badgeOk, title, url, sub){
   var head = '<div class="sys-top"><b>'+esc(name)+'</b><span class="bdg '+(badgeOk ? "ok" : "wait")+'">'+esc(badgeTxt)+'</span></div>';
   var body = url
@@ -4763,7 +4771,7 @@ function renderChannelTable(st){
     if (sub !== null){ subSum += sub; subN++; }
     if (vw !== null){ viewSum += vw; viewN++; }
     if (vids !== null) vidSum += vids;
-    var when2 = (l.published && c.ok) ? liveKst(l.published) : "";
+    var when2 = (l.published && c.ok) ? liveWhenLabel(l) : "";
     var title = String(l.title || "").replace(/\s+/g, " ").trim();
     if (title.length > 46) title = title.slice(0,46) + "…";
     var latestCell = l.url
@@ -4872,7 +4880,7 @@ function renderLive(st){
         if (vm) vid = vm[1];
       }
       if (vid && !isP){
-        var dt = c.ok ? liveKst(l.published) : "최신";
+        var dt = c.ok ? (liveWhenLabel(l) || "최신") : "최신";
         thumbs += '<a href="' + esc(l.url || c.url || "#") + '" target="_blank" rel="noopener" style="display:flex;flex-direction:column;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit">' +
           '<div style="position:relative;aspect-ratio:16/9;background:#10141c;overflow:hidden">' +
             '<img src="https://i.ytimg.com/vi/' + esc(vid) + '/hqdefault.jpg" alt="' + esc(c.name || "") + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' +
@@ -4884,7 +4892,7 @@ function renderLive(st){
           '</div>' +
         '</a>';
       }
-      yr += liveRow(c.name, isP ? "공개 전" : (c.ok ? liveKst(l.published) : "이전 값 유지"), !!c.ok,
+      yr += liveRow(c.name, isP ? "공개 전" : (c.ok ? (liveWhenLabel(l) || "공개 확인") : "이전 값 유지"), !!c.ok,
         l.title || (isP ? "공개 전 — 첫 편 준비 중" : "—"),
         l.url || c.url,
         isP ? "" : (c.ok ? "" : (c.error || "RSS 응답 없음")));
