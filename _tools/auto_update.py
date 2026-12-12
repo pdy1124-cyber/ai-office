@@ -20,6 +20,7 @@ import os
 import re
 import sys
 import time
+import html as html_mod
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -28,6 +29,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "live-status.json")
 KST = timezone(timedelta(hours=9))
 UA = "ai-office-live/1.0 (+https://pdy1124-cyber.github.io/ai-office/)"
+# 채널 about·공개 목록 HTML은 브라우저 UA로만 정상 응답한다(2026-12-13 실측).
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 TIMEOUT = 25
 
 # ── 채널·블로그·저장소 정의(공개 정보만) ────────────────────────────────────
@@ -50,9 +54,11 @@ YT = [
      "url": "https://www.youtube.com/@빠지와친구들_ElliePals",
      "pending_note": "EP01 Johny Johny 리메이크 최종 렌더 중 — 공개 전"},
     # 6번째 — 시네마틱 AI 웹드라마 채널(예고편 공개됨 · 2026-12-10 편입).
+    # 이 채널의 공개 RSS는 entry 0건으로 응답한다(2026-12-13 실측) → 채널 HTML/oEmbed 폴백 대상.
     {"name": "드라뮤비", "handle": "@dramovie_kr",
      "cid": "UCq7bPTAessrqfoc_80awzSw",
-     "url": "https://www.youtube.com/@dramovie_kr"},
+     "url": "https://www.youtube.com/@dramovie_kr",
+     "fallback_ids": ["KJ2nh9RzPaE", "TwVLmWOF2cQ"]},
 ]
 
 BLOGS = [
@@ -66,6 +72,22 @@ BLOGS = [
 
 REPOS = ["life-radar", "ai-office", "blogspot-images"]   # pdy1124-cyber 의 public 저장소
 OWNER = "pdy1124-cyber"
+
+# ── SNS 공개 프로필(계정·페이지 ID는 2026-12-13 실측 확인값) ────────────────
+# 로그인이 필요한 플랫폼은 로그인 시도를 하지 않는다 — 공개 응답이 막히면
+# status 를 'blocked…' 로 명시해 내려보내고 크래시하지 않는다.
+SNS = [
+    {"name": "틱톡", "kind": "tiktok", "handle": "@pparkdoo",
+     "url": "https://www.tiktok.com/@pparkdoo"},
+    {"name": "인스타그램", "kind": "instagram", "handle": "@pparkdoo",
+     "url": "https://www.instagram.com/pparkdoo/"},
+    {"name": "페이스북 · 골프", "kind": "facebook", "pageId": "61596027586016",
+     "handle": "골프, 기본이 전부다",
+     "url": "https://www.facebook.com/profile.php?id=61596027586016"},
+    {"name": "페이스북 · 꿀팁", "kind": "facebook", "pageId": "61596107832058",
+     "handle": "꿀팁, 일상, 캠핑, 가성비",
+     "url": "https://www.facebook.com/profile.php?id=61596107832058"},
+]
 
 # ── 팀 구조(공개 가능한 이름·역할·상태만) ───────────────────────────────────
 TEAM = [
@@ -85,7 +107,7 @@ TEAM = [
 # ── 프로젝트 현황(정적 설명 + 실측에서 뽑은 최신 시각을 덧붙인다) ──────────
 PROJECTS = [
     {"key": "yt", "name": "유튜브 6채널", "state": "가동",
-     "note": "구독자 1,000명 올인 · 정본 v1.6.75 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"},
+     "note": "구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"},
     {"key": "kdp", "name": "Amazon KDP 출판", "state": "가동",
      "note": "1권 AI 워크플로우(전자·종이 Live) · 2권 워드서치(종이 Live) · 3권 『Say It Two Ways』 종이책($11.99) & 전자책($4.99) 12/12 제출(In review) · 매주 일 09:10 자동 출간"},
     {"key": "apps", "name": "Park Lab 앱 · AdMob", "state": "가동",
@@ -108,9 +130,9 @@ PROJECTS = [
 
 
 # ── HTTP ───────────────────────────────────────────────────────────────────
-def fetch(url, headers=None, tries=2):
+def fetch(url, headers=None, tries=2, ua=None):
     last = None
-    hdr = {"User-Agent": UA, "Accept": "*/*"}
+    hdr = {"User-Agent": ua or UA, "Accept": "*/*"}
     if headers:
         hdr.update(headers)
     for i in range(tries):
@@ -154,6 +176,171 @@ def parse_rfc822(s):
 
 
 # ── 소스별 수집 ────────────────────────────────────────────────────────────
+def parse_count(text):
+    """'구독자 41명' · '1.4천회' · '1,234회' → 정수(못 읽으면 None)."""
+    if not text:
+        return None
+    m = re.search(r"([\d][\d,.]*)\s*(천|만|억)?", str(text))
+    if not m:
+        return None
+    try:
+        num = float(m.group(1).replace(",", ""))
+    except ValueError:
+        return None
+    mult = {"천": 1000, "만": 10000, "억": 100000000}.get(m.group(2) or "", 1)
+    return int(round(num * mult))
+
+
+def pull_yt_stats(cid):
+    """채널 about 페이지에서 구독자·공개 영상수·총 조회수. 못 읽으면 None."""
+    try:
+        h = fetch("https://www.youtube.com/channel/%s/about" % cid,
+                  headers={"Accept-Language": "ko-KR,ko;q=0.9"}, tries=1, ua=BROWSER_UA)
+        st = {}
+        m = re.search(r'"subscriberCountText":"([^"]+)"', h)
+        if m:
+            st["subscribers"] = parse_count(m.group(1))
+        m = re.search(r'"videoCountText":"([^"]+)"', h)
+        if m:
+            st["videos"] = parse_count(m.group(1))
+        m = re.search(r'"viewCountText":"([^"]+)"', h)
+        if m:
+            st["views"] = parse_count(m.group(1))
+        return st if any(v is not None for v in st.values()) else None
+    except Exception:                                           # noqa: BLE001
+        return None
+
+
+def yt_watch_meta(vid):
+    """공개 watch 페이지에서 제목·조회수·공개일. 비공개·삭제·차단이면 None."""
+    try:
+        h = fetch("https://www.youtube.com/watch?v=" + vid,
+                  headers={"Accept-Language": "ko-KR,ko;q=0.9"}, tries=1, ua=BROWSER_UA)
+        t = re.search(r'"playerOverlayVideoDetailsRenderer":\{"title":\{"simpleText":"([^"]+)"', h) \
+            or re.search(r'"videoPrimaryInfoRenderer":\{"title":\{"runs":\[\{"text":"([^"]+)"', h)
+        title = html_mod.unescape(t.group(1)).strip() if t else ""
+        m = re.search(r'"viewCount":"(\d+)"', h)
+        views = int(m.group(1)) if m else None
+        if not title or views is None:
+            return None
+        published = ""
+        m = re.search(r'"dateText":\{"simpleText":"([^"]+)"', h)
+        if m:
+            d = re.search(r"(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.", m.group(1))
+            if d:
+                published = "%s-%02d-%02dT00:00:00Z" % (d.group(1), int(d.group(2)), int(d.group(3)))
+        return {"videoId": vid, "title": title, "url": "https://youtu.be/" + vid,
+                "views": views, "published": published}
+    except Exception:                                           # noqa: BLE001
+        return None
+
+
+def pull_yt_fallback(ch):
+    """RSS entry 0건 채널 — 채널 공개 목록(/videos·/shorts) + watch/oEmbed 로 보완.
+
+    공개 목록에 있는 영상은 listed=true, 목록에 없지만 oEmbed/watch 로 열리는
+    영상(비공개 전환 전 링크 공개 등)은 listed=false 로 남긴다. 지어내는 값은 없다.
+    """
+    ids = []
+    for tab in ("videos", "shorts"):
+        try:
+            h = fetch("https://www.youtube.com/channel/%s/%s" % (ch["cid"], tab),
+                      headers={"Accept-Language": "ko-KR,ko;q=0.9"}, tries=1, ua=BROWSER_UA)
+        except Exception:                                       # noqa: BLE001
+            continue
+        for vid in re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', h):
+            if vid not in ids:
+                ids.append(vid)
+    listed = list(ids)
+    for vid in (ch.get("fallback_ids") or []):
+        if vid not in listed:
+            listed.append(vid)
+    checked = []
+    for vid in listed[:6]:
+        meta = yt_watch_meta(vid)
+        if not meta:
+            continue
+        meta["listed"] = vid in ids
+        checked.append(meta)
+    if not checked:
+        return None
+    pool = [c for c in checked if c.get("listed")] or checked
+    pool.sort(key=lambda x: x.get("published") or "", reverse=True)
+    latest = dict(pool[0])
+    latest.pop("listed", None)
+    recent = []
+    for c in pool[1:4]:
+        r = dict(c)
+        r.pop("listed", None)
+        recent.append(r)
+    return {"ok": True, "source": "channel-html+oembed",
+            "note": "RSS entry 0건 — 채널 공개 목록(HTML)+watch/oEmbed 폴백",
+            "latest": latest, "recent": recent, "checked": checked}
+
+
+def pull_sns():
+    """틱톡·인스타·페북 2페이지 — 공개 프로필만 읽는다(로그인 시도 없음).
+
+    공개 접근이 막히면 status 를 blocked* 로 명시하고, 예외는 전부 잡아
+    한 계정이 죽어도 나머지와 전체 실행이 계속되게 한다.
+    """
+    out = []
+    for acc in SNS:
+        item = dict(acc)
+        try:
+            if acc["kind"] == "tiktok":
+                h = fetch(acc["url"], headers={"Accept-Language": "ko-KR,ko;q=0.9"},
+                          tries=1, ua=BROWSER_UA)
+                m = re.search(r'__UNIVERSAL_DATA_FOR_REHYDRATION__" type="application/json">(.*?)</script>', h, re.S)
+                if not m:
+                    raise ValueError("프로필 데이터 없음(공개 접근 제한)")
+                d = json.loads(m.group(1))["__DEFAULT_SCOPE__"]["webapp.user-detail"]["userInfo"]
+                st = d.get("stats") or {}
+                item.update(ok=True, status="profile_public",
+                            followers=st.get("followerCount"), posts=st.get("videoCount"),
+                            hearts=st.get("heart"))
+                items = d.get("itemList") or []
+                if items:
+                    ts = items[0].get("createTime")
+                    item["latestPostAt"] = (datetime.fromtimestamp(int(ts), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                                            if ts else "")
+                else:
+                    item["note"] = "공개 프로필만 — 최근 게시 목록은 로그인 필요"
+            elif acc["kind"] == "instagram":
+                h = fetch(acc["url"], headers={"Accept-Language": "ko-KR,ko;q=0.9"},
+                          tries=1, ua=BROWSER_UA)
+                m = re.search(r'<meta property="og:description" content="([^"]+)"', h)
+                if not m or "팔로워" not in html_mod.unescape(m.group(1)):
+                    item.update(ok=False, status="blocked_login",
+                                note="공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음")
+                else:
+                    desc = html_mod.unescape(m.group(1))
+                    f = re.search(r"팔로워\s*([\d,.]+)\s*(천|만)?", desc)
+                    item.update(ok=True, status="profile_public",
+                                followers=parse_count((f.group(1) + (f.group(2) or "")) if f else None),
+                                note="공개 프로필만 — 게시물 목록은 로그인 필요")
+            else:  # facebook 페이지
+                h = fetch(acc["url"], headers={"Accept-Language": "ko-KR,ko;q=0.9"},
+                          tries=1, ua="facebookexternalhit/1.1")
+                m = re.search(r'<meta property="og:description" content="([^"]+)"', h)
+                t = re.search(r"<title>([^<]*)</title>", h)
+                if t:
+                    item["pageName"] = html_mod.unescape(t.group(1)).strip()
+                if not m:
+                    item.update(ok=False, status="blocked",
+                                note="공개 메타데이터 없음 — 페이지 ID 확인 필요")
+                else:
+                    desc = html_mod.unescape(m.group(1))
+                    f = re.search(r"팔로워\s*([\d,.]+)\s*(천|만)?", desc)
+                    item.update(ok=True, status="profile_public",
+                                followers=parse_count((f.group(1) + (f.group(2) or "")) if f else None),
+                                note="공개 프로필만 — 게시물 목록은 로그인 필요")
+        except Exception as e:                                  # noqa: BLE001
+            item.update(ok=False, status="blocked", error=str(e)[:180])
+        out.append(item)
+    return out
+
+
 def pull_youtube():
     out = []
     for ch in YT:
@@ -167,7 +354,7 @@ def pull_youtube():
             vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e).group(1)
             title = strip_tags(re.search(r"<title>(.*?)</title>", e, re.S).group(1))
             pub = re.search(r"<published>(.*?)</published>", e).group(1)
-            item.update(ok=True, latest={
+            item.update(ok=True, source="rss", latest={
                 "title": title,
                 "url": "https://youtu.be/" + vid,
                 "videoId": vid,
@@ -181,10 +368,17 @@ def pull_youtube():
                 item["recent"].append({"title": t2, "url": "https://youtu.be/" + v2,
                                        "published": parse_rfc822(p2)})
         except Exception as e:                                  # noqa: BLE001
-            item.update(ok=False, error=str(e)[:180])
-            if ch.get("pending_note"):
-                item["pending"] = True
-                item["note"] = ch["pending_note"]
+            fb = pull_yt_fallback(ch)
+            if fb:
+                item.update(fb)
+            else:
+                item.update(ok=False, error=str(e)[:180])
+                if ch.get("pending_note"):
+                    item["pending"] = True
+                    item["note"] = ch["pending_note"]
+        st = pull_yt_stats(ch["cid"])
+        if st:
+            item["stats"] = st
         out.append(item)
     return out
 
@@ -304,10 +498,22 @@ def main():
     yt = pull_youtube()
     bl = pull_blogs()
     gh = pull_github()
+    sns = pull_sns()
 
     yt = merge(old.get("youtube"), yt, "name")
     bl = merge(old.get("blogs"), bl, "name")
     gh = merge(old.get("github"), gh, "repo")
+
+    # SNS는 성공/차단 상태를 그대로 싣고, 차단이면 직전 수치만 stale 로 붙인다.
+    prev_sns = {x.get("name"): x for x in (old.get("sns") or [])}
+    for s in sns:
+        if s.get("ok"):
+            continue
+        prev = prev_sns.get(s.get("name")) or {}
+        if prev.get("followers") is not None:
+            s["followers"] = prev.get("followers")
+            s["posts"] = prev.get("posts")
+            s["stale"] = True
 
     def src_state(new_list, prev_key):
         live = [x for x in new_list if not x.get("pending")]
@@ -322,11 +528,13 @@ def main():
     for p in PROJECTS:
         q = dict(p)
         if p["key"] == "yt" and yt_ok:
-            latest = max(yt_ok, key=lambda c: c["latest"].get("published", ""))
-            q["note"] = "%s 최신 %s · %s" % (
-                latest["name"],
-                latest["latest"]["published"][:16].replace("T", " "),
-                p["note"])
+            dated = [c for c in yt_ok if c["latest"].get("published")]
+            if dated:
+                latest = max(dated, key=lambda c: c["latest"].get("published", ""))
+                q["note"] = "%s 최신 %s · %s" % (
+                    latest["name"],
+                    latest["latest"]["published"][:16].replace("T", " "),
+                    p["note"])
         if p["key"] == "blog" and bl_ok:
             latest = max(bl_ok, key=lambda b: b["latest"].get("published", ""))
             q["note"] = "%s 최신 %s · %s" % (
@@ -336,18 +544,20 @@ def main():
         projects.append(q)
 
     data = {
-        "version": "v3.9.29",
+        "version": "v3.9.30",
         "generatedAt": iso(now),
         "generatedAtKst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
         "sources": {
             "youtube": src_state(yt, "youtube"),
             "blog": src_state(bl, "blogs"),
             "github": src_state(gh, "github"),
+            "sns": src_state(sns, "sns"),
         },
         "team": TEAM,
         "youtube": yt,
         "blogs": bl,
         "github": gh,
+        "sns": sns,
         "projects": projects,
     }
 

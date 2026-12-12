@@ -1,25 +1,31 @@
 {
- "version": "v3.9.29",
- "generatedAt": "2026-12-12T11:21:24Z",
- "generatedAtKst": "2026-12-12 20:21 KST",
+ "version": "v3.9.30",
+ "generatedAt": "2026-12-12T15:34:53Z",
+ "generatedAtKst": "2026-12-13 00:34 KST",
  "sources": {
   "youtube": {
-   "ok": false,
-   "okCount": 5,
+   "ok": true,
+   "okCount": 6,
    "total": 6,
-   "at": "2026-12-12T11:21:24Z"
+   "at": "2026-12-12T15:34:53Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T11:21:24Z"
+   "at": "2026-12-12T15:34:53Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T11:21:24Z"
+   "at": "2026-12-12T15:34:53Z"
+  },
+  "sns": {
+   "ok": false,
+   "okCount": 3,
+   "total": 4,
+   "at": "2026-12-12T15:34:53Z"
   }
  },
  "team": [
@@ -86,6 +92,7 @@
    "cid": "UCqiyKQ2dq3A1pp5wRg6fdhQ",
    "url": "https://www.youtube.com/@골프랩_GolfLab",
    "ok": true,
+   "source": "rss",
    "latest": {
     "title": "전 남자친구와 대결, 그가 본 핑크 드라이버 | 그녀의 드라이버 EP.02 #Shorts",
     "url": "https://youtu.be/DR8PcmFnWTw",
@@ -108,7 +115,12 @@
      "url": "https://youtu.be/V6XvUPSlfHI",
      "published": "2026-12-05T04:17:36Z"
     }
-   ]
+   ],
+   "stats": {
+    "subscribers": 41,
+    "videos": 44,
+    "views": 39253
+   }
   },
   {
    "name": "꿀팁랩",
@@ -116,6 +128,7 @@
    "cid": "UCC9TLbY1o-oGzKlRxUcRKuQ",
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
    "ok": true,
+   "source": "rss",
    "latest": {
     "title": "강유정 후보 청문회, 배현진 의원이 따진 교통위반 기록 #Shorts",
     "url": "https://youtu.be/hVpFiLinTkk",
@@ -138,7 +151,12 @@
      "url": "https://youtu.be/qivhMemLnTQ",
      "published": "2026-12-12T07:37:56Z"
     }
-   ]
+   ],
+   "stats": {
+    "subscribers": 45,
+    "videos": 109,
+    "views": 47465
+   }
   },
   {
    "name": "1분회화",
@@ -146,6 +164,7 @@
    "cid": "UCCp0KdJ5ctszBv4ehth61CQ",
    "url": "https://www.youtube.com/@1분사전_1minDict",
    "ok": true,
+   "source": "rss",
    "latest": {
     "title": "택시에서 바로 쓰는 영어 3문장 | 주소·시간·카드 #1분회화 #Shorts",
     "url": "https://youtu.be/214vYqcAmWs",
@@ -168,7 +187,12 @@
      "url": "https://youtu.be/dVo7d_4tdD4",
      "published": "2026-12-06T21:46:02Z"
     }
-   ]
+   ],
+   "stats": {
+    "subscribers": 7,
+    "videos": 17,
+    "views": 5432
+   }
   },
   {
    "name": "사운드랩",
@@ -176,6 +200,7 @@
    "cid": "UCJ2jrQVaTTwOwbkm47oR6JQ",
    "url": "https://www.youtube.com/@사운드랩_SoundLab",
    "ok": true,
+   "source": "rss",
    "latest": {
     "title": "다시 피는 날, 우리 사이의 봄 🌸 어쿠스틱 인디 포크 20곡 · 50분 (Vol.5·완결)",
     "url": "https://youtu.be/v9xn7Chkcx8",
@@ -198,7 +223,12 @@
      "url": "https://youtu.be/5bLEgQr6jv8",
      "published": "2026-12-08T19:07:57Z"
     }
-   ]
+   ],
+   "stats": {
+    "subscribers": 7,
+    "videos": 31,
+    "views": 3626
+   }
   },
   {
    "name": "빳찌와 친구들",
@@ -207,6 +237,7 @@
    "url": "https://www.youtube.com/@빠지와친구들_ElliePals",
    "pending_note": "EP01 Johny Johny 리메이크 최종 렌더 중 — 공개 전",
    "ok": true,
+   "source": "rss",
    "latest": {
     "title": "[Christmas] The Glowing Star Cookie | 빳찌의 크리스마스 별쿠키 🎄 빳찌와 친구들 영어놀이",
     "url": "https://youtu.be/1-bkpECHS7U",
@@ -229,23 +260,55 @@
      "url": "https://youtu.be/DT3NFVPI6Gs",
      "published": "2026-12-11T19:08:02Z"
     }
-   ]
+   ],
+   "stats": {
+    "subscribers": 1,
+    "videos": 5,
+    "views": 3
+   }
   },
   {
    "name": "드라뮤비",
    "handle": "@dramovie_kr",
    "cid": "UCq7bPTAessrqfoc_80awzSw",
    "url": "https://www.youtube.com/@dramovie_kr",
-   "ok": false,
+   "fallback_ids": [
+    "KJ2nh9RzPaE",
+    "TwVLmWOF2cQ"
+   ],
+   "ok": true,
+   "source": "channel-html+oembed",
+   "note": "RSS entry 0건 — 채널 공개 목록(HTML)+watch/oEmbed 폴백",
    "latest": {
+    "videoId": "KJ2nh9RzPaE",
     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
-    "url": "https://youtu.be/ejEvjqSScok",
-    "videoId": "ejEvjqSScok",
-    "published": "2026-12-09T19:10:57Z"
+    "url": "https://youtu.be/KJ2nh9RzPaE",
+    "views": 1,
+    "published": "2026-12-11T00:00:00Z"
    },
    "recent": [],
-   "stale": true,
-   "error": "RSS entry 0건"
+   "checked": [
+    {
+     "videoId": "KJ2nh9RzPaE",
+     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
+     "url": "https://youtu.be/KJ2nh9RzPaE",
+     "views": 1,
+     "published": "2026-12-11T00:00:00Z",
+     "listed": true
+    },
+    {
+     "videoId": "TwVLmWOF2cQ",
+     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
+     "url": "https://youtu.be/TwVLmWOF2cQ",
+     "views": 1,
+     "published": "2026-12-09T00:00:00Z",
+     "listed": false
+    }
+   ],
+   "stats": {
+    "subscribers": 8,
+    "videos": 1
+   }
   }
  ],
  "blogs": [
@@ -305,16 +368,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "456ae243b9f03a0b980656ddd27654146e52c220",
-    "date": "2026-12-12T11:19:56Z",
-    "message": "feat(v7.2.2): 잠금 팀 영역에 VIP 키 6종 보관함(원클릭 복사) · vip-keys.json 반영 · Park Lab 현황 v1.0.2/v1.2.0"
+    "sha": "b5ce65a0845b85071eb10e2ffc7045fb10459a78",
+    "date": "2026-12-12T11:32:15Z",
+    "message": "chore(v7.2.2): VIP 키 봉인 도구(_dev/seal_vip_keys.py) — 비밀번호는 환경변수, 키는 표준입력"
    },
-   "pushedAt": "2026-12-12T11:20:02Z",
+   "pushedAt": "2026-12-12T11:32:16Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-12T11:21:21Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-12T11:33:01Z"
    },
    "ok": true
   },
@@ -330,12 +393,59 @@
    "ok": true
   }
  ],
+ "sns": [
+  {
+   "name": "틱톡",
+   "kind": "tiktok",
+   "handle": "@pparkdoo",
+   "url": "https://www.tiktok.com/@pparkdoo",
+   "ok": true,
+   "status": "profile_public",
+   "followers": 2,
+   "posts": 13,
+   "hearts": 6,
+   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요"
+  },
+  {
+   "name": "인스타그램",
+   "kind": "instagram",
+   "handle": "@pparkdoo",
+   "url": "https://www.instagram.com/pparkdoo/",
+   "ok": false,
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+  },
+  {
+   "name": "페이스북 · 골프",
+   "kind": "facebook",
+   "pageId": "61596027586016",
+   "handle": "골프, 기본이 전부다",
+   "url": "https://www.facebook.com/profile.php?id=61596027586016",
+   "pageName": "골프, 기본이 전부다",
+   "ok": true,
+   "status": "profile_public",
+   "followers": 4,
+   "note": "공개 프로필만 — 게시물 목록은 로그인 필요"
+  },
+  {
+   "name": "페이스북 · 꿀팁",
+   "kind": "facebook",
+   "pageId": "61596107832058",
+   "handle": "꿀팁, 일상, 캠핑, 가성비",
+   "url": "https://www.facebook.com/profile.php?id=61596107832058",
+   "pageName": "꿀팁, 일상, 캠핑, 가성비",
+   "ok": true,
+   "status": "profile_public",
+   "followers": 1,
+   "note": "공개 프로필만 — 게시물 목록은 로그인 필요"
+  }
+ ],
  "projects": [
   {
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-12 08:28 · 구독자 1,000명 올인 · 정본 v1.6.75 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-12 08:28 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
