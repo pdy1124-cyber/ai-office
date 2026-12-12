@@ -1,0 +1,96 @@
+    <div id="corpFeed"></div>
+
+    <section class="plab" id="plabSec" aria-labelledby="plabH">
+      <div class="plab-h">
+        <h3 id="plabH">🧪 Park Lab 앱 현황 <span class="lock-badge">출시 · 빌드 · 정기 업데이트</span></h3>
+        <em>기준 2026-12-12 09:10 KST</em>
+      </div>
+      <div class="plab-grid">
+        <article class="plab-card">
+          <div class="plab-t"><b>Park Lab 3-in-1 아케이드</b><span class="plab-tag plab-ok">정식 정보 확인</span></div>
+          <dl class="plab-kv">
+            <dt>패키지명</dt><dd><code>com.parklab.minigame3</code></dd>
+            <dt>구성</dt><dd>미니게임 3종 아케이드 · 최고기록은 기기 안에만 저장</dd>
+            <dt>과금</dt><dd>무료 + AdMob 배너·보상형·전면 광고 · <b>광고 제거 인앱결제</b></dd>
+            <dt>공개 문서</dt><dd><a href="./parklab-arcade-privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · 시행일 <b>2026-12-12</b></dd>
+            <dt>빌드</dt><dd>공개 저장소에 빌드·버전 기록 없음 — <b>버전 번호 미확인</b></dd>
+            <dt>스토어</dt><dd>등록 상태·다운로드 링크 <b>미확인</b>(저장소에 링크 없음)</dd>
+            <dt>정기 갱신</dt><dd>앱 배포 자동화 없음 — 이 현황판 자동 갱신 대상 아님 · <b>업데이트 주기 미정</b></dd>
+          </dl>
+        </article>
+        <article class="plab-card">
+          <div class="plab-t"><b>씬샷(SceneShot) AI 카메라</b><span class="plab-tag plab-wait">확인 필요</span></div>
+          <dl class="plab-kv">
+            <dt>자료</dt><dd>공개 저장소 6곳(<code>gh repo list</code> 2026-12-12)과 이 현황판 어디에도 <b>씬샷 관련 자료 0건</b></dd>
+            <dt>출시</dt><dd><b>미확인</b> — 스토어 등록·출시일 자료 없음</dd>
+            <dt>빌드</dt><dd><b>미확인</b> — 패키지명·버전 기록 없음</dd>
+            <dt>정기 갱신</dt><dd><b>미확인</b> — 업데이트 계획·주기 자료 없음</dd>
+            <dt>다음 단계</dt><dd>패키지명·스토어 링크·버전을 받으면 이 카드에 그대로 채웁니다(수치는 지어내지 않음)</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="plab-note"><b>표기 원칙</b> — 저장소와 공개 문서에서 확인된 값만 적고, 확인되지 않은 항목은 <b>미확인</b>으로 둡니다. 앱 상태가 갱신되면 이 카드의 <code>기준</code> 시각과 함께 고칩니다.</p>
+    </section>
+
+    <section class="vipm" id="vipSec" aria-labelledby="vipH">
+      <div class="vip-h">
+        <h3 id="vipH">🔑 권한 모드 <span class="lock-badge">VIP 무료 보안키</span></h3>
+        <em id="vipStamp">vip-keys.json 불러오는 중…</em>
+      </div>
+      <p class="vip-lead">지인에게 <b>광고 제거 + 전 기능 해금</b> 권한을 주는 보안키를 만듭니다. <b>평문 키는 이 화면에서만</b> 보이고(복사해 전달용), 저장되는 것은 <b>SHA-256 해시</b>뿐입니다. 새로고침·다시 잠그기·15분 유휴 시 평문 키는 즉시 지워집니다.</p>
+
+      <div class="vip-step">
+        <div class="vip-step-h"><i>1</i> 키 만들기 · SHA-256 변환</div>
+        <div class="vip-row">
+          <input type="text" id="vipKeyIn" class="vip-in" placeholder="키를 직접 넣거나 [🎲 안전한 키 생성]을 누르세요" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="VIP 평문 키">
+          <button class="vip-btn" type="button" id="vipGen">🎲 안전한 키 생성</button>
+          <button class="vip-btn ok" type="button" id="vipHashBtn">#️⃣ SHA-256 변환</button>
+        </div>
+        <div class="vip-out">
+          <label for="vipPlain">평문 키 <b>— 전달용 · 저장 안 함</b></label>
+          <div class="vip-copy">
+            <input type="text" id="vipPlain" class="vip-in none" readonly value="" placeholder="아직 없음" aria-label="평문 VIP 키(전달용)">
+            <button class="vip-btn ghost" type="button" data-vipcopy="vipPlain">📋 복사</button>
+          </div>
+          <label for="vipHash">SHA-256 해시 <b>— vip-keys.json 에 저장되는 값</b></label>
+          <div class="vip-copy">
+            <input type="text" id="vipHash" class="vip-in none" readonly value="" placeholder="아직 없음 (변환하면 hex 64자)" aria-label="SHA-256 해시">
+            <button class="vip-btn ghost" type="button" data-vipcopy="vipHash">📋 복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vip-step">
+        <div class="vip-step-h"><i>2</i> 목록에 추가 <em id="vipPending">해시 없음</em></div>
+        <div class="vip-row">
+          <input type="text" id="vipLabel" class="vip-in sm" placeholder="라벨 (예: VIP-지인-01)" maxlength="40" aria-label="키 라벨">
+          <input type="text" id="vipNote" class="vip-in sm" placeholder="메모 (선택)" maxlength="80" aria-label="키 메모">
+          <label class="vip-check"><input type="checkbox" id="vipAppParkLab" checked> Park Lab 3-in-1 아케이드</label>
+          <label class="vip-check"><input type="checkbox" id="vipAppSceneShot"> 씬샷(SceneShot) AI 카메라</label>
+          <button class="vip-btn ok" type="button" id="vipAdd">＋ 목록에 추가</button>
+        </div>
+      </div>
+
+      <div class="vip-step">
+        <div class="vip-step-h"><i>3</i> 등록된 키 <em id="vipCount">—</em></div>
+        <div class="vip-list" id="vipList"></div>
+      </div>
+
+      <div class="vip-step">
+        <div class="vip-step-h"><i>4</i> 이벤트 할인가 <em id="vipPriceState">미정</em></div>
+        <div class="vip-row">
+          <input type="text" id="vipEventName" class="vip-in sm" placeholder="이벤트 이름 (예: VIP 지인 이벤트)" aria-label="이벤트 이름">
+          <input type="text" id="vipEventStart" class="vip-in sm" placeholder="시작 (YYYY-MM-DD)" aria-label="이벤트 시작일">
+          <input type="text" id="vipEventEnd" class="vip-in sm" placeholder="종료 (YYYY-MM-DD)" aria-label="이벤트 종료일">
+        </div>
+        <div class="vip-prices" id="vipPrices"></div>
+      </div>
+
+      <div class="vip-foot">
+        <button class="vip-btn" type="button" id="vipCopyJson">📋 vip-keys.json 복사</button>
+        <button class="vip-btn" type="button" id="vipDownload">⬇️ 다운로드</button>
+        <a class="vip-btn" id="vipGhEdit" href="https://github.com/pdy1124-cyber/ai-office/edit/main/vip-keys.json" target="_blank" rel="noopener">🔗 GitHub에서 편집</a>
+        <span class="vip-msg" id="vipMsg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="vip-note"><b>적용 규격</b> — 앱은 <code>vip-keys.json</code>을 받아 입력 키를 <code>trim + 대문자</code>로 정규화한 뒤 <code>SHA-256</code>(hex 소문자 64자)을 계산해 <code>grants[].hash</code>와 비교합니다. <code>status</code>가 <code>active</code>이고 <code>apps</code>에 앱 id가 있으면 광고 제거 + 전 기능 해금. 이 현황판은 저장소에 직접 쓰지 않습니다 — <b>복사·다운로드한 JSON을 GitHub 편집 화면에 붙여 넣고 커밋</b>하면 배포본에 반영됩니다. 평문 키는 JSON·저장소·공개 영역 어디에도 남지 않습니다.</p>
+    </section>

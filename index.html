@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v7.1.1 · 유튜브 6채널 성장 지표 · 정본 v1.6.74 · 무인 자동 갱신</title>
-<meta name="description" content="Park Lab AI Office v7.1.1 (2026-12-12) — 유튜브 6채널(골프랩·꿀팁랩·1분회화·사운드랩·빳찌와 친구들·드라뮤비 @dramovie_kr) 성장 지표·검수 기준(CTR 5%·30초 지속률 60%·제목/썸네일 3안·주제 일관성 80%·시리즈화·2027-02 8,000시간 목표)과 6채널 실측(구독자 98명·총 조회 84,772회), 정본 v1.6.74, 일부공개 전면 금지·3플랫폼 동시 업로드, 결재라인, 잠금 팀 피드를 한 화면에 보여주는 팀 대시보드.">
+<title>Park Lab AI Office v7.2.0 · 유튜브 6채널 성장 지표 · 정본 v1.6.74 · 무인 자동 갱신</title>
+<meta name="description" content="Park Lab AI Office v7.2.0 (2026-12-12) — 유튜브 6채널(골프랩·꿀팁랩·1분회화·사운드랩·빳찌와 친구들·드라뮤비 @dramovie_kr) 성장 지표·검수 기준(CTR 5%·30초 지속률 60%·제목/썸네일 3안·주제 일관성 80%·시리즈화·2027-02 8,000시간 목표)과 6채널 실측(구독자 98명·총 조회 84,772회), 정본 v1.6.74, 일부공개 전면 금지·3플랫폼 동시 업로드, 결재라인, 잠금 팀 피드를 한 화면에 보여주는 팀 대시보드.">
 <meta name="theme-color" content="#06090f">
 <meta property="og:title" content="Park Lab AI Office v7.1.1 · 유튜브 6채널 성장 지표 · 정본 v1.6.74">
 <meta property="og:description" content="유튜브 6채널 성장 지표와 검수 기준, 2026-12-11 02:40 실측(구독자 98명·총 조회 84,772회), 정본 v1.6.74, 일부공개 전면 금지·틱톡·인스타·페북 동시 업로드, 최종 검수는 뿌이 검수 필수 → 피클 담당 확인 — Park Lab 팀 대시보드.">
@@ -2073,6 +2073,121 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
   .lockbox{padding:12px 12px 13px}
 }
 
+/* ══════ v7.2.0 — 잠금 영역 안: Park Lab 앱 현황 · 권한 모드(VIP 무료 보안키) ══════
+   두 섹션 모두 #lockBody 안에만 있고, 잠금이 풀린 브라우저에서만 렌더된다.
+   평문 키는 화면 메모리에만 두고 DOM을 떠날 때(다시 잠그기·15분 유휴) 지운다. */
+#corpFeed{display:grid;gap:10px}
+/* .lock-body 의 display:grid 가 UA 의 [hidden]{display:none} 을 이기므로 명시적으로 막는다
+   — 잠그기 전에는 두 섹션이 공개 영역에 절대 보이지 않아야 한다. */
+.lock-body[hidden]{display:none !important}
+.plab,.vipm{display:grid;gap:10px;padding:12px 13px 13px;border-radius:12px;min-width:0;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09)}
+.plab{border-color:rgba(55,224,198,.26);background:linear-gradient(180deg,rgba(55,224,198,.06),rgba(255,255,255,.02))}
+.vipm{border-color:rgba(177,140,255,.3);background:linear-gradient(180deg,rgba(177,140,255,.06),rgba(255,255,255,.02))}
+.plab-h,.vip-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.plab-h h3,.vip-h h3{margin:0;font-size:12px;font-weight:750;color:var(--ink2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.plab-h em,.vip-h em{font-style:normal;font-size:9.5px;color:var(--mute2);padding-top:2px;font-variant-numeric:tabular-nums}
+.plab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.plab-card{padding:10px 11px;border-radius:10px;min-width:0;
+  background:rgba(8,13,21,.55);border:1px solid rgba(255,255,255,.07)}
+.plab-t{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.plab-t b{font-size:11.5px;font-weight:750;color:#eaf2fd;line-height:1.35;overflow-wrap:anywhere}
+.plab-tag{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.02em;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.plab-tag.plab-ok{color:#06231c;background:#37e0c6}
+.plab-tag.plab-wait{color:#3a2a00;background:#ffd166}
+.plab-tag.none{color:#ffe0e0;background:rgba(255,122,122,.22);border:1px solid rgba(255,122,122,.4)}
+.plab-kv{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 8px;margin:8px 0 0;font-size:10.5px;line-height:1.5}
+.plab-kv dt{margin:0;color:var(--mute2);font-size:9.5px;font-weight:700;letter-spacing:.02em;padding-top:1px}
+.plab-kv dd{margin:0;color:#c7d4e6;overflow-wrap:anywhere}
+.plab-kv dd b{color:#eaf2fd;font-weight:750}
+.plab-kv dd code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;color:#b9fbf0;background:rgba(55,224,198,.1);padding:1px 4px;border-radius:4px}
+.plab-note{margin:0;font-size:9.5px;line-height:1.6;color:var(--mute2)}
+.plab-note b{color:#9fb0c8}
+.plab-note a{color:#9dd0ff;text-underline-offset:2px}
+.vip-lead{margin:0;font-size:10.5px;line-height:1.6;color:var(--mute)}
+.vip-lead b{color:#e6d9ff;font-weight:750}
+.vip-step{display:grid;gap:8px;padding:10px 11px;border-radius:10px;min-width:0;
+  background:rgba(8,13,21,.42);border:1px solid rgba(255,255,255,.07)}
+.vip-step-h{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:750;color:#dfe9f7;flex-wrap:wrap}
+.vip-step-h i{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-style:normal;font-size:9px;font-weight:800;color:#12081f;background:#b18cff;flex:0 0 auto}
+.vip-step-h em{font-style:normal;font-size:9.5px;font-weight:650;color:var(--mute2);margin-left:auto;font-variant-numeric:tabular-nums}
+.vip-in{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.4;color:#f1f7ff;
+  background:rgba(5,9,16,.9);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;
+  width:100%;min-width:0;outline:none;transition:.15s ease}
+.vip-in::placeholder{color:#5d6c85;font-family:inherit;font-size:10.5px}
+.vip-in:focus{border-color:rgba(177,140,255,.8);box-shadow:0 0 0 3px rgba(177,140,255,.16)}
+.vip-in[readonly]{color:#a9f5cd;background:rgba(5,9,16,.6)}
+.vip-in[readonly].none{color:#8595ad}
+.vip-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.vip-row .vip-in{flex:1 1 190px;width:auto}
+.vip-row .vip-in.sm{flex:1 1 118px}
+.vip-out{display:grid;gap:5px;min-width:0}
+.vip-out label{font-size:9.5px;font-weight:700;color:var(--mute2);letter-spacing:.02em}
+.vip-out label b{color:#9fb0c8;font-weight:700}
+.vip-copy{display:flex;gap:6px;align-items:center;min-width:0}
+.vip-copy .vip-in{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.vip-btn{cursor:pointer;font-family:inherit;font-size:10px;font-weight:750;border-radius:8px;padding:8px 10px;
+  white-space:nowrap;color:#e6d9ff;background:rgba(177,140,255,.14);border:1px solid rgba(177,140,255,.36);transition:.15s ease}
+.vip-btn:hover{background:rgba(177,140,255,.24);border-color:rgba(177,140,255,.6)}
+.vip-btn.ok{color:#06231c;background:#37e0c6;border-color:#37e0c6}
+.vip-btn.ok:hover{background:#5aecdd;border-color:#5aecdd}
+.vip-btn:disabled{opacity:.45;cursor:not-allowed}
+.vip-btn.ghost{color:#c3cfe2;background:rgba(255,255,255,.04);border-color:var(--line2)}
+.vip-btn.ghost:hover{background:rgba(255,255,255,.09)}
+.vip-check{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:650;color:#c3cfe2;
+  padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line2);cursor:pointer;white-space:nowrap}
+.vip-check input{accent-color:#b18cff;margin:0}
+.vip-list{display:grid;gap:6px}
+.vip-rowv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px 9px;border-radius:9px;min-width:0;
+  background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.08)}
+.vip-rowv.rev{opacity:.66;border-color:rgba(255,122,122,.3)}
+.vip-rowv .v1{min-width:0}
+.vip-rowv .v1 b{font-size:11px;font-weight:750;color:#eaf2fd;overflow-wrap:anywhere}
+.vip-rowv .v1 b span{font-size:8.5px;font-weight:800;border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.vip-rowv .v1 b span.on{color:#06231c;background:#37e0c6}
+.vip-rowv .v1 b span.rev{color:#ffe0e0;background:rgba(255,122,122,.24)}
+.vip-rowv .v1 code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;color:#9fb0c8;
+  margin-top:3px;overflow-wrap:anywhere}
+.vip-rowv .v1 em{display:block;font-style:normal;font-size:9.5px;color:var(--mute2);margin-top:3px;overflow-wrap:anywhere}
+.vip-act{display:flex;gap:4px;align-items:flex-start}
+.vip-mini{cursor:pointer;font-family:inherit;font-size:9.5px;font-weight:750;border-radius:7px;padding:5px 7px;white-space:nowrap;
+  color:#ffe0e0;background:rgba(255,122,122,.12);border:1px solid rgba(255,122,122,.32)}
+.vip-mini:hover{background:rgba(255,122,122,.22)}
+.vip-mini.undo{color:#a9f5cd;background:rgba(55,224,198,.12);border-color:rgba(55,224,198,.34)}
+.vip-empty{margin:0;font-size:10px;line-height:1.55;color:var(--mute2)}
+.vip-prices{display:grid;gap:6px}
+.vip-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;padding:8px 9px;border-radius:9px;
+  background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.08);min-width:0}
+.vip-price .vp-h{grid-column:1 / -1;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vip-price .vp-h b{font-size:10.5px;font-weight:750;color:#eaf2fd}
+.vip-price .vp-h em{font-style:normal;font-size:9px;font-weight:750;color:#ffe0a8;background:rgba(255,209,102,.14);
+  border:1px solid rgba(255,209,102,.3);border-radius:5px;padding:1px 5px}
+.vip-f{display:grid;gap:3px;min-width:0}
+.vip-f label{font-size:9px;font-weight:700;color:var(--mute2);letter-spacing:.02em}
+.vip-f .vip-in{font-size:10.5px}
+.vip-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vip-foot a.vip-btn{text-decoration:none;display:inline-block;color:#bcd8ff;background:rgba(90,162,255,.14);border-color:rgba(90,162,255,.36)}
+.vip-foot a.vip-btn:hover{background:rgba(90,162,255,.24);border-color:rgba(90,162,255,.6)}
+.vip-msg{flex:1 1 160px;min-width:0;font-size:9.5px;font-weight:650;line-height:1.5;color:var(--mute2);overflow-wrap:anywhere}
+.vip-msg.err{color:#ffb3b3}
+.vip-msg.ok{color:#a9f5cd}
+.vip-msg.warn{color:#ffe0a8}
+.vip-note{margin:0;font-size:9.5px;line-height:1.6;color:var(--mute2)}
+.vip-note b{color:#9fb0c8}
+.vip-note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;color:#cfc0ff;
+  background:rgba(177,140,255,.1);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+@media (max-width:760px){
+  .plab-grid{grid-template-columns:1fr}
+  .plab,.vipm{padding:11px 11px 12px}
+  .plab-kv{grid-template-columns:64px minmax(0,1fr)}
+  .vip-step{padding:9px 9px 10px}
+  .vip-price{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+body.light #corpFeed .plab-card,body.light #corpFeed .vip-step,body.light #corpFeed .vip-rowv,body.light #corpFeed .vip-price{background:rgba(255,255,255,.78)}
+body.light #corpFeed .plab-kv dd,body.light #corpFeed .vip-check,body.light #corpFeed .vip-rowv .v1 b{color:#22303f}
+body.light #corpFeed .vip-in{background:#fff;color:#0f1e2e}
+body.light #corpFeed .vip-in[readonly]{color:#0b6b47;background:#f4fbf8}
 /* ══════ 성장 지표 · 검수 기준 (2026-12-09) · gx- 접두사로 기존 클래스와 분리 ══════
    어두운 무대 위에 놓는 한 장의 보고서 — 흰 바탕·한 가지 강조색·숫자는 표 정렬만 쓴다.
    장식 배지·발광 없음. 기준(목표)과 실측을 같은 카드 안에서 분리해 표기한다. */
@@ -2232,7 +2347,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
     <div class="hero-foot">
       <div class="fstamp">데이터 기준 <b id="stamp">—</b> <span class="sep">KST</span><span class="sep">·</span><span id="todayStamp">—</span></div>
       <div class="fhud"><span id="hudK">⛳ 1/5</span><b id="hudPath">티샷 · 쓩 드라이버</b><span class="fclock" id="clock">--:--:--</span></div>
-      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v7.1.1</span></div>
+      <div class="fcredit"><span class="fauto"><i class="lv"></i>자동 갱신 <b id="liveStamp">—</b></span><span>AI OFFICE v7.2.0</span></div>
     </div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2347,7 +2462,104 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
       <button class="btn ghost" type="button" id="lockAgain" hidden>🔒 다시 잠그기</button>
       <span class="lock-msg" id="lockMsg" role="status" aria-live="polite">비밀번호는 쩡이(@pdy1124) 측과 대표에게만 전달됩니다.</span>
     </form>
-    <div class="lock-body" id="lockBody" hidden></div>
+    <div class="lock-body" id="lockBody" hidden>
+    <div id="corpFeed"></div>
+
+    <section class="plab" id="plabSec" aria-labelledby="plabH">
+      <div class="plab-h">
+        <h3 id="plabH">🧪 Park Lab 앱 현황 <span class="lock-badge">출시 · 빌드 · 정기 업데이트</span></h3>
+        <em>기준 2026-12-12 09:10 KST</em>
+      </div>
+      <div class="plab-grid">
+        <article class="plab-card">
+          <div class="plab-t"><b>Park Lab 3-in-1 아케이드</b><span class="plab-tag plab-ok">정식 정보 확인</span></div>
+          <dl class="plab-kv">
+            <dt>패키지명</dt><dd><code>com.parklab.minigame3</code></dd>
+            <dt>구성</dt><dd>미니게임 3종 아케이드 · 최고기록은 기기 안에만 저장</dd>
+            <dt>과금</dt><dd>무료 + AdMob 배너·보상형·전면 광고 · <b>광고 제거 인앱결제</b></dd>
+            <dt>공개 문서</dt><dd><a href="./parklab-arcade-privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · 시행일 <b>2026-12-12</b></dd>
+            <dt>빌드</dt><dd>공개 저장소에 빌드·버전 기록 없음 — <b>버전 번호 미확인</b></dd>
+            <dt>스토어</dt><dd>등록 상태·다운로드 링크 <b>미확인</b>(저장소에 링크 없음)</dd>
+            <dt>정기 갱신</dt><dd>앱 배포 자동화 없음 — 이 현황판 자동 갱신 대상 아님 · <b>업데이트 주기 미정</b></dd>
+          </dl>
+        </article>
+        <article class="plab-card">
+          <div class="plab-t"><b>씬샷(SceneShot) AI 카메라</b><span class="plab-tag plab-wait">확인 필요</span></div>
+          <dl class="plab-kv">
+            <dt>자료</dt><dd>공개 저장소 6곳(<code>gh repo list</code> 2026-12-12)과 이 현황판 어디에도 <b>씬샷 관련 자료 0건</b></dd>
+            <dt>출시</dt><dd><b>미확인</b> — 스토어 등록·출시일 자료 없음</dd>
+            <dt>빌드</dt><dd><b>미확인</b> — 패키지명·버전 기록 없음</dd>
+            <dt>정기 갱신</dt><dd><b>미확인</b> — 업데이트 계획·주기 자료 없음</dd>
+            <dt>다음 단계</dt><dd>패키지명·스토어 링크·버전을 받으면 이 카드에 그대로 채웁니다(수치는 지어내지 않음)</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="plab-note"><b>표기 원칙</b> — 저장소와 공개 문서에서 확인된 값만 적고, 확인되지 않은 항목은 <b>미확인</b>으로 둡니다. 앱 상태가 갱신되면 이 카드의 <code>기준</code> 시각과 함께 고칩니다.</p>
+    </section>
+
+    <section class="vipm" id="vipSec" aria-labelledby="vipH">
+      <div class="vip-h">
+        <h3 id="vipH">🔑 권한 모드 <span class="lock-badge">VIP 무료 보안키</span></h3>
+        <em id="vipStamp">vip-keys.json 불러오는 중…</em>
+      </div>
+      <p class="vip-lead">지인에게 <b>광고 제거 + 전 기능 해금</b> 권한을 주는 보안키를 만듭니다. <b>평문 키는 이 화면에서만</b> 보이고(복사해 전달용), 저장되는 것은 <b>SHA-256 해시</b>뿐입니다. 새로고침·다시 잠그기·15분 유휴 시 평문 키는 즉시 지워집니다.</p>
+
+      <div class="vip-step">
+        <div class="vip-step-h"><i>1</i> 키 만들기 · SHA-256 변환</div>
+        <div class="vip-row">
+          <input type="text" id="vipKeyIn" class="vip-in" placeholder="키를 직접 넣거나 [🎲 안전한 키 생성]을 누르세요" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="VIP 평문 키">
+          <button class="vip-btn" type="button" id="vipGen">🎲 안전한 키 생성</button>
+          <button class="vip-btn ok" type="button" id="vipHashBtn">#️⃣ SHA-256 변환</button>
+        </div>
+        <div class="vip-out">
+          <label for="vipPlain">평문 키 <b>— 전달용 · 저장 안 함</b></label>
+          <div class="vip-copy">
+            <input type="text" id="vipPlain" class="vip-in none" readonly value="" placeholder="아직 없음" aria-label="평문 VIP 키(전달용)">
+            <button class="vip-btn ghost" type="button" data-vipcopy="vipPlain">📋 복사</button>
+          </div>
+          <label for="vipHash">SHA-256 해시 <b>— vip-keys.json 에 저장되는 값</b></label>
+          <div class="vip-copy">
+            <input type="text" id="vipHash" class="vip-in none" readonly value="" placeholder="아직 없음 (변환하면 hex 64자)" aria-label="SHA-256 해시">
+            <button class="vip-btn ghost" type="button" data-vipcopy="vipHash">📋 복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vip-step">
+        <div class="vip-step-h"><i>2</i> 목록에 추가 <em id="vipPending">해시 없음</em></div>
+        <div class="vip-row">
+          <input type="text" id="vipLabel" class="vip-in sm" placeholder="라벨 (예: VIP-지인-01)" maxlength="40" aria-label="키 라벨">
+          <input type="text" id="vipNote" class="vip-in sm" placeholder="메모 (선택)" maxlength="80" aria-label="키 메모">
+          <label class="vip-check"><input type="checkbox" id="vipAppParkLab" checked> Park Lab 3-in-1 아케이드</label>
+          <label class="vip-check"><input type="checkbox" id="vipAppSceneShot"> 씬샷(SceneShot) AI 카메라</label>
+          <button class="vip-btn ok" type="button" id="vipAdd">＋ 목록에 추가</button>
+        </div>
+      </div>
+
+      <div class="vip-step">
+        <div class="vip-step-h"><i>3</i> 등록된 키 <em id="vipCount">—</em></div>
+        <div class="vip-list" id="vipList"></div>
+      </div>
+
+      <div class="vip-step">
+        <div class="vip-step-h"><i>4</i> 이벤트 할인가 <em id="vipPriceState">미정</em></div>
+        <div class="vip-row">
+          <input type="text" id="vipEventName" class="vip-in sm" placeholder="이벤트 이름 (예: VIP 지인 이벤트)" aria-label="이벤트 이름">
+          <input type="text" id="vipEventStart" class="vip-in sm" placeholder="시작 (YYYY-MM-DD)" aria-label="이벤트 시작일">
+          <input type="text" id="vipEventEnd" class="vip-in sm" placeholder="종료 (YYYY-MM-DD)" aria-label="이벤트 종료일">
+        </div>
+        <div class="vip-prices" id="vipPrices"></div>
+      </div>
+
+      <div class="vip-foot">
+        <button class="vip-btn" type="button" id="vipCopyJson">📋 vip-keys.json 복사</button>
+        <button class="vip-btn" type="button" id="vipDownload">⬇️ 다운로드</button>
+        <a class="vip-btn" id="vipGhEdit" href="https://github.com/pdy1124-cyber/ai-office/edit/main/vip-keys.json" target="_blank" rel="noopener">🔗 GitHub에서 편집</a>
+        <span class="vip-msg" id="vipMsg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="vip-note"><b>적용 규격</b> — 앱은 <code>vip-keys.json</code>을 받아 입력 키를 <code>trim + 대문자</code>로 정규화한 뒤 <code>SHA-256</code>(hex 소문자 64자)을 계산해 <code>grants[].hash</code>와 비교합니다. <code>status</code>가 <code>active</code>이고 <code>apps</code>에 앱 id가 있으면 광고 제거 + 전 기능 해금. 이 현황판은 저장소에 직접 쓰지 않습니다 — <b>복사·다운로드한 JSON을 GitHub 편집 화면에 붙여 넣고 커밋</b>하면 배포본에 반영됩니다. 평문 키는 JSON·저장소·공개 영역 어디에도 남지 않습니다.</p>
+    </section>
+    </div>
   </section>
 
   <section class="bars" id="bars" aria-label="11-28 실적 요약 · 일레븐랩스 만료 리마인드">
@@ -2602,6 +2814,7 @@ body.panel-open .scrim{opacity:1;pointer-events:auto}
     <p><b>12-12 04:13 정본 v1.6.74 반영 — 클링 없는 0원 발화·호흡 동조 · 일부공개 전면 금지 · 3플랫폼 동시 업로드 · 최단 길이 초고화질 롱폼 · 예인 실시간 메일 분배</b> — 공용 정본 <b>v1.6.74</b>(<code>1AAxorB_3u2aDxeXO9oJL0eGAAM9nPVO9</code> · MD5 <code>69f78c6a9ddff00ec78d43c49c1f51e1</code> · 1,129,935 bytes · 2026-12-12 04:13 KST)을 확인하고 이 페이지의 정본 표기를 <b>v1.6.74</b>로 올렸습니다. 이 판은 <b>신설 7건(<code>1-118</code>~<code>1-124</code>, <code>1-114</code>는 결번 유지) + 정합 각주 3곳</b>입니다. ① <b><code>1-118</code> 클링(Kling) 대체 — 립싱크 없는 0원 발화·호흡 동조 규격</b> — 클링을 쓰지 않고 <b>오사카 Gemini TTS 41키 풀 + 무료 스톡 + FFmpeg</b>만으로 클링의 자연스러움을 만듭니다. <b>얼굴 정면 발화 컷 0.8~4.5초(권장 2.0~3.0) · 같은 인물 정면 2연속 금지 · 입 가리는 구도 우선 · 컷 경계 무음 0.00초 금지 · J컷(음성 선행) 0.15~0.25초 / L컷(화면 선행) 0.20~0.30초 · 컷 역할 배분(쇼츠 발화 40·리액션 30·인서트 30 / 드라뮤비 발화 50·리액션 25·공간 25) · 오디오 퍼스트 정렬(<code>cut_in = tts_start − 0.10~0.15</code> · <code>cut_out = tts_end + 0.20~0.25</code>)</b>이고, 기존 <code>1-68</code>·<code>1-69</code>·<code>1-76</code>·<code>1-84</code> 값은 <b>상한선으로 그대로</b> 둡니다. ② <b><code>1-119</code> Gemini TTS 대사·감정 프롬프트 규격</b> — <b>본문(<code>parts[].text</code>)은 읽힐 대사만</b>(지시문·괄호 0건) · <b>스타일은 <code>speechMetadata.style</code></b> · 한 파트 한 문장 · <b>style 4요소 <code>[감정·태도]+[세기]+[속도]+[끝·호흡]</code> 25자 이내</b> · 한국어 구두점(쉼표 한 문장 1개 · 줄바꿈 금지 · 숫자는 한글 독음) · <b>금지 10패턴</b> · 길이 산정 <code>음절÷4.15 + 쉼표×0.14 + 말줄임표×0.40</code>. ③ <b><code>1-120</code> 컷·호흡 싱크 자동 검수 3지표</b> — <code>qc_video.py</code>에 <b>경계 이음새(경계 ±40ms 무음 0.00초 금지 · <code>max|Δ|≤0.40</code> · 6~20kHz ≤0.50) · 동시 발화 0.00초(덕킹 예외 0.10초) · 정면 발화 컷 길이 0.8~4.5초</b>를 요구 스펙으로 넣습니다(구현은 써니 측 도구 담당 · 3지표가 구현되기 전에는 큐시트로 사람이 대조하고 자동 판정이 없는 것을 통과로 적지 않습니다). ④ <b><code>1-121</code> 일부공개(Unlisted) 전면 금지</b> — <b>신규 업로드는 최초 1회 전체공개만</b> 하고, 업로드 시점은 <b>풀체인 검수(10단계·8단계) 완료 + 「검수 끝났니?」 답</b> 이후입니다. <b>일부공개로 먼저 올려 나중에 전환하는 경로 0건 · 일부공개 방치 0건 · 예고편·테스트도 예외 0건</b>(검수용 미리보기는 로컬 파일·Drive 링크)이고, 공개 후 사실 오류·저작권·정책 위반일 때만 비공개 전환을 허용하며 재업로드는 금지합니다. ⑤ <b><code>1-122</code> 검수 완료 후 틱톡·인스타·페이스북 동시 업로드</b> — 유튜브 전체공개와 <b>같은 편을 같은 날 3곳에</b> 올리고(업로드 주체는 인스팅트 · <code>@pparkdoo</code>·페이스북 2페이지 고정), 경로는 <b>Metricool 무료 20건/월 → 초과분·미연결 페이지는 직접 업로드</b>이며 <b>3곳 중 하나라도 빠지면 「배포 미완」</b>입니다. ⑥ <b><code>1-123</code> 전 채널 최단 길이 초고화질 롱폼 1편씩 + Hype</b> — <b>아동용 「빳찌와 친구들」 제외 5채널</b>에 <b>16:9 가로 · 약 61~90초대 · 1080p 60fps(가능 시 4K)</b> 롱폼 1편씩이고 기존 정규 롱폼 규격 변경은 0건입니다. <b>Hype는 YPP 가입 + 구독자 500~500,000 + 롱폼(일부공개·Shorts·아동용 제외)</b>이 자격이라 <b>12-11 실측 총 구독자 41·39·7·7·1로 지금은 자격 미달</b> — <b>자격 충족 시점부터 적용</b>하고 미달을 「적용 완료」로 적지 않습니다. ⑦ <b><code>1-124</code> 예인 실시간 메일 감시 · 사방 11곳 분배</b> — 대표 메일 도착분을 <b>읽음 여부와 무관하게 도착 즉시 피클 6곳(쩡이·쎄컨·쮸·찌니·써니·길동) + 외부팀원 5곳(키링·인스팅트·리나·빡이·뿌이) 전부</b>에 요약 3줄·원문 링크로 뿌리고, <b>피클만 돌리는 것 금지</b>, 나가는 발송은 <code>1-115</code>대로 <code>[쩡이]</code>/<code>[쎄컨]</code> 창구만 씁니다(예인이 어떤 계정·권한으로 메일을 읽는지는 미확인 — 확정 필요). 기존 조항 본문 변경은 <b>정합 각주 3곳(<code>1-110</code> F · <code>1-111</code> E · <code>1-116</code> F)</b>뿐이고 조항 번호 재정렬은 0건입니다. <b>유료 결제·유료 전환 0건 · 기존 파일 권한 변경 0건</b>(이 판 신규 파일만 <code>anyoneWithLink: reader</code>).</p>
     <p><b>12-12 — 알리 제휴 링크 교체(404 해소): 새 링크 2건 연결</b> — 12-11 04:25에 404로 막아 두었던 알리 카드를 <b>새 제휴 링크 2건</b>으로 다시 연결했습니다. ① <b>원인</b> — 기존 <code>s.click.aliexpress.com/e/_c4UG8Nfr</code>은 지금도 <code>www.aliexpress.com/s/error/404</code>로 떨어집니다(2026-12-12 직접 확인). ② <b>새 링크 실측(HTTP 200 · <code>aff_platform=portals-tool</code>)</b> — ① <code>e/_c3wxouvL</code> → <code>ko.aliexpress.com</code>(한국몰 · 한국어 · <b>KRW</b> 표시) ② <code>e/_c4Ks6Is1</code> → <b>특가·베스트 모음 페이지</b>(<code>best.aliexpress.com</code> · 접속 환경에 따라 <code>ko.aliexpress.com/gcp/…</code> 특가 캠페인으로 리다이렉트). ③ <b>반영</b> — <code>deals.html</code>·<code>links.html</code>의 ‘알리 천원샵 · 준비 중’ 카드를 <b>‘알리 특가 · 한국몰’(권장)</b>과 <b>‘알리 특가 모음’</b> 두 장으로 바꿨습니다(<code>rel="noopener sponsored"</code> · 대가성 고지 문구 그대로, <code>links.html</code> 제휴 <b>4종 → 5종</b> 표기). <code>shorts.html</code> 특가 띠의 ‘알리 천원샵 · 준비 중’ 칩도 <b>‘알리 특가’</b>로 연결해 <b>4칩·390px 2×2 배치를 그대로</b> 지켰습니다. ④ <b>표기 정리</b> — 종료된 <b>천원샵</b> 이름을 <code>deals.html</code>·<code>links.html</code>의 메타 설명·OG/Twitter 카드·JSON-LD·섹션 부제에서 <b>알리 특가</b>로 바꿔, 페이지가 알리 <b>천원샵</b>을 아직 홍보하는 것처럼 읽히지 않게 했습니다. ⑤ <b>검증</b> — <code>deals.html</code>·<code>links.html</code>·<code>shorts.html</code>에서 옛 링크(<code>_c4UG8Nfr</code>)는 <b>0건</b>이고, 새 링크는 <b>6곳(카드 4 · 칩 2)</b>에서 <b>HTTP 200</b>으로 열립니다.</p>
     <p><b>12-11 08:40 정본 v1.6.73 반영 — 채널 운영 8대 지침 · 중복·원샷·「검수 끝났니?」 게이트 · 제작 일정표</b> — 공용 정본 <b>v1.6.73</b>(직전 판 · 문서 ID·MD5는 위 v1.6.74 항목이 현행 · 2026-12-11 08:35 KST)을 확인하고 이 페이지의 정본 표기를 v1.6.73으로 올렸습니다. ① <b><code>1-108</code> 채널 운영 전면 개편 8대 지침</b> — <b>구독자 1,000명 최우선</b>(제휴·수익화보다 조회·재유입·구독) · <b>정치 뉴스 금지 전면 해제</b>(공신력 언론·공식 발표 팩트만, 빅이슈·속보는 대기 없이 제작→업로드) · <b>실영상 전면 도입</b>(정치·꿀팁·정책 = 실제 뉴스화면 스타일 — 공식 보도사진·KTV·국회 의사중계·대한민국 정책브리핑·공공누리 제1유형 실영상 + 공식 수치 도표, 방송사 로고·무단 복제 0건 / 골프 = 저작권 안전 실사 골퍼 스윙 클립) · <b>세계 축구 결과·걸그룹 뉴스 신규 편성</b> · <b>1차 공식 원본 소스 직접 편집</b>(타 유튜버 복제 0건) · <b>실시간 핫이슈 즉시 업로드</b>(일 약 15편 내 여유분) · <b>재유입·구독 루프 3대 장치</b>(고정 코너·말미 2초 예고·고정댓글 재생목록) · <b>원샷 업로드</b>. ② <b><code>1-109</code> 중복·재업로드 차단 게이트</b> — <code>dedup_gate.py</code>·<code>qc_video.py</code> <b>3축 대조</b>(원장 · 제목/주제 · 파일 해시+오디오+화면 지문), 중복 시 <b>즉시 HOLD(exit 2)</b>, <code>register</code> 지문 원장 누적, 3대 운영 기준(발주·조립·업로드 3단계 사전 체크 / 1사안 1파일 / 고정·자동 큐 교차 확인). ③ <b><code>1-110</code> 원샷 업로드(사전 완결)</b> — 드라뮤비·사운드랩은 로컬·Drive에서 <b>대사·싱크·목소리 100% 검증 후 최초 1회만</b> 업로드(재업로드·공개 후 비공개 전환 0건). ④ <b><code>1-111</code> 「검수 끝났니?」 확인 게이트</b>(시영 님 직접 엄명) — <b>전달·업로드 직전 반드시 묻고 완료 답을 들은 뒤에만</b>, 답 전 전달·업로드 <b>0건</b>. ⑤ <b><code>1-112</code> 제작 일정표</b> — 새로 넣은 <b>일정표 카드</b>에 「강철의 맹세」 EP.01 <b>12/12(토) 19:00 목표</b> / <b>12/14(월) 19:00 예비안</b>(판정 12-11 12:00 빡이 113컷), 골프랩 롱폼 <b>12/18 / 12/20</b> 2일 오프셋을 표로 올렸습니다. ⑥ <b><code>1-113</code> 도해·인포그래픽</b> — 차트 명칭·스타일 레퍼런스를 프롬프트에 직접 지정. ⑦ <b><code>1-114</code> 삭제(2026-12-11 09:20 쩡이 본캐 확정)</b> — 「공용 계정 로그인·2차 인증 즉시 공유」 조항은 <b>정본에서 삭제</b>(번호 결번 유지)했고, <b>2차 인증은 언제나 대표님 본인만</b> 원칙은 기존 <code>1-60</code>에서 그대로 유지합니다(인스팅트 공지 08:32·본캐 회신 08:36과 일치). ⑧ <b><code>1-115</code> 발신 서명 통일</b> — 피클→인스팅트 메일은 <b><code>[쩡이]</code>/<code>[쎄컨]</code> 서명만</b>, 실제 발송도 그 두 창구가 합니다(다른 피클은 문안만). ⑨ <b><code>1-116</code> 순차 교차 검수·한도 패스</b> — 5계정 1건씩 교차 검수, 한도가 찬 피클은 다음 순번으로 패스, <b>「강철의 맹세」 예고편·EP.01부터 뿌이 자막 검수 즉시</b>. ⑩ <b><code>1-117</code> 아마존 KDP 주 2권</b> — <code>kdp_pace: 2/week</code>(KDP 라인 = 쎄컨·길동 공동). 정본은 Drive 같은 폴더에 새 파일로 올렸고 <b>anyoneWithLink: reader</b>(권한 변경 0건)이며, 인스팅트·리나·빡이·뿌이·링이 <b>메일 5건</b>과 <b>「우리 코퍼레이션」 우편함 공지(#306)</b>로 전파했습니다. 이 판으로 바뀐 값은 <b>구독자 1,000명 목표 · 정치 소재 해제 · 실영상 전환 · 원샷·검수 게이트</b>이고, 기존 공개분 소급 재작업은 <b>0건</b>입니다.</p>
+    <p><b>12-12 09:30 v7.2.0 — 잠금 영역에 Park Lab 앱 현황 · 권한 모드(VIP 무료 보안키)</b> — 대표 지시 「우리 현황판에 권한 모드 넣어서 붙여」로 <b>비밀번호 잠금 팀 영역 안에만</b> 두 섹션을 넣었습니다. ① <b>Park Lab 앱 현황</b> — <b>Park Lab 3-in-1 아케이드</b>(패키지 <code>com.parklab.minigame3</code> · 미니게임 3종 · 무료+AdMob · 광고 제거 인앱결제 · 개인정보처리방침 2026-12-12 시행)와 <b>씬샷(SceneShot) AI 카메라</b> 카드를 두고, 출시·빌드·정기 갱신은 저장소에서 확인된 값만 적었습니다. 씬샷은 공개 저장소 6곳·현황판 어디에도 자료가 없어 <b>미확인</b>으로 표기했습니다(수치 지어내지 않음). ② <b>권한 모드</b> — <code>crypto.getRandomValues</code>로 편향 없이 <code>PLV-XXXX-…</code> 20자(≈98비트) 키를 만들고, <code>crypto.subtle.digest('SHA-256')</code>로 해시를 계산해 <b>평문 키(전달용)와 해시 각각 원클릭 복사</b>를 붙였습니다. ③ <b>vip-keys.json</b> — 앱별 SHA-256 해시 목록(<code>grants[]</code>)과 이벤트 할인가(<code>event.prices</code>)만 담는 초기 파일을 저장소 루트에 추가했고, 잠금 영역에서 이 파일을 불러와 <b>라벨·적용 앱·상태·해시 일부</b>를 보고 새 해시 추가·폐기/복구·할인가 수정 후 <b>복사·다운로드·GitHub 편집 바로가기</b>로 내보냅니다. ④ <b>보안</b> — 평문 키는 화면 메모리에만 있고 다시 잠그기·15분 유휴·새로고침에 지워지며, 내보내기 함수는 해시만 골라 담습니다. 해시 형식(hex 64자)이 아닌 값은 불러올 때 버려서 평문·오타가 파일로 새지 않게 막았습니다. 공개 영역에는 두 섹션의 문구·UI가 전혀 나오지 않습니다(잠금 전 <code>#lockBody</code> hidden).</p>
     <p><b>12-11 04:25 — 표기·기술 결함 정리(모바일 넘침·중복 id·깨진 링크)</b> — ① <b>모바일 390px 가로 넘침</b>을 <code>links.html</code>·<code>deals.html</code>에서 고쳤습니다. 원인은 뮤즈 초대코드 문구 <code>span.d</code>가 <code>display:inline</code>이라 <code>overflow:hidden</code>이 걸리지 않은 것이었고, <code>.meta .d{display:block;max-width:100%}</code> 한 줄로 390px·320px 넘침이 0이 됐습니다(실측 503·469 → 390·320). ② <b>중복 id</b> — 푸터 날짜 <code>#today</code>는 <code>#todayStamp</code>로, 자동 갱신 현황 문단의 두 번째 <code>#liveStamp</code>는 <code>#liveStamp2</code>로 바꾸고 JS가 둘 다 채우게 했습니다(<code>#today</code> 앵커가 푸터를 먼저 잡던 문제와 “마지막 자동 갱신 —”로 남던 표시가 함께 해소). ③ <b>깨진 알리 제휴 링크</b>(<code>s.click.aliexpress.com/e/_c4UG8Nfr</code> → 404)는 새 링크가 확정될 때까지 비활성(카드에 <b>준비 중</b> 표기)으로 막아 404 노출을 없앴습니다. ④ <b>표기 정리</b> — 정본 표기를 <b>v1.6.71</b>(2026-12-10, 신설 <code>1-100</code> 뮤즈 초대코드 단일·<code>1-101</code> 골프랩 드라마 롱폼 전환)로 맞추고, 푸터 <b>v7.1.1</b>·프로젝트 카드 <b>6채널</b>·키즈 채널 핸들 <code>@빳찌와친구들_ElliePals</code>(정본 표기, 채널 ID <code>UCw1QES0qp71Flg7QdFhdqnQ</code>)로 통일했습니다. <code>1-86</code>~<code>1-101</code> 조항별 요약 카드는 차기 갱신에서 다룹니다. ⑤ <b>블로그 정적 문구</b> “최신 글 12-02”를 없애고 <b>요약 문구와 목록 카드 전부</b>를 <code>data/live-status.json</code>의 <code>blogs[].latest</code>(제목·발행일·글 주소)로 그리게 했습니다 — 자동 갱신 파일을 못 읽으면 날짜를 지어내지 않고 안내 한 줄만 보입니다. ⑥ <code>deals.html</code>에 <b>드라뮤비</b>(<code>@dramovie_kr</code>) 카드를 넣어 6채널을 맞췄고, 변경 이력 12-04 항목 1건 중복을 지웠습니다.</p>
     <p><b>12-11 02:50 v7.1.1 — 유튜브 6채널 편입: 드라뮤비(@dramovie_kr) 누락 수정</b> — 현황판에 드라뮤비가 없다는 지적으로 <b>6번째 채널을 전 화면에 넣었습니다</b>. ① <b>채널 목록</b> — <code>_tools/auto_update.py</code>의 수집 목록에 <code>드라뮤비</code>(<code>@dramovie_kr</code> · 채널 ID <code>UCq7bPTAessrqfoc_80awzSw</code>)를 추가하고 <code>data/live-status.json</code>을 다시 생성했습니다(유튜브 <b>6/6 소스 성공</b> · 실패 0). ② <b>화면</b> — 상단 요약·바로가기 타일(6칸)·채널 바로가기·자동 갱신 현황·채널 실측 표·미리보기 카드·<code>links.html</code> 링크 허브를 5채널 표기에서 6채널로 올렸습니다. ③ <b>실측(2026-12-11 02:40 KST 직접 확인)</b> — 6채널 구독자 <b>98명</b>·총 조회 <b>84,772회</b>·공개 <b>177편</b>이고, 드라뮤비는 <b>구독 7명·조회 13회·공개 1편</b>입니다. 공개분은 「강철의 맹세」 예고편 <b>12-10 04:10</b>(<code>ejEvjqSScok</code> · oEmbed 200)이고, 비공개 판본 <code>Pp2tKacpA2c</code>·<code>VkDE8OvXjW8</code>은 403으로 확인했습니다. ④ 이전 판에 있던 「공개 0건 · 제작 중」 표기는 사실과 달라(그사이 예고편이 공개됨) <b>「예고편 공개」</b>로 바로잡았습니다.</p>
     <p><b>12-09 21:15 v7.1.0 — 성장 지표·검수 기준 섹션 신설 + 12-09 현황 최신화</b> — ① <b>유튜브 성장 지표</b> 섹션을 더했습니다. 참고 영상 <a href="https://youtu.be/cy5WNY_pVNY" target="_blank" rel="noopener">cy5WNY_pVNY</a>의 6기준 — <b>CTR 5% 이상 · 초반 30초 지속률 60% 이상 · 영상당 제목 3안·썸네일 3안 A/B · 주제 일관성 80% · 계단식 성장·시리즈화 · 2027-02 수익창출 8,000시간</b> — 을 카드로 옮기고, 카드마다 <b>기준(목표)</b>와 <b>지금 실측</b>을 나눠 적었습니다. 8,000시간은 <b>목표치</b>이며 달성 수치가 아니고, CTR·30초 지속률은 공개 화면에 나오지 않아 <b>미측정</b>으로 표기했습니다. ② <b>5채널 실측(2026-12-09 21:15 KST 직접 확인)</b> — 구독자 합계 <b>83명</b>·총 조회 <b>82,026회</b>·공개 <b>174편</b>(골프랩 41/38,820/44 · 꿀팁랩 28/35,679/82 · 1분회화 7/4,087/16 · 사운드랩 6/3,438/31 · 빳찌와 친구들 1/2/1). ③ <b>12-09 공개분</b> — 골프랩 「그녀의 드라이버」 EP.02 <b>08:43</b>(<code>NTN_nfOUKqw</code> · v5 대사 끝 잡음 7곳을 잘라낸 v6로 교체 공개 · 조회 173) · 꿀팁랩 디지털 온누리상품권 10% <b>19:20</b>(<code>VXElSFxSm5c</code> · 64) · 1분회화 환전 영어 3문장 <b>10:48</b>(<code>IepVEH3j-3Y</code> · 331) · 사운드랩 「벚꽃 엔딩」 Vol.1~5 <b>04:07~06:34</b> 공개 전환(Vol.5 완결). ④ <b>검수 순서 고정</b> — <code>qa_gate</code> → 뮤즈·뿌이·링이 자막·발음 → <b>뿌이(Vooy) 검수 필수</b> → <b>피클 담당 마지막 확인·마감</b> → 업로드(2026-12-09 20:36·21:09 대표 지시). ⑤ <b>정본 v1.6.67</b>(<code>18me6q5rgwz0e3pO346o07afbPCUzLjdz</code> · 2026-12-09 04:07 KST) — 1-83 팀 운영·검수 4대 원칙 · 1-84 「드라뮤비」 표준 · 1-85 고정 작업 위임. ⑥ <b>인프라</b> — 오사카 TTS 풀 <b>4모델·35키·일 1,400회</b>(12-09 08:36), 키움 <code>au10001</code> 09시 토큰 400 보완 완료(단위 테스트 11건 PASS). ⑦ 디자인은 기존 무대·데이터를 그대로 두고 새 섹션만 <b>흰 바탕 보고서 판</b>으로 넣었습니다 — 장식 배지·발광 없이 숫자 정렬과 한 가지 강조색만 썼고, 390px에서 카드 1열·표의 총 조회 열을 접습니다.</p>
@@ -5450,7 +5663,8 @@ function lockStateTxt(t){
 }
 function renderCorp(d){
   var body = document.getElementById("lockBody");
-  if (!body || !d) return;
+  var feed = document.getElementById("corpFeed");
+  if (!body || !feed || !d) return;
   var h = "";
   if (d.pinned && d.pinned.length){
     h += '<div class="lock-pins">';
@@ -5475,7 +5689,7 @@ function renderCorp(d){
     h += '</div>';
   }
   if (d.notice) h += '<p class="note" style="margin:2px 0 0;font-size:9.5px;color:var(--mute2);line-height:1.55">' + esc(d.notice) + '</p>';
-  body.innerHTML = h;
+  feed.innerHTML = h;
   body.hidden = false;
 }
 function corpShowUnlocked(on){
@@ -5492,8 +5706,13 @@ function corpTouch(){
 function corpLock(msg){
   CORP.unlocked = false;
   clearTimeout(CORP.timer);
+  try { vipClearPlain(); } catch(e){}
   var body = document.getElementById("lockBody");
-  if (body){ body.innerHTML = ""; body.hidden = true; }
+  var feed = document.getElementById("corpFeed");
+  /* 잠글 때는 복호화된 피드만 지운다 — 정적 섹션(Park Lab 현황·권한 모드)은
+     hidden 으로 함께 숨고, 다음 해제 때 그대로 다시 쓴다. */
+  if (feed) feed.innerHTML = "";
+  if (body) body.hidden = true;
   corpShowUnlocked(false);
   lockStateTxt("🔒 잠김");
   var pw = document.getElementById("lockPw");
@@ -5527,6 +5746,7 @@ async function corpUnlock(pw){
     lockStateTxt("🔓 열림 · 15분 후 자동 잠금");
     lockMsg("ok", "복호화 완료 — " + (d.updated || "") + " 기준 " + ((d.feed || []).length) + "건");
     corpTouch();
+    try { vipEnter(); } catch(e){}
   } catch (err){
     var wrong = err && (err.name === "OperationError" || /operation ?error/i.test(String(err.name) + " " + String(err.message)));
     if (input.classList) input.classList.add("bad");
@@ -5538,6 +5758,370 @@ async function corpUnlock(pw){
     if (btn){ btn.disabled = false; btn.textContent = "잠금 해제"; }
   }
 }
+/* =========================================================
+   v7.2.0 — 권한 모드 (VIP 무료 보안키) · Park Lab 앱 현황
+   잠금이 풀린 브라우저(#lockBody) 안에서만 동작한다.
+   · 평문 키는 화면 메모리에만 두고, 다시 잠그기·15분 유휴·새로고침 시 즉시 지운다.
+   · 저장·전송되는 값은 SHA-256 해시(hex 64자)뿐 — vip-keys.json 에도, 이 페이지에도,
+     저장소에도 평문 키를 남기지 않는다.
+   · 이 페이지는 저장소에 직접 쓰지 않는다. 내보낸 JSON을 GitHub 편집 화면에 붙여 넣는다.
+   ========================================================= */
+var VIP_APPS = [
+  { id:"parklab-arcade", name:"Park Lab 3-in-1 아케이드", package:"com.parklab.minigame3" },
+  { id:"sceneshot", name:"씬샷(SceneShot) AI 카메라", package:null }
+];
+/* 0·O·1·I·L 을 뺀 30자 — 손으로 옮겨 적어도 헷갈리지 않는다 */
+var VIP_ALPHA = "ABCDEFGHJKMNPQRSTVWXYZ23456789";
+var VIP_HASH_RE = /^[0-9a-f]{64}$/;
+var VIP = { data:null, hash:null, msgT:null };
+
+function vipMsg(kind, text){
+  var m = document.getElementById("vipMsg");
+  if (!m) return;
+  m.className = "vip-msg" + (kind ? " " + kind : "");
+  m.textContent = text || "";
+}
+function vipStamp(t){
+  var s = document.getElementById("vipStamp");
+  if (s && t) s.textContent = t;
+}
+function vipNormKey(s){ return String(s == null ? "" : s).trim().toUpperCase(); }
+function vipShort(h){ return String(h || "").slice(0, 10) + "…" + String(h || "").slice(-4); }
+function vipNow(){ return new Date().toISOString().replace(/\.\d{3}Z$/, "Z"); }
+function vipAppName(id){
+  for (var i=0;i<VIP_APPS.length;i++) if (VIP_APPS[i].id === id) return VIP_APPS[i].name;
+  return id;
+}
+
+/* 안전한 랜덤 키 — crypto.getRandomValues, 편향 없는 rejection sampling.
+   20자 × log2(30) ≈ 98비트 엔트로피. 형식 PLV-XXXX-XXXX-XXXX-XXXX */
+function vipRandomKey(){
+  if (!(window.crypto && crypto.getRandomValues)) return null;
+  var out = [];
+  while (out.length < 20){
+    var buf = new Uint8Array(32);
+    crypto.getRandomValues(buf);
+    for (var i=0;i<buf.length && out.length<20;i++){
+      if (buf[i] >= 240) continue;            /* 240 = 30 × 8 — 나머지 편향 제거 */
+      out.push(VIP_ALPHA.charAt(buf[i] % VIP_ALPHA.length));
+    }
+  }
+  var s = out.join("");
+  return "PLV-" + s.slice(0,4) + "-" + s.slice(4,8) + "-" + s.slice(8,12) + "-" + s.slice(12,16) + "-" + s.slice(16,20);
+}
+async function vipSha256Hex(text){
+  if (!(window.crypto && crypto.subtle && crypto.subtle.digest))
+    throw new Error("이 브라우저에서는 Web Crypto(SHA-256)를 쓸 수 없습니다. https 주소로 다시 열어 주세요.");
+  var raw = new TextEncoder().encode(vipNormKey(text));
+  var buf = await crypto.subtle.digest("SHA-256", raw);
+  var b = new Uint8Array(buf), h = "";
+  for (var i=0;i<b.length;i++) h += (b[i] < 16 ? "0" : "") + b[i].toString(16);
+  return h;
+}
+function vipClearPlain(){
+  VIP.hash = null;
+  ["vipKeyIn","vipPlain","vipHash"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el){ el.value = ""; if (el.id !== "vipKeyIn") el.classList.add("none"); }
+  });
+  var p = document.getElementById("vipPending");
+  if (p) p.textContent = "해시 없음";
+}
+function vipShowPlain(key, hash){
+  var p = document.getElementById("vipPlain"), h = document.getElementById("vipHash"), pend = document.getElementById("vipPending");
+  if (p){ p.value = key || ""; p.classList.toggle("none", !key); }
+  if (h){ h.value = hash || ""; h.classList.toggle("none", !hash); }
+  if (pend) pend.textContent = hash ? "해시 준비됨" : "해시 없음";
+}
+
+/* ── 데이터 정규화 ────────────────────────────────────────
+   해시 형식(hex 64자)이 아닌 값은 목록에서 버린다 — 평문 키나 오타가
+   실수로 섞여 들어와도 저장·내보내기로 이어지지 않게 하는 마지막 방어선. */
+function vipNormalize(d){
+  d = (d && typeof d === "object") ? d : {};
+  var ev = (d.event && typeof d.event === "object") ? d.event : {};
+  var pr = (ev.prices && typeof ev.prices === "object") ? ev.prices : {};
+  var out = {
+    schema: "parklab-vip-keys/1",
+    updated: typeof d.updated === "string" ? d.updated : null,
+    algo: "SHA-256",
+    normalize: "trim+uppercase",
+    apps: VIP_APPS.map(function(a){ return { id:a.id, name:a.name, package:a.package }; }),
+    event: {
+      name: typeof ev.name === "string" ? ev.name : "VIP 지인 이벤트",
+      starts: typeof ev.starts === "string" ? ev.starts : null,
+      ends: typeof ev.ends === "string" ? ev.ends : null,
+      currency: "KRW",
+      prices: {}
+    },
+    grants: []
+  };
+  VIP_APPS.forEach(function(a){
+    var p = (pr[a.id] && typeof pr[a.id] === "object") ? pr[a.id] : {};
+    out.event.prices[a.id] = {
+      adRemove: (typeof p.adRemove === "number" && isFinite(p.adRemove)) ? p.adRemove : null,
+      fullUnlock: (typeof p.fullUnlock === "number" && isFinite(p.fullUnlock)) ? p.fullUnlock : null,
+      note: typeof p.note === "string" ? p.note : "가격 미정 — 대표 확정 후 입력"
+    };
+  });
+  var seen = {};
+  (Array.isArray(d.grants) ? d.grants : []).forEach(function(g, i){
+    if (!g || typeof g !== "object") return;
+    var h = String(g.hash || "").trim().toLowerCase();
+    if (!VIP_HASH_RE.test(h) || seen[h]) return;
+    seen[h] = 1;
+    var apps = (Array.isArray(g.apps) ? g.apps : []).filter(function(id){
+      return VIP_APPS.some(function(a){ return a.id === id; });
+    });
+    out.grants.push({
+      id: typeof g.id === "string" && g.id ? g.id : "vip-" + String(i + 1).replace(/^(\d)$/, "0$1"),
+      label: typeof g.label === "string" ? g.label : "VIP",
+      apps: apps.length ? apps : ["parklab-arcade"],
+      hash: h,
+      status: g.status === "revoked" ? "revoked" : "active",
+      issued: typeof g.issued === "string" ? g.issued : "",
+      revoked: typeof g.revoked === "string" ? g.revoked : null,
+      note: typeof g.note === "string" ? g.note : ""
+    });
+  });
+  return out;
+}
+
+function vipRenderList(){
+  var box = document.getElementById("vipList"), cnt = document.getElementById("vipCount");
+  if (!box || !VIP.data) return;
+  var gs = VIP.data.grants;
+  var on = gs.filter(function(g){ return g.status === "active"; }).length;
+  if (cnt) cnt.textContent = gs.length ? (gs.length + "건 · 사용 " + on + " / 폐기 " + (gs.length - on)) : "0건";
+  if (!gs.length){
+    box.innerHTML = '<p class="vip-empty">등록된 키가 없습니다. 위 1~2단계에서 키를 만들고 해시를 목록에 추가한 뒤, 아래 <b>vip-keys.json 복사</b>로 파일을 갱신하세요.</p>';
+    return;
+  }
+  var h = "";
+  for (var i=0;i<gs.length;i++){
+    var g = gs[i], rev = g.status === "revoked";
+    h += '<div class="vip-rowv' + (rev ? " rev" : "") + '">' +
+      '<div class="v1"><b>' + esc(g.label || "VIP") +
+        '<span class="' + (rev ? "rev" : "on") + '">' + (rev ? "폐기" : "사용") + '</span></b>' +
+        '<code>' + esc(vipShort(g.hash)) + '</code>' +
+        '<em>' + esc(g.apps.map(vipAppName).join(" · ")) +
+          (g.issued ? " · 발급 " + esc(g.issued) : "") +
+          (rev && g.revoked ? " · 폐기 " + esc(g.revoked) : "") +
+          (g.note ? " · " + esc(g.note) : "") + '</em></div>' +
+      '<div class="vip-act">' +
+        '<button class="vip-mini' + (rev ? " undo" : "") + '" type="button" data-viprev="' + i + '">' + (rev ? "복구" : "폐기") + '</button>' +
+        '<button class="vip-mini" type="button" data-vipdel="' + i + '">삭제</button>' +
+      '</div></div>';
+  }
+  box.innerHTML = h;
+}
+
+function vipRenderPrices(){
+  var box = document.getElementById("vipPrices"), st = document.getElementById("vipPriceState");
+  if (!box || !VIP.data) return;
+  var ev = VIP.data.event, any = false, h = "";
+  VIP_APPS.forEach(function(a){
+    var p = ev.prices[a.id] || { adRemove:null, fullUnlock:null };
+    if (typeof p.adRemove === "number" || typeof p.fullUnlock === "number") any = true;
+    h += '<div class="vip-price"><div class="vp-h"><b>' + esc(a.name) + '</b>' +
+      ((typeof p.adRemove === "number" || typeof p.fullUnlock === "number") ? '' : '<em>미정</em>') + '</div>' +
+      '<div class="vip-f"><label for="vipP_' + a.id + '_a">광고 제거(원)</label>' +
+        '<input type="number" min="0" step="100" inputmode="numeric" class="vip-in" id="vipP_' + a.id + '_a" data-vipprice="' + a.id + '|adRemove" value="' + (typeof p.adRemove === "number" ? p.adRemove : "") + '" placeholder="미정"></div>' +
+      '<div class="vip-f"><label for="vipP_' + a.id + '_f">전 기능 해금(원)</label>' +
+        '<input type="number" min="0" step="100" inputmode="numeric" class="vip-in" id="vipP_' + a.id + '_f" data-vipprice="' + a.id + '|fullUnlock" value="' + (typeof p.fullUnlock === "number" ? p.fullUnlock : "") + '" placeholder="미정"></div>' +
+      '</div>';
+  });
+  box.innerHTML = h;
+  if (st) st.textContent = any ? "입력됨" : "미정 — 대표 확정 후 입력";
+}
+function vipRender(){ vipRenderList(); vipRenderPrices(); }
+
+/* 내보내기 — grants의 해시·라벨·앱·상태만 담는다. 평문 키 필드는 애초에 만들지 않는다. */
+function vipExportText(){
+  var d = VIP.data || vipNormalize({});
+  var out = {
+    schema: "parklab-vip-keys/1",
+    updated: vipNow(),
+    algo: "SHA-256",
+    normalize: "trim+uppercase",
+    note: "각 앱은 입력한 키를 trim+대문자로 정규화한 뒤 SHA-256(hex 소문자 64자)을 계산해 grants[].hash 와 비교합니다. status가 \"active\"이고 apps에 앱 id가 있으면 광고 제거 + 전 기능 해금. 평문 키는 이 파일에 저장하지 않습니다.",
+    apps: d.apps,
+    event: d.event,
+    grants: d.grants.map(function(g){
+      return { id:g.id, label:g.label, apps:g.apps, hash:g.hash, status:g.status, issued:g.issued, revoked:g.revoked, note:g.note };
+    })
+  };
+  return JSON.stringify(out, null, 2) + "\n";
+}
+
+function vipCopyText(text, okText){
+  function done(ok){
+    if (ok) vipMsg("ok", okText);
+    else vipMsg("err", "복사하지 못했습니다 — 값을 길게 눌러 직접 선택해 복사해 주세요.");
+  }
+  function fallback(){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand && document.execCommand("copy");
+      ta.remove();
+      done(!!ok);
+    } catch(e){ done(false); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  } else fallback();
+}
+
+async function vipLoad(){
+  try {
+    var r = await fetch("vip-keys.json", { cache:"no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    var d = await r.json();
+    VIP.data = vipNormalize(d);
+    vipStamp("vip-keys.json " + (VIP.data.updated ? String(VIP.data.updated).replace("T", " ").replace(/(\+09:00|Z)$/, " KST") : "갱신 시각 없음") + " · 키 " + VIP.data.grants.length + "건");
+    vipMsg("ok", "vip-keys.json 을 불러왔습니다 — 등록 키 " + VIP.data.grants.length + "건.");
+  } catch (e){
+    VIP.data = vipNormalize({});
+    vipStamp("vip-keys.json 없음 · 빈 목록");
+    vipMsg("err", "vip-keys.json 을 읽지 못했습니다(" + ((e && e.message) ? e.message : "오류") + ") — 빈 목록으로 시작합니다. 내보낸 JSON을 저장소에 올리면 다음부터 읽힙니다.");
+  }
+  vipRender();
+}
+
+function vipEnter(){
+  vipInit();
+  vipClearPlain();
+  vipLoad();
+}
+
+function vipInit(){
+  var sec = document.getElementById("vipSec");
+  if (!sec || VIP.inited) return;
+  VIP.inited = true;
+
+  document.getElementById("vipGen").addEventListener("click", function(){
+    var k = vipRandomKey();
+    if (!k){ vipMsg("err", "이 브라우저에서는 crypto.getRandomValues 를 쓸 수 없습니다."); return; }
+    document.getElementById("vipKeyIn").value = k;
+    vipMsg("warn", "키를 만들었습니다 — [SHA-256 변환]을 누르면 전달용 키와 저장용 해시가 나옵니다.");
+  });
+  document.getElementById("vipHashBtn").addEventListener("click", async function(){
+    var inp = document.getElementById("vipKeyIn");
+    var key = vipNormKey(inp.value);
+    if (!key){ vipMsg("err", "먼저 키를 넣거나 [🎲 안전한 키 생성]을 누르세요."); inp.focus(); return; }
+    try {
+      var h = await vipSha256Hex(key);
+      VIP.hash = h;
+      inp.value = key;
+      vipShowPlain(key, h);
+      vipMsg("ok", "SHA-256 변환 완료 — 2단계에서 라벨을 붙여 목록에 추가하세요.");
+    } catch (e){
+      vipMsg("err", (e && e.message) ? e.message : "해시를 만들지 못했습니다.");
+    }
+  });
+  sec.addEventListener("click", function(ev){
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    var cid = t.getAttribute("data-vipcopy");
+    if (cid){
+      var el = document.getElementById(cid);
+      var v = el ? el.value : "";
+      if (!v){ vipMsg("err", "복사할 값이 아직 없습니다."); return; }
+      vipCopyText(v, cid === "vipPlain" ? "평문 키를 복사했습니다 — 지인에게 전달한 뒤 이 화면을 다시 잠그세요." : "SHA-256 해시를 복사했습니다.");
+      return;
+    }
+    var ri = t.getAttribute("data-viprev");
+    if (ri != null && VIP.data && VIP.data.grants[+ri]){
+      var g = VIP.data.grants[+ri];
+      var rev = g.status !== "revoked";
+      g.status = rev ? "revoked" : "active";
+      g.revoked = rev ? new Date().toISOString().slice(0, 10) : null;
+      vipRenderList();
+      vipMsg("warn", "목록에서 " + (rev ? "폐기" : "복구") + "했습니다 — 아래 [vip-keys.json 복사]로 파일을 갱신해야 앱에 반영됩니다.");
+      return;
+    }
+    var di = t.getAttribute("data-vipdel");
+    if (di != null && VIP.data && VIP.data.grants[+di]){
+      var lab = VIP.data.grants[+di].label;
+      VIP.data.grants.splice(+di, 1);
+      vipRenderList();
+      vipMsg("warn", "\"" + lab + "\" 항목을 목록에서 뺐습니다 — 내보내기 전에는 파일이 바뀌지 않습니다.");
+    }
+  });
+  sec.addEventListener("input", function(ev){
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    var spec = t.getAttribute("data-vipprice");
+    if (spec && VIP.data){
+      var parts = spec.split("|"), app = parts[0], f = parts[1];
+      var v = t.value.trim();
+      var n = v === "" ? null : Number(v);
+      if (n != null && (!isFinite(n) || n < 0)) n = null;
+      if (VIP.data.event.prices[app]) VIP.data.event.prices[app][f] = n;
+      var st = document.getElementById("vipPriceState");
+      if (st){
+        var any = false;
+        VIP_APPS.forEach(function(a){
+          var p = VIP.data.event.prices[a.id] || {};
+          if (typeof p.adRemove === "number" || typeof p.fullUnlock === "number") any = true;
+        });
+        st.textContent = any ? "입력됨" : "미정 — 대표 확정 후 입력";
+      }
+    }
+  });
+  ["vipEventName","vipEventStart","vipEventEnd"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", function(){
+      if (!VIP.data) return;
+      VIP.data.event[id === "vipEventName" ? "name" : (id === "vipEventStart" ? "starts" : "ends")] = el.value.trim() || null;
+    });
+  });
+  document.getElementById("vipAdd").addEventListener("click", function(){
+    if (!VIP.hash){ vipMsg("err", "먼저 1단계에서 [SHA-256 변환]을 해 주세요."); return; }
+    var apps = [];
+    if (document.getElementById("vipAppParkLab").checked) apps.push("parklab-arcade");
+    if (document.getElementById("vipAppSceneShot").checked) apps.push("sceneshot");
+    if (!apps.length){ vipMsg("err", "적용할 앱을 하나 이상 고르세요."); return; }
+    var dup = VIP.data.grants.some(function(g){ return g.hash === VIP.hash; });
+    if (dup){ vipMsg("err", "같은 해시가 이미 목록에 있습니다."); return; }
+    var label = document.getElementById("vipLabel").value.trim() || ("VIP-" + new Date().toISOString().slice(2, 10).replace(/-/g, ""));
+    var note = document.getElementById("vipNote").value.trim();
+    var seq = VIP.data.grants.length + 1;
+    VIP.data.grants.push({
+      id: "vip-" + String(seq).replace(/^(\d)$/, "0$1"),
+      label: label, apps: apps, hash: VIP.hash, status: "active",
+      issued: new Date().toISOString().slice(0, 10), revoked: null, note: note
+    });
+    document.getElementById("vipLabel").value = "";
+    document.getElementById("vipNote").value = "";
+    vipRenderList();
+    vipMsg("warn", "\"" + label + "\" 추가 — 아래 [vip-keys.json 복사] 후 GitHub에 붙여 넣어야 앱에 적용됩니다. 평문 키는 지금 지인에게 전달하고 [다시 잠그기]를 누르세요.");
+  });
+  document.getElementById("vipCopyJson").addEventListener("click", function(){
+    vipCopyText(vipExportText(), "vip-keys.json 내용을 복사했습니다 — GitHub 편집 화면에 전체를 붙여 넣고 커밋하세요.");
+  });
+  document.getElementById("vipDownload").addEventListener("click", function(){
+    try {
+      var blob = new Blob([vipExportText()], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "vip-keys.json";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      vipMsg("ok", "vip-keys.json 파일을 내려받았습니다 — 저장소 루트에 같은 이름으로 올리면 됩니다.");
+    } catch (e){
+      vipMsg("err", "다운로드에 실패했습니다 — [복사]로 대신해 주세요.");
+    }
+  });
+  vipClearPlain();
+}
+
 (function initCorp(){
   var form = document.getElementById("lockForm"), pw = document.getElementById("lockPw"), ag = document.getElementById("lockAgain"), box = document.getElementById("corp");
   if (!form || !pw) return;
