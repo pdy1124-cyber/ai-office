@@ -58,7 +58,23 @@
   - 다시 잠그면 보관함 줄·DOM에서 키 0건
 - `_dev/verify_v722_live.py` — 배포본에서 같은 흐름 확인(잠금 해제는 테스트 암호문 주입, 실제 팀 비밀번호 미사용).
 
-## 7. 변경 파일
+## 7. 키 봉인 도구 (비밀번호는 환경변수로만)
+
+`_dev/seal_vip_keys.py` — `data/private-feed.enc.json` 을 팀 비밀번호로 복호화 → `vipKeys[]` 병합 → 새 salt·iv 로 재암호화(왕복 확인 후 원자적 교체).
+
+```
+AI_OFFICE_FEED_PASSWORD='…' python3 _dev/seal_vip_keys.py --feed data/private-feed.enc.json --dry-run
+AI_OFFICE_FEED_PASSWORD='…' python3 _dev/seal_vip_keys.py --feed data/private-feed.enc.json <<'EOF'
+대표님 마스터|…
+지인 초대 A|…
+EOF
+```
+
+- 비밀번호는 환경변수(12자 이상)로만 받고, 평문 키는 표준입력으로만 받습니다(파일·인자·로그에 남기지 않음).
+- 출력은 건수와 라벨만 찍습니다.
+- **주의** — 이 저장소에는 팀 비밀번호가 없어, 실제 봉인은 비밀번호를 가진 쪽(쩡이·대표)이 실행하거나 그 값으로 이 스크립트를 돌려야 합니다.
+
+## 8. 변경 파일
 
 - `index.html` — 0단계 보관함 마크업·CSS·JS, 두 규격 해시, plab 카드, 각주·변경 이력
 - `vip-keys.json` — 받은 `0-vip-keys.json` 반영(해시 6건)
