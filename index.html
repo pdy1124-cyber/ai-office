@@ -2721,7 +2721,7 @@ body.light #corpFeed .vip-in[readonly]{color:#0b6b47;background:#f4fbf8}
   </section>
 
   <section class="kpiwrap" aria-labelledby="kpiH">
-    <div class="kpiwrap-h"><b id="kpiH">4대 요약</b><span>카드를 누르면 해당 상세로 바로 갑니다 · 2026-12-11 02:40 KST 기준</span></div>
+    <div class="kpiwrap-h"><b id="kpiH">4대 요약</b><span>카드를 누르면 해당 상세로 바로 갑니다 · <em id="kpiWhen" style="font-style:normal">자동 갱신 기준</em></span></div>
     <section class="kpis" id="kpiStrip" aria-label="4대 요약 카드 — 누르면 상세로 이동"></section>
   </section>
 
@@ -4496,7 +4496,7 @@ function buildKpi(){
       go:"제작물 미리보기 열기" },
     { k:"channels", c:"#4ade80", v:String(pub), u:"편 공개",
       t:"최근 공개 편수(6채널)",
-      d:"꿀팁랩 12-11 02:28 · 드라뮤비 12-10 04:10 · 골프랩 12-10 04:07 · 1분회화 12-09 10:48 · 사운드랩 12-09 06:34 · 빳찌와 친구들 12-05 21:49",
+      d:(window.KPI_RECENT || "6채널 최신 공개 — 자동 갱신 값을 불러오는 중"),
       go:"6채널 · 블로그 바로가기" },
     { k:"approve", c:"#ffd166", v:String(wait), u:"건 대기",
       t:"승인 후 업로드·발행 원칙",
@@ -4793,6 +4793,18 @@ function renderChannelTable(st){
       '</td><td>'+(subN ? subSum.toLocaleString("ko-KR")+"명" : "—")+'</td><td>'+(viewN ? viewSum.toLocaleString("ko-KR") : "—")+'</td><td>최신 공개 '+latestN+'편</td></tr>';
   }
   if (whenEl) whenEl.textContent = when ? when + " KST 자동 갱신" : "자동 갱신" ;
+  /* 4대 요약의 '최근 공개' 카드·기준 시각도 실측값으로 맞춘다(수동 날짜 잔존 0). */
+  var recents = [];
+  for (var r3=0;r3<list.length;r3++){
+    var rc = list[r3], rl = rc.latest || {};
+    if (rc.ok && rl.title) recents.push(rc.name + " " + (liveWhenLabel(rl) || "공개 확인"));
+  }
+  if (recents.length){
+    window.KPI_RECENT = recents.join(" · ");
+    if (typeof renderKpi === "function") renderKpi();
+  }
+  var kw = document.getElementById("kpiWhen");
+  if (kw && when) kw.textContent = when + " KST 자동 갱신 기준";
   if (verEl) verEl.textContent = (when ? when + " KST 실측" : "자동 갱신 실측") + " · 정본 v1.6.74";
   if (chEl) chEl.textContent = "6채널 · " + (when ? when + " 실측" : "자동 갱신 실측");
   if (nowEl){
