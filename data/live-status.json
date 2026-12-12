@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-12T15:39:04Z",
- "generatedAtKst": "2026-12-13 00:39 KST",
+ "generatedAt": "2026-12-12T18:44:40Z",
+ "generatedAtKst": "2026-12-13 03:44 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-12T15:39:04Z"
+   "at": "2026-12-12T18:44:40Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T15:39:04Z"
+   "at": "2026-12-12T18:44:40Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T15:39:04Z"
+   "at": "2026-12-12T18:44:40Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-12T15:39:04Z"
+   "at": "2026-12-12T18:44:40Z"
   }
  },
  "team": [
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "강유정 후보 청문회, 배현진 의원이 따진 교통위반 기록 #Shorts",
-    "url": "https://youtu.be/hVpFiLinTkk",
-    "videoId": "hVpFiLinTkk",
-    "published": "2026-12-12T08:28:32Z"
+    "title": "이재용 회장 장녀 이원주 구글 본사 입사 (Google headquarters data scientist) #shorts",
+    "url": "https://youtu.be/z6tNnBTlfnE",
+    "videoId": "z6tNnBTlfnE",
+    "published": "2026-12-12T17:20:54Z"
    },
    "recent": [
+    {
+     "title": "강유정 후보 청문회, 배현진 의원이 따진 교통위반 기록 #Shorts",
+     "url": "https://youtu.be/hVpFiLinTkk",
+     "published": "2026-12-12T08:28:32Z"
+    },
     {
      "title": "한준호 장관 후보, 청문회 정회 중 문자 논란에 사과 #Shorts",
      "url": "https://youtu.be/fep3E472ATQ",
@@ -145,16 +150,11 @@
      "title": "조희대 탄핵 두고 한동훈·김형연 공개토론 | 12월 11일 #Shorts",
      "url": "https://youtu.be/0fRUq_aYH34",
      "published": "2026-12-12T07:42:06Z"
-    },
-    {
-     "title": "조희대 탄핵 두고 정청래·송석준 설전 | 12월 10일 외통위 #Shorts",
-     "url": "https://youtu.be/qivhMemLnTQ",
-     "published": "2026-12-12T07:37:56Z"
     }
    ],
    "stats": {
     "subscribers": 45,
-    "videos": 109,
+    "videos": 110,
     "views": 47465
    }
   },
@@ -264,7 +264,7 @@
    "stats": {
     "subscribers": 1,
     "videos": 5,
-    "views": 3
+    "views": 16
    }
   },
   {
@@ -310,7 +310,8 @@
    ],
    "stats": {
     "subscribers": 8,
-    "videos": 1
+    "videos": 1,
+    "views": 2
    }
   }
  ],
@@ -371,16 +372,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "0eafbe036e4a1d712591c368dcbf31a8b91c9ca3",
-    "date": "2026-12-12T15:37:21Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-13 00:37 KST)"
+    "sha": "9bf6aa2a635e61036e8e4bbec01c4592e7b63255",
+    "date": "2026-12-12T15:43:13Z",
+    "message": "feat(v7.2.3): 4대 요약 '최근 공개' 카드·기준 시각도 live-status 동적 반영"
    },
-   "pushedAt": "2026-12-12T15:37:22Z",
+   "pushedAt": "2026-12-12T15:43:14Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-12T15:38:05Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-12T18:44:37Z"
    },
    "ok": true
   },
@@ -448,7 +449,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-12 08:28 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-12 17:20 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
