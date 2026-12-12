@@ -5934,7 +5934,15 @@ function vipRenderPrices(){
   box.innerHTML = h;
   if (st) st.textContent = any ? "입력됨" : "미정 — 대표 확정 후 입력";
 }
-function vipRender(){ vipRenderList(); vipRenderPrices(); }
+function vipRenderEvent(){
+  if (!VIP.data) return;
+  var ev = VIP.data.event;
+  var n = document.getElementById("vipEventName"), st = document.getElementById("vipEventStart"), en = document.getElementById("vipEventEnd");
+  if (n) n.value = ev.name || "";
+  if (st) st.value = ev.starts || "";
+  if (en) en.value = ev.ends || "";
+}
+function vipRender(){ vipRenderEvent(); vipRenderList(); vipRenderPrices(); }
 
 /* 내보내기 — grants의 해시·라벨·앱·상태만 담는다. 평문 키 필드는 애초에 만들지 않는다. */
 function vipExportText(){
