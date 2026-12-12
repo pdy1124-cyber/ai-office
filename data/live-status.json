@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-12T18:44:40Z",
- "generatedAtKst": "2026-12-13 03:44 KST",
+ "generatedAt": "2026-12-12T21:33:18Z",
+ "generatedAtKst": "2026-12-13 06:33 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-12T18:44:40Z"
+   "at": "2026-12-12T21:33:18Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T18:44:40Z"
+   "at": "2026-12-12T21:33:18Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T18:44:40Z"
+   "at": "2026-12-12T21:33:18Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-12T18:44:40Z"
+   "at": "2026-12-12T21:33:18Z"
   }
  },
  "team": [
@@ -118,8 +118,8 @@
    ],
    "stats": {
     "subscribers": 41,
-    "videos": 44,
-    "views": 39253
+    "videos": 43,
+    "views": 39265
    }
   },
   {
@@ -153,7 +153,7 @@
     }
    ],
    "stats": {
-    "subscribers": 45,
+    "subscribers": 46,
     "videos": 110,
     "views": 47465
    }
@@ -355,16 +355,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "3cbff12096a714a71fdd7a90508639449018f86d",
-    "date": "2026-12-12T10:19:23Z",
-    "message": "feat(market): add diesel alongside gasoline in keyless fuel fallback"
+    "sha": "e9b67b5a9670d34fb52d0369b38fce46880281f6",
+    "date": "2026-12-12T21:20:32Z",
+    "message": "data: 2026-12-13 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-12T10:19:25Z",
+   "pushedAt": "2026-12-12T21:20:36Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-12T10:19:48Z"
+    "updatedAt": "2026-12-12T21:21:01Z"
    },
    "ok": true
   },
@@ -372,16 +372,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "9bf6aa2a635e61036e8e4bbec01c4592e7b63255",
-    "date": "2026-12-12T15:43:13Z",
-    "message": "feat(v7.2.3): 4대 요약 '최근 공개' 카드·기준 시각도 live-status 동적 반영"
+    "sha": "87ccd6f12e71eba065ada25bac3798c04febaf96",
+    "date": "2026-12-12T19:10:18Z",
+    "message": "feat(v7.2.4): 열고 새로고침하면 최신 데이터 — 캐시 무력화·수동 새로고침·실시간 환율"
    },
-   "pushedAt": "2026-12-12T15:43:14Z",
+   "pushedAt": "2026-12-12T19:10:20Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-12T18:44:37Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-12T19:11:04Z"
    },
    "ok": true
   },
