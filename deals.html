@@ -447,15 +447,28 @@ https://muse.ai/join
       if (!d) return;
       var stamp = document.getElementById('dealsLiveStamp');
       if (stamp && d.generatedAtKst) stamp.textContent = '· 자동 갱신 ' + d.generatedAtKst;
-      var chs = (d.youtube && d.youtube.channels) || [];
+      var chs = Array.isArray(d.youtube) ? d.youtube : ((d.youtube && d.youtube.channels) || []);
       if (!chs.length) return;
       var cards = document.querySelectorAll('.yt-sec a.card');
       cards.forEach(function(card){
         var href = card.getAttribute('href') || '';
-        var m = chs.find(function(c){ return c.url && href.indexOf(c.handle || c.url) !== -1; });
-        if (m && m.latestTitle){
+        var m = chs.find(function(c){
+          var h = c.handle || '';
+          return (h && href.indexOf(h) !== -1) || (c.url && href.indexOf(c.url) !== -1);
+        });
+        if (m && m.latest){
           var desc = card.querySelector('.meta .d');
-          if (desc) desc.textContent = '최신: ' + m.latestTitle;
+          if (desc && m.latest.title) desc.textContent = '최신: ' + m.latest.title;
+          var vid = m.latest.videoId;
+          if (vid && !card.querySelector('.yt-thumb-mini')){
+            var img = document.createElement('img');
+            img.className = 'yt-thumb-mini';
+            img.src = 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg';
+            img.alt = m.name || '';
+            img.loading = 'lazy';
+            img.style.cssText = 'width:76px;height:44px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid rgba(255,255,255,.12)';
+            card.insertBefore(img, card.firstChild);
+          }
         }
       });
     })

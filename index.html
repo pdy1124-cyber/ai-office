@@ -4722,14 +4722,35 @@ function renderLive(st){
   }
 
   if (st.youtube && st.youtube.length){
-    var yr = "", hasKids = false;
+    var yr = "", thumbs = "", hasKids = false;
     for (var y=0;y<st.youtube.length;y++){
       var c = st.youtube[y], l = c.latest || {}, isP = !!c.pending;
       if (/빳찌/.test(c.name || "")) hasKids = true;
+      var vid = l.videoId || "";
+      if (!vid && l.url){
+        var vm = String(l.url).match(/(?:youtu\.be\/|shorts\/|v=)([A-Za-z0-9_-]{11})/);
+        if (vm) vid = vm[1];
+      }
+      if (vid && !isP){
+        var dt = c.ok ? liveKst(l.published) : "최신";
+        thumbs += '<a href="' + esc(l.url || c.url || "#") + '" target="_blank" rel="noopener" style="display:flex;flex-direction:column;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit">' +
+          '<div style="position:relative;aspect-ratio:16/9;background:#10141c;overflow:hidden">' +
+            '<img src="https://i.ytimg.com/vi/' + esc(vid) + '/hqdefault.jpg" alt="' + esc(c.name || "") + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' +
+            '<span style="position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px">▶ 보기</span>' +
+          '</div>' +
+          '<div style="padding:9px 10px;display:flex;flex-direction:column;gap:4px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.78"><b style="color:#7ef0d6">' + esc(c.name || "") + '</b><span>' + esc(dt) + '</span></div>' +
+            '<div style="font-size:12.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(l.title || "최신 영상") + '</div>' +
+          '</div>' +
+        '</a>';
+      }
       yr += liveRow(c.name, isP ? "공개 전" : (c.ok ? liveKst(l.published) : "이전 값 유지"), !!c.ok,
         l.title || (isP ? "공개 전 — 첫 편 준비 중" : "—"),
         l.url || c.url,
         isP ? "" : (c.ok ? "" : (c.error || "RSS 응답 없음")));
+    }
+    if (thumbs){
+      yr = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin:4px 0 12px">' + thumbs + '</div>' + yr;
     }
     /* 5번째 키즈 채널은 유튜브 URL·RSS 가 생기기 전까지 정적 행으로 보여준다.
        (data/live-status.json 이 자동 갱신으로 다시 써도 이 행은 사라지지 않는다) */

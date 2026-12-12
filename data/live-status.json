@@ -1,25 +1,25 @@
 {
  "version": "v3.9.29",
- "generatedAt": "2026-12-12T09:53:02Z",
- "generatedAtKst": "2026-12-12 18:53 KST",
+ "generatedAt": "2026-12-12T10:25:15Z",
+ "generatedAtKst": "2026-12-12 19:25 KST",
  "sources": {
   "youtube": {
    "ok": false,
    "okCount": 5,
    "total": 6,
-   "at": "2026-12-12T09:53:02Z"
+   "at": "2026-12-12T10:25:15Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T09:53:02Z"
+   "at": "2026-12-12T10:25:15Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T09:53:02Z"
+   "at": "2026-12-12T10:25:15Z"
   }
  },
  "team": [
@@ -288,16 +288,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "c646f0ee72995ec72afa059e8d028452fccd43bc",
-    "date": "2026-12-12T03:20:56Z",
-    "message": "data: 2026-12-12 12:20 KST 자동 수집(오사카)"
+    "sha": "3cbff12096a714a71fdd7a90508639449018f86d",
+    "date": "2026-12-12T10:19:23Z",
+    "message": "feat(market): add diesel alongside gasoline in keyless fuel fallback"
    },
-   "pushedAt": "2026-12-12T03:21:00Z",
+   "pushedAt": "2026-12-12T10:19:25Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-12T03:21:24Z"
+    "updatedAt": "2026-12-12T10:19:48Z"
    },
    "ok": true
   },
@@ -305,16 +305,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "0ebb074fb0adc57ad5d50dab8bee50571f28a61c",
-    "date": "2026-12-12T04:24:28Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-12 13:24 KST)"
+    "sha": "138c8f2c573ced5caf33a9950323b775de568e85",
+    "date": "2026-12-12T10:09:38Z",
+    "message": "feat(index): update AI team dock (jjini/jju/sunny/vooy/ring/yein) and tools (SceneShot/Settalk/KDP)"
    },
-   "pushedAt": "2026-12-12T04:24:29Z",
+   "pushedAt": "2026-12-12T10:09:58Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-12T04:25:14Z"
+    "updatedAt": "2026-12-12T10:10:39Z"
    },
    "ok": true
   },
