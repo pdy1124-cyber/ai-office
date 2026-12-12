@@ -4779,7 +4779,7 @@ function renderChannelTable(st){
       : esc(title || "—");
     if (!l.url) latestCell = "—";
     if (l.url) latestN++;
-    var fallback = (c.source === "channel-html+oembed") ? ' <span class="bdg wait" title="RSS entry 0건 — 채널 공개 목록·watch 폴백" style="font-size:9.5px;vertical-align:middle">폴백</span>' : "";
+    var fallback = (c.source === "channel-html+oembed") ? ' <em class="bdg wait" title="RSS entry 0건 — 채널 공개 목록·watch 폴백" style="font-size:9.5px;vertical-align:middle;font-style:normal">폴백</em>' : "";
     rows += '<tr><td><b>'+esc(c.name)+'</b>'+fallback+'<span>'+esc(c.handle || "")+(vids !== null ? " · "+vids+"편" : "")+'</span></td>'+
       '<td>'+(sub !== null ? sub.toLocaleString("ko-KR")+"명" : "—")+'</td>'+
       '<td>'+(vw !== null ? vw.toLocaleString("ko-KR") : "—")+'</td>'+
