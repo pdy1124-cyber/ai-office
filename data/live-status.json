@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-13T19:01:41Z",
- "generatedAtKst": "2026-12-14 04:01 KST",
+ "generatedAt": "2026-12-13T21:37:10Z",
+ "generatedAtKst": "2026-12-14 06:37 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-13T19:01:41Z"
+   "at": "2026-12-13T21:37:10Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T19:01:41Z"
+   "at": "2026-12-13T21:37:10Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T19:01:41Z"
+   "at": "2026-12-13T21:37:10Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-13T19:01:41Z"
+   "at": "2026-12-13T21:37:10Z"
   }
  },
  "team": [
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "Park Lab DNS Shield 1.0.11 — VPN 서비스 시연 영상 (Google Play 제출용)",
-    "url": "https://youtu.be/2lzAHeKA9oM",
-    "videoId": "2lzAHeKA9oM",
-    "published": "2026-12-13T08:35:21Z"
+    "title": "부산 북항 흑상어 '부캉이', 원인은 확인되지 않았다 | 12월 9일 동물복지대상 #Shorts",
+    "url": "https://youtu.be/LliQj3LWBxc",
+    "videoId": "LliQj3LWBxc",
+    "published": "2026-12-13T19:42:36Z"
    },
    "recent": [
+    {
+     "title": "Park Lab DNS Shield 1.0.11 — VPN 서비스 시연 영상 (Google Play 제출용)",
+     "url": "https://youtu.be/2lzAHeKA9oM",
+     "published": "2026-12-13T08:35:21Z"
+    },
     {
      "title": "뉴욕증시 나스닥 반등 (Nasdaq rebound) #shorts",
      "url": "https://youtu.be/jMDuSE2oQKI",
@@ -145,16 +150,11 @@
      "title": "이재용 회장 장녀 이원주 구글 본사 입사 (Google headquarters data scientist) #shorts",
      "url": "https://youtu.be/z6tNnBTlfnE",
      "published": "2026-12-12T17:20:54Z"
-    },
-    {
-     "title": "강유정 후보 청문회, 배현진 의원이 따진 교통위반 기록 #Shorts",
-     "url": "https://youtu.be/hVpFiLinTkk",
-     "published": "2026-12-12T08:28:32Z"
     }
    ],
    "stats": {
     "subscribers": 45,
-    "videos": 112,
+    "videos": 113,
     "views": 52548
    }
   },
@@ -166,32 +166,32 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "서울 집값 96주 만에 멈췄다…그런데 전월세는 #shorts",
-    "url": "https://youtu.be/2fW3e3YRDC4",
-    "videoId": "2fW3e3YRDC4",
-    "published": "2026-12-13T14:15:03Z"
+    "title": "호텔 체크인 때 투어 픽업 시간까지 한 번에 | 이집트 여행회화 5편 #shorts",
+    "url": "https://youtu.be/gzbBpIN2bPI",
+    "videoId": "gzbBpIN2bPI",
+    "published": "2026-12-13T20:15:46Z"
    },
    "recent": [
     {
-     "title": "이상민 14일 대법원 선고…계엄 첫 확정판결 #shorts",
-     "url": "https://youtu.be/VB5_5VVkO1E",
-     "published": "2026-12-13T14:07:36Z"
+     "title": "칸 엘칼릴리 흥정 3단계, 잔돈까지 챙기기 | 이집트 여행회화 4편 #shorts",
+     "url": "https://youtu.be/LEqYg7CgNeM",
+     "published": "2026-12-13T20:13:40Z"
     },
     {
-     "title": "국민의힘 총공세…보이콧·서명운동·헌재 압박 #shorts",
-     "url": "https://youtu.be/ieD8EClZKWA",
-     "published": "2026-12-13T14:01:09Z"
+     "title": "이집트 식당 물 주문은 'Bottled water, no ice' | 이집트 여행회화 3편 #shorts",
+     "url": "https://youtu.be/FQT269L9khA",
+     "published": "2026-12-13T20:11:45Z"
     },
     {
-     "title": "\"우회 파병\" 두 글자에 대통령이 나섰다 #shorts",
-     "url": "https://youtu.be/UAG9D2yKFws",
-     "published": "2026-12-13T13:51:00Z"
+     "title": "피라미드 호객꾼, 'No, thank you'로 정리 | 이집트 여행회화 2편 #shorts",
+     "url": "https://youtu.be/kNAktS4WW0g",
+     "published": "2026-12-13T20:09:43Z"
     }
    ],
    "stats": {
     "subscribers": 7,
-    "videos": 27,
-    "views": 5432
+    "videos": 34,
+    "views": 5433
    }
   },
   {
@@ -202,31 +202,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "산타의 크리스마스 무대",
-    "url": "https://youtu.be/_QVqIBtVb3Q",
-    "videoId": "_QVqIBtVb3Q",
-    "published": "2026-12-13T12:24:16Z"
+    "title": "🎄 캐럴 발라드 Vol.5 | 연말연시 새벽, 로파이 피아노 겨울 발라드 5곡 (연속 재생)",
+    "url": "https://youtu.be/m8kLbCSSpCM",
+    "videoId": "m8kLbCSSpCM",
+    "published": "2026-12-13T19:25:08Z"
    },
    "recent": [
     {
-     "title": "다시 피는 날, 우리 사이의 봄 🌸 어쿠스틱 인디 포크 20곡 · 50분 (Vol.5·완결)",
-     "url": "https://youtu.be/v9xn7Chkcx8",
-     "published": "2026-12-08T21:34:04Z"
+     "title": "🎄 캐럴 발라드 Vol.4 | 고요한 밤, 오르골·스트링 연주곡 & 허밍 5곡 (연속 재생)",
+     "url": "https://youtu.be/U2rwa6Ws3kk",
+     "published": "2026-12-13T19:21:44Z"
     },
     {
-     "title": "봄비 그친 후, 꽃보다 너 🌸 따뜻한 어쿠스틱 인디 포크 20곡 · 50분 (Vol.4)",
-     "url": "https://youtu.be/rBi81LCOxDU",
-     "published": "2026-12-08T21:32:35Z"
+     "title": "🎄 캐럴 발라드 Vol.3 | 하얀 겨울 거리, 재즈 & 소울 캐럴 5곡 (연속 재생)",
+     "url": "https://youtu.be/ZAR5nmubHOU",
+     "published": "2026-12-13T19:19:16Z"
     },
     {
-     "title": "꽃샘바람 부는 봄날 🌸 따뜻한 어쿠스틱 인디 포크 20곡 · 51분 (Vol.3)",
-     "url": "https://youtu.be/X1m6jcOxh7w",
-     "published": "2026-12-08T19:08:30Z"
+     "title": "🎄 캐럴 발라드 Vol.2 | 벽난로 앞 겨울밤 · 감성 피아노 남성 보컬 5곡 (연속 재생)",
+     "url": "https://youtu.be/3mgXfMoZBv0",
+     "published": "2026-12-13T19:15:38Z"
     }
    ],
    "stats": {
-    "subscribers": 8,
-    "videos": 32,
+    "subscribers": 11,
+    "videos": 37,
     "views": 3649
    }
   },
@@ -299,7 +299,7 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "아마존 KDP 70% 로열티 12.99달러까지 | 가격 정하기 전 체크 7가지",
+    "title": "아마존 KDP 전자책 가격, 미국 정가를 정한 뒤 다른 나라에서 확인할 것",
     "url": "https://pparkdoo.blogspot.com/2026/12/kdp-70-1299-7.html",
     "published": "2026-12-13T08:27:19Z"
    }
@@ -332,16 +332,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "456090d0d0a8204dfb82ecd49c424ef07f41b0c6",
-    "date": "2026-12-13T03:20:35Z",
-    "message": "data: 2026-12-13 12:20 KST 자동 수집(오사카)"
+    "sha": "d226d548543160708b17b93a3d4f95b0abfb2c61",
+    "date": "2026-12-13T21:20:32Z",
+    "message": "data: 2026-12-14 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-13T03:20:39Z",
+   "pushedAt": "2026-12-13T21:20:37Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-13T03:21:05Z"
+    "updatedAt": "2026-12-13T21:21:02Z"
    },
    "ok": true
   },
@@ -349,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "0ca29cbe5109af1f62d64e576c3f59de3313eb78",
-    "date": "2026-12-13T18:12:00Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-14 03:12 KST)"
+    "sha": "d99cba6eee1e3549d9f941739c43375750667f10",
+    "date": "2026-12-13T19:02:08Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-14 04:02 KST)"
    },
-   "pushedAt": "2026-12-13T18:12:01Z",
+   "pushedAt": "2026-12-13T19:02:09Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-13T18:13:01Z"
+    "updatedAt": "2026-12-13T19:05:16Z"
    },
    "ok": true
   },
@@ -426,7 +426,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "1분회화 최신 2026-12-13 14:15 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "1분회화 최신 2026-12-13 20:15 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
