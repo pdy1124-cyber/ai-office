@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-13T03:05:05Z",
- "generatedAtKst": "2026-12-13 12:05 KST",
+ "generatedAt": "2026-12-13T03:33:16Z",
+ "generatedAtKst": "2026-12-13 12:33 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-13T03:05:05Z"
+   "at": "2026-12-13T03:33:16Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T03:05:05Z"
+   "at": "2026-12-13T03:33:16Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T03:05:05Z"
+   "at": "2026-12-13T03:33:16Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-13T03:05:05Z"
+   "at": "2026-12-13T03:33:16Z"
   }
  },
  "team": [
@@ -332,16 +332,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "e9b67b5a9670d34fb52d0369b38fce46880281f6",
-    "date": "2026-12-12T21:20:32Z",
-    "message": "data: 2026-12-13 06:20 KST 자동 수집(오사카)"
+    "sha": "456090d0d0a8204dfb82ecd49c424ef07f41b0c6",
+    "date": "2026-12-13T03:20:35Z",
+    "message": "data: 2026-12-13 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-12T21:20:36Z",
+   "pushedAt": "2026-12-13T03:20:39Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-12T21:21:01Z"
+    "updatedAt": "2026-12-13T03:21:05Z"
    },
    "ok": true
   },
@@ -349,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "b54e07072de4884aa22bdd2fd326c6795c966eb4",
-    "date": "2026-12-12T21:33:45Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-13 06:33 KST)"
+    "sha": "ed70d8b9ed16dfff2944850b5e6bb21e11a52d42",
+    "date": "2026-12-13T03:05:18Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-13 12:05 KST)"
    },
-   "pushedAt": "2026-12-12T21:33:47Z",
+   "pushedAt": "2026-12-13T03:05:19Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-13T03:05:02Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-13T03:05:55Z"
    },
    "ok": true
   },
