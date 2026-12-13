@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-12T21:33:18Z",
- "generatedAtKst": "2026-12-13 06:33 KST",
+ "generatedAt": "2026-12-13T03:05:05Z",
+ "generatedAtKst": "2026-12-13 12:05 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-12T21:33:18Z"
+   "at": "2026-12-13T03:05:05Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T21:33:18Z"
+   "at": "2026-12-13T03:05:05Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-12T21:33:18Z"
+   "at": "2026-12-13T03:05:05Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-12T21:33:18Z"
+   "at": "2026-12-13T03:05:05Z"
   }
  },
  "team": [
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "이재용 회장 장녀 이원주 구글 본사 입사 (Google headquarters data scientist) #shorts",
-    "url": "https://youtu.be/z6tNnBTlfnE",
-    "videoId": "z6tNnBTlfnE",
-    "published": "2026-12-12T17:20:54Z"
+    "title": "뉴욕증시 나스닥 반등 (Nasdaq rebound) #shorts",
+    "url": "https://youtu.be/jMDuSE2oQKI",
+    "videoId": "jMDuSE2oQKI",
+    "published": "2026-12-12T22:44:45Z"
    },
    "recent": [
+    {
+     "title": "이재용 회장 장녀 이원주 구글 본사 입사 (Google headquarters data scientist) #shorts",
+     "url": "https://youtu.be/z6tNnBTlfnE",
+     "published": "2026-12-12T17:20:54Z"
+    },
     {
      "title": "강유정 후보 청문회, 배현진 의원이 따진 교통위반 기록 #Shorts",
      "url": "https://youtu.be/hVpFiLinTkk",
@@ -145,17 +150,12 @@
      "title": "한준호 장관 후보, 청문회 정회 중 문자 논란에 사과 #Shorts",
      "url": "https://youtu.be/fep3E472ATQ",
      "published": "2026-12-12T07:43:03Z"
-    },
-    {
-     "title": "조희대 탄핵 두고 한동훈·김형연 공개토론 | 12월 11일 #Shorts",
-     "url": "https://youtu.be/0fRUq_aYH34",
-     "published": "2026-12-12T07:42:06Z"
     }
    ],
    "stats": {
-    "subscribers": 46,
-    "videos": 110,
-    "views": 47465
+    "subscribers": 45,
+    "videos": 111,
+    "views": 51848
    }
   },
   {
@@ -227,7 +227,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 31,
-    "views": 3626
+    "views": 3636
    }
   },
   {
@@ -277,37 +277,14 @@
     "TwVLmWOF2cQ"
    ],
    "ok": true,
-   "source": "channel-html+oembed",
-   "note": "RSS entry 0건 — 채널 공개 목록(HTML)+watch/oEmbed 폴백",
+   "source": "rss",
    "latest": {
-    "videoId": "KJ2nh9RzPaE",
     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
     "url": "https://youtu.be/KJ2nh9RzPaE",
-    "views": 1,
-    "published": "2026-12-11T00:00:00Z",
-    "dateOnly": true
+    "videoId": "KJ2nh9RzPaE",
+    "published": "2026-12-11T19:15:27Z"
    },
    "recent": [],
-   "checked": [
-    {
-     "videoId": "KJ2nh9RzPaE",
-     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
-     "url": "https://youtu.be/KJ2nh9RzPaE",
-     "views": 1,
-     "published": "2026-12-11T00:00:00Z",
-     "dateOnly": true,
-     "listed": true
-    },
-    {
-     "videoId": "TwVLmWOF2cQ",
-     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
-     "url": "https://youtu.be/TwVLmWOF2cQ",
-     "views": 1,
-     "published": "2026-12-09T00:00:00Z",
-     "dateOnly": true,
-     "listed": false
-    }
-   ],
    "stats": {
     "subscribers": 8,
     "videos": 1,
@@ -372,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "87ccd6f12e71eba065ada25bac3798c04febaf96",
-    "date": "2026-12-12T19:10:18Z",
-    "message": "feat(v7.2.4): 열고 새로고침하면 최신 데이터 — 캐시 무력화·수동 새로고침·실시간 환율"
+    "sha": "b54e07072de4884aa22bdd2fd326c6795c966eb4",
+    "date": "2026-12-12T21:33:45Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-13 06:33 KST)"
    },
-   "pushedAt": "2026-12-12T19:10:20Z",
+   "pushedAt": "2026-12-12T21:33:47Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-12T19:11:04Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-13T03:05:02Z"
    },
    "ok": true
   },
@@ -449,7 +426,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-12 17:20 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-12 22:44 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
