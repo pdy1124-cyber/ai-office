@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-13T09:14:53Z",
- "generatedAtKst": "2026-12-13 18:14 KST",
+ "generatedAt": "2026-12-13T18:11:50Z",
+ "generatedAtKst": "2026-12-14 03:11 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-13T09:14:53Z"
+   "at": "2026-12-13T18:11:50Z"
   },
   "blog": {
-   "ok": false,
-   "okCount": 2,
+   "ok": true,
+   "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T09:14:53Z"
+   "at": "2026-12-13T18:11:50Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T09:14:53Z"
+   "at": "2026-12-13T18:11:50Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-13T09:14:53Z"
+   "at": "2026-12-13T18:11:50Z"
   }
  },
  "team": [
@@ -119,7 +119,7 @@
    "stats": {
     "subscribers": 41,
     "videos": 43,
-    "views": 37767
+    "views": 37774
    }
   },
   {
@@ -155,7 +155,7 @@
    "stats": {
     "subscribers": 45,
     "videos": 112,
-    "views": 51848
+    "views": 52548
    }
   },
   {
@@ -166,32 +166,32 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "택시에서 바로 쓰는 영어 3문장 | 주소·시간·카드 #1분회화 #Shorts",
-    "url": "https://youtu.be/214vYqcAmWs",
-    "videoId": "214vYqcAmWs",
-    "published": "2026-12-11T19:06:21Z"
+    "title": "서울 집값 96주 만에 멈췄다…그런데 전월세는 #shorts",
+    "url": "https://youtu.be/2fW3e3YRDC4",
+    "videoId": "2fW3e3YRDC4",
+    "published": "2026-12-13T14:15:03Z"
    },
    "recent": [
     {
-     "title": "환전할 때 바로 쓰는 영어 3문장: 환전소, 환율, 작은 지폐",
-     "url": "https://youtu.be/IepVEH3j-3Y",
-     "published": "2026-12-09T01:48:06Z"
+     "title": "이상민 14일 대법원 선고…계엄 첫 확정판결 #shorts",
+     "url": "https://youtu.be/VB5_5VVkO1E",
+     "published": "2026-12-13T14:07:36Z"
     },
     {
-     "title": "지하철에서 바로 쓰는 영어 3문장: 몇 정거장, 환승, 출구",
-     "url": "https://youtu.be/jzGE72ilK2U",
-     "published": "2026-12-08T20:36:18Z"
+     "title": "국민의힘 총공세…보이콧·서명운동·헌재 압박 #shorts",
+     "url": "https://youtu.be/ieD8EClZKWA",
+     "published": "2026-12-13T14:01:09Z"
     },
     {
-     "title": "호텔 에어컨 고장 났을 때 영어 3문장 | 직원 부르기·방 바꾸기 #shorts",
-     "url": "https://youtu.be/dVo7d_4tdD4",
-     "published": "2026-12-06T21:46:02Z"
+     "title": "\"우회 파병\" 두 글자에 대통령이 나섰다 #shorts",
+     "url": "https://youtu.be/UAG9D2yKFws",
+     "published": "2026-12-13T13:51:00Z"
     }
    ],
    "stats": {
     "subscribers": 7,
-    "videos": 17,
-    "views": 5432
+    "videos": 27,
+    "views": 5433
    }
   },
   {
@@ -202,12 +202,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "다시 피는 날, 우리 사이의 봄 🌸 어쿠스틱 인디 포크 20곡 · 50분 (Vol.5·완결)",
-    "url": "https://youtu.be/v9xn7Chkcx8",
-    "videoId": "v9xn7Chkcx8",
-    "published": "2026-12-08T21:34:04Z"
+    "title": "산타의 크리스마스 무대",
+    "url": "https://youtu.be/_QVqIBtVb3Q",
+    "videoId": "_QVqIBtVb3Q",
+    "published": "2026-12-13T12:24:16Z"
    },
    "recent": [
+    {
+     "title": "다시 피는 날, 우리 사이의 봄 🌸 어쿠스틱 인디 포크 20곡 · 50분 (Vol.5·완결)",
+     "url": "https://youtu.be/v9xn7Chkcx8",
+     "published": "2026-12-08T21:34:04Z"
+    },
     {
      "title": "봄비 그친 후, 꽃보다 너 🌸 따뜻한 어쿠스틱 인디 포크 20곡 · 50분 (Vol.4)",
      "url": "https://youtu.be/rBi81LCOxDU",
@@ -217,17 +222,12 @@
      "title": "꽃샘바람 부는 봄날 🌸 따뜻한 어쿠스틱 인디 포크 20곡 · 51분 (Vol.3)",
      "url": "https://youtu.be/X1m6jcOxh7w",
      "published": "2026-12-08T19:08:30Z"
-    },
-    {
-     "title": "봄이 오는 소리 🌸 따뜻한 어쿠스틱 인디 포크 20곡 · 50분 (Vol.2)",
-     "url": "https://youtu.be/5bLEgQr6jv8",
-     "published": "2026-12-08T19:07:57Z"
     }
    ],
    "stats": {
     "subscribers": 7,
-    "videos": 31,
-    "views": 3646
+    "videos": 32,
+    "views": 3649
    }
   },
   {
@@ -308,14 +308,12 @@
    "name": "티스토리",
    "url": "https://pdy1124.tistory.com",
    "feed": "https://pdy1124.tistory.com/rss",
-   "ok": false,
+   "ok": true,
    "latest": {
     "title": "[공지] 메타 뮤즈 초대코드 HD2ZX4 안내",
     "url": "https://pdy1124.tistory.com/notice/126",
     "published": "2026-12-12T02:23:46Z"
-   },
-   "stale": true,
-   "error": "<urlopen error timed out>"
+   }
   },
   {
    "name": "네이버",
@@ -351,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "1c4a8975e681baca615a04cd6725acb915cffb30",
-    "date": "2026-12-13T06:48:39Z",
-    "message": "docs(parklab): 무료 와이파이 개인정보처리방침에 NEARBY_WIFI_DEVICES(neverForLocation) 권한 설명 추가"
+    "sha": "e5885fa18b4f5b34e68f808414bd521998f07cca",
+    "date": "2026-12-13T09:15:56Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-13 18:15 KST)"
    },
-   "pushedAt": "2026-12-13T06:48:41Z",
+   "pushedAt": "2026-12-13T09:15:57Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-13T09:14:45Z"
+    "updatedAt": "2026-12-13T18:11:47Z"
    },
    "ok": true
   },
@@ -395,8 +393,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
@@ -428,7 +426,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-13 08:35 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "1분회화 최신 2026-12-13 14:15 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
