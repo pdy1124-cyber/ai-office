@@ -194,6 +194,140 @@ footer a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
 .muse-body{margin:0;padding:12px 13px;font-family:inherit;font-size:12.5px;line-height:1.62;color:var(--ink2);
   background:transparent;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:430px){ .nt-go{display:none} }
+
+/* >>> TEMPLATE DESIGN LAYER (Linear · VoltAgent/awesome-design-md) >>> */
+/* ════════════════════════════════════════════════════════════════════════
+   2026-12-14 · TEMPLATE DESIGN LAYER — Linear
+   원본: VoltAgent/awesome-design-md · design-md/linear.app/DESIGN.md
+   적용 대상: 현황판(index.html)의 DESIGN.md를 같은 사이트의 웹 템플릿
+             (links.html · deals.html)에 맞춘 축약본.
+   원칙은 동일하다 — 평평한 캔버스 #010102, 서페이스 #0f1011/#141516,
+   1px 헤어라인 #23252a·#34343a, 라벤더 #5e6ad2 하나, 그림자 없음,
+   8px/12px 반경, 숫자 tabular. 브랜드 배지(유튜브·네이버·인스타)는
+   '도착지 식별색'이라 색은 남기고 그라디언트만 단색으로 편다.
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --canvas:#010102;
+  --surface-1:#0f1011;
+  --surface-2:#141516;
+  --surface-3:#18191a;
+  --hairline:#23252a;
+  --hairline-strong:#34343a;
+  --ink-1:#f7f8f8;
+  --ink-2:#d0d6e0;
+  --ink-3:#8a8f98;
+  --ink-4:#7d838d;
+  --accent:#5e6ad2;
+  --accent-hi:#828fff;
+  --mono:ui-monospace,SFMono-Regular,Menlo,"JetBrains Mono",monospace;
+
+  /* 기존 토큰 재정의 */
+  --bg:var(--canvas);
+  --bg2:#08090a;
+  --ink:var(--ink-1);
+  --ink2:var(--ink-2);
+  --mute:var(--ink-3);
+  --line:var(--hairline);
+  --line2:var(--hairline-strong);
+  --card:var(--surface-1);
+  --shadow:0 1px 2px rgba(0,0,0,.65);
+  --r:12px;
+  --r2:12px;
+}
+
+body{
+  background:var(--canvas);
+  color:var(--ink-1);
+  letter-spacing:-.012em;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(94,106,210,.45);color:#fff}
+:focus-visible{outline:2px solid rgba(94,106,210,.65);outline-offset:3px;border-radius:8px}
+h1,h2,h3{letter-spacing:-.022em}
+h1{font-weight:600}
+
+/* 링크 카드 — 그림자·블러 없이 헤어라인 한 줄 */
+.card{
+  background:var(--surface-1);
+  border:1px solid var(--hairline);
+  border-radius:12px;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.card+.card{margin-top:8px}
+a.card:active{border-color:var(--hairline-strong);background:var(--surface-2)}
+.card.is-soon .soon{border-color:var(--hairline-strong);color:var(--ink-4)}
+
+/* 브랜드 배지 — 색은 유지, 그라디언트만 단색 */
+.badge{border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.badge.yt{background:#ff4b4b;color:#fff}
+.badge.ig{background:#ee2a7b;color:#fff}
+.badge.th{background:#2a2d31;color:#fff}
+.badge.tk{background:#25f4ee;color:#06090f}
+.badge.nv{background:#03c75a;color:#fff}
+.badge.tool{background:var(--accent);color:#fff}
+
+/* 타이포 */
+.meta .t{font-weight:600;letter-spacing:-.014em}
+.meta .d{color:var(--ink-3)}
+.go{color:var(--ink-4)}
+.sec-h h2{font-weight:600;letter-spacing:-.014em}
+.sec-h .n{color:var(--ink-4)}
+.hero .sub{color:var(--ink-2)}
+.hero .handle{color:var(--ink-4)}
+footer{color:var(--ink-4)}
+footer a{color:var(--ink-2)}
+
+/* 칩·버튼 */
+.chip{background:var(--surface-1);border:1px solid var(--hairline);color:var(--ink-2);border-radius:999px}
+.btn{background:var(--surface-1);border:1px solid var(--hairline-strong);border-radius:8px;color:var(--ink-1);font-weight:500}
+.btn.primary{background:var(--accent);border:0;color:#fff;box-shadow:none;font-weight:600}
+.avatar{background:var(--surface-2);color:#c3c9ff;box-shadow:inset 0 0 0 1px var(--hairline-strong);font-weight:600}
+
+/* 공지 바(뮤즈 초대 · 피클 본캐) */
+.ntbar{
+  background:var(--surface-1);border:1px solid var(--hairline);
+  border-radius:12px;box-shadow:none;position:relative;padding-left:15px;
+}
+.ntbar.muse,.ntbar.pickle{background:var(--surface-1);border-color:var(--hairline)}
+.ntbar::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--hairline-strong)}
+.ntbar.muse::before{background:#ffb347}
+.ntbar.pickle::before{background:#37e0c6}
+.nt-txt b{color:var(--ink-1);font-weight:600}
+.nt-code{
+  font-family:var(--mono);font-weight:600;letter-spacing:.08em;
+  background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.32);color:#ffd98a;border-radius:6px;
+}
+.nt-ev{
+  font-family:var(--mono);font-weight:600;letter-spacing:.02em;
+  background:rgba(55,224,198,.12);border:1px solid rgba(55,224,198,.30);color:#8ff2de;
+}
+.nt-go{color:var(--ink-4)}
+.nt-cp{background:var(--surface-2);border:1px solid var(--hairline-strong);color:var(--ink-2);border-radius:8px;font-weight:500}
+.pkban{background:var(--surface-1);border:1px solid var(--hairline);border-radius:12px;box-shadow:none}
+.pkban-k{color:#9fe9dc;font-weight:600;letter-spacing:.08em}
+.pkban h2{font-weight:600}
+.pkban-d{color:var(--ink-3)}
+.pkban-go{background:var(--accent);color:#fff;border-radius:8px;font-weight:600}
+.muse-share{background:var(--surface-1);border:1px solid var(--hairline);border-radius:12px}
+.muse-share-h{color:var(--ink-4);border-bottom:1px solid var(--hairline)}
+.muse-cp{background:var(--surface-2);border:1px solid var(--hairline-strong);color:var(--ink-2);border-radius:8px;font-weight:500}
+.muse-body{color:var(--ink-2)}
+
+/* 제휴·환율 카드 */
+.aff .card{background:var(--surface-1);border-color:rgba(255,209,102,.24)}
+.aff-note{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px;color:var(--ink-3)}
+.aff-note b{color:var(--ink-2);font-weight:600}
+.fx{background:var(--surface-1);border:1px solid var(--hairline);border-radius:12px}
+.fx-v,.fx-s,.fx-k{font-variant-numeric:tabular-nums}
+.screen-stamp{color:var(--ink-4)}
+.rfbtn{border-radius:999px}
+.hero{box-shadow:none}
+.toast{background:var(--surface-3);border:1px solid var(--hairline-strong);color:#fff}
+
+/* <<< TEMPLATE DESIGN LAYER <<< */
 </style>
 </head>
 <body>

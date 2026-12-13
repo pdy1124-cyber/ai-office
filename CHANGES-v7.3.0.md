@@ -42,9 +42,22 @@
   - 콘솔 에러 0 · HTTP 4xx/5xx 0 · 문서 가로 넘침 0 (1440px / 390px)
 - `_tools/auto_update.py`는 손대지 않았습니다(데이터 JSON 스키마·마크업 id 불변).
 
-## 4. 파일
+## 4. 웹 템플릿(링크 허브 · 특가 허브)
+
+`links.html` · `deals.html`에도 같은 시스템의 축약 레이어를 넣었습니다(`_dev/design/template_layer.css`).
+
+- 캔버스 `#010102`, 카드 `surface-1` + 헤어라인 12px, 그림자·블러 제거, `--r` 21/18 → 12.
+- 브랜드 배지(유튜브·네이버·인스타·스레드·틱톡·블로거·티스토리)는 **도착지 식별색**이라 색은 유지하고 그라디언트만 단색으로 펐습니다.
+- 공지 바(뮤즈 초대·피클 본캐)는 현황판과 같은 좌측 2px 색 룰 + 헤어라인 카드로 통일.
+- **쿠팡 골드박스 히어로는 그대로** — 대표 수익 CTA라 색 강조를 유지하고 바깥 오렌지 글로우만 걷어냈습니다.
+- 검증: 링크 31/17개·카드 27/15개·href 문자열 동일(링크 대상 불변), 1440/390 가로 넘침 0, 콘솔·404 0 — 32/32 PASS (`_dev/design/verify_subpages.py`).
+
+## 5. 파일
 
 - `index.html` — 디자인 레이어 삽입, 버전·title·og 갱신, footer 이력 1건 추가
+- `links.html` · `deals.html` — 템플릿 레이어 삽입
 - `_dev/design/design_layer.css` — 적용한 디자인 레이어 원본(재삽입용)
 - `_dev/design/apply_layer.py` — 레이어 삽입 스크립트(중복 삽입 방지)
+- `_dev/design/template_layer.css` · `apply_template.py` — 링크·특가 허브용 축약 레이어와 삽입 스크립트
+- `_dev/design/verify_subpages.py` — 링크·특가 허브 검증
 - `_dev/design/verify_func.py` · `metrics.py` · `compare_text.py` · `scanshots.py` — 회귀·시각 검증 스크립트

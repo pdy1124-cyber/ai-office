@@ -37,5 +37,6 @@
 
 - 실제 CSS: `index.html`의 `<style>` 끝, `/* >>> DESIGN SYSTEM LAYER (Linear · VoltAgent/awesome-design-md) >>> */` … `/* <<< DESIGN SYSTEM LAYER <<< */` 블록.
 - 원본·재삽입: `_dev/design/design_layer.css` 를 고친 뒤 `python3 _dev/design/apply_layer.py` (중복 삽입 방지).
+- 웹 템플릿(`links.html` · `deals.html`): `_dev/design/template_layer.css` 를 고친 뒤 `python3 _dev/design/apply_template.py`. 같은 토큰의 축약본이며, 브랜드 배지는 색만 유지하고 그라디언트를 편다.
 - 검증: `_dev/design/verify_func.py`(기능 56체크) · `metrics.py`/`compare_text.py`(적용 전후 개수·텍스트 diff) · `scanshots.py`(390/1440 스크린샷).
 - 이력: `CHANGES-v7.3.0.md`.
