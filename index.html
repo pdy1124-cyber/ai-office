@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Park Lab AI Office v7.2.3 · 뮤즈 초대코드 HD2ZX4 · 피클 본캐 초대 · 정본 v1.6.74</title>
-<meta name="description" content="Park Lab AI Office v7.2.3 (2026-12-13) — 최상단에 뮤즈(Muse) 초대코드 HD2ZX4 공지와 피클 초대 링크(12/16까지 2배 이벤트). 유튜브 6채널(골프랩·꿀팁랩·1분회화·사운드랩·빳찌와 친구들·드라뮤비 @dramovie_kr) 성장 지표·검수 기준(CTR 5%·30초 지속률 60%·제목/썸네일 3안·주제 일관성 80%·시리즈화·2027-02 8,000시간 목표)과 6채널 실측표(data/live-status.json 자동 갱신), 정본 v1.6.74, 일부공개 전면 금지·3플랫폼 동시 업로드, 결재라인, 잠금 팀 피드를 한 화면에 보여주는 팀 대시보드.">
+<title>Park Lab AI Office v7.3.0 · 뮤즈 초대코드 HD2ZX4 · 피클 본캐 초대 · 정본 v1.6.74</title>
+<meta name="description" content="Park Lab AI Office v7.3.0 (2026-12-14) · Linear DESIGN.md 기반 디자인 시스템 적용 — 최상단에 뮤즈(Muse) 초대코드 HD2ZX4 공지와 피클 초대 링크(12/16까지 2배 이벤트). 유튜브 6채널(골프랩·꿀팁랩·1분회화·사운드랩·빳찌와 친구들·드라뮤비 @dramovie_kr) 성장 지표·검수 기준(CTR 5%·30초 지속률 60%·제목/썸네일 3안·주제 일관성 80%·시리즈화·2027-02 8,000시간 목표)과 6채널 실측표(data/live-status.json 자동 갱신), 정본 v1.6.74, 일부공개 전면 금지·3플랫폼 동시 업로드, 결재라인, 잠금 팀 피드를 한 화면에 보여주는 팀 대시보드.">
 <meta name="theme-color" content="#06090f">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta property="og:title" content="Park Lab AI Office v7.2.3 · 뮤즈 초대코드 HD2ZX4 · 피클 본캐 초대 · 정본 v1.6.74">
+<meta property="og:title" content="Park Lab AI Office v7.3.0 · 뮤즈 초대코드 HD2ZX4 · 피클 본캐 초대 · 정본 v1.6.74">
 <meta property="og:description" content="유튜브 6채널 성장 지표와 검수 기준, 6채널 실측표는 data/live-status.json 자동 갱신(06:30·12:30·20:30 KST)으로 매번 새로 그립니다 — 정본 v1.6.74, 일부공개 전면 금지·틱톡·인스타·페북 동시 업로드, 최종 검수는 뿌이 검수 필수 → 피클 담당 확인 — Park Lab 팀 대시보드.">
 <meta property="og:image" content="assets/golf_bg_v5.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='.6' stop-color='%2337e0c6'/%3E%3Cstop offset='1' stop-color='%23b18cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Crect x='7' y='10' width='18' height='13' rx='2' fill='url(%23g)'/%3E%3Crect x='9' y='13' width='14' height='7' rx='1' fill='%230a1020' opacity='.55'/%3E%3C/svg%3E">
@@ -2317,6 +2317,533 @@ body.light #corpFeed .vip-in[readonly]{color:#0b6b47;background:#f4fbf8}
   border:1px solid rgba(255,209,102,.55);background:rgba(255,209,102,.15);color:#ffe7bd;font:inherit;font-size:11.5px;font-weight:800}
 .nt-cp:active{transform:scale(.98)}
 @media (max-width:560px){ .nt-go{display:none} .ntbar-link{font-size:12.5px} }
+
+
+
+
+
+/* >>> DESIGN SYSTEM LAYER (Linear · VoltAgent/awesome-design-md) >>> */
+
+/* ════════════════════════════════════════════════════════════════════════
+   2026-12-14 · DESIGN SYSTEM LAYER — Linear
+   원본: VoltAgent/awesome-design-md · design-md/linear.app/DESIGN.md
+        (name: Linear-design-analysis, version alpha)
+
+   적용 원칙
+   1) 캔버스는 #010102 — 푸른 기운이 도는 가장 깊은 검정. 대기 그라디언트 없음.
+   2) 위계는 그림자가 아니라 서페이스 사다리로 만든다.
+      canvas #010102 → surface-1 #0f1011 → surface-2 #141516 → surface-3 #18191a
+   3) 테두리는 헤어라인 #23252a / #34343a. 1px, 장식 없음.
+   4) 라벤더 블루 #5e6ad2 하나만 강조색. 나머지 색은 '기능'일 때만
+      (채널·담당 구분, 대기/완료 상태) 작은 점·아이콘·2px 룰로만 쓴다.
+   5) 숫자는 tabular-nums + 모노, 라벨은 12px 이하 + 헤어라인.
+   6) 반경: 카드 12px · 패널 16px · 버튼/입력 8px · 배지 999px.
+   ※ 라이트 테마(body.light)는 기존 규칙을 그대로 두고, 이 레이어는
+      단일 클래스 선택자 위주라 body.light 규칙(명시도 우위)이 계속 이긴다.
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  /* ── Linear 토큰 ── */
+  --canvas:#010102;
+  --surface-1:#0f1011;
+  --surface-2:#141516;
+  --surface-3:#18191a;
+  --surface-4:#191a1b;
+  --hairline:#23252a;
+  --hairline-strong:#34343a;
+  --ink-1:#f7f8f8;
+  --ink-2:#d0d6e0;
+  --ink-3:#8a8f98;
+  --ink-4:#7d838d;
+  --accent:#5e6ad2;
+  --accent-hi:#828fff;
+  --accent-lo:#5e69d1;
+  --ok-solid:#27a644;
+  --mono:ui-monospace,SFMono-Regular,Menlo,"JetBrains Mono","Cascadia Mono",monospace;
+
+  /* ── 기존 토큰 재정의(전 구간 전파) ── */
+  --bg:var(--canvas);
+  --bg2:#08090a;
+  --ink:var(--ink-1);
+  --ink2:var(--ink-2);
+  --mute:var(--ink-3);
+  --mute2:var(--ink-4);
+  --line:var(--hairline);
+  --line2:var(--hairline-strong);
+  --glass:var(--surface-1);
+  --shadow:0 1px 2px rgba(0,0,0,.65);
+  --r:12px;
+  --r2:12px;
+}
+
+/* ══════════ 1. 캔버스 · 타이포 기본 ══════════ */
+body{
+  background:var(--canvas);
+  color:var(--ink-1);
+  letter-spacing:-.012em;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(94,106,210,.45);color:#fff}
+:focus-visible{outline:2px solid rgba(94,106,210,.65);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{letter-spacing:-.022em}
+a{text-underline-offset:2px}
+
+.wrap{max-width:1440px}
+
+/* 브랜드 — 그라디언트 워드마크 대신 잉크 + 라벤더 마크 */
+.mark{
+  background:var(--surface-2);
+  border:1px solid var(--hairline-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.brand h1{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.brand h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:#aab2ff;font-weight:600}
+.brand p{color:var(--ink-4);font-size:11.5px}
+
+/* ══════════ 2. 상단 공지 바 (뮤즈 초대 · 피클 초대) ══════════ */
+.ntbar{
+  background:var(--surface-1);
+  border:1px solid var(--hairline);
+  box-shadow:none;
+  border-radius:12px;
+  position:relative;
+  padding-left:15px;
+}
+.ntbar::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--hairline-strong)}
+.ntbar.muse::before{background:#ffb347}
+.ntbar.pickle::before{background:#37e0c6}
+.ntbar.muse,.ntbar.pickle{background:var(--surface-1);border-color:var(--hairline)}
+.ntbar-link{font-size:12.5px;color:var(--ink-2)}
+.nt-txt b{color:var(--ink-1);font-weight:600}
+.nt-code{
+  font-family:var(--mono);font-weight:600;letter-spacing:.08em;
+  color:#ffd98a;background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.32);
+  padding:2px 7px;border-radius:6px;
+}
+.nt-ev{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.02em;
+  color:#8ff2de;background:rgba(55,224,198,.12);border:1px solid rgba(55,224,198,.3);
+  padding:2px 7px;border-radius:999px;
+}
+.nt-go{color:var(--ink-4);font-size:11px}
+.nt-cp{
+  background:var(--surface-2);border:1px solid var(--hairline-strong);color:var(--ink-2);
+  border-radius:8px;font-size:11px;font-weight:600;
+}
+.nt-cp:hover{background:var(--surface-3);color:#fff}
+
+/* ══════════ 3. 서페이스 사다리 — 모든 카드/패널의 바탕을 평평하게 ══════════ */
+.panel,.quick,.prev,.appr,.flow,.kpi,.card,.tl,.stack,.lockbox,
+.prev-grid .pcard,.arow,.fstep,.ditem,.feed-row,.op,.gx-real,.gx-step,.pv-kv div,.pv-det{
+  background:var(--surface-1);
+  border:1px solid var(--hairline);
+  box-shadow:none;
+}
+.quick,.prev,.appr,.flow,.panel,.lockbox{box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.modal-card{
+  background:var(--surface-1);
+  border:1px solid var(--hairline-strong);
+  box-shadow:0 24px 64px -28px rgba(0,0,0,.92);
+  border-radius:12px;
+}
+/* 장식용 상단 그라디언트 룰 → 헤어라인 또는 짧은 강조 룰로 */
+.panel::before{height:1px;background:var(--hairline);opacity:1}
+.card::before{background:var(--hairline)}
+.kpi::before{width:34px;height:2px;border-radius:2px;background:var(--kc,#5e6ad2);opacity:1}
+.prev.pv-flash{box-shadow:0 0 0 1px rgba(55,224,198,.7)}
+.lockbox.flash{box-shadow:0 0 0 1px rgba(177,140,255,.7)}
+
+/* 공통 내부 보더 — rgba 잔재를 헤어라인으로 통일 */
+.qg+.qg,.flow-note,.modal-h,.modal-f,.pv-tbl th,.feed-row,.op{border-color:var(--hairline)}
+
+/* ══════════ 4. 섹션 헤더 · 라벨(eyebrow) ══════════ */
+.quick-h h2,.prev-h h2,.appr-h h2,.flow-h h2,.lock-h h2,.kpiwrap-h b,.gx-h h2{
+  font-size:13px;font-weight:600;letter-spacing:-.012em;color:var(--ink-1);
+}
+.quick-h p,.prev-h p,.appr-h p,.flow-h p,.lock-h p{color:var(--ink-4);font-size:11px;line-height:1.5}
+.board-h h2{
+  font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;
+}
+.board-h span{font-size:10.5px;color:var(--ink-4)}
+.qg-h{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--ink-3)}
+.qg-h b{
+  font-size:10px;font-weight:600;letter-spacing:0;padding:1px 6px;border-radius:4px;
+  background:var(--surface-2);border:1px solid var(--hairline);color:var(--ink-2);
+}
+.kpiwrap-h span{font-size:10.5px;color:var(--ink-4)}
+.gx-ver,.gx-h p,.gx-h p b,.gx-h p a{color:var(--ink-3)}
+
+/* ══════════ 5. 배지 · 태그 · 상태 필 (Linear status badge) ══════════ */
+.tag{
+  font-size:10px;font-weight:500;letter-spacing:0;padding:2px 8px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--hairline);color:var(--ink-3);
+}
+.tag.warn{background:rgba(255,209,102,.10);border-color:rgba(255,209,102,.30);color:#ffd98a}
+.lock-badge{
+  font-size:10px;font-weight:500;color:#cfc6ff;padding:2px 8px;border-radius:999px;
+  background:rgba(177,140,255,.10);border:1px solid rgba(177,140,255,.30);
+}
+.ql .qst{
+  font-size:9.5px;font-weight:500;padding:1px 6px;border-radius:999px;
+  background:rgba(74,222,128,.10);border:1px solid rgba(74,222,128,.26);color:#a8f3c9;
+}
+.ql .qst.off{background:var(--surface-2);border-color:var(--hairline);color:var(--ink-4)}
+.pc-own,.pc-ch,.pc-hot,.pc-dec,.pb,.dchip,.gx-flag{font-weight:500;letter-spacing:.01em}
+.pc-own{font-weight:600}
+.pc-ch{color:#a9c8ee;background:rgba(90,162,255,.10);border:1px solid rgba(90,162,255,.24);border-radius:4px}
+.pb{border-radius:4px;font-size:8.5px}
+.pb.ok{color:#a8f3c9;background:rgba(39,166,68,.12);border-color:rgba(39,166,68,.32)}
+.pb.wait{color:#ffd98a;background:rgba(255,209,102,.10);border-color:rgba(255,209,102,.28)}
+.pb.bad{color:#ffb3b3;background:rgba(255,122,122,.10);border-color:rgba(255,122,122,.28)}
+.arow .dchip,.arow .dchip.wait,.arow .dchip.revise,.arow .dchip.hold{border-radius:4px}
+.pchip,.ptab,.chip,.pill{border-radius:999px}
+
+/* ══════════ 6. 버튼 — 8px 반경, 라벤더 1색 ══════════ */
+.btn,.dbtn,.vip-btn,.vip-mini,.nt-cp,.modal-x,.pcopy,.lock-form button{
+  border-radius:8px;font-weight:500;box-shadow:none;
+}
+.btn{
+  background:var(--surface-2);border:1px solid var(--hairline-strong);
+  color:var(--ink-1);font-size:12px;padding:7px 12px;
+}
+.btn:hover{background:var(--surface-3);border-color:#3e3e44;color:#fff}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.on:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:#0b0c1a}
+.btn.ghost{background:var(--canvas);border-color:var(--hairline-strong);color:var(--ink-2)}
+.btn.ok{background:rgba(39,166,68,.14);border-color:rgba(39,166,68,.34);color:#b9f0c8}
+.btn.ok:hover{background:rgba(39,166,68,.24);border-color:rgba(39,166,68,.5);color:#e6ffee}
+.btn.alt{background:rgba(255,209,102,.10);border-color:rgba(255,209,102,.28);color:#ffd98a}
+.btn.alt:hover{background:rgba(255,209,102,.18);border-color:rgba(255,209,102,.45);color:#fff0c9}
+.ptab.on,.pchip.on{background:var(--surface-3);color:#fff;border-color:var(--hairline-strong);box-shadow:none}
+.ptab.on b,.pchip.on b{background:rgba(255,255,255,.14);color:#fff}
+.ptab.on:hover,.pchip.on:hover{color:#fff}
+.chip{background:var(--surface-1);border:1px solid var(--hairline);color:var(--ink-2);font-weight:500}
+.chip:hover{background:var(--surface-2);border-color:var(--hairline-strong);color:#fff;transform:none}
+.chip.on{background:var(--surface-3);box-shadow:0 0 0 1px var(--c);color:#fff}
+.chip i{box-shadow:0 0 0 1.5px var(--c)}
+.pill{background:var(--surface-1);border:1px solid var(--hairline);color:var(--ink-2);font-weight:500;font-size:11.5px}
+.pill b{color:#fff;font-weight:600}
+.pill.live{background:rgba(39,166,68,.10);border-color:rgba(39,166,68,.28);color:#c9f7d6}
+.pill.live i{box-shadow:none}
+.pill.clock b{color:#9fe9dc}
+.pill.drive{background:rgba(90,162,255,.08);border-color:rgba(90,162,255,.24);color:#bcd8ff}
+.theme-toggle:hover{background:var(--surface-2);border-color:var(--hairline-strong);color:#fff}
+
+/* 상단 요약 스트립 — 색은 2px 룰과 아이콘에만 */
+.tl{transition:border-color .16s ease,background .16s ease}
+.tl:hover,.tl:focus-visible{background:var(--surface-2);border-color:var(--hairline-strong);transform:none}
+.tl .ico{background:transparent;box-shadow:none;border:1px solid var(--hairline-strong);color:var(--tc,var(--ink-2));font-size:11px}
+.tl.warn{border-color:var(--hairline)}
+.tl.lock{background:var(--surface-1);border-color:var(--hairline)}
+.tl b{font-size:12.5px;font-weight:600;letter-spacing:-.012em;color:var(--ink-1)}
+.tl b i{font-size:9.5px;font-weight:500;color:var(--ink-4)}
+.tl em{font-size:9.5px;font-weight:400;color:var(--ink-4)}
+
+/* ══════════ 7. 바로가기 타일 · 링크 목록 ══════════ */
+.ql{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px;transition:border-color .16s ease,background .16s ease}
+.ql:hover,.ql:focus-visible{background:var(--surface-2);border-color:var(--hairline-strong);box-shadow:none;transform:none}
+.ql .ico{background:transparent;box-shadow:none;border:1px solid var(--hairline-strong);border-radius:6px;color:var(--qc);font-size:11px}
+.ql b{font-size:12px;font-weight:500;color:var(--ink-1)}
+.ql em{font-size:10px;color:var(--ink-4)}
+.ql .go{color:var(--ink-4);font-weight:500;opacity:1}
+.ql:hover .go{color:var(--qc)}
+.ql.soon{background:var(--canvas);border-style:dashed;border-color:var(--hairline-strong)}
+.ql.off{background:var(--canvas);border-style:dashed;border-color:var(--hairline)}
+
+/* ══════════ 8. 무대 프레임 — 제품 스크린샷 패널처럼 ══════════ */
+.scene{
+  border-radius:16px;
+  border:1px solid var(--hairline-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  background:#07080a;
+}
+.scene .bg{filter:saturate(1.02) contrast(1.03) brightness(.98)}
+.hud,.hint,.ceo{
+  background:rgba(10,11,12,.86);
+  border:1px solid var(--hairline-strong);
+  box-shadow:none;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.hud{border-radius:10px}
+.hint{border-radius:999px;color:var(--ink-2)}
+.hud .k{color:var(--ink-2);font-weight:600}
+.hud b{color:#fff;font-weight:500}
+.hud .drivechip{background:rgba(90,162,255,.10);border-color:rgba(90,162,255,.26);border-radius:4px;font-weight:500}
+.ceo{border-color:var(--hairline-strong)}
+.ceo .ceo-k{color:#ffd88a;font-weight:600;letter-spacing:.1em}
+.ceo b{font-weight:600}
+.ceo-stamp{color:#8ef0b8;border-color:rgba(142,240,184,.85);background:rgba(8,20,14,.92)}
+.w-name{background:rgba(10,11,12,.86);border:1px solid var(--hairline-strong);box-shadow:none;font-weight:500}
+.w-st,.w-bubble{background:rgba(10,11,12,.9);border:1px solid var(--hairline-strong);box-shadow:none}
+.w-st{font-weight:500;color:var(--ink-2)}
+.w-st.busy{color:#ffd98a;border-color:rgba(255,209,102,.34);background:rgba(40,32,12,.85)}
+.w-st.ok{color:#b4f7cf;border-color:rgba(39,166,68,.4);background:rgba(12,34,22,.85)}
+.w-ava{border-radius:12px;border:1px solid var(--hairline-strong);box-shadow:0 0 0 2px rgba(7,8,10,.9),0 0 0 3px var(--c)}
+.w-bubble::after{background:rgba(14,15,17,.95);border-right-color:var(--hairline-strong);border-bottom-color:var(--hairline-strong)}
+.w-doc{background:rgba(14,15,17,.95);border-color:var(--hairline-strong);box-shadow:none;border-radius:6px}
+.w-doc b{font-weight:500;color:var(--ink-2)}
+
+/* ══════════ 9. 표 — 헤어라인 행 · tabular 숫자 ══════════ */
+.gx-tab,.pv-tbl{font-variant-numeric:tabular-nums}
+.pv-tbl th{
+  background:var(--surface-2);color:var(--ink-3);font-size:8.5px;font-weight:600;letter-spacing:.08em;
+  border-bottom:1px solid var(--hairline-strong);text-transform:uppercase;
+}
+.pv-tbl td{border-bottom:1px solid var(--hairline);color:var(--ink-2)}
+.pv-tbl td.n{color:#b8c0ff;font-weight:600}
+.pv-tbl tr:last-child td{border-bottom:0}
+
+/* ══════════ 10. 성장 지표 보고서 — 어두운 서페이스로 통일 ══════════ */
+body:not(.light) .gx-root{
+  background:var(--surface-1);
+  color:var(--ink-1);
+  border:1px solid var(--hairline);
+  border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+body:not(.light) .gx-h h2{color:var(--ink-1)}
+body:not(.light) .gx-h p{color:var(--ink-3)}
+body:not(.light) .gx-h p a{color:var(--accent-hi)}
+body:not(.light) .gx-h p b{color:var(--ink-2)}
+body:not(.light) .gx-ver{color:var(--ink-4)}
+body:not(.light) .gx-card{background:var(--surface-2);border:1px solid var(--hairline);border-radius:12px}
+body:not(.light) .gx-k{color:var(--ink-4);letter-spacing:.1em}
+body:not(.light) .gx-card h3{color:var(--ink-1);font-weight:600}
+body:not(.light) .gx-v{color:#fff;font-weight:600;letter-spacing:-.02em}
+body:not(.light) .gx-v small{color:var(--ink-3);font-weight:500}
+body:not(.light) .gx-card p{color:var(--ink-3)}
+body:not(.light) .gx-card p b{color:var(--ink-2)}
+body:not(.light) .gx-t{border-top:1px solid var(--hairline);color:var(--ink-4)}
+body:not(.light) .gx-flag.now{background:rgba(94,106,210,.16);color:#b8c0ff;border:1px solid rgba(94,106,210,.34)}
+body:not(.light) .gx-flag.wait{background:rgba(255,209,102,.10);color:#ffd98a;border:1px solid rgba(255,209,102,.28)}
+body:not(.light) .gx-flag.goal{background:rgba(39,166,68,.12);color:#a8f3c9;border:1px solid rgba(39,166,68,.3)}
+body:not(.light) .gx-real{background:var(--surface-1);border:1px solid var(--hairline);border-radius:12px}
+body:not(.light) .gx-real h3{color:var(--ink-1);border-bottom:1px solid var(--hairline);font-weight:600}
+body:not(.light) .gx-real h3 em{color:var(--ink-4);font-weight:500}
+body:not(.light) .gx-tab th{
+  background:var(--surface-2);color:var(--ink-3);font-weight:600;letter-spacing:.08em;
+  border-bottom:1px solid var(--hairline-strong);font-size:9.5px;
+}
+body:not(.light) .gx-tab td{border-bottom:1px solid var(--hairline);color:var(--ink-2)}
+body:not(.light) .gx-tab td b{color:#fff;font-weight:600}
+body:not(.light) .gx-tab td:first-child span{color:var(--ink-4)}
+body:not(.light) .gx-tab tbody tr:hover td{background:var(--surface-2)}
+body:not(.light) .gx-tab tfoot td{background:var(--surface-2);color:#fff;border-bottom:0;font-weight:600}
+body:not(.light) .gx-note{background:var(--surface-2);border-top:1px solid var(--hairline);color:var(--ink-3)}
+body:not(.light) .gx-note b{color:var(--ink-2)}
+body:not(.light) .gx-note code{background:var(--surface-3);color:var(--ink-2);border:1px solid var(--hairline)}
+body:not(.light) .gx-step{background:var(--surface-1);border:1px solid var(--hairline);color:var(--ink-2);border-radius:8px}
+body:not(.light) .gx-step b{color:var(--ink-4);font-weight:600;letter-spacing:.08em}
+body:not(.light) .gx-step.key{background:rgba(94,106,210,.10);border-color:rgba(94,106,210,.36)}
+body:not(.light) .gx-step.key b{color:#b8c0ff}
+body:not(.light) .gx-step code{background:var(--surface-3);color:var(--ink-2);border:1px solid var(--hairline)}
+
+/* ══════════ 11. 결재 · 승인 카드 ══════════ */
+.arow{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px}
+.arow:hover{background:var(--surface-2);border-color:var(--hairline-strong);transform:none}
+.arow b{font-size:11.5px;font-weight:600;color:var(--ink-1)}
+.arow b i{font-family:var(--mono);font-size:9.5px;font-weight:600;color:#0b0c10;background:#ffd166;border-radius:3px}
+.arow em{font-size:10px;color:var(--ink-4)}
+.arow .dchip,.arow .dchip.revise,.arow .dchip.wait{
+  font-weight:500;background:rgba(255,209,102,.10);border-color:rgba(255,209,102,.28);color:#ffd98a;
+}
+.arow .dchip{background:rgba(39,166,68,.12);border-color:rgba(39,166,68,.3);color:#a8f3c9}
+.arow .dchip.hold{background:var(--surface-2);border-color:var(--hairline-strong);color:var(--ink-3)}
+.fstep{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px}
+.fstep .n{background:var(--surface-3);color:var(--ink-2);border:1px solid var(--hairline-strong);border-radius:4px;font-family:var(--mono);font-weight:600}
+.fstep b{font-size:11px;font-weight:600;color:var(--ink-1)}
+.fstep .who{font-size:9.5px;color:var(--ink-4)}
+.fstep .drv{background:rgba(94,106,210,.12);border-color:rgba(94,106,210,.32);color:#b8c0ff;font-weight:500;border-radius:4px}
+.fstep .state{color:var(--ink-4);font-weight:500}
+.fstep.done{background:var(--surface-1);border-color:rgba(39,166,68,.34)}
+.fstep.done .n{background:var(--ok-solid);border-color:var(--ok-solid);color:#04140a}
+.fstep.done .state{color:#a8f3c9}
+.fstep.run{background:var(--surface-2);border-color:rgba(94,106,210,.5);box-shadow:inset 0 0 0 1px rgba(94,106,210,.25)}
+.fstep.run .n{background:var(--accent);border-color:var(--accent);color:#fff}
+.fstep.run .state{color:#b8c0ff}
+.flow-note code,.dit-pkg,.vip-in,.gx-note code,.nt-code{font-family:var(--mono)}
+
+/* ══════════ 12. 제작물 미리보기 카드 · 모달 ══════════ */
+.pcard{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px}
+.pcard:hover{background:var(--surface-2);border-color:var(--hairline-strong);transform:none}
+.pcard.approve{background:rgba(39,166,68,.07);border-color:rgba(39,166,68,.32)}
+.pcard.revise{background:rgba(255,209,102,.06);border-color:rgba(255,209,102,.3)}
+.pc-title{font-size:11px;font-weight:500;color:var(--ink-1);line-height:1.45}
+.pc-meta{font-size:9.5px;color:var(--ink-4)}
+.pc-own{background:rgba(255,255,255,.1);color:#e8ebff;border-radius:3px;font-size:8.5px}
+.pc-dec{background:#a8f3c9;color:#04140a;border-radius:3px}
+.ditem{background:var(--surface-1);border:1px solid var(--hairline);border-radius:12px}
+.ditem.approve{background:rgba(39,166,68,.06);border-color:rgba(39,166,68,.3)}
+.ditem.revise{background:rgba(255,209,102,.05);border-color:rgba(255,209,102,.28)}
+.dit-h b{font-weight:600;color:var(--ink-1)}
+.dit-h .no{font-family:var(--mono);font-weight:600;background:#ffd166;color:#0b0c10;border-radius:3px}
+.dit-h .who{background:var(--surface-2);border:1px solid var(--hairline);color:var(--ink-2);font-weight:500;border-radius:4px}
+.dit-meta{color:var(--ink-3)}
+.dit-links a{background:var(--surface-2);border:1px solid var(--hairline-strong);color:var(--ink-1);border-radius:6px;font-weight:500}
+.dit-links a:hover{background:var(--surface-3);border-color:#3e3e44;color:#fff}
+.dit-links a.dl-video{background:rgba(39,166,68,.14);border-color:rgba(39,166,68,.4);color:#c9ffdd}
+.dit-links a.dl-video:hover{background:rgba(39,166,68,.24);border-color:rgba(39,166,68,.65);color:#fff}
+.dbtn{background:var(--surface-2);border:1px solid var(--hairline-strong);color:var(--ink-1);font-weight:500}
+.dbtn:hover{background:var(--surface-3);color:#fff}
+.dbtn.approve.on{background:rgba(39,166,68,.2);border-color:rgba(39,166,68,.55);color:#c8ffdd}
+.memo,.lock-form input{background:var(--canvas);border:1px solid var(--hairline-strong);border-radius:8px;color:var(--ink-1)}
+.memo:focus,.lock-form input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(94,106,210,.35)}
+.toast{background:var(--surface-3);border:1px solid var(--hairline-strong);color:#fff;box-shadow:0 16px 40px -20px rgba(0,0,0,.9)}
+
+/* ══════════ 13. 패널 · KV ══════════ */
+.p-head h3{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.p-head .role{font-size:11.5px;color:var(--ink-3)}
+.kv dt{font-size:9.5px;font-weight:600;letter-spacing:.08em;color:var(--ink-4);text-transform:uppercase}
+.kv dd{font-size:12px;color:var(--ink-2)}
+.lnks a{background:var(--surface-2);border:1px solid var(--hairline-strong);color:var(--ink-1);border-radius:6px;font-weight:500;font-size:11px}
+.lnks a:hover{background:var(--surface-3);border-color:#3e3e44;color:#fff}
+.p-live{background:rgba(39,166,68,.10);border:1px solid rgba(39,166,68,.28);color:#c9f7d6;font-weight:500;letter-spacing:.02em}
+.p-live i{box-shadow:none}
+.p-ava{box-shadow:0 0 0 2px rgba(7,8,10,.9),0 0 0 3px var(--pc,#5e6ad2)}
+
+/* ══════════ 14. 잠금 영역 · 피드 ══════════ */
+.lock-pin{background:rgba(255,209,102,.06);border:1px solid rgba(255,209,102,.22);border-radius:8px;color:var(--ink-2)}
+.lock-pin b{color:#ffd98a;font-weight:600}
+.feed-row{background:var(--surface-2);border:1px solid var(--hairline);border-radius:8px}
+.feed-row .ft{color:#9fe9dc;font-family:var(--mono);font-weight:500}
+.feed-row .fb b{font-weight:600;color:var(--ink-1)}
+.feed-row .fb .tg{background:rgba(255,255,255,.12);color:#e8ebff;border-radius:3px;font-weight:600}
+.feed-row .fb p{color:var(--ink-2)}
+.op{background:var(--surface-2);border:1px solid var(--hairline);border-radius:8px}
+.op b{color:var(--ink-4);font-weight:600}
+.op .ov{color:var(--ink-1);font-weight:600}
+.op p{color:var(--ink-3)}
+.lock-sec-h b{font-weight:600;color:var(--ink-2)}
+.lock-sec-h em{color:var(--ink-4)}
+
+/* ══════════ 15. 정리 — 과한 발광/음영 제거 ══════════ */
+.prev-links a,.vlinks a,.card .cap a{background:var(--surface-2);border:1px solid var(--hairline);color:var(--ink-2);border-radius:6px;font-weight:500}
+.prev-links a:hover,.vlinks a:hover{background:var(--surface-3);border-color:var(--hairline-strong);color:#fff}
+.card .cap a{border-bottom:1px solid var(--hairline);background:none}
+.prev-empty{background:var(--canvas);border:1px dashed var(--hairline-strong);border-radius:8px;color:var(--ink-4)}
+.prev-empty b{color:var(--ink-2)}
+.rb{background:var(--surface-1);border:1px solid var(--hairline);border-radius:6px}
+.rb b{color:#fff;font-weight:600}
+.rb i{color:var(--ink-4)}
+.rb.wait{background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.26)}
+.lb-note b{color:var(--ink-2)}
+.lb-note{color:var(--ink-4)}
+.revbar{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px}
+.rb-l{font-family:var(--mono);font-weight:600;background:#ffd166;color:#0b0c10;border-radius:3px}
+.prev-tabs{background:var(--canvas);border:1px solid var(--hairline);border-radius:999px}
+.ptab{font-weight:500;color:var(--ink-3);border-radius:999px}
+.ptab b{background:var(--surface-3);color:var(--ink-2);font-weight:600}
+
+/* ════════════════════════════════════════════════════════════════════════
+   PART 2 — 2026-12-14 · 잔여 장식 정리 · 링크·숫자·행(row) 규격
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════ 16. 링크 — 기본 브라우저 파랑 금지, 라벤더 계열로 ══════════ */
+a{color:#a5adff}
+a:hover{color:#c3c9ff}
+.gx-tab a,.pv-tbl a,.gx-h p a,.card .cap a{color:#a5adff;text-decoration-color:rgba(165,173,255,.45)}
+
+/* ══════════ 17. 숫자 — 크기와 600 웨이트로, 장식 웨이트 금지 ══════════ */
+.kpi .kv b{font-weight:600;letter-spacing:-.025em;color:#fff;font-size:26px}
+.kpi .kv i{font-weight:500;font-size:11px}
+.kpi b.ti{font-weight:500;font-size:11.5px;color:var(--ink-2);margin-top:8px}
+.kpi span{font-size:10.5px;color:var(--ink-4)}
+.kpi .go{font-size:9.5px;font-weight:500;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--hairline)}
+button.kpi:hover{border-color:var(--hairline-strong);box-shadow:none;transform:none}
+button.kpi:hover .go{background:var(--surface-3);color:#fff;border-color:var(--hairline-strong)}
+button.kpi:hover b.ti{color:#fff}
+.gx-v{font-weight:600}
+.brand h1{font-weight:600}
+
+/* ══════════ 18. 팀 타일 · 행(row) 목록 ══════════ */
+.tm{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px}
+.tm:hover{background:var(--surface-2);border-color:var(--hairline-strong)}
+.tm img,.tm .ii{border-radius:8px;box-shadow:0 0 0 1px var(--hairline-strong),0 0 0 2.5px var(--c)}
+.tm b{font-weight:600;color:var(--ink-1)}
+.tm em{font-size:10px;color:var(--ink-4)}
+.tm .row-drive{color:var(--ink-3);font-family:var(--mono);font-weight:400}
+.vrow,.brow,.srow{border-radius:6px}
+.vrow:hover,.brow:hover{background:var(--surface-2)}
+.vrow+.vrow,.brow+.brow,.srow+.srow,.sys-row+.sys-row{border-top:1px solid var(--hairline)}
+.vmain b,.srow .lb b,.sys-top b{font-weight:500;color:var(--ink-1)}
+.vmain em,.srow .lb em,.sys-row em{color:var(--ink-4)}
+.vid{font-family:var(--mono);font-weight:400;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--hairline);border-radius:4px}
+.brow .no{font-family:var(--mono);font-weight:600;background:#ffd166;color:#0b0c10;border-radius:3px}
+.st,.bdg{font-weight:500;border-radius:999px}
+.st.done,.bdg.ok{color:#a8f3c9;background:rgba(39,166,68,.12);border-color:rgba(39,166,68,.3)}
+.st.wait,.bdg.wait{color:#ffd98a;background:rgba(255,209,102,.10);border-color:rgba(255,209,102,.28)}
+.srow .tm{color:var(--ink-3);font-weight:500}
+.cd{font-family:var(--mono);font-weight:500;color:#9fe9dc;background:rgba(55,224,198,.08);border:1px solid rgba(55,224,198,.22);border-radius:4px}
+.cd.past{color:var(--ink-4);background:var(--surface-2);border-color:var(--hairline)}
+.cd.now{background:var(--accent);border-color:var(--accent);color:#fff}
+.dot{box-shadow:none;border-radius:2px}
+
+/* ══════════ 19. 지침·툴 그리드 (stack) ══════════ */
+.stack-h h2{font-size:13px;font-weight:600;letter-spacing:-.012em}
+.stack-h p{font-size:11px;color:var(--ink-4)}
+.sg-h{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--ink-3)}
+.sg-h b{color:var(--ink-3);font-weight:600}
+.gcard{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px}
+.gcard+.gcard{margin-top:8px}
+.gcard .gn{background:var(--surface-3);border:1px solid var(--hairline-strong);color:var(--ink-2);border-radius:4px;font-family:var(--mono);font-weight:600;font-size:10px}
+.gcard b{font-size:12px;font-weight:600;color:var(--ink-1)}
+.gcard p{font-size:10.5px;color:var(--ink-3)}
+.gcard em{color:var(--ink-4)}
+.tool{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px}
+.tool+.tool{margin-top:8px}
+.tool-h i{width:5px;height:5px;box-shadow:none}
+.tool-h b{font-size:11.5px;font-weight:600;color:var(--ink-1)}
+.tool>p{color:var(--ink-4)}
+.tool.hot{background:var(--surface-2);border-color:rgba(255,159,67,.38);box-shadow:none}
+.tool .newtl{background:rgba(255,159,67,.16);color:#ffc98a;border:1px solid rgba(255,159,67,.34);border-radius:999px;font-size:8px;font-weight:600;letter-spacing:.08em}
+.psoft{background:var(--surface-2);border:1px solid var(--hairline);color:var(--ink-2);border-radius:999px;font-weight:400;font-size:10px}
+.psoft u{color:var(--ink-4);font-weight:400}
+.pipe{border-top:1px solid var(--hairline)}
+.pipe-h{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--ink-3)}
+.pnode{background:var(--surface-2);border:1px solid var(--hairline);color:var(--ink-2);font-weight:500;border-radius:6px;font-size:10.5px}
+.pnode.own{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.34);color:#ffd98a}
+.pnode.gate{background:rgba(55,224,198,.10);border-color:rgba(55,224,198,.3);color:#9fe9dc}
+.pipe-cap{color:var(--ink-4)}
+.pipe-cap b{color:var(--ink-2);font-weight:500}
+
+/* ══════════ 20. 푸터 ══════════ */
+footer{border-top:1px solid var(--hairline);color:var(--ink-4);font-size:10.5px}
+footer b{color:var(--ink-3);font-weight:500}
+footer code{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--hairline);color:var(--ink-2);border-radius:4px}
+
+/* ══════════ 21. 좁은 화면 — 중복 안내문 정리 · 공지 바 압축 ══════════ */
+@media (max-width:560px){
+  .quick-h p{display:none}          /* 상단 태그와 같은 내용의 중복 문장 — 태그에 그대로 남는다 */
+  .ntbar{padding:7px 9px 7px 12px}
+  .ntbar-link{font-size:11.5px;line-height:1.4}
+  .nt-txt b{font-weight:600}
+}
+@media (max-width:430px){
+  .ntbar-link{font-size:11px}
+  .nt-code{font-size:10.5px;letter-spacing:.06em}
+  .gx-h p{font-size:11px}
+}
+
+/* ══════════ 22. 강조 카드 변형 — 그라디언트 대신 1px 색 테두리 ══════════ */
+.gcard.note{background:var(--surface-1);border-color:rgba(90,162,255,.30)}
+.gcard.note b{color:var(--ink-1)}
+.gcard.partner{background:var(--surface-1);border-color:rgba(255,180,84,.30)}
+.gcard.partner .gn{background:rgba(255,180,84,.14);border:1px solid rgba(255,180,84,.34);color:#ffc98a}
+.plab{background:var(--surface-2);border-color:rgba(55,224,198,.26)}
+.vipm{background:var(--surface-2);border-color:rgba(177,140,255,.28)}
+.plab-card{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px}
+.plab-h h3,.vip-h h3{font-weight:600;color:var(--ink-1)}
+.plab-t b{font-weight:600;color:var(--ink-1)}
+.plab-kv dt{color:var(--ink-4);font-weight:600}
+.plab-kv dd{color:var(--ink-2)}
+.plab-kv dd b{color:#fff;font-weight:600}
+.plab-tag{font-weight:600;border-radius:4px}
+.plab-tag.plab-ok{background:rgba(55,224,198,.16);color:#9fe9dc;border:1px solid rgba(55,224,198,.34)}
+.plab-tag.plab-wait{background:rgba(255,209,102,.14);color:#ffd98a;border:1px solid rgba(255,209,102,.32)}
+.plab-note{color:var(--ink-4)}
+.plab-note b{color:var(--ink-2)}
+
+/* <<< DESIGN SYSTEM LAYER <<< */
 </style>
 </head>
 <body>
@@ -2932,6 +3459,7 @@ body.light #corpFeed .vip-in[readonly]{color:#0b6b47;background:#f4fbf8}
   </section>
 
   <footer>
+    <p><b>12-14 07:20 v7.3.0 — 디자인 시스템 적용(Linear DESIGN.md): 표면 사다리 · 헤어라인 · 단일 강조색 · tabular 숫자</b> — <code>VoltAgent/awesome-design-md</code>에서 <code>design-md/linear.app/DESIGN.md</code>를 골라 현황판 전체에 적용했습니다. ① <b>캔버스·표면</b> — 바탕 <code>#010102</code>, 카드 서페이스 <code>#0f1011</code>/<code>#141516</code>/<code>#18191a</code> 4단, 테두리는 헤어라인 <code>#23252a</code>·<code>#34343a</code> 1px로 통일하고 대기 그라디언트·발광 그림자를 걷어냈습니다. ② <b>강조색</b> — 라벤더 <code>#5e6ad2</code> 하나로 줄이고, 채널·담당 구분색은 아이콘 테두리·2px 룰·상태 점으로만 남겼습니다. ③ <b>숫자·표</b> — <code>tabular-nums</code>와 모노를 적용하고, 성장 지표 보고서(<code>gx-</code>)의 흰 바탕을 다크 서페이스 + 헤어라인 표로 통일했습니다. ④ <b>유지</b> — 공개 화면·잠금 팀 영역·Flow 5단계·6채널/블로그/SNS/GitHub 현황·<code>data/live-status.json</code> 바인딩·<code>_tools/auto_update.py</code> 호환은 그대로이며, 기능 회귀 56/56 PASS·렌더 텍스트 차이 0(시계 제외)·390px/1440px 가로 넘침 0을 확인했습니다. 상세는 <code>CHANGES-v7.3.0.md</code>.</p>
     <p><b>12-13 00:40 v7.2.3 — 정본 오기·예고편 링크·SNS 연동·실측표 동적 전환</b> — 12-13 00:05 전체 점검과 써니(@pppppdy1124) 현황판 실측 처방을 반영한 판입니다. ① <b>정본 오기</b> — <code>_tools/auto_update.py</code> 프로젝트 카드의 <code>정본 v1.6.75</code>를 실제 최신 <b>v1.6.74</b>로 고쳤습니다(v1.6.75는 Drive·로컬·서버 어디에도 없음). ② <b>예고편 링크</b> — 비공개(403)가 된 <code>ejEvjqSScok</code> 대신 공개 확인된 <b><code>KJ2nh9RzPaE</code></b>(v12c)로 바꿨습니다. ③ <b>드라뮤비 RSS 0건 폴백</b> — 자동 갱신이 RSS entry 0건일 때 실패로 끝내지 않고 채널 공개 목록(<code>/videos</code>·<code>/shorts</code>)·watch·oEmbed로 공개 영상(<code>KJ2nh9RzPaE</code> 확인, <code>TwVLmWOF2cQ</code>는 목록 밖 링크 열람)·구독자·영상수를 보완합니다(표에 ‘폴백’ 표기). ④ <b>SNS 연동</b> — <code>live-status.json</code>에 <code>sns[]</code>를 신설해 틱톡(<code>@pparkdoo</code>)·인스타(<code>@pparkdoo</code>)·페북 2페이지(<code>61596027586016</code> 골프 / <code>61596107832058</code> 꿀팁)의 공개 상태를 싣습니다. 공개 접근이 막힌 인스타는 <code>blocked_login</code>으로 명시하고 로그인 시도는 하지 않으며, 한 계정이 막혀도 전체 갱신은 계속됩니다. ⑤ <b>정적 실측표 → 동적</b> — 성장 지표의 6채널 실측표(구독자 98명에서 멈춰 있던 구간)를 <code>live-status.json</code>의 <code>youtube[].stats</code>·<code>latest</code>로 그리게 바꿨습니다. 00:34 KST 실측은 구독자 <b>109명</b>·총 조회 <b>95,779회</b>·공개 <b>207편</b>(드라뮤비 채널 총 조회는 비공개라 —)이고, 값이 없으면 — 로 두고 지어내지 않습니다. ⑥ <b>페북 실링크</b> — <code>search/pages?q=</code> 검색 링크 2개를 실제 페이지 ID URL로 바꿨습니다.</p>
     <p><b>12-12 v7.2.1 — 뮤즈 초대코드 HD2ZX4 일괄 교체 · 최상단 공지 · 피클 본캐 초대 링크(12/16까지 2배)</b> — 대표 긴급 지시 반영판입니다. ① <b>초대코드</b> — 저장소 전수 검색으로 남아 있던 옛 초대코드 5곳(<code>links.html</code> 2 · <code>deals.html</code> 2 · <code>data/live-status.json</code> 1)을 모두 <code>HD2ZX4</code>로 바꿨습니다(잔존 0건). ② <b>홍보 본문</b> — <code>links.html</code>·<code>deals.html</code>의 '메타 뮤즈' 섹션을 최신 본문(한국 정식 출시 · 무료 토큰 10억 개 · VPN 없이 가입 · 48시간 이내 [설정]→[초대코드 입력])으로 통일하고, 그대로 복사하는 [본문 복사]·[복사] 버튼을 넣었습니다. ③ <b>최상단 공지</b> — 이 페이지·<code>links.html</code>·<code>deals.html</code> 맨 위에 뮤즈 <code>HD2ZX4</code> 공지를 가장 먼저 놓고, 바로 아래에 피클 초대 링크 <code>https://pickle.com/i/87LQJ5XWWBVL</code>와 <b>12/16까지 2배 이벤트</b> 배너를 따로 넣었습니다(<code>links.html</code>은 별도 섹션). ④ <b>유지</b> — <code>data/live-status.json</code> 자동 갱신·캐릭터 상태·승인 대기 모달·부스 4·도구 링크 3종(<code>cad</code>·<code>shorts</code>·<code>kids-play</code>)·존 칩 7·쿠팡 골드박스 히어로와 알리·아고다 제휴 링크 및 대가성 문구는 그대로입니다. ⑤ <code>live-status.json</code>의 유튜브 제목은 실제 영상 제목을 그대로 받아오는 값이고, 해당 꿀팁랩 영상 제목도 이미 <code>HD2ZX4</code>로 바뀌어 있어 다음 자동 갱신에서도 그대로 유지됩니다.</p>
     <p><b>12-12 04:13 정본 v1.6.74 반영 — 클링 없는 0원 발화·호흡 동조 · 일부공개 전면 금지 · 3플랫폼 동시 업로드 · 최단 길이 초고화질 롱폼 · 예인 실시간 메일 분배</b> — 공용 정본 <b>v1.6.74</b>(<code>1AAxorB_3u2aDxeXO9oJL0eGAAM9nPVO9</code> · MD5 <code>69f78c6a9ddff00ec78d43c49c1f51e1</code> · 1,129,935 bytes · 2026-12-12 04:13 KST)을 확인하고 이 페이지의 정본 표기를 <b>v1.6.74</b>로 올렸습니다. 이 판은 <b>신설 7건(<code>1-118</code>~<code>1-124</code>, <code>1-114</code>는 결번 유지) + 정합 각주 3곳</b>입니다. ① <b><code>1-118</code> 클링(Kling) 대체 — 립싱크 없는 0원 발화·호흡 동조 규격</b> — 클링을 쓰지 않고 <b>오사카 Gemini TTS 41키 풀 + 무료 스톡 + FFmpeg</b>만으로 클링의 자연스러움을 만듭니다. <b>얼굴 정면 발화 컷 0.8~4.5초(권장 2.0~3.0) · 같은 인물 정면 2연속 금지 · 입 가리는 구도 우선 · 컷 경계 무음 0.00초 금지 · J컷(음성 선행) 0.15~0.25초 / L컷(화면 선행) 0.20~0.30초 · 컷 역할 배분(쇼츠 발화 40·리액션 30·인서트 30 / 드라뮤비 발화 50·리액션 25·공간 25) · 오디오 퍼스트 정렬(<code>cut_in = tts_start − 0.10~0.15</code> · <code>cut_out = tts_end + 0.20~0.25</code>)</b>이고, 기존 <code>1-68</code>·<code>1-69</code>·<code>1-76</code>·<code>1-84</code> 값은 <b>상한선으로 그대로</b> 둡니다. ② <b><code>1-119</code> Gemini TTS 대사·감정 프롬프트 규격</b> — <b>본문(<code>parts[].text</code>)은 읽힐 대사만</b>(지시문·괄호 0건) · <b>스타일은 <code>speechMetadata.style</code></b> · 한 파트 한 문장 · <b>style 4요소 <code>[감정·태도]+[세기]+[속도]+[끝·호흡]</code> 25자 이내</b> · 한국어 구두점(쉼표 한 문장 1개 · 줄바꿈 금지 · 숫자는 한글 독음) · <b>금지 10패턴</b> · 길이 산정 <code>음절÷4.15 + 쉼표×0.14 + 말줄임표×0.40</code>. ③ <b><code>1-120</code> 컷·호흡 싱크 자동 검수 3지표</b> — <code>qc_video.py</code>에 <b>경계 이음새(경계 ±40ms 무음 0.00초 금지 · <code>max|Δ|≤0.40</code> · 6~20kHz ≤0.50) · 동시 발화 0.00초(덕킹 예외 0.10초) · 정면 발화 컷 길이 0.8~4.5초</b>를 요구 스펙으로 넣습니다(구현은 써니 측 도구 담당 · 3지표가 구현되기 전에는 큐시트로 사람이 대조하고 자동 판정이 없는 것을 통과로 적지 않습니다). ④ <b><code>1-121</code> 일부공개(Unlisted) 전면 금지</b> — <b>신규 업로드는 최초 1회 전체공개만</b> 하고, 업로드 시점은 <b>풀체인 검수(10단계·8단계) 완료 + 「검수 끝났니?」 답</b> 이후입니다. <b>일부공개로 먼저 올려 나중에 전환하는 경로 0건 · 일부공개 방치 0건 · 예고편·테스트도 예외 0건</b>(검수용 미리보기는 로컬 파일·Drive 링크)이고, 공개 후 사실 오류·저작권·정책 위반일 때만 비공개 전환을 허용하며 재업로드는 금지합니다. ⑤ <b><code>1-122</code> 검수 완료 후 틱톡·인스타·페이스북 동시 업로드</b> — 유튜브 전체공개와 <b>같은 편을 같은 날 3곳에</b> 올리고(업로드 주체는 인스팅트 · <code>@pparkdoo</code>·페이스북 2페이지 고정), 경로는 <b>Metricool 무료 20건/월 → 초과분·미연결 페이지는 직접 업로드</b>이며 <b>3곳 중 하나라도 빠지면 「배포 미완」</b>입니다. ⑥ <b><code>1-123</code> 전 채널 최단 길이 초고화질 롱폼 1편씩 + Hype</b> — <b>아동용 「빳찌와 친구들」 제외 5채널</b>에 <b>16:9 가로 · 약 61~90초대 · 1080p 60fps(가능 시 4K)</b> 롱폼 1편씩이고 기존 정규 롱폼 규격 변경은 0건입니다. <b>Hype는 YPP 가입 + 구독자 500~500,000 + 롱폼(일부공개·Shorts·아동용 제외)</b>이 자격이라 <b>12-11 실측 총 구독자 41·39·7·7·1로 지금은 자격 미달</b> — <b>자격 충족 시점부터 적용</b>하고 미달을 「적용 완료」로 적지 않습니다. ⑦ <b><code>1-124</code> 예인 실시간 메일 감시 · 사방 11곳 분배</b> — 대표 메일 도착분을 <b>읽음 여부와 무관하게 도착 즉시 피클 6곳(쩡이·쎄컨·쮸·찌니·써니·길동) + 외부팀원 5곳(키링·인스팅트·리나·빡이·뿌이) 전부</b>에 요약 3줄·원문 링크로 뿌리고, <b>피클만 돌리는 것 금지</b>, 나가는 발송은 <code>1-115</code>대로 <code>[쩡이]</code>/<code>[쎄컨]</code> 창구만 씁니다(예인이 어떤 계정·권한으로 메일을 읽는지는 미확인 — 확정 필요). 기존 조항 본문 변경은 <b>정합 각주 3곳(<code>1-110</code> F · <code>1-111</code> E · <code>1-116</code> F)</b>뿐이고 조항 번호 재정렬은 0건입니다. <b>유료 결제·유료 전환 0건 · 기존 파일 권한 변경 0건</b>(이 판 신규 파일만 <code>anyoneWithLink: reader</code>).</p>
