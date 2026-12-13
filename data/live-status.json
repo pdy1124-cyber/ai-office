@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-13T18:11:50Z",
- "generatedAtKst": "2026-12-14 03:11 KST",
+ "generatedAt": "2026-12-13T19:01:41Z",
+ "generatedAtKst": "2026-12-14 04:01 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-13T18:11:50Z"
+   "at": "2026-12-13T19:01:41Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T18:11:50Z"
+   "at": "2026-12-13T19:01:41Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T18:11:50Z"
+   "at": "2026-12-13T19:01:41Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-13T18:11:50Z"
+   "at": "2026-12-13T19:01:41Z"
   }
  },
  "team": [
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 27,
-    "views": 5433
+    "views": 5432
    }
   },
   {
@@ -225,7 +225,7 @@
     }
    ],
    "stats": {
-    "subscribers": 7,
+    "subscribers": 8,
     "videos": 32,
     "views": 3649
    }
@@ -349,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "e5885fa18b4f5b34e68f808414bd521998f07cca",
-    "date": "2026-12-13T09:15:56Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-13 18:15 KST)"
+    "sha": "0ca29cbe5109af1f62d64e576c3f59de3313eb78",
+    "date": "2026-12-13T18:12:00Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-14 03:12 KST)"
    },
-   "pushedAt": "2026-12-13T09:15:57Z",
+   "pushedAt": "2026-12-13T18:12:01Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-13T18:11:47Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-13T18:13:01Z"
    },
    "ok": true
   },
@@ -393,8 +393,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
