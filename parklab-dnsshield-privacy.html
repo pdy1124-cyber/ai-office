@@ -37,6 +37,7 @@
     <p style="margin:0"><strong>요약</strong> — 이 앱은 회원가입이 없고, 이름·전화번호·주소·연락처 같은 개인정보를 수집하지 않습니다.
     광고·분석 도구도 넣지 않았습니다. DNS 질의는 <strong>기기 안에서</strong> VPN(<code>VpnService</code>)으로 받아 처리하고,
     차단 목록에 없는 질의는 이용자가 고른 공용 DNS 서버로 암호화(DNS-over-TLS)해 전달합니다.
+    암호화 세션이 아직 맺어지지 않았거나(앱을 켠 직후) 네트워크가 853 포트를 막거나 지연시키면 같은 서버로 일반 DNS(53)로 즉시 전달합니다.
     <strong>개발자에게 전송되거나 저장되는 정보는 없습니다.</strong></p>
   </div>
 
@@ -46,7 +47,7 @@
     <tr><th>처리 항목</th><td>이 기기에서 발생한 DNS 질의(도메인 이름)와 그 응답</td></tr>
     <tr><th>처리 위치</th><td>이용자 기기 안. 앱이 직접 띄우는 로컬 VPN(<code>VpnService</code>) 터널에서 DNS(53/UDP·TCP)만 받습니다.</td></tr>
     <tr><th>처리 방법</th><td>내장 차단 목록(트래커·피싱·광고 도메인)과 비교해 일치하면 응답을 막고, 나머지는 이용자가 고른 DNS 서버로 전달합니다.</td></tr>
-    <tr><th>전달 경로</th><td>AdGuard DNS · Cloudflare 보안 DNS · Google DNS 중 이용자가 고른 서버로 <strong>DNS-over-TLS(853)</strong> 암호화 전송. 해당 네트워크에서 853 포트가 막혀 있으면 같은 서버로 일반 DNS(53)로 전달합니다.</td></tr>
+    <tr><th>전달 경로</th><td>AdGuard DNS · Cloudflare 보안 DNS · Google DNS 중 이용자가 고른 서버로 <strong>DNS-over-TLS(853)</strong> 암호화 전송(맺어 둔 암호화 세션을 재사용). 앱을 켠 직후처럼 암호화 세션이 아직 없거나, 해당 네트워크가 853 포트를 막거나 지연시키면 같은 서버로 일반 DNS(53)로 즉시 전달합니다. 어느 경우에도 상대는 이용자가 고른 DNS 서버 하나뿐입니다.</td></tr>
     <tr><th>개발자 서버</th><td>없습니다. 앱은 개발자 서버로 어떤 기록도 보내지 않습니다.</td></tr>
   </table>
   <p>일반 인터넷 트래픽(웹·앱 통신)은 VPN 터널로 보내지 않습니다. 기본 경로를 잡지 않고 DNS 목적지만 터널로 받습니다.</p>
@@ -98,7 +99,9 @@
     <p><strong>Summary</strong> — The app has no accounts and does not collect personal information such as your name,
     phone number, address or contacts. It contains no advertising or analytics SDK. DNS queries are handled
     <strong>on your device</strong> by a local VPN (<code>VpnService</code>); queries that are not on the block list are
-    forwarded to the public DNS resolver you selected, encrypted with DNS-over-TLS.
+    forwarded to the public DNS resolver you selected, encrypted with DNS-over-TLS (the encrypted
+    session is reused); if no encrypted session is established yet (right after the app starts) or the network
+    blocks or delays port 853, the same resolver is reached with plain DNS (53) immediately.
     <strong>Nothing is sent to or stored by the developer.</strong></p>
 
     <h2>1. What the app processes</h2>
@@ -108,7 +111,7 @@
       <tr><th>Data</th><td>DNS queries and responses generated on this device</td></tr>
       <tr><th>Where</th><td>On the device, inside the local VPN tunnel the app creates; only DNS (53/UDP·TCP) is captured.</td></tr>
       <tr><th>How</th><td>Compared with a built-in block list of tracker, phishing and ad domains. Matches are blocked; everything else is forwarded.</td></tr>
-      <tr><th>Where it goes</th><td>To the resolver you chose — AdGuard DNS, Cloudflare Security DNS or Google DNS — over <strong>DNS-over-TLS (853)</strong>. If a network blocks port 853, the same resolver is reached with plain DNS (53).</td></tr>
+      <tr><th>Where it goes</th><td>To the resolver you chose — AdGuard DNS, Cloudflare Security DNS or Google DNS — over <strong>DNS-over-TLS (853)</strong>, reusing the established encrypted session. If no session exists yet (right after start-up) or a network blocks or delays port 853, the same resolver is reached with plain DNS (53) immediately. In every case the only other party is the resolver you selected.</td></tr>
       <tr><th>Developer server</th><td>None. No DNS records are sent to the developer.</td></tr>
     </table>
     <p>Other internet traffic is not routed through the tunnel: the app does not take the default route and only
