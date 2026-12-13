@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 · Park Lab DNS Shield</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 32px 20px 64px;
+    background: #0C0E1C; color: #E9EDFF;
+    font: 15px/1.75 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 26px; line-height: 1.3; margin: 0 0 6px; letter-spacing: -0.02em; }
+  h2 { font-size: 17px; margin: 34px 0 8px; letter-spacing: -0.01em; }
+  p, li { color: #C3CAE6; }
+  .meta { color: #8A92B4; font-size: 13px; margin: 0 0 26px; }
+  .card { padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+  th { color: #2BE0A8; font-weight: 700; white-space: nowrap; }
+  a { color: #7FB6FF; }
+  hr { border: 0; border-top: 1px solid rgba(255,255,255,.1); margin: 46px 0 0; }
+  .en h1 { margin-top: 40px; }
+  code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>개인정보처리방침</h1>
+  <p class="meta">Park Lab DNS Shield (패키지명 <code>com.parklab.dnsshield</code>) · 시행일 2026년 12월 13일</p>
+
+  <div class="card">
+    <p style="margin:0"><strong>요약</strong> — 이 앱은 회원가입이 없고, 이름·전화번호·주소·연락처 같은 개인정보를 수집하지 않습니다.
+    광고·분석 도구도 넣지 않았습니다. DNS 질의는 <strong>기기 안에서</strong> VPN(<code>VpnService</code>)으로 받아 처리하고,
+    차단 목록에 없는 질의는 이용자가 고른 공용 DNS 서버로 암호화(DNS-over-TLS)해 전달합니다.
+    <strong>개발자에게 전송되거나 저장되는 정보는 없습니다.</strong></p>
+  </div>
+
+  <h2>1. 앱이 처리하는 정보</h2>
+  <p>이 앱은 기기에서 발생하는 <strong>DNS 질의(도메인 이름)</strong>만 다룹니다. 화면·연락처·사진·위치·결제 정보에는 접근하지 않습니다.</p>
+  <table>
+    <tr><th>처리 항목</th><td>이 기기에서 발생한 DNS 질의(도메인 이름)와 그 응답</td></tr>
+    <tr><th>처리 위치</th><td>이용자 기기 안. 앱이 직접 띄우는 로컬 VPN(<code>VpnService</code>) 터널에서 DNS(53/UDP·TCP)만 받습니다.</td></tr>
+    <tr><th>처리 방법</th><td>내장 차단 목록(트래커·피싱·광고 도메인)과 비교해 일치하면 응답을 막고, 나머지는 이용자가 고른 DNS 서버로 전달합니다.</td></tr>
+    <tr><th>전달 경로</th><td>AdGuard DNS · Cloudflare 보안 DNS · Google DNS 중 이용자가 고른 서버로 <strong>DNS-over-TLS(853)</strong> 암호화 전송. 해당 네트워크에서 853 포트가 막혀 있으면 같은 서버로 일반 DNS(53)로 전달합니다.</td></tr>
+    <tr><th>개발자 서버</th><td>없습니다. 앱은 개발자 서버로 어떤 기록도 보내지 않습니다.</td></tr>
+  </table>
+  <p>일반 인터넷 트래픽(웹·앱 통신)은 VPN 터널로 보내지 않습니다. 기본 경로를 잡지 않고 DNS 목적지만 터널로 받습니다.</p>
+
+  <h2>2. VPN(VpnService) 사용 이유</h2>
+  <p>Android에서 다른 앱의 DNS 질의를 가로채 검사하려면 VPN 권한이 필요합니다. 이 앱은 그 권한을 <strong>DNS 필터링에만</strong> 사용하며,
+  트래픽을 다른 나라·다른 서버로 우회시키거나 광고 수익을 위해 조작하지 않습니다. 보호를 켜기 전에 앱 안에서
+  별도의 안내 창으로 처리 내용과 목적을 설명하고 동의를 받습니다.</p>
+
+  <h2>3. 기기에 저장되는 정보</h2>
+  <p>차단·전달 횟수, 최근 차단 도메인, 선택한 DNS 서버, 화면 설정만 앱 전용 저장소에 남습니다.
+  이 값은 기기 밖으로 나가지 않으며, 앱을 삭제하거나 앱 데이터를 지우면 함께 사라집니다.</p>
+
+  <h2>4. 제3자(선택한 DNS 서버)</h2>
+  <p>이용자가 고른 DNS 서버 사업자는 질의를 받아 응답하며, 자체 방침에 따라 질의를 기록할 수 있습니다.
+  이 앱은 그 사업자와 어떤 정보도 주고받지 않으며, 서버 선택은 이용자가 언제든 바꿀 수 있습니다.</p>
+  <ul>
+    <li>AdGuard DNS — <a href="https://adguard-dns.io/en/privacy.html" target="_blank" rel="noopener">adguard-dns.io/en/privacy.html</a></li>
+    <li>Cloudflare 1.1.1.1 — <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" target="_blank" rel="noopener">developers.cloudflare.com/1.1.1.1/privacy</a></li>
+    <li>Google Public DNS — <a href="https://developers.google.com/speed/public-dns/privacy" target="_blank" rel="noopener">developers.google.com/speed/public-dns/privacy</a></li>
+  </ul>
+
+  <h2>5. 광고·분석·추적</h2>
+  <p>이 앱에는 광고 SDK, 분석 SDK, 크래시 수집 도구가 없습니다. 광고 식별자(AD_ID)를 읽지 않습니다.</p>
+
+  <h2>6. 아동의 개인정보</h2>
+  <p>이 앱은 만 13세 미만 아동을 대상으로 하지 않으며, 아동으로부터 개인정보를 의도적으로 수집하지 않습니다.</p>
+
+  <h2>7. 정보의 제3자 제공·판매</h2>
+  <p>개발자는 어떤 개인정보도 수집·저장·판매하지 않으므로 제공할 정보가 없습니다.
+  위 4항의 DNS 서버 전달은 이용자가 고른 서버로 앱이 질의를 보내는 앱의 기본 동작입니다.</p>
+
+  <h2>8. 이용자의 권리</h2>
+  <p>앱이 보관하는 값은 기기에만 있으므로 앱 데이터 삭제 또는 앱 삭제로 즉시 지울 수 있습니다.
+  보호를 끄면 VPN 연결도 함께 해제됩니다.</p>
+
+  <h2>9. 변경 고지</h2>
+  <p>이 방침이 바뀌면 이 페이지에 변경 내용과 시행일을 게시합니다.</p>
+
+  <h2>10. 문의</h2>
+  <p>개발자: Park Lab · 이메일: <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a></p>
+
+  <hr>
+
+  <div class="en">
+    <h1>Privacy Policy (English)</h1>
+    <p class="meta">Park Lab DNS Shield (package <code>com.parklab.dnsshield</code>) · Effective 13 December 2026</p>
+
+    <p><strong>Summary</strong> — The app has no accounts and does not collect personal information such as your name,
+    phone number, address or contacts. It contains no advertising or analytics SDK. DNS queries are handled
+    <strong>on your device</strong> by a local VPN (<code>VpnService</code>); queries that are not on the block list are
+    forwarded to the public DNS resolver you selected, encrypted with DNS-over-TLS.
+    <strong>Nothing is sent to or stored by the developer.</strong></p>
+
+    <h2>1. What the app processes</h2>
+    <p>Only the DNS queries (domain names) produced on this device, plus their responses. The app does not access
+    your screen, contacts, photos, location or payment information.</p>
+    <table>
+      <tr><th>Data</th><td>DNS queries and responses generated on this device</td></tr>
+      <tr><th>Where</th><td>On the device, inside the local VPN tunnel the app creates; only DNS (53/UDP·TCP) is captured.</td></tr>
+      <tr><th>How</th><td>Compared with a built-in block list of tracker, phishing and ad domains. Matches are blocked; everything else is forwarded.</td></tr>
+      <tr><th>Where it goes</th><td>To the resolver you chose — AdGuard DNS, Cloudflare Security DNS or Google DNS — over <strong>DNS-over-TLS (853)</strong>. If a network blocks port 853, the same resolver is reached with plain DNS (53).</td></tr>
+      <tr><th>Developer server</th><td>None. No DNS records are sent to the developer.</td></tr>
+    </table>
+    <p>Other internet traffic is not routed through the tunnel: the app does not take the default route and only
+    captures DNS destinations.</p>
+
+    <h2>2. Why the app uses VpnService</h2>
+    <p>Android requires VPN permission to inspect another app's DNS traffic. The permission is used for DNS filtering only.
+    Traffic is never redirected to another country or manipulated for monetisation. Before protection is turned on,
+    the app shows a separate in-app disclosure describing this and asks for your consent.</p>
+
+    <h2>3. Stored on your device</h2>
+    <p>Blocked/forwarded counters, the most recently blocked domain, the selected resolver and display settings are kept
+    in the app's private storage. They never leave the device and are deleted when you clear app data or uninstall.</p>
+
+    <h2>4. Third parties (the resolver you choose)</h2>
+    <p>The resolver operator answers the queries and may log them under its own policy. The app exchanges nothing else with it,
+    and you can change the resolver at any time.
+    <a href="https://adguard-dns.io/en/privacy.html" target="_blank" rel="noopener">AdGuard DNS</a> ·
+    <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" target="_blank" rel="noopener">Cloudflare 1.1.1.1</a> ·
+    <a href="https://developers.google.com/speed/public-dns/privacy" target="_blank" rel="noopener">Google Public DNS</a></p>
+
+    <h2>5. Ads, analytics, tracking</h2>
+    <p>No advertising, analytics or crash-reporting SDK. The advertising ID (AD_ID) is never read.</p>
+
+    <h2>6. Children</h2>
+    <p>The app is not directed to children under 13 and does not knowingly collect their personal information.</p>
+
+    <h2>7. Sharing and selling</h2>
+    <p>The developer collects and stores nothing, so there is nothing to sell or share. The resolver forwarding described in
+    section 4 is the app's core function and goes only to the resolver you pick.</p>
+
+    <h2>8. Your choices</h2>
+    <p>All values live on your device — delete them by clearing app data or uninstalling. Turning protection off also
+    tears down the VPN connection.</p>
+
+    <h2>9. Changes</h2>
+    <p>Any change to this policy will be posted on this page with a new effective date.</p>
+
+    <h2>10. Contact</h2>
+    <p>Developer: Park Lab · Email: <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a></p>
+  </div>
+
+</div>
+</body>
+</html>
