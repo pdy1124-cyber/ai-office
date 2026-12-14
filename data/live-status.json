@@ -1,31 +1,31 @@
 {
  "version": "v8.0.0",
- "generatedAt": "2026-12-14T22:09:25Z",
- "generatedAtKst": "2026-12-15 07:09 KST",
+ "generatedAt": "2026-12-14T22:19:31Z",
+ "generatedAtKst": "2026-12-15 07:19 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-14T22:09:14Z"
+   "at": "2026-12-14T22:19:19Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T22:09:14Z"
+   "at": "2026-12-14T22:19:19Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T22:09:14Z"
+   "at": "2026-12-14T22:19:19Z"
   },
   "sns": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T22:09:14Z"
+   "at": "2026-12-14T22:19:19Z"
   }
  },
  "team": [
@@ -223,7 +223,7 @@
     }
    ],
    "stats": {
-    "subscribers": 44,
+    "subscribers": 45,
     "videos": 48,
     "views": 45221
    },
@@ -342,14 +342,14 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "b3ff681d6eae2962a4e78bddc488626317bb9ccd",
-    "date": "2026-12-14T22:08:16Z"
+    "sha": "4b9ae3ce2c9b7df1e6160464a64752ddd4116848",
+    "date": "2026-12-14T22:18:11Z"
    },
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-14T22:09:02Z"
+    "updatedAt": "2026-12-14T22:18:53Z"
    },
    "ok": true
   },
