@@ -614,6 +614,7 @@
 
   /* ── 상태 ──────────────────────────────────────────────────────── */
   var lastGood = null, inflight = false;
+  var ytSubText = "";   /* 마지막 정상 요약 — 실패 시에도 숫자를 유지한다 */
   function setBar(kind, text){
     var bar = $("#liveBar");
     bar.classList.remove("err","warnb");
@@ -658,6 +659,7 @@
 
   /* ── 2) 화면 초기화(최초 실패·복구 실패) ───────────────────────── */
   function clearAll(reason){
+    ytSubText = "";
     $("#stYt").textContent = "—";
     $("#stYtSub").textContent = "실측 데이터를 읽지 못했습니다 — ↻ 로 다시 시도하세요.";
     $("#ytStamp").textContent = "실측 없음";
@@ -708,7 +710,8 @@
       body.innerHTML = '<tr><td colspan="4">채널 데이터가 비어 있습니다.</td></tr>';
       var t0 = el("tr"), c0 = el("td", null, "합계 —"); c0.colSpan = 4; t0.appendChild(c0); foot.appendChild(t0);
       $("#stYt").textContent = "0/" + CH_TOTAL;
-      $("#stYtSub").textContent = "채널 데이터가 비어 있습니다 — 다음 자동 갱신 대기";
+      ytSubText = "채널 데이터가 비어 있습니다 — 다음 자동 갱신 대기";
+      $("#stYtSub").textContent = ytSubText;
       $("#ytStamp").textContent = "채널 데이터 없음";
       $("#ytStamp").className = "tag wait";
       warn.push("채널 데이터가 비어 있음");
@@ -820,9 +823,9 @@
     else if(partial) warn.push("일부 채널 통계 미확보");
 
     $("#stYt").textContent = list.filter(function(c){ return c.ok; }).length + "/" + CH_TOTAL;
-    $("#stYtSub").textContent =
-      "구독자 " + unit(sum.subs, known.subs, "명") + " · 총 조회 " +
+    ytSubText = "구독자 " + unit(sum.subs, known.subs, "명") + " · 총 조회 " +
       unit(sum.views, known.views, "회") + " · 공개 " + unit(sum.vids, known.vids, "편");
+    $("#stYtSub").textContent = ytSubText;
   }
 
   function renderAll(d){
@@ -836,6 +839,7 @@
       (s.ok ? ok : bad).push(k + " " + (isNum(s.okCount)?s.okCount:"?") + "/" + (isNum(s.total)?s.total:"?"));
     });
     $("#liveStamp").textContent = stamp;
+    $("#stStamp").textContent = stamp;
     $("#liveSrc").textContent = ok.join(" · ") || "—";
     if(bad.length){
       $("#tagLive").textContent = "자동 갱신 " + stamp + " · 일부 제한";
@@ -924,8 +928,7 @@
     $("#tagLive").className = "tag wait";
     $("#ytStamp").textContent = "실측 " + stamp + " · 갱신 실패";
     $("#ytStamp").className = "tag wait";
-    $("#stYtSub").textContent = "갱신 실패 · " + stamp + " 기준 — " +
-      ($("#stYtSub").textContent || "");
+    $("#stYtSub").textContent = "갱신 실패 · " + stamp + " 기준 — " + (ytSubText || "이전 값");
     setBar("err", "지금 갱신에 실패했습니다(" + reason + ") — 아래 값은 " + stamp + " 기준 이전 데이터입니다");
   }
 
