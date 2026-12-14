@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-13T21:37:10Z",
- "generatedAtKst": "2026-12-14 06:37 KST",
+ "generatedAt": "2026-12-14T02:35:00Z",
+ "generatedAtKst": "2026-12-14 11:35 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-13T21:37:10Z"
+   "at": "2026-12-14T02:35:00Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T21:37:10Z"
+   "at": "2026-12-14T02:35:00Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-13T21:37:10Z"
+   "at": "2026-12-14T02:35:00Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-13T21:37:10Z"
+   "at": "2026-12-14T02:35:00Z"
   }
  },
  "team": [
@@ -130,31 +130,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "부산 북항 흑상어 '부캉이', 원인은 확인되지 않았다 | 12월 9일 동물복지대상 #Shorts",
-    "url": "https://youtu.be/LliQj3LWBxc",
-    "videoId": "LliQj3LWBxc",
-    "published": "2026-12-13T19:42:36Z"
+    "title": "피클 실전 활용법 총정리 | 묻기·맡기기·걸어 두기·대신 전화 4단계",
+    "url": "https://youtu.be/dYFGH8jJFbg",
+    "videoId": "dYFGH8jJFbg",
+    "published": "2026-12-13T23:00:20Z"
    },
    "recent": [
+    {
+     "title": "키 205cm 무게 100kg 산업용 로봇 공개 (humanoid robot honghu) #shorts",
+     "url": "https://youtu.be/xl7GL9w8jk8",
+     "published": "2026-12-13T22:13:22Z"
+    },
+    {
+     "title": "부산 북항 흑상어 '부캉이', 원인은 확인되지 않았다 | 12월 9일 동물복지대상 #Shorts",
+     "url": "https://youtu.be/LliQj3LWBxc",
+     "published": "2026-12-13T19:42:36Z"
+    },
     {
      "title": "Park Lab DNS Shield 1.0.11 — VPN 서비스 시연 영상 (Google Play 제출용)",
      "url": "https://youtu.be/2lzAHeKA9oM",
      "published": "2026-12-13T08:35:21Z"
-    },
-    {
-     "title": "뉴욕증시 나스닥 반등 (Nasdaq rebound) #shorts",
-     "url": "https://youtu.be/jMDuSE2oQKI",
-     "published": "2026-12-12T22:44:45Z"
-    },
-    {
-     "title": "이재용 회장 장녀 이원주 구글 본사 입사 (Google headquarters data scientist) #shorts",
-     "url": "https://youtu.be/z6tNnBTlfnE",
-     "published": "2026-12-12T17:20:54Z"
     }
    ],
    "stats": {
     "subscribers": 45,
-    "videos": 113,
+    "videos": 115,
     "views": 52548
    }
   },
@@ -225,7 +225,7 @@
     }
    ],
    "stats": {
-    "subscribers": 11,
+    "subscribers": 19,
     "videos": 37,
     "views": 3649
    }
@@ -299,9 +299,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "아마존 KDP 전자책 가격, 미국 정가를 정한 뒤 다른 나라에서 확인할 것",
-    "url": "https://pparkdoo.blogspot.com/2026/12/kdp-70-1299-7.html",
-    "published": "2026-12-13T08:27:19Z"
+    "title": "연말정산 카드 소득공제 2026 | 자녀 수별 한도 400만원·12월 31일 전 점검",
+    "url": "https://pparkdoo.blogspot.com/2026/12/2026-40012-31.html",
+    "published": "2026-12-13T21:52:01Z"
    }
   },
   {
@@ -310,9 +310,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "[공지] 메타 뮤즈 초대코드 HD2ZX4 안내",
-    "url": "https://pdy1124.tistory.com/notice/126",
-    "published": "2026-12-12T02:23:46Z"
+    "title": "2026년 연말정산 카드 소득공제, 자녀 2명이면 400만원 — 12월 31일 전 마지막 점검",
+    "url": "https://pdy1124.tistory.com/127",
+    "published": "2026-12-13T22:36:50Z"
    }
   },
   {
@@ -349,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "d99cba6eee1e3549d9f941739c43375750667f10",
-    "date": "2026-12-13T19:02:08Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-14 04:02 KST)"
+    "sha": "744559c816303d4d71718aa54c50fb8ceff3507b",
+    "date": "2026-12-13T22:20:20Z",
+    "message": "fix(v7.3.0): 하단 크레딧 버전 표기 v7.2.3 → v7.3.0"
    },
-   "pushedAt": "2026-12-13T19:02:09Z",
+   "pushedAt": "2026-12-13T22:20:21Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-13T19:05:16Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-14T02:34:56Z"
    },
    "ok": true
   },
@@ -366,11 +366,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "c01e6371195b42e3b92d09373f91d2d7a035ea08",
-    "date": "2026-12-08T21:19:14Z",
-    "message": "12-09 Drive blogspot-images 미러 동기화 — 신규 104장 추가, MIRROR_MANIFEST.json 대장 추가"
+    "sha": "94fb5d015e81f07ea22c549557f74066599f73c0",
+    "date": "2026-12-13T21:57:35Z",
+    "message": "posts: 카드공제 인포그래픽 최신본"
    },
-   "pushedAt": "2026-12-08T21:19:18Z",
+   "pushedAt": "2026-12-13T21:57:37Z",
    "ok": true
   }
  ],
@@ -426,7 +426,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "1분회화 최신 2026-12-13 20:15 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-13 23:00 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -450,7 +450,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-13 08:27 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "티스토리 최신 2026-12-13 22:36 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
