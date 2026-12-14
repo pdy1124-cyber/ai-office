@@ -536,9 +536,23 @@
   var el = function(t,c,x){ var n=document.createElement(t); if(c)n.className=c; if(x!=null)n.textContent=x; return n; };
   var URL_LIVE = "data/live-status.json";
 
-  /* ── 테마 ── */
-  var THEME_KEY = "ai-office-theme";
-  var btnTheme = $("#btnTheme");
+  /* ── 운영 채널(고정) ───────────────────────────────────────────── */
+  var CH_ROLE = {
+    "골프랩": "골프 기본기·레슨 쇼츠",
+    "꿀팁랩": "생활정보 쇼츠 + 롱폼 1편",
+    "1분회화": "여행·생활 영어 3문장",
+    "사운드랩": "걸그룹 「Coating」 10편 · 음악 롱폼",
+    "빳찌와 친구들": "아동 영어 · 10~15초",
+    "드라뮤비": "시네마틱 AI 웹드라마 「강철의 맹세」"
+  };
+  var EXPECTED = Object.keys(CH_ROLE);
+  var CH_TOTAL = EXPECTED.length;
+  var CH_EMOJI = { "골프랩":"⛳", "꿀팁랩":"💡", "1분회화":"🗣", "사운드랩":"🎵", "빳찌와 친구들":"🎈", "드라뮤비":"🎬" };
+  var OK_HOSTS = ["youtube.com","youtu.be","blogspot.com","tistory.com","naver.com","github.com","github.io",
+    "facebook.com","tiktok.com","instagram.com","play.google.com","slack.com"];
+
+  /* ── 테마 ──────────────────────────────────────────────────────── */
+  var THEME_KEY = "ai-office-theme", btnTheme = $("#btnTheme");
   function applyTheme(light){
     document.body.classList.toggle("light", !!light);
     btnTheme.textContent = light ? "☾" : "☀︎";
@@ -549,7 +563,6 @@
   try{ if(localStorage.getItem(THEME_KEY) === "light") applyTheme(true); }catch(e){}
   btnTheme.addEventListener("click", function(){ applyTheme(!document.body.classList.contains("light")); });
 
-  /* ── 요약 카드 이동 ── */
   Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function(b){
     b.addEventListener("click", function(){
       var t = document.querySelector(b.getAttribute("data-go"));
@@ -559,30 +572,20 @@
     });
   });
 
-  var CH_ROLE = {
-    "골프랩": "골프 기본기·레슨 쇼츠",
-    "꿀팁랩": "생활정보 쇼츠 + 롱폼 1편",
-    "1분회화": "여행·생활 영어 3문장",
-    "사운드랩": "걸그룹 「Coating」 10편 · 음악 롱폼",
-    "빳찌와 친구들": "아동 영어 · 10~15초",
-    "드라뮤비": "시네마틱 AI 웹드라마 「강철의 맹세」"
-  };
-  var CH_EMOJI = { "골프랩":"⛳", "꿀팁랩":"💡", "1분회화":"🗣", "사운드랩":"🎵", "빳찌와 친구들":"🎈", "드라뮤비":"🎬" };
-
-  function num(n){ return (typeof n === "number" && isFinite(n)) ? n.toLocaleString("ko-KR") : null; }
-  function nfmt(n){ var v = num(n); return v === null ? "—" : v; }
-  function kst(iso){
-    if(!iso) return "—";
+  /* ── 유틸 ──────────────────────────────────────────────────────── */
+  function isNum(v){ return typeof v === "number" && isFinite(v); }
+  function nfmt(v){ return isNum(v) ? v.toLocaleString("ko-KR") : "—"; }
+  function kstFrom(iso){
     var d = new Date(iso);
-    if(isNaN(d.getTime())) return "—";
+    if(isNaN(d.getTime())) return null;
     var p = function(x){ return (x<10?"0":"")+x; };
     var k = new Date(d.getTime() + 9*3600*1000);
-    return p(k.getUTCMonth()+1)+"-"+p(k.getUTCDate())+" "+p(k.getUTCHours())+":"+p(k.getUTCMinutes());
+    return k.getUTCFullYear()+"-"+p(k.getUTCMonth()+1)+"-"+p(k.getUTCDate())+" "+p(k.getUTCHours())+":"+p(k.getUTCMinutes())+" KST";
   }
-  var OK_HOSTS = ["youtube.com","youtu.be","www.youtube.com","m.youtube.com",
-    "blogspot.com","tistory.com","naver.com","github.com","github.io",
-    "facebook.com","www.facebook.com","tiktok.com","www.tiktok.com",
-    "instagram.com","www.instagram.com","play.google.com","slack.com","pdy1124.slack.com"];
+  function kstShort(iso){
+    var full = kstFrom(iso);
+    return full ? full.slice(5, 16) : "—";
+  }
   function safeUrl(u){
     if(typeof u !== "string") return null;
     if(!/^https?:\/\//i.test(u)) return null;
@@ -604,21 +607,87 @@
     r.appendChild(el("span","k",k));
     var val = el("span","v");
     var u = safeUrl(href);
-    if(u) val.appendChild(linkTo(v, u));
-    else val.textContent = v;
+    if(u) val.appendChild(linkTo(v, u)); else val.textContent = v;
     r.appendChild(val);
     return r;
   }
 
-  /* ── 팀(JSON 단일 출처) ── */
+  /* ── 상태 ──────────────────────────────────────────────────────── */
+  var lastGood = null, inflight = false;
+  function setBar(kind, text){
+    var bar = $("#liveBar");
+    bar.classList.remove("err","warnb");
+    if(kind === "err") bar.classList.add("err");
+    if(kind === "warn") bar.classList.add("warnb");
+    $("#liveFailed").textContent = text;
+  }
+
+  /* ── 1) 검증 ───────────────────────────────────────────────────── */
+  function validate(d){
+    if(!d || typeof d !== "object" || Array.isArray(d)) return "형식 오류";
+    if(d.version !== "v8.0.0") return "버전 불일치(" + (d.version || "없음") + ")";
+    var utc = kstFrom(d.generatedAt || "");
+    if(!utc) return "갱신 시각 형식 오류";
+    if(!d.sources || typeof d.sources !== "object" || Array.isArray(d.sources)) return "sources 없음";
+    var need = ["youtube","blogs","github","sns","team","projects"];
+    for(var i=0;i<need.length;i++){
+      if(!Array.isArray(d[need[i]])) return need[i] + " 배열 없음";
+    }
+    var srcKeys = ["youtube","blog","github","sns"];
+    for(var j=0;j<srcKeys.length;j++){
+      var s = d.sources[srcKeys[j]];
+      if(!s || typeof s !== "object") return "sources." + srcKeys[j] + " 없음";
+      if(!isNum(s.okCount) || !isNum(s.total)) return "sources." + srcKeys[j] + " 형식 오류";
+    }
+    for(var k=0;k<d.youtube.length;k++){
+      var c = d.youtube[k];
+      if(!c || typeof c !== "object" || Array.isArray(c) || typeof c.name !== "string" || !c.name){
+        return "채널 레코드 형식 오류(" + k + "번째)";
+      }
+      if(c.stats != null && (typeof c.stats !== "object" || Array.isArray(c.stats))){
+        return c.name + " stats 형식 오류";
+      }
+    }
+    return null;
+  }
+  function stampOf(d){
+    var shown = (typeof d.generatedAtKst === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} KST$/.test(d.generatedAtKst))
+      ? d.generatedAtKst : null;
+    return shown || kstFrom(d.generatedAt) || "—";
+  }
+
+  /* ── 2) 화면 초기화(최초 실패·복구 실패) ───────────────────────── */
+  function clearAll(reason){
+    $("#stYt").textContent = "—";
+    $("#stYtSub").textContent = "실측 데이터를 읽지 못했습니다 — ↻ 로 다시 시도하세요.";
+    $("#ytStamp").textContent = "실측 없음";
+    $("#ytStamp").className = "tag wait";
+    $("#chCards").innerHTML = '<p style="font-size:13px;color:var(--tx2)">채널 실측을 불러오지 못했습니다. ↻ 로 다시 시도하세요.</p>';
+    $("#lnkYt").innerHTML = "";
+    $("#ytBody").innerHTML = '<tr><td colspan="4">불러오지 못했습니다 — ↻ 로 다시 시도하세요.</td></tr>';
+    var f = $("#ytFoot"); f.innerHTML = "";
+    var tr = el("tr"), td = el("td", null, "합계 —"); td.colSpan = 4; tr.appendChild(td); f.appendChild(tr);
+    ["#blogList","#snsList","#ghList","#projList"].forEach(function(q){
+      var h = $(q); h.innerHTML = ""; h.appendChild(kvRow("상태", "불러오지 못했습니다 — ↻ 로 다시 시도하세요"));
+    });
+    $("#teamList").innerHTML = "";
+    $("#teamList").appendChild(el("div","who","팀 정보를 불러오지 못했습니다."));
+    $("#liveStamp").textContent = "—";
+    $("#liveSrc").textContent = "—";
+    $("#tagLive").textContent = "자동 갱신 값 읽기 실패";
+    $("#tagLive").className = "tag wait";
+    setBar("err", "실측 데이터를 불러오지 못했습니다 (" + reason + ")");
+  }
+
+  /* ── 3) 렌더 ───────────────────────────────────────────────────── */
   function renderTeam(team){
-    var host = $("#teamList");
-    host.innerHTML = "";
+    var host = $("#teamList"); host.innerHTML = "";
     if(!team || !team.length){
       host.appendChild(el("div","who","팀 정보 없음 — 다음 자동 갱신을 기다립니다."));
       return;
     }
     team.forEach(function(t){
+      if(!t || typeof t !== "object") return;
       var d = el("div", "who" + (t.name === "대표" ? " ceo" : ""));
       d.setAttribute("role", "listitem");
       var nm = el("span","nm");
@@ -630,70 +699,70 @@
     });
   }
 
-  /* ── 유튜브 ── */
-  var CH_TOTAL = 6;   /* 운영 채널 수 고정 — 배열이 일부 비어도 분모는 6 */
-  var ytSubText = ""; /* 마지막 정상 요약 — 갱신 실패 시에도 숫자를 남긴다 */
-  function renderYt(list){
+  function renderYt(list, warn){
     var cards = $("#chCards"), body = $("#ytBody"), foot = $("#ytFoot"), lnks = $("#lnkYt");
     cards.innerHTML = ""; body.innerHTML = ""; foot.innerHTML = ""; lnks.innerHTML = "";
 
     if(!list || !list.length){
       cards.innerHTML = '<p style="font-size:13px;color:var(--tx2)">채널 데이터가 비어 있습니다 — 다음 자동 갱신을 기다립니다.</p>';
       body.innerHTML = '<tr><td colspan="4">채널 데이터가 비어 있습니다.</td></tr>';
-      var ftr0 = el("tr");
-      var td0 = el("td", null, "합계 —");
-      td0.colSpan = 4;
-      ftr0.appendChild(td0);
-      foot.appendChild(ftr0);
+      var t0 = el("tr"), c0 = el("td", null, "합계 —"); c0.colSpan = 4; t0.appendChild(c0); foot.appendChild(t0);
       $("#stYt").textContent = "0/" + CH_TOTAL;
       $("#stYtSub").textContent = "채널 데이터가 비어 있습니다 — 다음 자동 갱신 대기";
       $("#ytStamp").textContent = "채널 데이터 없음";
       $("#ytStamp").className = "tag wait";
+      warn.push("채널 데이터가 비어 있음");
       return;
     }
 
-    /* 같은 채널이 두 번 오면 첫 건만 쓴다(합계 중복 집계 방지) */
-    var seen = {}, dupes = 0;
+    var seen = {}, unknown = 0, dup = 0;
     list = list.filter(function(c){
-      var k = c && c.name;
-      if(!k) return false;
-      if(seen[k]){ dupes++; return false; }
-      seen[k] = 1;
+      if(EXPECTED.indexOf(c.name) === -1){ unknown++; return false; }
+      if(seen[c.name]){ dup++; return false; }
+      seen[c.name] = 1;
       return true;
     });
+    if(unknown) warn.push("미등록 채널 " + unknown + "건 무시");
+    if(dup) warn.push("중복 채널 " + dup + "건 무시");
+    var missingNames = EXPECTED.filter(function(n){ return !seen[n]; });
+    if(missingNames.length) warn.push("채널 누락 " + missingNames.length + "건(" + missingNames.join("·") + ")");
 
     var sum = { subs:0, views:0, vids:0 }, known = { subs:0, views:0, vids:0 };
     list.forEach(function(c){
-      var st = c.stats || {}, okName = !!c.ok;
-      if(typeof st.subscribers === "number" && isFinite(st.subscribers)){ sum.subs += st.subscribers; known.subs++; }
-      if(typeof st.views === "number" && isFinite(st.views)){ sum.views += st.views; known.views++; }
-      if(typeof st.videos === "number" && isFinite(st.videos)){ sum.vids += st.videos; known.vids++; }
+      var st = c.stats || {};
+      if(isNum(st.subscribers)){ sum.subs += st.subscribers; known.subs++; }
+      if(isNum(st.views)){ sum.views += st.views; known.views++; }
+      if(isNum(st.videos)){ sum.vids += st.videos; known.vids++; }
 
       var card = el("article","ch");
       var top = el("div","top");
       var nm = el("div","nm");
-      nm.appendChild(el("span", okName ? "okp" : "badp"));
-      nm.appendChild(el("span", null, (CH_EMOJI[c.name]||"▶") + " " + (c.name||"채널")));
+      nm.appendChild(el("span", c.ok ? "okp" : "badp"));
+      nm.appendChild(el("span", null, (CH_EMOJI[c.name]||"▶") + " " + c.name));
       top.appendChild(nm);
       var right = el("div","hd3");
-      right.appendChild(document.createTextNode(c.handle || ""));
-      if(!okName){ var sbad = el("span","state bad","확인 실패"); right.appendChild(document.createTextNode(" ")); right.appendChild(sbad); }
+      if(c.handle) right.appendChild(document.createTextNode(c.handle));
+      if(!c.ok){
+        var sb = el("span","state bad","확인 실패");
+        right.appendChild(document.createTextNode(" "));
+        right.appendChild(sb);
+      }
       top.appendChild(right);
       card.appendChild(top);
       card.appendChild(el("div","role", CH_ROLE[c.name] || ""));
 
       var nums = el("div","num");
-      [[nfmt(st.subscribers)+"명","구독자"],[nfmt(st.views),"총 조회"],[nfmt(st.videos)+"편","공개"]].forEach(function(pair){
+      [[nfmt(st.subscribers)+"명","구독자"],[nfmt(st.views),"총 조회"],[nfmt(st.videos)+"편","공개"]].forEach(function(p){
         var w = el("span");
-        w.appendChild(el("b", null, pair[0]));
-        w.appendChild(document.createTextNode(" " + pair[1]));
+        w.appendChild(el("b", null, p[0]));
+        w.appendChild(document.createTextNode(" " + p[1]));
         nums.appendChild(w);
       });
       card.appendChild(nums);
 
       var lat = el("div","latest");
       if(c.latest && c.latest.title){
-        lat.appendChild(document.createTextNode("최신 " + kst(c.latest.published) + " · "));
+        lat.appendChild(document.createTextNode("최신 " + kstShort(c.latest.published) + " · "));
         var u = safeUrl(c.latest.url);
         if(u) lat.appendChild(linkTo(c.latest.title, u));
         else lat.appendChild(document.createTextNode(c.latest.title));
@@ -705,9 +774,8 @@
 
       var tr = el("tr");
       var td1 = el("td");
-      td1.appendChild(el("b", null, c.name || "채널"));
-      td1.appendChild(document.createElement("br"));
-      td1.appendChild(el("span", null, c.handle || ""));
+      td1.appendChild(el("b", null, c.name));
+      if(c.handle){ td1.appendChild(document.createElement("br")); td1.appendChild(el("span", null, c.handle)); }
       tr.appendChild(td1);
       tr.appendChild(el("td", null, nfmt(st.subscribers)));
       tr.appendChild(el("td", null, nfmt(st.views)));
@@ -720,7 +788,7 @@
         lk.href = u2; lk.target = "_blank"; lk.rel = "noopener";
         lk.appendChild(el("span","ic", CH_EMOJI[c.name]||"▶"));
         var tx = el("span");
-        tx.appendChild(el("b", null, c.name || "채널"));
+        tx.appendChild(el("b", null, c.name));
         tx.appendChild(el("span", null, c.handle || ""));
         lk.appendChild(tx);
         lk.appendChild(el("span","go","↗"));
@@ -728,158 +796,137 @@
       }
     });
 
-    var n = CH_TOTAL;
-    var partial = (known.subs < n || known.views < n || known.vids < n);
-    function cell(sumv, know){
+    function cell(v, know){
       if(!know) return "—";
-      return know < n ? nfmt(sumv) + " (" + know + "/" + n + ")" : nfmt(sumv);
+      return know < CH_TOTAL ? nfmt(v) + " (" + know + "/" + CH_TOTAL + ")" : nfmt(v);
     }
-    var ftr = el("tr");
-    ftr.appendChild(el("td", null, partial ? "확인된 채널 합계" : "합계 " + n + "채널"));
-    ftr.appendChild(el("td", null, cell(sum.subs, known.subs)));
-    ftr.appendChild(el("td", null, cell(sum.views, known.views)));
-    ftr.appendChild(el("td", null, cell(sum.vids, known.vids)));
-    foot.appendChild(ftr);
+    function unit(v, know, suffix){
+      var t = cell(v, know);
+      return t === "—" ? t : t + suffix;
+    }
+    var partial = (known.subs < CH_TOTAL || known.views < CH_TOTAL || known.vids < CH_TOTAL);
+    var tr2 = el("tr");
+    tr2.appendChild(el("td", null, partial ? "확인된 채널 합계" : "합계 " + CH_TOTAL + "채널"));
+    tr2.appendChild(el("td", null, cell(sum.subs, known.subs)));
+    tr2.appendChild(el("td", null, cell(sum.views, known.views)));
+    tr2.appendChild(el("td", null, cell(sum.vids, known.vids)));
+    foot.appendChild(tr2);
 
-    var okCount = list.filter(function(c){return c.ok;}).length;
-    var yn = [];
-    if(dupes) yn.push("중복 채널 데이터 " + dupes + "건 무시");
-    if(known.subs === 0) yn.push("채널 통계 미확보 — 구독자·조회·편수는 —");
-    else if(known.subs < n || known.views < n || known.vids < n) yn.push("일부 채널 통계 미확보");
-    if(yn.length) setBarState("warn", yn.join(" · "));
-    $("#stYt").textContent = okCount + "/" + n;
-    function unit(sumv, know, suffix){
-      var v = cell(sumv, know);
-      return v === "—" ? v : v + suffix;
-    }
-    ytSubText =
+    var lack = [];
+    if(!known.subs) lack.push("구독자");
+    if(!known.views) lack.push("조회");
+    if(!known.vids) lack.push("편수");
+    if(lack.length) warn.push("채널 통계 미확보(" + lack.join("·") + ")");
+    else if(partial) warn.push("일부 채널 통계 미확보");
+
+    $("#stYt").textContent = list.filter(function(c){ return c.ok; }).length + "/" + CH_TOTAL;
+    $("#stYtSub").textContent =
       "구독자 " + unit(sum.subs, known.subs, "명") + " · 총 조회 " +
       unit(sum.views, known.views, "회") + " · 공개 " + unit(sum.vids, known.vids, "편");
-    $("#stYtSub").textContent = ytSubText;
-  }
-
-  function setBarState(kind, text){
-    var bar = $("#liveBar");
-    bar.classList.remove("err","warnb");
-    if(kind === "err") bar.classList.add("err");
-    if(kind === "warn") bar.classList.add("warnb");
-    if(text != null) $("#liveFailed").textContent = text;
   }
 
   function renderAll(d){
-    var stamp = d.generatedAtKst || kst(d.generatedAt);
+    var warn = [];
+    var stamp = stampOf(d);
 
-    /* 소스 상태를 먼저 확정한 뒤 채널을 그린다 — 채널 쪽 경고가 덮어쓸 수 있게 */
+    /* 소스 상태 */
     var src = d.sources || {}, ok = [], bad = [];
     Object.keys(src).forEach(function(k){
       var s = src[k] || {};
-      (s.ok ? ok : bad).push(k + " " + (s.okCount!=null?s.okCount:"?") + "/" + (s.total!=null?s.total:"?"));
+      (s.ok ? ok : bad).push(k + " " + (isNum(s.okCount)?s.okCount:"?") + "/" + (isNum(s.total)?s.total:"?"));
     });
+    $("#liveStamp").textContent = stamp;
     $("#liveSrc").textContent = ok.join(" · ") || "—";
     if(bad.length){
       $("#tagLive").textContent = "자동 갱신 " + stamp + " · 일부 제한";
       $("#tagLive").className = "tag wait";
-      setBarState("warn", "확인 제한 — " + bad.join(" · "));
+      warn.push("확인 제한 — " + bad.join(" · "));
     }else{
       $("#tagLive").textContent = "자동 갱신 " + stamp;
       $("#tagLive").className = "tag on";
-      setBarState("", "전 소스 정상");
     }
 
     renderTeam(d.team);
-    renderYt(d.youtube);
-    $("#stStamp").textContent = stamp;
-    $("#liveStamp").textContent = stamp;
+    renderYt(d.youtube, warn);
 
     if(d.youtube && d.youtube.length){
       $("#ytStamp").textContent = "실측 " + stamp;
       $("#ytStamp").className = "tag";
     }
 
+    /* 블로그 */
     var bl = $("#blogList"); bl.innerHTML = "";
     (d.blogs||[]).forEach(function(b){
-      var v = b.latest ? (b.latest.title + " · " + kst(b.latest.published)) : (b.ok ? "최신 글 미확인" : "확인 실패");
+      if(!b || typeof b !== "object") return;
+      var v = b.latest ? ((b.latest.title || "제목 미확인") + " · " + kstShort(b.latest.published))
+                       : (b.ok ? "최신 글 미확인" : "확인 실패");
       bl.appendChild(kvRow(b.name || "블로그", v, b.latest ? b.latest.url : b.url));
     });
     if(!bl.children.length) bl.appendChild(kvRow("블로그", "—"));
 
+    /* SNS */
     var SNS_TXT = { blocked_login:"로그인 제한으로 확인 불가", profile_public:"공개 프로필 확인",
                     disabled:"영구 비활성화 — 이용 중단", blocked:"확인 제한" };
     var sn = $("#snsList"); sn.innerHTML = "";
     (d.sns||[]).forEach(function(s){
-      var state = SNS_TXT[s.status] || (s.ok ? "확인" : (s.status || "확인 실패"));
-      var extra = (typeof s.followers === "number" ? " · 팔로워 " + s.followers : "") +
-                  (typeof s.posts === "number" ? " · 게시 " + s.posts : "");
+      if(!s || typeof s !== "object") return;
+      var off = (s.disabled === true) || (s.status === "disabled");
+      var state = off ? SNS_TXT.disabled : (SNS_TXT[s.status] || (s.ok ? "확인" : (s.status || "확인 실패")));
+      var extra = (isNum(s.followers) ? " · 팔로워 " + s.followers : "") +
+                  (isNum(s.posts) ? " · 게시 " + s.posts : "");
       if(s.note) extra += " · " + s.note;
-      sn.appendChild(kvRow(s.name || "SNS", state + extra, s.status === "disabled" ? null : s.url));
+      sn.appendChild(kvRow(s.name || "SNS", state + extra, off ? null : s.url));
     });
     if(!sn.children.length) sn.appendChild(kvRow("SNS", "—"));
 
+    /* GitHub */
     var gh = $("#ghList"); gh.innerHTML = "";
     (d.github||[]).forEach(function(g){
+      if(!g || typeof g !== "object") return;
       var c = g.commit || {};
       var v = (g.ok === false ? (g.stale ? "[이전 값 · 확인 실패] " : "[확인 실패] ") : "") +
-              (c.sha ? c.sha.slice(0,7)+" · " : "") +
-              kst(c.date) + (g.workflow && g.workflow.conclusion ? " · Pages " + g.workflow.conclusion : "");
-      gh.appendChild(kvRow(g.repo, v, g.url));
+              (c.sha ? String(c.sha).slice(0,7) + " · " : "") + kstShort(c.date) +
+              (g.workflow && g.workflow.conclusion ? " · Pages " + g.workflow.conclusion : "");
+      gh.appendChild(kvRow(g.repo || "repo", v, g.url));
     });
     if(!gh.children.length) gh.appendChild(kvRow("GitHub", "—"));
 
+    /* 프로젝트 */
     var pj = $("#projList"); pj.innerHTML = "";
     (d.projects||[]).forEach(function(p){
+      if(!p || typeof p !== "object") return;
       pj.appendChild(kvRow(p.name || "프로젝트", (p.state ? "["+p.state+"] " : "") + (p.note || "")));
     });
     if(!pj.children.length) pj.appendChild(kvRow("프로젝트", "—"));
+
+    setBar(warn.length ? "warn" : "", warn.length ? warn.join(" · ") : "전 소스 정상");
   }
 
-  var inflight = false;
-  var lastGood = null;
-
-  function validate(d){
-    if(!d || typeof d !== "object" || Array.isArray(d)) return "형식 오류";
-    if(d.version !== "v8.0.0") return "버전 불일치(" + (d.version || "없음") + ")";
-    if(!d.generatedAtKst && !d.generatedAt) return "갱신 시각 없음";
-    var gd = new Date(d.generatedAt || "");
-    if(isNaN(gd.getTime())) return "갱신 시각 형식 오류";
-    if(!d.sources || typeof d.sources !== "object" || Array.isArray(d.sources)) return "sources 없음";
-    var needSrc = ["youtube","blog","github","sns"];
-    for(var j=0;j<needSrc.length;j++){
-      var src = d.sources[needSrc[j]];
-      if(!src || typeof src !== "object") return "sources." + needSrc[j] + " 없음";
-      if(typeof src.okCount !== "number" || typeof src.total !== "number") return "sources." + needSrc[j] + " 형식 오류";
+  /* ── 4) 수집 ───────────────────────────────────────────────────── */
+  function commit(d){                 /* 검증 → 렌더 → 저장 (한 파이프라인) */
+    var err = validate(d);
+    if(err) throw new Error(err);
+    try{
+      renderAll(d);
+    }catch(re){
+      if(lastGood){ try{ renderAll(lastGood); }catch(e2){ clearAll("복구 실패"); } }
+      else clearAll("화면 표시 오류");
+      throw new Error("화면 표시 오류");
     }
-    var need = ["team","youtube","blogs","github","sns","projects"];
-    for(var i=0;i<need.length;i++){
-      if(!Array.isArray(d[need[i]])) return need[i] + " 배열 없음";
-    }
-    return null;
+    lastGood = d;
   }
 
   function failState(reason){
     $("#btnRefresh").disabled = false;
-    if(lastGood){
-      var stamp = lastGood.generatedAtKst || kst(lastGood.generatedAt);
-      $("#tagLive").textContent = "갱신 실패 · " + stamp + " 값 표시 중";
-      $("#tagLive").className = "tag wait";
-      $("#ytStamp").textContent = "실측 " + stamp + " · 갱신 실패";
-      $("#ytStamp").className = "tag wait";
-      $("#stYtSub").textContent = "갱신 실패 · " + stamp + " 기준 — " + (ytSubText || "이전 값");
-      setBarState("err", "지금 갱신에 실패했습니다(" + reason + ") — 아래 값은 " + stamp + " 기준 이전 데이터입니다");
-    }else{
-      $("#tagLive").textContent = "자동 갱신 값 읽기 실패";
-      $("#tagLive").className = "tag wait";
-      $("#stYt").textContent = "—";
-      $("#stYtSub").textContent = "실측 데이터를 읽지 못했습니다 — ↻ 로 다시 시도하세요";
-      $("#chCards").innerHTML = '<p style="font-size:13px;color:var(--tx2)">채널 실측을 불러오지 못했습니다. ↻ 를 눌러 다시 시도하세요.</p>';
-      $("#ytBody").innerHTML = '<tr><td colspan="4">불러오지 못했습니다 — ↻ 로 다시 시도하세요.</td></tr>';
-      ["#blogList","#snsList","#ghList","#projList"].forEach(function(q){
-        var h = $(q); h.innerHTML = "";
-        h.appendChild(kvRow("상태", "불러오지 못했습니다 — ↻ 로 다시 시도하세요"));
-      });
-      $("#teamList").innerHTML = "";
-      $("#teamList").appendChild(el("div","who","팀 정보를 불러오지 못했습니다."));
-      setBarState("err", "실측 데이터를 불러오지 못했습니다 (" + reason + ")");
-    }
+    if(!lastGood){ clearAll(reason); return; }
+    var stamp = stampOf(lastGood);
+    $("#tagLive").textContent = "갱신 실패 · " + stamp + " 값 표시 중";
+    $("#tagLive").className = "tag wait";
+    $("#ytStamp").textContent = "실측 " + stamp + " · 갱신 실패";
+    $("#ytStamp").className = "tag wait";
+    $("#stYtSub").textContent = "갱신 실패 · " + stamp + " 기준 — " +
+      ($("#stYtSub").textContent || "");
+    setBar("err", "지금 갱신에 실패했습니다(" + reason + ") — 아래 값은 " + stamp + " 기준 이전 데이터입니다");
   }
 
   function load(){
@@ -888,25 +935,11 @@
     var btn = $("#btnRefresh");
     btn.disabled = true;
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = setTimeout(function(){
-      if(ctrl){ try{ ctrl.abort(); }catch(e){} }
-    }, 12000);
+    var timer = setTimeout(function(){ if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, 12000);
 
     fetch(URL_LIVE + "?t=" + Date.now(), {cache:"no-store", signal: ctrl ? ctrl.signal : undefined})
       .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function(d){
-        var err = validate(d);
-        if(err) throw new Error(err);
-        try{
-          renderAll(d);          /* 렌더가 끝난 뒤에만 정상 데이터로 보관한다 */
-          lastGood = d;
-          btn.disabled = false;
-        }catch(re){
-          /* 렌더 도중 오류 — 직전 정상 화면으로 되돌린다(부분 반영 금지) */
-          if(lastGood){ try{ renderAll(lastGood); }catch(e2){} }
-          throw new Error("화면 표시 오류");
-        }
-      })
+      .then(function(d){ commit(d); btn.disabled = false; })
       .catch(function(e){
         failState((e && e.name === "AbortError") ? "응답 시간 초과" : ((e && e.message) ? e.message : "요청 실패"));
       })
@@ -915,7 +948,6 @@
   $("#btnRefresh").addEventListener("click", load);
   load();
 
-  /* 5분마다, 그리고 5분 이상 지난 뒤 탭으로 돌아오면 다시 읽는다 */
   setInterval(function(){ if(!document.hidden) load(); }, 5*60*1000);
   var hiddenAt = 0;
   document.addEventListener("visibilitychange", function(){
