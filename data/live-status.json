@@ -1,31 +1,31 @@
 {
  "version": "v8.0.0",
- "generatedAt": "2026-12-14T22:03:10Z",
- "generatedAtKst": "2026-12-15 07:03 KST",
+ "generatedAt": "2026-12-14T22:07:32Z",
+ "generatedAtKst": "2026-12-15 07:07 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-14T22:02:59Z"
+   "at": "2026-12-14T22:07:21Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T22:02:59Z"
+   "at": "2026-12-14T22:07:21Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T22:02:59Z"
+   "at": "2026-12-14T22:07:21Z"
   },
   "sns": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T22:02:59Z"
+   "at": "2026-12-14T22:07:21Z"
   }
  },
  "team": [
@@ -342,14 +342,14 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "7e1c634bc26cc19b7b4c4534cb1b32b75acf04fd",
-    "date": "2026-12-14T22:01:39Z"
+    "sha": "a2da014f1b3e40b81a694480cbd8004f74c3dc0b",
+    "date": "2026-12-14T22:03:21Z"
    },
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-14T22:02:25Z"
+    "updatedAt": "2026-12-14T22:04:11Z"
    },
    "ok": true
   },
@@ -438,7 +438,7 @@
    "key": "sns",
    "name": "SNS 3플랫폼 운영",
    "state": "가동",
-   "note": "유튜브·틱톡·페이스북 3플랫폼 — 계정당 하루 1~2편 업로드 제한 · 단시간 대량 연속 업로드 금지 · 다중 IP 동시 로그인 금지 · 인스타그램 @pparkdoo 영구 비활성화(스레드 영향 여부 확인 전까지 주의)"
+   "note": "유튜브·틱톡·페이스북 3플랫폼 — 틱톡·페이스북 계정당 하루 1~2편 업로드 제한 · 다건 업로드는 최소 수십 분~몇 시간 텀 분산 · 단시간 대량 연속 업로드 금지 · 다중 IP 동시 로그인 금지 · 인스타그램 @pparkdoo 영구 비활성화(스레드 영향 여부 확인 전까지 주의)"
   },
   {
    "key": "voice",
