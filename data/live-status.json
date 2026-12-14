@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-14T03:36:54Z",
- "generatedAtKst": "2026-12-14 12:36 KST",
+ "generatedAt": "2026-12-14T09:38:12Z",
+ "generatedAtKst": "2026-12-14 18:38 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-14T03:36:54Z"
+   "at": "2026-12-14T09:38:12Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T03:36:54Z"
+   "at": "2026-12-14T09:38:12Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T03:36:54Z"
+   "at": "2026-12-14T09:38:12Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-14T03:36:54Z"
+   "at": "2026-12-14T09:38:12Z"
   }
  },
  "team": [
@@ -94,31 +94,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "전 남자친구와 대결, 그가 본 핑크 드라이버 | 그녀의 드라이버 EP.02 #Shorts",
-    "url": "https://youtu.be/DR8PcmFnWTw",
-    "videoId": "DR8PcmFnWTw",
-    "published": "2026-12-09T19:07:44Z"
+    "title": "템포 3대 1 — 힘 빼고 치는 법 #Shorts",
+    "url": "https://youtu.be/zqzi9edvyLM",
+    "videoId": "zqzi9edvyLM",
+    "published": "2026-12-14T04:43:31Z"
    },
    "recent": [
     {
-     "title": "프로는 왜 천천히 쳐도 멀리 갈까? Why Pros Hit Far Without a Hard Swing",
-     "url": "https://youtu.be/YI-Yo-1vG8Y",
-     "published": "2026-12-07T19:11:27Z"
+     "title": "샷 전 3초 — 루틴이 스윙을 지킨다 #Shorts",
+     "url": "https://youtu.be/kdWRP5k9y3I",
+     "published": "2026-12-14T04:41:53Z"
     },
     {
-     "title": "캐디 없이 치면 더 쌀까? 노캐디 카트비 함정 ⛳",
-     "url": "https://youtu.be/x5vHkvS-f_A",
-     "published": "2026-12-05T22:31:27Z"
+     "title": "어프로치 30미터 — 착지점 3미터 #Shorts",
+     "url": "https://youtu.be/xb6CFk9cWHM",
+     "published": "2026-12-14T04:40:36Z"
     },
     {
-     "title": "그녀의 드라이버 EP01 | 첫 티샷의 비밀 ⛳",
-     "url": "https://youtu.be/V6XvUPSlfHI",
-     "published": "2026-12-05T04:17:36Z"
+     "title": "비거리 10미터 — 왼쪽 어깨 회전 #Shorts",
+     "url": "https://youtu.be/fxNf16wagRI",
+     "published": "2026-12-14T04:38:50Z"
     }
    ],
    "stats": {
-    "subscribers": 41,
-    "videos": 43,
+    "subscribers": 42,
+    "videos": 48,
     "views": 37779
    }
   },
@@ -130,31 +130,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "피클 실전 활용법 총정리 | 묻기·맡기기·걸어 두기·대신 전화 4단계",
-    "url": "https://youtu.be/dYFGH8jJFbg",
-    "videoId": "dYFGH8jJFbg",
-    "published": "2026-12-13T23:00:20Z"
+    "title": "조희대 탄핵심판 첫 준비기일 29일 | Cho Impeachment: First Preparatory Hearing",
+    "url": "https://youtu.be/Ak1FI5tZiR8",
+    "videoId": "Ak1FI5tZiR8",
+    "published": "2026-12-14T09:30:40Z"
    },
    "recent": [
     {
-     "title": "키 205cm 무게 100kg 산업용 로봇 공개 (humanoid robot honghu) #shorts",
-     "url": "https://youtu.be/xl7GL9w8jk8",
-     "published": "2026-12-13T22:13:22Z"
+     "title": "코딩 몰라도 AI로 1인 창업 | 무료 한글자막 명강의 42편 (수요 검증·바이브코딩)",
+     "url": "https://youtu.be/wXp7WT8sAR4",
+     "published": "2026-12-14T06:52:18Z"
     },
     {
-     "title": "부산 북항 흑상어 '부캉이', 원인은 확인되지 않았다 | 12월 9일 동물복지대상 #Shorts",
-     "url": "https://youtu.be/LliQj3LWBxc",
-     "published": "2026-12-13T19:42:36Z"
+     "title": "한준호·강유정 장관 임명안 재가 | Lee Approves Two Cabinet Appointments",
+     "url": "https://youtu.be/qAJsYGMuos8",
+     "published": "2026-12-14T05:44:35Z"
     },
     {
-     "title": "Park Lab DNS Shield 1.0.11 — VPN 서비스 시연 영상 (Google Play 제출용)",
-     "url": "https://youtu.be/2lzAHeKA9oM",
-     "published": "2026-12-13T08:35:21Z"
+     "title": "한준호 청문보고서 채택…임명은 별개 | Han Jun-ho's Hearing Report Adopted",
+     "url": "https://youtu.be/DQrj3sUfiQI",
+     "published": "2026-12-14T05:02:53Z"
     }
    ],
    "stats": {
-    "subscribers": 45,
-    "videos": 115,
+    "subscribers": 49,
+    "videos": 121,
     "views": 53399
    }
   },
@@ -166,12 +166,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "호텔 체크인 때 투어 픽업 시간까지 한 번에 | 이집트 여행회화 5편 #shorts",
-    "url": "https://youtu.be/gzbBpIN2bPI",
-    "videoId": "gzbBpIN2bPI",
-    "published": "2026-12-13T20:15:46Z"
+    "title": "카페에서 바로 쓰는 영어 3문장 | 아이스 라떼·얼음·포장 #1분회화 #Shorts",
+    "url": "https://youtu.be/v5CahUwhKl0",
+    "videoId": "v5CahUwhKl0",
+    "published": "2026-12-14T03:36:47Z"
    },
    "recent": [
+    {
+     "title": "호텔 체크인 때 투어 픽업 시간까지 한 번에 | 이집트 여행회화 5편 #shorts",
+     "url": "https://youtu.be/gzbBpIN2bPI",
+     "published": "2026-12-13T20:15:46Z"
+    },
     {
      "title": "칸 엘칼릴리 흥정 3단계, 잔돈까지 챙기기 | 이집트 여행회화 4편 #shorts",
      "url": "https://youtu.be/LEqYg7CgNeM",
@@ -181,11 +186,6 @@
      "title": "이집트 식당 물 주문은 'Bottled water, no ice' | 이집트 여행회화 3편 #shorts",
      "url": "https://youtu.be/FQT269L9khA",
      "published": "2026-12-13T20:11:45Z"
-    },
-    {
-     "title": "피라미드 호객꾼, 'No, thank you'로 정리 | 이집트 여행회화 2편 #shorts",
-     "url": "https://youtu.be/kNAktS4WW0g",
-     "published": "2026-12-13T20:09:43Z"
     }
    ],
    "stats": {
@@ -225,7 +225,7 @@
     }
    ],
    "stats": {
-    "subscribers": 20,
+    "subscribers": 30,
     "videos": 37,
     "views": 9714
    }
@@ -299,9 +299,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "이상민 전 행안부 장관 징역 9년 확정…대법, 양측 상고 기각",
-    "url": "https://pparkdoo.blogspot.com/2026/12/9.html",
-    "published": "2026-12-14T03:34:38Z"
+    "title": "2026년 종합부동산세 12월 15일까지 | 분납과 납부유예 숫자로 정리",
+    "url": "https://pparkdoo.blogspot.com/2026/12/2026-12-15.html",
+    "published": "2026-12-14T08:57:16Z"
    }
   },
   {
@@ -349,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "9b1ea5a583c10359ecc6905c0d635fcaaf867f41",
-    "date": "2026-12-14T02:35:13Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-14 11:35 KST)"
+    "sha": "b81e4d7c903fc7f1b452b66a1173f66c10b2516a",
+    "date": "2026-12-14T03:37:26Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-14 12:36 KST)"
    },
-   "pushedAt": "2026-12-14T02:35:14Z",
+   "pushedAt": "2026-12-14T03:37:27Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-14T02:35:55Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-14T09:38:08Z"
    },
    "ok": true
   },
@@ -393,8 +393,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
@@ -426,7 +426,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-13 23:00 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-14 09:30 · 구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -450,7 +450,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-14 03:34 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-14 08:57 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
