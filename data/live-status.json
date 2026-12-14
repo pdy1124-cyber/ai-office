@@ -1,31 +1,31 @@
 {
  "version": "v8.0.0",
- "generatedAt": "2026-12-14T21:59:04Z",
- "generatedAtKst": "2026-12-15 06:59 KST",
+ "generatedAt": "2026-12-14T22:01:36Z",
+ "generatedAtKst": "2026-12-15 07:01 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-14T21:58:33Z"
+   "at": "2026-12-14T22:01:04Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T21:58:33Z"
+   "at": "2026-12-14T22:01:04Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T21:58:33Z"
+   "at": "2026-12-14T22:01:04Z"
   },
   "sns": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T21:58:33Z"
+   "at": "2026-12-14T22:01:04Z"
   }
  },
  "team": [
@@ -331,15 +331,15 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "fdeb550b2f221373f0cf5f17c871c0ba479ca7de",
-    "date": "2026-12-14T21:33:36Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-15 06:33 KST)"
+    "sha": "a17c902052936dd64b08dae781e37db2f81e70ff",
+    "date": "2026-12-14T21:59:46Z",
+    "message": "feat(ai-office): v8.0.0 — 2026-12-15 체제 전면 개편"
    },
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-14T21:34:22Z"
+    "updatedAt": "2026-12-14T22:00:36Z"
    },
    "ok": true
   },
@@ -375,7 +375,7 @@
    "disabled": true,
    "ok": false,
    "status": "disabled",
-   "note": "영구 비활성화 — 당분간 유튜브·틱톡·페북 3플랫폼 체제 (스레드 영향 여부는 확인 전까지 주의)"
+   "note": "당분간 유튜브·틱톡·페이스북 3플랫폼 체제 · 스레드 영향 여부는 확인 전까지 주의"
   },
   {
    "name": "페이스북 · 골프",

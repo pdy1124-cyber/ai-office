@@ -273,7 +273,7 @@
         <div class="row"><span class="k">영상 클립</span><span class="v"><b>뮤즈</b> — 리나 기획·영문 프롬프트 / 오사카 빡이 생성</span></div>
         <div class="row"><span class="k">TTS</span><span class="v"><b>쮸</b> — 오사카 <code>tts-poold</code> 경유 단독 전담</span></div>
         <div class="row"><span class="k">영상 조립</span><span class="v"><b>길동 전담</b> — 모든 채널·모든 영상</span></div>
-        <div class="row"><span class="k">SNS · 닷 검수</span><span class="v"><b>써니</b> — 틱톡·인스타·페북 배포와 닷 검수 접수</span></div>
+        <div class="row"><span class="k">SNS · 닷 검수</span><span class="v"><b>써니</b> — 틱톡·페이스북 배포(계정당 하루 1~2편)와 닷 검수 접수</span></div>
         <div class="row"><span class="k">Park Lab 앱</span><span class="v"><b>찌니</b> — 기획·생산·업로드. 차기작은 닷 경유 연속 파이프라인</span></div>
         <div class="row"><span class="k">총괄 · QA</span><span class="v"><b>쎄컨</b> — 크로스 검증 지휘·품질 게이트</span></div>
         <div class="row"><span class="k">최종 검수</span><span class="v"><b>제미나이 + 닷</b> — 양쪽 크로스 검수 후 대표 승인 → 업로드</span></div>
@@ -455,7 +455,7 @@
       <a class="lk" href="https://pdy1124.tistory.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">T</span><span><b>티스토리</b><span>pdy1124.tistory.com</span></span><span class="go" aria-hidden="true">↗</span></a>
       <a class="lk" href="https://blog.naver.com/pparkdoo" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">N</span><span><b>네이버 블로그</b><span>blog.naver.com/pparkdoo</span></span><span class="go" aria-hidden="true">↗</span></a>
       <a class="lk" href="https://www.tiktok.com/@pparkdoo" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">♪</span><span><b>틱톡</b><span>@pparkdoo</span></span><span class="go" aria-hidden="true">↗</span></a>
-      <a class="lk" href="https://www.instagram.com/pparkdoo/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">◎</span><span><b>인스타그램</b><span>@pparkdoo</span></span><span class="go" aria-hidden="true">↗</span></a>
+      <div class="lk plain" aria-label="인스타그램 @pparkdoo — 영구 비활성화"><span class="ic" aria-hidden="true">◎</span><span><b>인스타그램</b><span>@pparkdoo · 영구 비활성화(이용 중단)</span></span></div>
       <a class="lk" href="https://www.facebook.com/profile.php?id=61596027586016" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">f</span><span><b>페이스북 · 골프</b><span>골프, 기본이 전부다</span></span><span class="go" aria-hidden="true">↗</span></a>
       <a class="lk" href="https://www.facebook.com/profile.php?id=61596107832058" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">f</span><span><b>페이스북 · 꿀팁</b><span>꿀팁, 일상, 캠핑, 가성비</span></span><span class="go" aria-hidden="true">↗</span></a>
     </div>
@@ -779,8 +779,8 @@
     (d.sns||[]).forEach(function(s){
       var state = SNS_TXT[s.status] || (s.ok ? "확인" : (s.status || "확인 실패"));
       var extra = (typeof s.followers === "number" ? " · 팔로워 " + s.followers : "") +
-                  (typeof s.posts === "number" ? " · 게시 " + s.posts : "") +
-                  (s.note ? " · " + s.note : "");
+                  (typeof s.posts === "number" ? " · 게시 " + s.posts : "");
+      if(s.note) extra += " · " + s.note;
       sn.appendChild(kvRow(s.name || "SNS", state + extra, s.url));
     });
     if(!sn.children.length) sn.appendChild(kvRow("SNS", "—"));

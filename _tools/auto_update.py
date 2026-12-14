@@ -306,7 +306,7 @@ def pull_sns():
         item = dict(acc)
         if acc.get("disabled"):
             item.update(ok=False, status="disabled",
-                        note="영구 비활성화 — 당분간 유튜브·틱톡·페북 3플랫폼 체제 (스레드 영향 여부는 확인 전까지 주의)")
+                        note="당분간 유튜브·틱톡·페이스북 3플랫폼 체제 · 스레드 영향 여부는 확인 전까지 주의")
             out.append(item)
             continue
         try:
