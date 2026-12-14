@@ -595,10 +595,14 @@ def main():
     for c in data["youtube"]:
         for k in ("pending_note", "fallback_ids", "cid", "source"):
             c.pop(k, None)
+        c["statsFrom"] = "about"
+        c["latestFrom"] = "rss/공개목록"
     for s_ in data["sns"]:
         s_.pop("pageId", None)
     for g in data["github"]:
         g.pop("pushedAt", None)
+        if isinstance(g.get("commit"), dict):
+            g["commit"].pop("message", None)   # 내부 작업 메시지는 공개 JSON에 두지 않는다
 
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
     if os.path.exists(OUT):

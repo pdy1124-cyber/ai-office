@@ -1,31 +1,31 @@
 {
  "version": "v8.0.0",
- "generatedAt": "2026-12-14T22:01:36Z",
- "generatedAtKst": "2026-12-15 07:01 KST",
+ "generatedAt": "2026-12-14T22:03:10Z",
+ "generatedAtKst": "2026-12-15 07:03 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-14T22:01:04Z"
+   "at": "2026-12-14T22:02:59Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T22:01:04Z"
+   "at": "2026-12-14T22:02:59Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T22:01:04Z"
+   "at": "2026-12-14T22:02:59Z"
   },
   "sns": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-14T22:01:04Z"
+   "at": "2026-12-14T22:02:59Z"
   }
  },
  "team": [
@@ -118,7 +118,9 @@
     "subscribers": 43,
     "videos": 48,
     "views": 43557
-   }
+   },
+   "statsFrom": "about",
+   "latestFrom": "rss/공개목록"
   },
   {
    "name": "꿀팁랩",
@@ -152,7 +154,9 @@
     "subscribers": 56,
     "videos": 135,
     "views": 57917
-   }
+   },
+   "statsFrom": "about",
+   "latestFrom": "rss/공개목록"
   },
   {
    "name": "1분회화",
@@ -186,7 +190,9 @@
     "subscribers": 7,
     "videos": 26,
     "views": 5518
-   }
+   },
+   "statsFrom": "about",
+   "latestFrom": "rss/공개목록"
   },
   {
    "name": "사운드랩",
@@ -220,7 +226,9 @@
     "subscribers": 44,
     "videos": 48,
     "views": 45221
-   }
+   },
+   "statsFrom": "about",
+   "latestFrom": "rss/공개목록"
   },
   {
    "name": "빳찌와 친구들",
@@ -254,7 +262,9 @@
     "subscribers": 1,
     "videos": 5,
     "views": 17
-   }
+   },
+   "statsFrom": "about",
+   "latestFrom": "rss/공개목록"
   },
   {
    "name": "드라뮤비",
@@ -272,7 +282,9 @@
     "subscribers": 8,
     "videos": 1,
     "views": 3
-   }
+   },
+   "statsFrom": "about",
+   "latestFrom": "rss/공개목록"
   }
  ],
  "blogs": [
@@ -316,8 +328,7 @@
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
     "sha": "ca6d3008d3f95030bf1977436ca0ef53d9161f5a",
-    "date": "2026-12-14T21:20:33Z",
-    "message": "data: 2026-12-15 06:20 KST 자동 수집(오사카)"
+    "date": "2026-12-14T21:20:33Z"
    },
    "workflow": {
     "name": "pages build and deployment",
@@ -331,15 +342,14 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "a17c902052936dd64b08dae781e37db2f81e70ff",
-    "date": "2026-12-14T21:59:46Z",
-    "message": "feat(ai-office): v8.0.0 — 2026-12-15 체제 전면 개편"
+    "sha": "7e1c634bc26cc19b7b4c4534cb1b32b75acf04fd",
+    "date": "2026-12-14T22:01:39Z"
    },
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-14T22:00:36Z"
+    "updatedAt": "2026-12-14T22:02:25Z"
    },
    "ok": true
   },
@@ -348,8 +358,7 @@
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
     "sha": "cabc9b65a7c5e22d9f91336f9c16b41f3bb65b4d",
-    "date": "2026-12-14T21:54:01Z",
-    "message": "chore: 임시 스테이징 파일 제거(발행 완료)"
+    "date": "2026-12-14T21:54:01Z"
    },
    "ok": true
   }
