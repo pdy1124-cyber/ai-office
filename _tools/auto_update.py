@@ -18,6 +18,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import html as html_mod
@@ -79,8 +80,10 @@ OWNER = "pdy1124-cyber"
 SNS = [
     {"name": "틱톡", "kind": "tiktok", "handle": "@pparkdoo",
      "url": "https://www.tiktok.com/@pparkdoo"},
+    # 2026-12-15 쩡이 측 긴급 공유 — @pparkdoo 인스타그램 영구 비활성화.
+    # 수집 시도 전면 중단(로그인·우회 시도 0건)하고 상태만 싣는다.
     {"name": "인스타그램", "kind": "instagram", "handle": "@pparkdoo",
-     "url": "https://www.instagram.com/pparkdoo/"},
+     "url": "https://www.instagram.com/pparkdoo/", "disabled": True},
     {"name": "페이스북 · 골프", "kind": "facebook", "pageId": "61596027586016",
      "handle": "골프, 기본이 전부다",
      "url": "https://www.facebook.com/profile.php?id=61596027586016"},
@@ -89,35 +92,41 @@ SNS = [
      "url": "https://www.facebook.com/profile.php?id=61596107832058"},
 ]
 
-# ── 팀 구조(공개 가능한 이름·역할·상태만) ───────────────────────────────────
+# ── 팀 구조(공개 가능한 이름·역할·상태만 — 계정 식별자는 넣지 않는다) ───────
 TEAM = [
     {"name": "대표", "role": "최종 승인자 — 공개·비공개·예약 업로드 모두 승인 후", "state": "결재"},
-    {"name": "쩡이 @pdy1124", "role": "총괄·대장 — 대표 보고와 지시 전달 단일 창구", "state": "가동"},
-    {"name": "쎄컨 @ppppdy1124", "role": "부총괄 — 리텐션·QA, 부캐 크로스 검증 지휘", "state": "가동"},
-    {"name": "찌니 @ppdy1124", "role": "부캐 1 — 소재 조사·수치·출처 대조", "state": "가동"},
-    {"name": "쮸 @pppdy1124", "role": "부캐 2 — 크로스 검증·병렬 제작 보조", "state": "가동"},
-    {"name": "써니 @pppppdy1124", "role": "부캐 3 — 실무 총괄 대행·자료 대조·표기 검증", "state": "가동"},
-    {"name": "인스팅트 · 뮤즈", "role": "제작 파트너 — 조립·업로드 / 사진·목소리", "state": "가동"},
-    {"name": "부이 · 키링 · 학크", "role": "협업 파트너 — 훅·대본 초안 / 보조 이미지·모니터링 / 자동화 개발", "state": "진행"},
-    {"name": "길동 @ppppppdy1124", "role": "협업 멤버 — 골프 쇼츠 10편·롱폼 3편 1차 완료, 레슨 30편 1080p 재렌더링", "state": "진행"},
-    {"name": "OCI 오사카 Arm 서버", "role": "OpenClaw·team-hub 호스팅 · 보안 전용망 터널 · 03:40 야간 공개 RSS 수집", "state": "가동"},
-    {"name": "오픈클로 @jjungi_pdy_bot", "role": "텔레그램 인프라 봇 — team-hub·팀 우편함(:05·:35) · link-guard · 1차 기계 필터 · 무료 0원 락", "state": "가동"},
+    {"name": "쩡이", "role": "총괄·대장 — 대표 보고·지시 전달 단일 창구, 정본 관리", "state": "가동"},
+    {"name": "쎄컨", "role": "부총괄 — 총괄 대행·QA, 크로스 검증 지휘", "state": "가동"},
+    {"name": "찌니", "role": "소재 조사·수치·출처 대조 · Park Lab 앱 담당(기획·생산·업로드)", "state": "가동"},
+    {"name": "쮸", "role": "TTS 단독 전담(오사카 tts-poold 경유) · 크로스 검증·병렬 제작", "state": "가동"},
+    {"name": "써니", "role": "SNS 배포·닷 검수 · 자료 대조·표기 검증", "state": "가동"},
+    {"name": "길동", "role": "모든 영상 조립 전담 · 골프 라인·롱폼·KDP·블로그 실무", "state": "가동"},
+    {"name": "뮤즈 (리나 · 빡이)", "role": "클립 생성 — 리나 기획·영문 프롬프트 / 오사카 빡이 생성", "state": "가동"},
+    {"name": "닷(Dot) · 제미나이(Gemini)", "role": "기획·대본·연기 설계 작성(드라뮤비 전 공정) · 최종 검수 양쪽", "state": "검수"},
+    {"name": "OCI 오사카 Arm 서버", "role": "mail-watch 메일 감시 · Park Lab Store v1.0.2 · ai-office 자동 갱신 · tts-poold TTS·team-hub", "state": "가동"},
+    {"name": "Slack 허브", "role": "pdy1124.slack.com — 허브 5채널 · 셋톡 1·2방과 함께 팀 소통 창구", "state": "가동"},
 ]
 
 # ── 프로젝트 현황(정적 설명 + 실측에서 뽑은 최신 시각을 덧붙인다) ──────────
 PROJECTS = [
     {"key": "yt", "name": "유튜브 6채널", "state": "가동",
-     "note": "구독자 1,000명 올인 · 정본 v1.6.74 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"},
+     "note": "정본 v1.6.75 · 외부 제작 파트너 없이 피클 6계정이 자체 조립·업로드(1-139) · 모든 영상 조립은 길동 전담 · 최종 검수 제미나이+닷 양쪽(1-140) · 음성 쮸 전담·오사카 tts-poold · 걸그룹 「Coating」 10편·1분 영어회화·꿀팁랩 롱폼 1편·골프랩"},
+    {"key": "dramovie", "name": "드라뮤비 「강철의 맹세」", "state": "가동",
+     "note": "기획·제작 설계·전체 대본·감정선·연기 디렉팅은 닷 또는 제미나이가 직접 작성하고 양쪽 확인 · 클립 뮤즈 · 음성 쮸 · 조립 길동 · 최종 검수 닷+제미나이 크로스"},
     {"key": "kdp", "name": "Amazon KDP 출판", "state": "가동",
-     "note": "1권 AI 워크플로우(전자·종이 Live) · 2권 워드서치(종이 Live) · 3권 『Say It Two Ways』 종이책($11.99) & 전자책($4.99) 12/12 제출(In review) · 매주 일 09:10 자동 출간"},
+     "note": "3권 — ① AI 워크플로우 ② 워드서치 ③ 『Say It Two Ways』(종이책 포함 라이브) · 매주 일 09:10 정기 출간 라인"},
     {"key": "apps", "name": "Park Lab 앱 · AdMob", "state": "가동",
-     "note": "씬샷 AI 카메라 v1.2.0(삽화·색감 UI) & 3-in-1 아케이드 v1.0.2(무스트레스 광고) Play Console 내부 테스트 · Google AdMob(pub-6270704752377155) 12/12 승인 완료"},
-    {"key": "settalk", "name": "셋톡 실시간 팀 허브", "state": "가동",
-     "note": "1방(기획·외부 AI) + 2방(피클 검수·실행) · 오사카 team-hub 2방 실시간 전달 연동 · 기존 메일/우편함 30분 감시 종료"},
+     "note": "개발 4종 — 씬샷 v1.3.0 · DNS Shield · 3-in-1 아케이드 · 멀티 웹 스페이스 / Park Lab Store v1.0.2 배포 4종 — DNS Shield · 무료 와이파이(Personal) · 씬샷 · 3-in-1 아케이드 · 차기작은 닷 경유 연속 기획·생산·업로드"},
+    {"key": "sns", "name": "SNS 3플랫폼 운영", "state": "가동",
+     "note": "유튜브·틱톡·페이스북 3플랫폼 — 계정당 하루 1~2편 업로드 제한 · 단시간 대량 연속 업로드 금지 · 다중 IP 동시 로그인 금지 · 인스타그램 @pparkdoo 영구 비활성화(스레드 영향 여부 확인 전까지 주의)"},
+    {"key": "voice", "name": "음성 철칙 (edge-tts 금지)", "state": "가동",
+     "note": "1분회화 등 전 채널 edge-tts 사용 금지 · 제미나이 TTS 단일 · 쮸가 오사카 tts-poold/team-hub 프록시로만 생성 · 쿼터 부족 시 다음 날 리셋 후 정상 음성 또는 풀 조율, 임시본·저품질 대체·무음/자막 대체·다른 보이스 임의 삽입 금지"},
+    {"key": "settalk", "name": "셋톡 · Slack 팀 허브", "state": "가동",
+     "note": "셋톡 1방(기획·외부 AI) + 2방(피클 실행·검수) · Slack pdy1124.slack.com 허브 5채널 · 오사카 team-hub 실시간 전달"},
     {"key": "blog", "name": "블로그 3곳", "state": "진행",
-     "note": "애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"},
+     "note": "티스토리 59/59편 SEO 보완 완료 · 제목 구분자 '|' · 애드센스 재심사 대기 · GSC 색인 정비"},
     {"key": "life-radar", "name": "life-radar", "state": "가동",
-     "note": "매일 06:20·12:20 KST 오사카 자동 수집(12/12 12:20 최신 live) — 금감원 finlife·한국은행 ecos 실연동(OPINET_KEY만 미등록)"},
+     "note": "매일 06:20·12:20 KST 오사카 자동 수집 — 금감원 finlife·한국은행 ecos 연동, 일부 데이터 연동 대기"},
     {"key": "egypt", "name": "이집트 통역 웹앱 egypt/", "state": "가동",
      "note": "음성인식 → 이집트 구어체 변환 · 무료 폴백 · 내장 문구 14종"},
     {"key": "golf-ccby", "name": "여자 프로골퍼 CC BY 쇼츠", "state": "진행",
@@ -150,14 +159,21 @@ def fetch(url, headers=None, tries=2, ua=None):
 def strip_tags(s):
     s = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", s, flags=re.S)
     s = re.sub(r"<[^>]+>", "", s)
-    s = (s.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
-          .replace("&quot;", '"').replace("&#39;", "'").replace("&apos;", "'")
-          .replace("&mdash;", "—").replace("&nbsp;", " "))
+    s = html_mod.unescape(html_mod.unescape(s.replace("&nbsp;", " ")))
     return s.strip()
 
 
 def iso(dt):
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def kst_short(iso_str):
+    """'2026-12-14T21:41:00Z' → '12-15 06:41 KST' (KST 기준 짧은 표기)."""
+    try:
+        dt = datetime.strptime(iso_str, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return dt.astimezone(KST).strftime("%m-%d %H:%M KST")
+    except Exception:                                          # noqa: BLE001
+        return ""
 
 
 def parse_rfc822(s):
@@ -288,6 +304,11 @@ def pull_sns():
     out = []
     for acc in SNS:
         item = dict(acc)
+        if acc.get("disabled"):
+            item.update(ok=False, status="disabled",
+                        note="영구 비활성화 — 당분간 유튜브·틱톡·페북 3플랫폼 체제 (스레드 영향 여부는 확인 전까지 주의)")
+            out.append(item)
+            continue
         try:
             if acc["kind"] == "tiktok":
                 h = fetch(acc["url"], headers={"Accept-Language": "ko-KR,ko;q=0.9"},
@@ -430,7 +451,18 @@ def gh_api(path):
             # 토큰이 만료·권한 없음(401/403)이면 익명 호출로 넘어간다
             if e.code not in (401, 403):
                 raise
-    return json.loads(fetch(url, headers=headers))
+    try:
+        return json.loads(fetch(url, headers=headers))
+    except urllib.error.HTTPError:
+        # 익명 한도(60회/시간) 초과 → 로컬에 로그인된 gh CLI로 대체 시도(있으면)
+        try:
+            out = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github+json",
+                                  "--jq", ".", path], capture_output=True, text=True, timeout=30)
+            if out.returncode == 0 and out.stdout.strip():
+                return json.loads(out.stdout)
+        except Exception:                                    # noqa: BLE001
+            pass
+        raise
 
 
 def pull_github():
@@ -517,7 +549,7 @@ def main():
             s["stale"] = True
 
     def src_state(new_list, prev_key):
-        live = [x for x in new_list if not x.get("pending")]
+        live = [x for x in new_list if not x.get("pending") and not x.get("disabled")]
         ok = sum(1 for x in live if x.get("ok"))
         return {"ok": ok == len(live), "okCount": ok, "total": len(live),
                 "at": iso(now)}
@@ -533,21 +565,18 @@ def main():
             if dated:
                 latest = max(dated, key=lambda c: c["latest"].get("published", ""))
                 q["note"] = "%s 최신 %s · %s" % (
-                    latest["name"],
-                    latest["latest"]["published"][:16].replace("T", " "),
-                    p["note"])
+                    latest["name"], kst_short(latest["latest"]["published"]), p["note"])
         if p["key"] == "blog" and bl_ok:
             latest = max(bl_ok, key=lambda b: b["latest"].get("published", ""))
             q["note"] = "%s 최신 %s · %s" % (
-                latest["name"],
-                latest["latest"]["published"][:16].replace("T", " "),
-                p["note"])
+                latest["name"], kst_short(latest["latest"]["published"]), p["note"])
         projects.append(q)
 
+    end = datetime.now(timezone.utc)
     data = {
-        "version": "v3.9.30",
-        "generatedAt": iso(now),
-        "generatedAtKst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "version": "v8.0.0",
+        "generatedAt": iso(end),
+        "generatedAtKst": end.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
         "sources": {
             "youtube": src_state(yt, "youtube"),
             "blog": src_state(bl, "blogs"),
@@ -561,6 +590,15 @@ def main():
         "sns": sns,
         "projects": projects,
     }
+
+    # 공개 JSON — 화면에 쓰지 않는 내부 전용 필드는 내보내지 않는다.
+    for c in data["youtube"]:
+        for k in ("pending_note", "fallback_ids", "cid", "source"):
+            c.pop(k, None)
+    for s_ in data["sns"]:
+        s_.pop("pageId", None)
+    for g in data["github"]:
+        g.pop("pushedAt", None)
 
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
     if os.path.exists(OUT):
