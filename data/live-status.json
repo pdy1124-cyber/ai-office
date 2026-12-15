@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-15T21:32:57Z",
- "generatedAtKst": "2026-12-16 06:32 KST",
+ "generatedAt": "2026-12-15T23:37:33Z",
+ "generatedAtKst": "2026-12-16 08:37 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-15T21:32:57Z"
+   "at": "2026-12-15T23:37:33Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-15T21:32:57Z"
+   "at": "2026-12-15T23:37:33Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-15T21:32:57Z"
+   "at": "2026-12-15T23:37:33Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-15T21:32:57Z"
+   "at": "2026-12-15T23:37:33Z"
   }
  },
  "team": [
@@ -94,12 +94,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "임팩트에서 상체가 일어난다면? 노주영 프로 어드레스 3포인트 #Shorts",
-    "url": "https://youtu.be/npMLf7c1UWM",
-    "videoId": "npMLf7c1UWM",
-    "published": "2026-12-15T20:21:07Z"
+    "title": "오른쪽 골반이 밀린다면? 허윤나 프로 레슨 3포인트 #Shorts",
+    "url": "https://youtu.be/hsJM1UzgVVo",
+    "videoId": "hsJM1UzgVVo",
+    "published": "2026-12-15T22:30:08Z"
    },
    "recent": [
+    {
+     "title": "임팩트에서 상체가 일어난다면? 노주영 프로 어드레스 3포인트 #Shorts",
+     "url": "https://youtu.be/npMLf7c1UWM",
+     "published": "2026-12-15T20:21:07Z"
+    },
     {
      "title": "국예인 프로 아이언 샷, 왜 이렇게 깔끔할까? | 스윙 3포인트",
      "url": "https://youtu.be/z4ZjtHjduVs",
@@ -109,16 +114,11 @@
      "title": "템포 3대 1 — 힘 빼고 치는 법 #Shorts",
      "url": "https://youtu.be/zqzi9edvyLM",
      "published": "2026-12-14T04:43:31Z"
-    },
-    {
-     "title": "샷 전 3초 — 루틴이 스윙을 지킨다 #Shorts",
-     "url": "https://youtu.be/kdWRP5k9y3I",
-     "published": "2026-12-14T04:41:53Z"
     }
    ],
    "stats": {
     "subscribers": 45,
-    "videos": 50,
+    "videos": 51,
     "views": 45335
    }
   },
@@ -153,8 +153,8 @@
     }
    ],
    "stats": {
-    "subscribers": 63,
-    "videos": 139,
+    "subscribers": 64,
+    "videos": 135,
     "views": 64965
    }
   },
@@ -294,9 +294,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "연금저축·IRP 세액공제 2026 | 900만원 채우면 148만5천원, 12월 31일 전 추가납입 점검",
-    "url": "https://pparkdoo.blogspot.com/2026/12/irp-2026-900-1485-12-31.html",
-    "published": "2026-12-14T21:44:53Z"
+    "title": "제미나이 에이전트 한국 무료 출시 | 4개국·동시 15개·한국 제외 3가지 숫자 정리",
+    "url": "https://pparkdoo.blogspot.com/2026/12/4-15-3.html",
+    "published": "2026-12-15T23:27:28Z"
    }
   },
   {
@@ -305,9 +305,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "연금저축&middot;IRP 세액공제 900만원, 12월 31일 전에 넣으면 148만5천원 돌려받는 계산",
-    "url": "https://pdy1124.tistory.com/128",
-    "published": "2026-12-14T21:52:33Z"
+    "title": "제미나이 에이전트 켜는 법 3단계 | 개인 계정&middot;기록&middot;태스크 체크리스트",
+    "url": "https://pdy1124.tistory.com/130",
+    "published": "2026-12-15T23:33:23Z"
    }
   },
   {
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "cf07b76d11cd239abcd6ff3f62fa351ff610f5b8",
-    "date": "2026-12-15T19:04:59Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-16 04:04 KST)"
+    "sha": "b7adbff52a5b36f444b4f495eb45e42ed390dfed",
+    "date": "2026-12-15T21:34:08Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-16 06:34 KST)"
    },
-   "pushedAt": "2026-12-15T19:05:01Z",
+   "pushedAt": "2026-12-15T21:34:10Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-15T19:05:41Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-15T23:37:31Z"
    },
    "ok": true
   },
@@ -361,11 +361,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "cabc9b65a7c5e22d9f91336f9c16b41f3bb65b4d",
-    "date": "2026-12-14T21:54:01Z",
-    "message": "chore: 임시 스테이징 파일 제거(발행 완료)"
+    "sha": "e159611ad35b4b93b5feafaf7e6a589057c5b79f",
+    "date": "2026-12-15T23:35:03Z",
+    "message": "posts: 티스토리 붙여넣기용 임시 텍스트 제거(발행 완료)"
    },
-   "pushedAt": "2026-12-14T21:54:02Z",
+   "pushedAt": "2026-12-15T23:35:04Z",
    "ok": true
   }
  ],
@@ -388,8 +388,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "1분회화 최신 2026-12-15 21:27 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "골프랩 최신 2026-12-15 22:30 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -445,7 +445,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-14 21:52 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "티스토리 최신 2026-12-15 23:33 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
