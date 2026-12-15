@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-15T08:49:44Z",
- "generatedAtKst": "2026-12-15 17:49 KST",
+ "generatedAt": "2026-12-15T15:35:41Z",
+ "generatedAtKst": "2026-12-16 00:35 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-15T08:49:44Z"
+   "at": "2026-12-15T15:35:41Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-15T08:49:44Z"
+   "at": "2026-12-15T15:35:41Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-15T08:49:44Z"
+   "at": "2026-12-15T15:35:41Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-15T08:49:44Z"
+   "at": "2026-12-15T15:35:41Z"
   }
  },
  "team": [
@@ -94,12 +94,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "템포 3대 1 — 힘 빼고 치는 법 #Shorts",
-    "url": "https://youtu.be/zqzi9edvyLM",
-    "videoId": "zqzi9edvyLM",
-    "published": "2026-12-14T04:43:31Z"
+    "title": "국예인 프로 아이언 샷, 왜 이렇게 깔끔할까? | 스윙 3포인트",
+    "url": "https://youtu.be/z4ZjtHjduVs",
+    "videoId": "z4ZjtHjduVs",
+    "published": "2026-12-15T13:07:03Z"
    },
    "recent": [
+    {
+     "title": "템포 3대 1 — 힘 빼고 치는 법 #Shorts",
+     "url": "https://youtu.be/zqzi9edvyLM",
+     "published": "2026-12-14T04:43:31Z"
+    },
     {
      "title": "샷 전 3초 — 루틴이 스윙을 지킨다 #Shorts",
      "url": "https://youtu.be/kdWRP5k9y3I",
@@ -109,17 +114,12 @@
      "title": "어프로치 30미터 — 착지점 3미터 #Shorts",
      "url": "https://youtu.be/xb6CFk9cWHM",
      "published": "2026-12-14T04:40:36Z"
-    },
-    {
-     "title": "비거리 10미터 — 왼쪽 어깨 회전 #Shorts",
-     "url": "https://youtu.be/fxNf16wagRI",
-     "published": "2026-12-14T04:38:50Z"
     }
    ],
    "stats": {
     "subscribers": 43,
-    "videos": 48,
-    "views": 43557
+    "videos": 49,
+    "views": 45318
    }
   },
   {
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "코스피 2.4% 급락, 5,010 마감 | KOSPI Slides, Holds 5,000",
-    "url": "https://youtu.be/5pAfNKJE-9w",
-    "videoId": "5pAfNKJE-9w",
-    "published": "2026-12-15T06:46:44Z"
+    "title": "영남대 집회서 한동훈 의원, 날아온 물체에 맞아 | Han Dong-hoon Hit at Rally",
+    "url": "https://youtu.be/21ptFQE30wY",
+    "videoId": "21ptFQE30wY",
+    "published": "2026-12-15T10:41:20Z"
    },
    "recent": [
+    {
+     "title": "코스피 2.4% 급락, 5,010 마감 | KOSPI Slides, Holds 5,000",
+     "url": "https://youtu.be/5pAfNKJE-9w",
+     "published": "2026-12-15T06:46:44Z"
+    },
     {
      "title": "한화오션·한전기술 '바다 위 원전' 공동개발 | Floating Nuclear Plant Plan",
      "url": "https://youtu.be/xirYqTHtPuE",
@@ -145,16 +150,11 @@
      "title": "한덕수 파기환송심 오늘 시작 | Han Duck-soo's Retrial After Remand Begins Today",
      "url": "https://youtu.be/wP-gLiI6aTk",
      "published": "2026-12-14T22:56:33Z"
-    },
-    {
-     "title": "법무부와 기업 개인정보 유출 확인법 (data breach alert) #shorts",
-     "url": "https://youtu.be/6mT-GKEeJEI",
-     "published": "2026-12-14T18:00:52Z"
     }
    ],
    "stats": {
-    "subscribers": 56,
-    "videos": 138,
+    "subscribers": 63,
+    "videos": 139,
     "views": 63275
    }
   },
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 26,
-    "views": 5518
+    "views": 5448
    }
   },
   {
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "b4f30c94fac72fca973bd8e8b6b9ce92b37238ae",
-    "date": "2026-12-15T04:05:06Z",
-    "message": "chore(ai-office): 셋톡→Slack 문구 정리 · 상세 드로어 '지금' 행 현행화"
+    "sha": "1d185717c5c9ffb75fcb2da6bf2ec0dc91421024",
+    "date": "2026-12-15T08:50:10Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-15 17:50 KST)"
    },
-   "pushedAt": "2026-12-15T04:05:07Z",
+   "pushedAt": "2026-12-15T08:50:11Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-15T08:49:41Z"
+    "updatedAt": "2026-12-15T15:35:30Z"
    },
    "ok": true
   },
@@ -388,8 +388,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-15 06:46 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "골프랩 최신 2026-12-15 13:07 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
