@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-15T23:37:33Z",
- "generatedAtKst": "2026-12-16 08:37 KST",
+ "generatedAt": "2026-12-16T05:07:39Z",
+ "generatedAtKst": "2026-12-16 14:07 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-15T23:37:33Z"
+   "at": "2026-12-16T05:07:39Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-15T23:37:33Z"
+   "at": "2026-12-16T05:07:39Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-15T23:37:33Z"
+   "at": "2026-12-16T05:07:39Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-15T23:37:33Z"
+   "at": "2026-12-16T05:07:39Z"
   }
  },
  "team": [
@@ -94,32 +94,32 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "오른쪽 골반이 밀린다면? 허윤나 프로 레슨 3포인트 #Shorts",
-    "url": "https://youtu.be/hsJM1UzgVVo",
-    "videoId": "hsJM1UzgVVo",
-    "published": "2026-12-15T22:30:08Z"
+    "title": "백스윙 톱이 무너진다면? 최민채 프로 스윙 3포인트 #Shorts",
+    "url": "https://youtu.be/WkbPn9lstBk",
+    "videoId": "WkbPn9lstBk",
+    "published": "2026-12-16T04:30:04Z"
    },
    "recent": [
     {
      "title": "임팩트에서 상체가 일어난다면? 노주영 프로 어드레스 3포인트 #Shorts",
-     "url": "https://youtu.be/npMLf7c1UWM",
-     "published": "2026-12-15T20:21:07Z"
+     "url": "https://youtu.be/A-_g08DE5Jo",
+     "published": "2026-12-16T03:51:56Z"
     },
     {
-     "title": "국예인 프로 아이언 샷, 왜 이렇게 깔끔할까? | 스윙 3포인트",
-     "url": "https://youtu.be/z4ZjtHjduVs",
-     "published": "2026-12-15T13:07:03Z"
+     "title": "오른쪽 골반이 밀린다면? 허윤나 프로 레슨 3포인트 #Shorts",
+     "url": "https://youtu.be/DTZlYWbBtAo",
+     "published": "2026-12-16T03:49:53Z"
     },
     {
-     "title": "템포 3대 1 — 힘 빼고 치는 법 #Shorts",
-     "url": "https://youtu.be/zqzi9edvyLM",
-     "published": "2026-12-14T04:43:31Z"
+     "title": "스윙이 급해 보인다면? 문가빈 프로 골프 리듬 4포인트 #Shorts",
+     "url": "https://youtu.be/zdzfdPEmGzo",
+     "published": "2026-12-16T03:47:40Z"
     }
    ],
    "stats": {
     "subscribers": 45,
-    "videos": 51,
-    "views": 45335
+    "videos": 54,
+    "views": 46443
    }
   },
   {
@@ -130,32 +130,32 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "영남대 집회서 한동훈 의원, 날아온 물체에 맞아 | Han Dong-hoon Hit at Rally",
-    "url": "https://youtu.be/21ptFQE30wY",
-    "videoId": "21ptFQE30wY",
-    "published": "2026-12-15T10:41:20Z"
+    "title": "미·중 \"반도체 협력 합의\"…트럼프 \"中에 칩 더 수출 용의\" [신화통신]",
+    "url": "https://youtu.be/7REcyceSoX0",
+    "videoId": "7REcyceSoX0",
+    "published": "2026-12-16T04:39:47Z"
    },
    "recent": [
+    {
+     "title": "농식품부 농업 관련 3개 기금 통합 (agricultural fund integration) #shorts",
+     "url": "https://youtu.be/WQGyA947IAY",
+     "published": "2026-12-16T02:45:39Z"
+    },
+    {
+     "title": "영남대 집회서 한동훈 의원, 날아온 물체에 맞아 | Han Dong-hoon Hit at Rally",
+     "url": "https://youtu.be/21ptFQE30wY",
+     "published": "2026-12-15T10:41:20Z"
+    },
     {
      "title": "825조 사상 최대 예산, 국채 없이 어떻게? #shorts",
      "url": "https://youtu.be/OqvYwGZrg54",
      "published": "2026-12-14T14:30:45Z"
-    },
-    {
-     "title": "미연, 마카오 베르사체에서 단발로…아이보리 원피스 룩 #Shorts",
-     "url": "https://youtu.be/ps2unFiFtEs",
-     "published": "2026-12-14T14:30:15Z"
-    },
-    {
-     "title": "35%, 취임 후 최저…여당도 최저 #shorts",
-     "url": "https://youtu.be/4DHpdb6a6oE",
-     "published": "2026-12-14T14:29:40Z"
     }
    ],
    "stats": {
     "subscribers": 64,
-    "videos": 135,
-    "views": 64965
+    "videos": 137,
+    "views": 66528
    }
   },
   {
@@ -225,7 +225,7 @@
     }
    ],
    "stats": {
-    "subscribers": 48,
+    "subscribers": 49,
     "videos": 49,
     "views": 76092
    }
@@ -294,9 +294,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "제미나이 에이전트 한국 무료 출시 | 4개국·동시 15개·한국 제외 3가지 숫자 정리",
-    "url": "https://pparkdoo.blogspot.com/2026/12/4-15-3.html",
-    "published": "2026-12-15T23:27:28Z"
+    "title": "고향사랑기부제 2026 | 12월 31일 결제 마감, 10만원·20만원 세액공제와 답례품 30%",
+    "url": "https://pparkdoo.blogspot.com/2026/12/2026-12-31-1020-30.html",
+    "published": "2026-12-16T03:02:28Z"
    }
   },
   {
@@ -305,9 +305,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "제미나이 에이전트 켜는 법 3단계 | 개인 계정&middot;기록&middot;태스크 체크리스트",
-    "url": "https://pdy1124.tistory.com/130",
-    "published": "2026-12-15T23:33:23Z"
+    "title": "고향사랑기부금 12월 31일 마감 | 10만원이면 13만원, 2026년 44% 공제율 계산",
+    "url": "https://pdy1124.tistory.com/131",
+    "published": "2026-12-16T02:51:04Z"
    }
   },
   {
@@ -316,9 +316,9 @@
    "feed": "https://rss.blog.naver.com/pparkdoo.xml",
    "ok": true,
    "latest": {
-    "title": "전월세 묵시적 갱신 | 만기 2개월 전까지 말이 없으면 2년 자동 연장",
-    "url": "https://blog.naver.com/pparkdoo/224510176175?fromRss=true&trackingCode=rss",
-    "published": "2026-12-09T09:24:02Z"
+    "title": "고향사랑기부금, 31일까지 넣으면 10만원 그대로 돌아와요 | 계좌이체부터 답례품까지",
+    "url": "https://blog.naver.com/pparkdoo/224518731637?fromRss=true&trackingCode=rss",
+    "published": "2026-12-16T03:47:01Z"
    }
   }
  ],
@@ -327,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "005967c7f4e64d4025a39a368d409e8de71079b6",
-    "date": "2026-12-15T21:20:33Z",
-    "message": "data: 2026-12-16 06:20 KST 자동 수집(오사카)"
+    "sha": "a10fccba5397c546b9e9aa424ca7ebe10d2e8f28",
+    "date": "2026-12-16T03:20:46Z",
+    "message": "data: 2026-12-16 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-15T21:20:37Z",
+   "pushedAt": "2026-12-16T03:20:55Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-15T21:21:04Z"
+    "updatedAt": "2026-12-16T03:21:20Z"
    },
    "ok": true
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "b7adbff52a5b36f444b4f495eb45e42ed390dfed",
-    "date": "2026-12-15T21:34:08Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-16 06:34 KST)"
+    "sha": "045f62a0e43dd62fd22fffb44d66e6dd4096a912",
+    "date": "2026-12-15T23:37:44Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-16 08:37 KST)"
    },
-   "pushedAt": "2026-12-15T21:34:10Z",
+   "pushedAt": "2026-12-15T23:37:45Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-15T23:37:31Z"
+    "updatedAt": "2026-12-16T05:07:37Z"
    },
    "ok": true
   },
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "골프랩 최신 2026-12-15 22:30 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-16 04:39 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -445,7 +445,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-15 23:33 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "네이버 최신 2026-12-16 03:47 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
