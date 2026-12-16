@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-16T05:07:39Z",
- "generatedAtKst": "2026-12-16 14:07 KST",
+ "generatedAt": "2026-12-16T09:34:50Z",
+ "generatedAtKst": "2026-12-16 18:34 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-16T05:07:39Z"
+   "at": "2026-12-16T09:34:50Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-16T05:07:39Z"
+   "at": "2026-12-16T09:34:50Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-16T05:07:39Z"
+   "at": "2026-12-16T09:34:50Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-16T05:07:39Z"
+   "at": "2026-12-16T09:34:50Z"
   }
  },
  "team": [
@@ -94,12 +94,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "백스윙 톱이 무너진다면? 최민채 프로 스윙 3포인트 #Shorts",
-    "url": "https://youtu.be/WkbPn9lstBk",
-    "videoId": "WkbPn9lstBk",
-    "published": "2026-12-16T04:30:04Z"
+    "title": "스윙이 자꾸 끊긴다면? KLPGA 김은선 명품 아크 3포인트 #Shorts",
+    "url": "https://youtu.be/Tzi69zCjRqk",
+    "videoId": "Tzi69zCjRqk",
+    "published": "2026-12-16T06:30:04Z"
    },
    "recent": [
+    {
+     "title": "백스윙 톱이 무너진다면? 최민채 프로 스윙 3포인트 #Shorts",
+     "url": "https://youtu.be/WkbPn9lstBk",
+     "published": "2026-12-16T04:30:04Z"
+    },
     {
      "title": "임팩트에서 상체가 일어난다면? 노주영 프로 어드레스 3포인트 #Shorts",
      "url": "https://youtu.be/A-_g08DE5Jo",
@@ -109,11 +114,6 @@
      "title": "오른쪽 골반이 밀린다면? 허윤나 프로 레슨 3포인트 #Shorts",
      "url": "https://youtu.be/DTZlYWbBtAo",
      "published": "2026-12-16T03:49:53Z"
-    },
-    {
-     "title": "스윙이 급해 보인다면? 문가빈 프로 골프 리듬 4포인트 #Shorts",
-     "url": "https://youtu.be/zdzfdPEmGzo",
-     "published": "2026-12-16T03:47:40Z"
     }
    ],
    "stats": {
@@ -153,7 +153,7 @@
     }
    ],
    "stats": {
-    "subscribers": 64,
+    "subscribers": 66,
     "videos": 137,
     "views": 66528
    }
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 27,
-    "views": 5457
+    "views": 5459
    }
   },
   {
@@ -225,9 +225,9 @@
     }
    ],
    "stats": {
-    "subscribers": 49,
+    "subscribers": 50,
     "videos": 49,
-    "views": 76092
+    "views": 80002
    }
   },
   {
@@ -259,7 +259,7 @@
    "stats": {
     "subscribers": 1,
     "videos": 3,
-    "views": 12
+    "views": 11
    }
   },
   {
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "045f62a0e43dd62fd22fffb44d66e6dd4096a912",
-    "date": "2026-12-15T23:37:44Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-16 08:37 KST)"
+    "sha": "694831ef800bb36b2b2c0914d0215d0eb0ccd906",
+    "date": "2026-12-16T05:07:50Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-16 14:07 KST)"
    },
-   "pushedAt": "2026-12-15T23:37:45Z",
+   "pushedAt": "2026-12-16T05:07:51Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-16T05:07:37Z"
+    "updatedAt": "2026-12-16T09:34:48Z"
    },
    "ok": true
   },
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-16 04:39 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "골프랩 최신 2026-12-16 06:30 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
