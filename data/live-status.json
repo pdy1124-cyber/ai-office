@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-16T09:34:50Z",
- "generatedAtKst": "2026-12-16 18:34 KST",
+ "generatedAt": "2026-12-16T14:42:52Z",
+ "generatedAtKst": "2026-12-16 23:42 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-16T09:34:50Z"
+   "at": "2026-12-16T14:42:52Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-16T09:34:50Z"
+   "at": "2026-12-16T14:42:52Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-16T09:34:50Z"
+   "at": "2026-12-16T14:42:52Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-16T09:34:50Z"
+   "at": "2026-12-16T14:42:52Z"
   }
  },
  "team": [
@@ -118,7 +118,7 @@
    ],
    "stats": {
     "subscribers": 45,
-    "videos": 54,
+    "videos": 55,
     "views": 46443
    }
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "694831ef800bb36b2b2c0914d0215d0eb0ccd906",
-    "date": "2026-12-16T05:07:50Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-16 14:07 KST)"
+    "sha": "eaf4d0e2734eba4beb3940fce224bdf0dd5f55b9",
+    "date": "2026-12-16T09:35:02Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-16 18:35 KST)"
    },
-   "pushedAt": "2026-12-16T05:07:51Z",
+   "pushedAt": "2026-12-16T09:35:04Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-16T09:34:48Z"
+    "updatedAt": "2026-12-16T14:42:49Z"
    },
    "ok": true
   },
@@ -388,8 +388,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
