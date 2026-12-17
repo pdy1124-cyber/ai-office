@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-17T10:17:13Z",
- "generatedAtKst": "2026-12-17 19:17 KST",
+ "generatedAt": "2026-12-17T17:16:44Z",
+ "generatedAtKst": "2026-12-18 02:16 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-17T10:17:13Z"
+   "at": "2026-12-17T17:16:44Z"
   },
   "blog": {
-   "ok": false,
-   "okCount": 2,
+   "ok": true,
+   "okCount": 3,
    "total": 3,
-   "at": "2026-12-17T10:17:13Z"
+   "at": "2026-12-17T17:16:44Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-17T10:17:13Z"
+   "at": "2026-12-17T17:16:44Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-17T10:17:13Z"
+   "at": "2026-12-17T17:16:44Z"
   }
  },
  "team": [
@@ -94,12 +94,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "스윙이 자꾸 끊긴다면? KLPGA 김은선 명품 아크 3포인트 #Shorts",
-    "url": "https://youtu.be/Tzi69zCjRqk",
-    "videoId": "Tzi69zCjRqk",
-    "published": "2026-12-16T06:30:04Z"
+    "title": "슬라이스가 안 멈춘다면? KLPGA 장소진 평평한 왼 손목 3포인트 #Shorts",
+    "url": "https://youtu.be/fTqsOPU4nE8",
+    "videoId": "fTqsOPU4nE8",
+    "published": "2026-12-17T10:52:24Z"
    },
    "recent": [
+    {
+     "title": "스윙이 자꾸 끊긴다면? KLPGA 김은선 명품 아크 3포인트 #Shorts",
+     "url": "https://youtu.be/Tzi69zCjRqk",
+     "published": "2026-12-16T06:30:04Z"
+    },
     {
      "title": "백스윙 톱이 무너진다면? 최민채 프로 스윙 3포인트 #Shorts",
      "url": "https://youtu.be/WkbPn9lstBk",
@@ -109,17 +114,12 @@
      "title": "임팩트에서 상체가 일어난다면? 노주영 프로 어드레스 3포인트 #Shorts",
      "url": "https://youtu.be/A-_g08DE5Jo",
      "published": "2026-12-16T03:51:56Z"
-    },
-    {
-     "title": "오른쪽 골반이 밀린다면? 허윤나 프로 레슨 3포인트 #Shorts",
-     "url": "https://youtu.be/DTZlYWbBtAo",
-     "published": "2026-12-16T03:49:53Z"
     }
    ],
    "stats": {
-    "subscribers": 45,
-    "videos": 55,
-    "views": 46931
+    "subscribers": 46,
+    "videos": 56,
+    "views": 47080
    }
   },
   {
@@ -155,7 +155,7 @@
    "stats": {
     "subscribers": 67,
     "videos": 139,
-    "views": 67296
+    "views": 68561
    }
   },
   {
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 27,
-    "views": 5534
+    "views": 5535
    }
   },
   {
@@ -202,32 +202,32 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "핑크 네온 스테이지｜네온 불빛 아래 24초 #Shorts",
-    "url": "https://youtu.be/KQ5aXrWUxlE",
-    "videoId": "KQ5aXrWUxlE",
-    "published": "2026-12-17T06:13:49Z"
+    "title": "에스파 카리나 크리스마스 무대 다른 각도 | 뒤에서 본 같은 무대 (Karina Fancam) #shorts",
+    "url": "https://youtu.be/ouLFW6sc_4Q",
+    "videoId": "ouLFW6sc_4Q",
+    "published": "2026-12-17T15:03:32Z"
    },
    "recent": [
     {
-     "title": "눈 내리는 윈터 콘서트 ❄️ 크리스마스 캐롤 재즈 | 사운드랩 #Shorts",
-     "url": "https://youtu.be/aDeGHUnF7Ns",
-     "published": "2026-12-16T19:10:07Z"
+     "title": "에스파 카리나·닝닝 크리스마스 투샷 | 둘이 추면 두 배 (Karina Ningning Christmas) #shorts",
+     "url": "https://youtu.be/MmD1Myu9Bfs",
+     "published": "2026-12-17T15:02:55Z"
     },
     {
-     "title": "에스파 산타카리나 직캠｜토끼귀가 먼저 눈에 들어온다 #Shorts",
-     "url": "https://youtu.be/pW86bPAPt3A",
-     "published": "2026-12-16T19:07:49Z"
+     "title": "에스파 카리나 팬미팅 현장 | 마이크 잡고 웃은 순간 (Karina Fanmeeting) #shorts",
+     "url": "https://youtu.be/O77Xm7CyOjc",
+     "published": "2026-12-17T14:15:17Z"
     },
     {
-     "title": "브람스 자장가 오르골 1시간 | 아기 수면·공부·힐링 음악 (Brahms' Lullaby Music Box)",
-     "url": "https://youtu.be/pzS970yEoqM",
-     "published": "2026-12-15T19:59:50Z"
+     "title": "에스파 카리나 산타 무대 직캠 | 눈 감고 웃는 3초 (Karina Santa Stage) #shorts",
+     "url": "https://youtu.be/gzdUv_CcCyk",
+     "published": "2026-12-17T14:14:35Z"
     }
    ],
    "stats": {
-    "subscribers": 53,
-    "videos": 52,
-    "views": 82293
+    "subscribers": 56,
+    "videos": 57,
+    "views": 83925
    }
   },
   {
@@ -303,14 +303,12 @@
    "name": "티스토리",
    "url": "https://pdy1124.tistory.com",
    "feed": "https://pdy1124.tistory.com/rss",
-   "ok": false,
+   "ok": true,
    "latest": {
-    "title": "부양가족 인적공제 2026년 귀속 | 부모 1966년&middot;자녀 2006년 출생 경계, 1명당 150만원",
-    "url": "https://pdy1124.tistory.com/133",
-    "published": "2026-12-17T02:44:28Z"
-   },
-   "stale": true,
-   "error": "<urlopen error timed out>"
+    "title": "AI 쇼츠 대본&middot;자막 30분에 뽑는 법 | 긴 영상 1편을 25초 3편으로 나누는 3단계",
+    "url": "https://pdy1124.tistory.com/134",
+    "published": "2026-12-17T03:50:40Z"
+   }
   },
   {
    "name": "네이버",
@@ -346,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "bee906d1b596533c30a17f4579156f3aaa70fdd3",
-    "date": "2026-12-17T03:41:17Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-17 12:41 KST)"
+    "sha": "ae0e072fb37afe8e777a2a895d384ca760a852a3",
+    "date": "2026-12-17T10:18:16Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-17 19:18 KST)"
    },
-   "pushedAt": "2026-12-17T03:41:18Z",
+   "pushedAt": "2026-12-17T10:18:17Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-17T10:17:06Z"
+    "updatedAt": "2026-12-17T17:16:41Z"
    },
    "ok": true
   },
@@ -423,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-17 08:51 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "사운드랩 최신 2026-12-17 15:03 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
