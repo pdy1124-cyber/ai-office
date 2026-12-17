@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-17T17:16:44Z",
- "generatedAtKst": "2026-12-18 02:16 KST",
+ "generatedAt": "2026-12-17T19:16:40Z",
+ "generatedAtKst": "2026-12-18 04:16 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-17T17:16:44Z"
+   "at": "2026-12-17T19:16:40Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-17T17:16:44Z"
+   "at": "2026-12-17T19:16:40Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-17T17:16:44Z"
+   "at": "2026-12-17T19:16:40Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-17T17:16:44Z"
+   "at": "2026-12-17T19:16:40Z"
   }
  },
  "team": [
@@ -60,8 +60,8 @@
    "state": "가동"
   },
   {
-   "name": "인스팅트 · 뮤즈",
-   "role": "제작 파트너 — 조립·업로드 / 사진·목소리",
+   "name": "뮤즈",
+   "role": "제작 파트너 — 사진·목소리",
    "state": "가동"
   },
   {
@@ -117,8 +117,8 @@
     }
    ],
    "stats": {
-    "subscribers": 46,
-    "videos": 56,
+    "subscribers": 47,
+    "videos": 54,
     "views": 47080
    }
   },
@@ -154,7 +154,7 @@
    ],
    "stats": {
     "subscribers": 67,
-    "videos": 139,
+    "videos": 137,
     "views": 68561
    }
   },
@@ -225,7 +225,7 @@
     }
    ],
    "stats": {
-    "subscribers": 56,
+    "subscribers": 57,
     "videos": 57,
     "views": 83925
    }
@@ -305,9 +305,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "AI 쇼츠 대본&middot;자막 30분에 뽑는 법 | 긴 영상 1편을 25초 3편으로 나누는 3단계",
-    "url": "https://pdy1124.tistory.com/134",
-    "published": "2026-12-17T03:50:40Z"
+    "title": "금리 4.25% 시대 체크리스트 | 12월 셋째 주 돈이 걸린 숫자 4개",
+    "url": "https://pdy1124.tistory.com/135",
+    "published": "2026-12-17T19:12:51Z"
    }
   },
   {
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "ae0e072fb37afe8e777a2a895d384ca760a852a3",
-    "date": "2026-12-17T10:18:16Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-17 19:18 KST)"
+    "sha": "bfeed8d54dc8e28ddc746a19c70b9ab851b0fe69",
+    "date": "2026-12-17T17:16:56Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-18 02:16 KST)"
    },
-   "pushedAt": "2026-12-17T10:18:17Z",
+   "pushedAt": "2026-12-17T17:16:57Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-17T17:16:41Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-17T17:17:39Z"
    },
    "ok": true
   },
@@ -388,8 +388,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
@@ -445,7 +445,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-17 09:42 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "티스토리 최신 2026-12-17 19:12 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",

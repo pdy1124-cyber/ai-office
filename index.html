@@ -17,7 +17,6 @@
 <link rel="preload" as="image" href="assets/full/v5/ceo.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/full/v5/secon.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/full/v5/bro.webp" type="image/webp">
-<link rel="preload" as="image" href="assets/full/v5/instinct.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/full/v5/muse.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/full/v5/c2.webp" type="image/webp">
 <style>
@@ -3157,13 +3156,13 @@ footer p:first-child b{color:#fff}
 
       <article class="card full" id="team">
         <h3>피클 5계정 + 제작 파트너 + 협업 파트너 + 인프라 봇 + 최종 승인자 <span class="tag">상호 크로스 검증</span></h3>
-        <p class="cap">대표(최종 승인) → 총괄·대장 쩡이 <code>@pdy1124</code>(보고·지시 창구) → 부총괄 쎄컨 <code>@ppppdy1124</code>(리텐션/QA) → 찌니·쮸·써니(부캐 3계정) → 인스팅트(조립·업로드) · 뮤즈(사진·목소리) → 부이(뿌이)·키링(링이)·학크(Hark)·길동 <code>@ppppppdy1124</code> — 협업 파트너 → 오픈클로(<code>@jjungi_pdy_bot</code>) — OCI 오사카 Arm 인프라 봇. Drive·GitHub로 일하고 메일은 초안까지만. 카드를 누르면 상세가 열립니다.</p>
+        <p class="cap">대표(최종 승인) → 총괄·대장 쩡이 <code>@pdy1124</code>(보고·지시 창구) → 부총괄 쎄컨 <code>@ppppdy1124</code>(리텐션/QA) → 찌니·쮸·써니(부캐 3계정) → 뮤즈(사진·목소리) → 부이(뿌이)·키링(링이)·학크(Hark)·길동 <code>@ppppppdy1124</code> — 협업 파트너 → 오픈클로(<code>@jjungi_pdy_bot</code>) — OCI 오사카 Arm 인프라 봇. Drive·GitHub로 일하고 메일은 초안까지만. 카드를 누르면 상세가 열립니다.</p>
         <div id="teamList"></div>
       </article>
 
       <article class="card wide" id="yt">
         <h3>유튜브 6대 채널 <span class="tag" id="gxChWhen">6채널 · 자동 갱신 실측</span></h3>
-        <p class="cap">공개 전 대표 승인 → 승인 후 인스팅트 업로드 · <b>채널 바로가기</b> <span id="ytJump">—</span></p>
+        <p class="cap">공개 전 대표 승인 → 승인 후 길동 조립·업로드 · <b>채널 바로가기</b> <span id="ytJump">—</span></p>
         <div id="ytList"></div>
       </article>
 
@@ -3441,7 +3440,7 @@ var DATA = {
     { id:"eraser", no:"④", who:"쩡이", title:"쿠팡 대체 지우개 3종 선택",
       meta:"다이소 1078068(평택·안성) 재고 없음 → 쿠팡 대체 3종 중 1종 선택 · 사진·단가 비교는 쎄컨이 보냅니다",
       links:[] },
-    { id:"pancreas_v2", no:"⑤", who:"인스팅트", title:"췌장암 신호 쇼츠 v2 (비공개 검수본)",
+    { id:"pancreas_v2", no:"⑤", who:"인스팅트(과거 이력)", title:"췌장암 신호 쇼츠 v2 (비공개 검수본)",
       meta:"11-30 15:41 [검수 요청] — 뮤즈 s05 음성·s06 사진 교체 납품 · 공개 전 확인 대기",
       links:[] }
   ],
@@ -3458,7 +3457,7 @@ var DATA = {
   ],
 
   system: [
-    { k:"제작 체제", v:"5계정 + 제작 2 · 협업 4 + 봇", n:false, d:"대표 승인 · 총괄 쩡이 · 부총괄 쎄컨 · 인스팅트 조립·업로드 · 뮤즈 소재·음성 · 협업 파트너 부이·키링·학크·길동 · 오픈클로 봇" },
+    { k:"제작 체제", v:"5계정 + 제작 1 · 협업 4 + 봇", n:false, d:"대표 승인 · 총괄 쩡이 · 부총괄 쎄컨 · 뮤즈 소재·음성 · 협업 파트너 부이·키링·학크·길동 · 오픈클로 봇" },
     { k:"협업 파트너", v:"부이 · 키링 · 학크 · 길동", n:false, d:"Drive·GitHub로 작업을 주고받고, 메일은 초안까지만" },
     { k:"인프라 서버", v:"OCI 오사카 Arm", n:false, d:"OpenClaw·team-hub 호스팅 · 공인 IP는 페이지에 적지 않음" },
     { k:"텔레그램 봇", v:"@jjungi_pdy_bot", n:false, d:"오사카 OpenClaw 1:1 DM 창구" },
@@ -3470,7 +3469,7 @@ var DATA = {
     { k:"무인 감시", v:"가동 + 자동 갱신", n:false, d:"ai-office 회신 감시 15분 · 이 페이지 자동 갱신 매일 3회" }
   ],
 
-  pipe: ["소재·초안 (부이·키링)", "피클 팩트체크·오더", "제작·개발 (Muse·Instinct·학크·피클)", "qa_gate.py", "쎄컨 QA", "부캐 3 크로스 검수", "즉시 공개 (1-10) · 본캐 단일 보고"]
+  pipe: ["소재·초안 (부이·키링)", "피클 팩트체크·오더", "제작·개발 (Muse·학크·피클)", "qa_gate.py", "쎄컨 QA", "부캐 3 크로스 검수", "즉시 공개 (1-10) · 본캐 단일 보고"]
 };
 
 /* =========================================================
@@ -3531,15 +3530,6 @@ var PEOPLE = {
           ["공유","메일 허브로 변경점만 주고받음"]],
     links:[["다음 스케줄","#sched"]],
     say:["표기 대조 맡을게요","오탈자 2건 찾았습니다"] },
-
-  instinct:{ name:"인스팅트", short:"인스팅트", role:"제작·조립 · 검사·업로드", color:"#8b8cff", kind:"person", badge:"PARTNER",
-    img:"assets/avatar_instinct_v37.webp", full:"assets/full/instinct.webp",
-    rows:[["역할","영상 ffmpeg 조립·블로그·유튜브 업로드 전담"],
-          ["지금","11-30 15:41 췌장암 신호 쇼츠 v2 검수 요청 · 골프 v8 보완 대기"],
-          ["검수","자체 게이트 → 쎄컨(부총괄) QA → 대표 최종 승인"],
-          ["Drive","검수대기_패키지/ · auto_upload_queue/"]],
-    links:[["시스템 상태","#sys"],["다음 스케줄","#sched"]],
-    say:["수치 근거 확인했어요","qa_gate PASS까지 안 올립니다","업로드는 제가 합니다"] },
 
   muse:{ name:"뮤즈", short:"뮤즈", role:"사진·목소리 · 수정", color:"#ff8ac2", kind:"person", badge:"PARTNER",
     img:"assets/avatar_muse_v37.webp", full:"assets/full/muse.webp",
@@ -3632,7 +3622,7 @@ var ZONES = {
     rows:[["운영","싸다싸 골프(티타임·예약처) + 개꿀쇼핑(제휴·할인)"],["집계","제휴·정산 수치는 07:00 / 22:00 수익성 브리핑에서 집계"],["담당","공식 DB·제휴 웹폼·쇼핑 허브 운영"]],
     links:[["다음 스케줄","#sched"]], say:["골프 특가 스캔 중","제휴 정산 22시","티타임 감시 가동"] },
   meet:{ name:"AI 회의실", short:"회의실", role:"오더 브리핑 · 5계정 회의", color:"#37e0c6", img:"assets/avatar_meet.webp", kind:"zone", badge:"ZONE", x:27, y:76,
-    rows:[["용도","오더 브리핑 · 계정 회의 · 수정 지시"],["참석","쩡이(총괄) · 쎄컨(부총괄) · 인스팅트 · 뮤즈 (부캐 3계정 원격)"],["원칙","3자 합동 최적화 · 변경점만 메일 허브로"]],
+    rows:[["용도","오더 브리핑 · 계정 회의 · 수정 지시"],["참석","쩡이(총괄) · 쎄컨(부총괄) · 뮤즈 (부캐 3계정 원격)"],["원칙","3자 합동 최적화 · 변경점만 메일 허브로"]],
     links:[["다음 스케줄","#sched"]], say:["모두 테라스로","오더 브리핑 시작","변경점만 메일로"] },
   lounge:{ name:"라운지 · 브리핑 존", short:"라운지", role:"오늘 목표 · 브리핑", color:"#ffc36b", img:"assets/avatar_lounge.webp", kind:"zone", badge:"ZONE", x:9, y:69,
     rows:[["오늘","콘티팩 8편 · 테스트 2편 발주 · qa_gate 기준 적용"],["18:30","저녁 퇴근 브리핑"],["내일","04:00 메일 정리 → 04:10 사전 제작 → 06:10 표지 미러"]],
@@ -3647,23 +3637,21 @@ var ZONES = {
 };
 
 var SCENE_ZONES = ["meet","lounge","tips","dict","sound","ssada","golf","kids"];
-var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","instinct","muse","vooy","keyring","hark","gildong","openclaw","meet","lounge","tips","dict","sound","ssada","golf","kids"];
+var ENTITY_IDS = ["ceo","bro","secon","c1","c2","c3","muse","vooy","keyring","hark","gildong","openclaw","meet","lounge","tips","dict","sound","ssada","golf","kids"];
 
 /* 좌표: 장면 대비 % (바닥 기준점 · 캐릭터는 그 위에 서 있음) */
 var SPOT = {
   museDesk:{ x:42, y:88 },
   seconDesk:{ x:53, y:88 },
   broDesk:{ x:63.5, y:88 },
-  instinctDesk:{ x:74, y:88 },
   ceoSpot:{ x:81.5, y:88 },
   meet:{ x:57.5, y:88 },
-  ninstinct:{ x:80, y:88 },
   nsecon:{ x:47, y:88 },
   nbro:{ x:57.5, y:88 }
 };
-var DESK_OF = { bro:"broDesk", secon:"seconDesk", instinct:"instinctDesk", muse:"museDesk" };
-var WALKER_IDS = ["bro","secon","instinct","muse"];
-var MEET_OFFSET = { bro:{x:-13,y:0}, secon:{x:-4.5,y:0}, instinct:{x:4.5,y:0}, muse:{x:13,y:0} };
+var DESK_OF = { bro:"broDesk", secon:"seconDesk", muse:"museDesk" };
+var WALKER_IDS = ["bro","secon","muse"];
+var MEET_OFFSET = { bro:{x:-13,y:0}, secon:{x:-4.5,y:0}, muse:{x:13,y:0} };
 
 /* =========================================================
    3. DOM 헬퍼
@@ -3836,12 +3824,12 @@ function buildChips(){
    ========================================================= */
 var TLINE = [
   { t:"오더 접수", who:"쩡이(총괄) → 쎄컨(부총괄)", drv:"muse_staging/" },
-  { t:"오더 하달", who:"쎄컨(부총괄) → 뮤즈·인스팅트", drv:"muse_staging/" },
-  { t:"제작", who:"뮤즈(컷·음성) · 인스팅트(조립)", drv:"muse_staging/" },
+  { t:"오더 하달", who:"쎄컨(부총괄) → 뮤즈", drv:"muse_staging/" },
+  { t:"제작", who:"뮤즈(컷·음성) · 길동(조립)", drv:"muse_staging/" },
   { t:"QA 게이트", who:"쎄컨 · qa_gate.py", drv:"검수대기_패키지/" },
   { t:"크로스 검증", who:"찌니·쮸·써니", drv:"작업요약_인수인계/" },
   { t:"최종 승인", who:"쩡이 → 대표", drv:"작업요약_인수인계/" },
-  { t:"업로드", who:"인스팅트", drv:"auto_upload_queue/" }
+  { t:"업로드", who:"길동", drv:"auto_upload_queue/" }
 ];
 
 function renderFlow(activeTl, finished){
@@ -3870,18 +3858,17 @@ function setHud(k, path){
 var lastHud = { k:"⛳ 1/5", path:"티샷 · 쩡이 드라이버" };
 
 /* ── 배우 정의 ── */
-var TOUR = ["bro","secon","instinct","muse","gildong"];
+var TOUR = ["bro","secon","muse","gildong"];
 var WALKER_IDS = TOUR;
 var CAST = {
   bro:      { name:"쩡이",   role:"총괄 · 대장", sub:"보고 · 지시 창구", color:"#5aa2ff" },
   secon:    { name:"쎄컨",   role:"부총괄",      sub:"리텐션 · QA",     color:"#37e0c6" },
-  instinct: { name:"인스팅트", role:"감사 · 검수", sub:"조립 · 업로드",   color:"#8b8cff" },
   muse:     { name:"뮤즈",   role:"제작 파트너", sub:"사진 · 목소리",   color:"#ff8ac2" },
   gildong:  { name:"길동",   role:"캐디",        sub:"야디지 · 깃대",   color:"#c7f464", caddy:true }
 };
 var IMG = {
   bro:"assets/full/v5/bro.webp", secon:"assets/full/v5/secon.webp",
-  instinct:"assets/full/v5/instinct.webp", muse:"assets/full/v5/muse.webp",
+  muse:"assets/full/v5/muse.webp",
   gildong:"assets/full/v5/c2.webp"
 };
 
@@ -4229,7 +4216,7 @@ function phTee(){
   resetCast();
   setCam(PHASES[0].cam, 1700);
   mark("tee", true); mark("peg", true); mark("pin", false); puttLine(null, null, false);
-  cartRoll(false); cartTo(TEE_CART.x, TEE_CART.y, TEE_CART.w, 900); cartRiders(["secon","instinct","muse"]);
+  cartRoll(false); cartTo(TEE_CART.x, TEE_CART.y, TEE_CART.w, 900); cartRiders(["secon","muse"]);
   place("bro", SPOT.teeHit, 800); chip("bro", "① 티샷 · 드라이버", "busy");
   place("gildong", SPOT.teeCaddy, 900); chip("gildong", "야디지", "caddy");
   focusPlate("bro");
@@ -4259,7 +4246,7 @@ function phCart(){
   chip("bro", "카트 탑승", "busy"); chip("gildong", "카트 안내", "caddy");
   focusPlate("gildong");
   later(function(){ place("bro", { x:TEE_CART.x, y:TEE_CART.y + 1, h:20 }, 700); }, 60);
-  later(function(){ hide("bro"); cartRiders(["bro","secon","instinct","muse"]); }, 780);
+  later(function(){ hide("bro"); cartRiders(["bro","secon","muse"]); }, 780);
   later(function(){ setCam({ s:1.14, cx:46, cy:81 }, 3400); cartRoll(true); cartTo(57.6, 78.0, 17.0, 3400); }, 820);
   later(function(){
     place("gildong", { x:46.4, y:79.4, h:18.2 }, 3400);
@@ -4274,7 +4261,7 @@ function phCart(){
 function phIron(){
   resetCast();
   setCam(PHASES[2].cam, 1900);
-  cartRoll(false); cartTo(69.0, 77.2, 15.2, 1200); cartRiders(["bro","instinct","muse"]);
+  cartRoll(false); cartTo(69.0, 77.2, 15.2, 1200); cartRiders(["bro","muse"]);
   place("secon", SPOT.fairHit, 900); chip("secon", "③ 세컨샷 · 7번 아이언", "busy");
   place("gildong", SPOT.fairCaddy, 950); chip("gildong", "거리 168m · 맞바람", "caddy");
   focusPlate("secon");
@@ -4298,7 +4285,7 @@ function phIron(){
 function phPutt(){
   resetCast();
   setCam(PHASES[3].cam, 2000);
-  cartRoll(false); cartTo(67.4, 72.2, 13.4, 1600); cartRiders(["bro","secon","instinct"]);
+  cartRoll(false); cartTo(67.4, 72.2, 13.4, 1600); cartRiders(["bro","secon"]);
   mark("pin", true);
   place("muse", SPOT.greenPut, 1100); chip("muse", "④ 퍼팅 · 4.2m", "busy");
   place("gildong", SPOT.greenCaddy, 1150); chip("gildong", "그린 리딩", "caddy");
@@ -4337,7 +4324,6 @@ function phReport(){
   cartRoll(false); cartTo(57.0, 86.6, 19.0, 2200); cartRiders([]);
   place("bro", SPOT.rep1, 1500); chip("bro", "보고 · 승인 5건", "busy");
   place("secon", SPOT.rep2, 1450); chip("secon", "대기");
-  place("instinct", SPOT.rep3, 1400); chip("instinct", "대기");
   place("muse", SPOT.rep4, 1350); chip("muse", "대기");
   place("gildong", SPOT.repCaddy, 1400); chip("gildong", "정리", "caddy");
   focusPlate(null);
@@ -4528,7 +4514,6 @@ function tileHTML(id){
       : '<span class="ii">CEO</span>';
   var drv = id === "ceo" ? "최종 승인 · 승인 전 업로드 없음"
     : id === "muse" ? "muse_staging/"
-    : id === "instinct" ? "검수대기 → 업로드 큐"
     : id === "secon" ? "작업요약_인수인계/"
     : id === "bro" ? "대표 보고 · 지시 전달"
     : (id === "vooy" || id === "keyring" || id === "hark") ? "Gmail 초안 → 5분 자동발송"
@@ -4545,7 +4530,7 @@ function renderTeam(){
   var groups = [
     { t:"최종 승인자", c:"#ffd166", ids:["ceo"], cls:"t5" },
     { t:"피클 5계정", c:"#5aa2ff", note:"총괄·부총괄 · 보고 창구 · 부캐 3계정", ids:["bro","secon","c1","c2","c3"], cls:"t5" },
-    { t:"제작 파트너", c:"#8b8cff", ids:["instinct","muse"], cls:"t5" },
+    { t:"제작 파트너", c:"#8b8cff", ids:["muse"], cls:"t5" },
     { t:"협업 파트너", c:"#ffb454", note:"부이(뿌이)·키링(링이)·학크(Hark)·길동 — Drive·GitHub 작업 · 메일은 초안까지 (5분 자동 발송)", ids:["vooy","keyring","hark","gildong"], cls:"t3" },
     { t:"인프라 봇 · 서버", c:"#9be5ff", note:"OCI 오사카 Arm · OpenClaw · team-hub · 03:40 공개 RSS 수집 — 단일 실행 · 무료 0원 락", ids:["openclaw"], cls:"t5" }
   ];
