@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-16T20:22:43Z",
- "generatedAtKst": "2026-12-17 05:22 KST",
+ "generatedAt": "2026-12-17T01:52:28Z",
+ "generatedAtKst": "2026-12-17 10:52 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-16T20:22:43Z"
+   "at": "2026-12-17T01:52:28Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-16T20:22:43Z"
+   "at": "2026-12-17T01:52:28Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-16T20:22:43Z"
+   "at": "2026-12-17T01:52:28Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-16T20:22:43Z"
+   "at": "2026-12-17T01:52:28Z"
   }
  },
  "team": [
@@ -294,9 +294,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "고향사랑기부제 2026 | 12월 31일 결제 마감, 10만원·20만원 세액공제와 답례품 30%",
-    "url": "https://pparkdoo.blogspot.com/2026/12/2026-12-31-1020-30.html",
-    "published": "2026-12-16T03:02:28Z"
+    "title": "월세 세액공제 2026 | 12월 31일 무주택 세대주 기준, 연 1,000만원·최대 170만원 계산",
+    "url": "https://pparkdoo.blogspot.com/2026/12/2026-12-31-1000-170.html",
+    "published": "2026-12-16T21:52:26Z"
    }
   },
   {
@@ -305,9 +305,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "고향사랑기부금 12월 31일 마감 | 10만원이면 13만원, 2026년 44% 공제율 계산",
-    "url": "https://pdy1124.tistory.com/131",
-    "published": "2026-12-16T02:51:04Z"
+    "title": "월세 세액공제 2026년분, 12월 31일 기준 | 연 1,000만원&middot;최대 170만원, 내년부터 1,400만원",
+    "url": "https://pdy1124.tistory.com/132",
+    "published": "2026-12-16T21:48:02Z"
    }
   },
   {
@@ -327,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "a10fccba5397c546b9e9aa424ca7ebe10d2e8f28",
-    "date": "2026-12-16T03:20:46Z",
-    "message": "data: 2026-12-16 12:20 KST 자동 수집(오사카)"
+    "sha": "e512764e04f3e1cbca86a23e84da3ee6cbb070bf",
+    "date": "2026-12-16T21:20:45Z",
+    "message": "data: 2026-12-17 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-16T03:20:55Z",
+   "pushedAt": "2026-12-16T21:20:54Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-16T03:21:20Z"
+    "updatedAt": "2026-12-16T21:21:23Z"
    },
    "ok": true
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "edab65e860ca8655ee4945a9c8065650de723e29",
-    "date": "2026-12-16T19:21:10Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-17 04:20 KST)"
+    "sha": "0157a292863201abe9cffcfd8ec40f8413457a0d",
+    "date": "2026-12-16T20:22:54Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-17 05:22 KST)"
    },
-   "pushedAt": "2026-12-16T19:21:11Z",
+   "pushedAt": "2026-12-16T20:22:55Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-16T20:22:39Z"
+    "updatedAt": "2026-12-17T01:52:24Z"
    },
    "ok": true
   },
@@ -361,11 +361,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "e159611ad35b4b93b5feafaf7e6a589057c5b79f",
-    "date": "2026-12-15T23:35:03Z",
-    "message": "posts: 티스토리 붙여넣기용 임시 텍스트 제거(발행 완료)"
+    "sha": "dd333431e3992fcc86bb42eb40ba59d12ab88712",
+    "date": "2026-12-16T21:24:22Z",
+    "message": "covers: Drive 미러 동기화 2026-12-17 (신규 2건 - banner_navy.png, infographic_gohyang.png)"
    },
-   "pushedAt": "2026-12-15T23:35:04Z",
+   "pushedAt": "2026-12-16T21:24:23Z",
    "ok": true
   }
  ],
@@ -445,7 +445,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "네이버 최신 2026-12-16 03:47 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-16 21:52 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
