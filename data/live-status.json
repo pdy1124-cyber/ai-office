@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-17T03:41:03Z",
- "generatedAtKst": "2026-12-17 12:41 KST",
+ "generatedAt": "2026-12-17T10:17:13Z",
+ "generatedAtKst": "2026-12-17 19:17 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-17T03:41:03Z"
+   "at": "2026-12-17T10:17:13Z"
   },
   "blog": {
-   "ok": true,
-   "okCount": 3,
+   "ok": false,
+   "okCount": 2,
    "total": 3,
-   "at": "2026-12-17T03:41:03Z"
+   "at": "2026-12-17T10:17:13Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-17T03:41:03Z"
+   "at": "2026-12-17T10:17:13Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-17T03:41:03Z"
+   "at": "2026-12-17T10:17:13Z"
   }
  },
  "team": [
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "조희대 탄핵심판 첫 비공개 평의…29일 변론준비기일 예정",
-    "url": "https://youtu.be/7icueTi6ZEg",
-    "videoId": "7icueTi6ZEg",
-    "published": "2026-12-17T01:53:03Z"
+    "title": "미국 교도소 내부 증언 폭로 스마트폰 사용 의혹 (prison smartphone scandal) #shorts",
+    "url": "https://youtu.be/vlLbCNT0gB0",
+    "videoId": "vlLbCNT0gB0",
+    "published": "2026-12-17T08:51:33Z"
    },
    "recent": [
+    {
+     "title": "조희대 탄핵심판 첫 비공개 평의…29일 변론준비기일 예정",
+     "url": "https://youtu.be/7icueTi6ZEg",
+     "published": "2026-12-17T01:53:03Z"
+    },
     {
      "title": "PC에서 피클 연결 카드가 안 보여요? 폰에서 한 번만 연결하면 끝",
      "url": "https://youtu.be/XsshCsgPBQ4",
@@ -145,16 +150,11 @@
      "title": "농식품부 농업 관련 3개 기금 통합 (agricultural fund integration) #shorts",
      "url": "https://youtu.be/WQGyA947IAY",
      "published": "2026-12-16T02:45:39Z"
-    },
-    {
-     "title": "영남대 집회서 한동훈 의원, 날아온 물체에 맞아 | Han Dong-hoon Hit at Rally",
-     "url": "https://youtu.be/21ptFQE30wY",
-     "published": "2026-12-15T10:41:20Z"
     }
    ],
    "stats": {
-    "subscribers": 66,
-    "videos": 138,
+    "subscribers": 67,
+    "videos": 139,
     "views": 67296
    }
   },
@@ -202,12 +202,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "눈 내리는 윈터 콘서트 ❄️ 크리스마스 캐롤 재즈 | 사운드랩 #Shorts",
-    "url": "https://youtu.be/aDeGHUnF7Ns",
-    "videoId": "aDeGHUnF7Ns",
-    "published": "2026-12-16T19:10:07Z"
+    "title": "핑크 네온 스테이지｜네온 불빛 아래 24초 #Shorts",
+    "url": "https://youtu.be/KQ5aXrWUxlE",
+    "videoId": "KQ5aXrWUxlE",
+    "published": "2026-12-17T06:13:49Z"
    },
    "recent": [
+    {
+     "title": "눈 내리는 윈터 콘서트 ❄️ 크리스마스 캐롤 재즈 | 사운드랩 #Shorts",
+     "url": "https://youtu.be/aDeGHUnF7Ns",
+     "published": "2026-12-16T19:10:07Z"
+    },
     {
      "title": "에스파 산타카리나 직캠｜토끼귀가 먼저 눈에 들어온다 #Shorts",
      "url": "https://youtu.be/pW86bPAPt3A",
@@ -217,16 +222,11 @@
      "title": "브람스 자장가 오르골 1시간 | 아기 수면·공부·힐링 음악 (Brahms' Lullaby Music Box)",
      "url": "https://youtu.be/pzS970yEoqM",
      "published": "2026-12-15T19:59:50Z"
-    },
-    {
-     "title": "1969년 우드스탁, 마지막 아침에 다녀왔습니다 #Shorts",
-     "url": "https://youtu.be/CLhRUtfHOuo",
-     "published": "2026-12-14T21:41:47Z"
     }
    ],
    "stats": {
-    "subscribers": 54,
-    "videos": 51,
+    "subscribers": 53,
+    "videos": 52,
     "views": 82293
    }
   },
@@ -283,7 +283,7 @@
    "stats": {
     "subscribers": 8,
     "videos": 1,
-    "views": 3
+    "views": 4
    }
   }
  ],
@@ -294,21 +294,23 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "연말정산 부양가족 공제 2026 | 1명당 150만원, 소득 100만원 넘으면 카드·교육비 공제도 빠진다",
-    "url": "https://pparkdoo.blogspot.com/2026/12/2026-1-150-100.html",
-    "published": "2026-12-17T02:54:37Z"
+    "title": "미국 금리 4.00~4.25% 인상, 금값 24% 하락 | 12월 셋째 주 카카오페이 뉴스 4건 숫자 정리",
+    "url": "https://pparkdoo.blogspot.com/2026/12/400425-24-12-4.html",
+    "published": "2026-12-17T09:42:50Z"
    }
   },
   {
    "name": "티스토리",
    "url": "https://pdy1124.tistory.com",
    "feed": "https://pdy1124.tistory.com/rss",
-   "ok": true,
+   "ok": false,
    "latest": {
     "title": "부양가족 인적공제 2026년 귀속 | 부모 1966년&middot;자녀 2006년 출생 경계, 1명당 150만원",
     "url": "https://pdy1124.tistory.com/133",
     "published": "2026-12-17T02:44:28Z"
-   }
+   },
+   "stale": true,
+   "error": "<urlopen error timed out>"
   },
   {
    "name": "네이버",
@@ -344,16 +346,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "ab2cc64b9f3966077ebc6e759dca9d9505f4392b",
-    "date": "2026-12-17T01:52:42Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-17 10:52 KST)"
+    "sha": "bee906d1b596533c30a17f4579156f3aaa70fdd3",
+    "date": "2026-12-17T03:41:17Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-17 12:41 KST)"
    },
-   "pushedAt": "2026-12-17T01:52:44Z",
+   "pushedAt": "2026-12-17T03:41:18Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-17T01:53:33Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-17T10:17:06Z"
    },
    "ok": true
   },
@@ -361,11 +363,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "dd333431e3992fcc86bb42eb40ba59d12ab88712",
-    "date": "2026-12-16T21:24:22Z",
-    "message": "covers: Drive 미러 동기화 2026-12-17 (신규 2건 - banner_navy.png, infographic_gohyang.png)"
+    "sha": "b82c6f7646c07ae85485c5eb6a86dc82cf525465",
+    "date": "2026-12-17T09:26:59Z",
+    "message": "covers: 2026-12-18 페이어텐션 주간 경제 뉴스 4건 도표 6장"
    },
-   "pushedAt": "2026-12-16T21:24:23Z",
+   "pushedAt": "2026-12-17T09:27:00Z",
    "ok": true
   }
  ],
@@ -388,8 +390,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
@@ -421,7 +423,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-17 01:53 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-17 08:51 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -445,7 +447,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-17 02:54 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-17 09:42 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
