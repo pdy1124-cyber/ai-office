@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-18T09:56:14Z",
- "generatedAtKst": "2026-12-18 18:56 KST",
+ "generatedAt": "2026-12-18T16:51:47Z",
+ "generatedAtKst": "2026-12-19 01:51 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-18T09:56:14Z"
+   "at": "2026-12-18T16:51:47Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-18T09:56:14Z"
+   "at": "2026-12-18T16:51:47Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-18T09:56:14Z"
+   "at": "2026-12-18T16:51:47Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-18T09:56:14Z"
+   "at": "2026-12-18T16:51:47Z"
   }
  },
  "team": [
@@ -119,7 +119,7 @@
    "stats": {
     "subscribers": 47,
     "videos": 46,
-    "views": 49320
+    "views": 49367
    }
   },
   {
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "마이크론 최대 매출과 반도체 흐름 (semiconductor market news) #shorts",
-    "url": "https://youtu.be/0zCYDuIO970",
-    "videoId": "0zCYDuIO970",
-    "published": "2026-12-18T08:48:12Z"
+    "title": "일본 핵잠수함 도입 검토 공식화 (Japan nuclear submarine) #shorts",
+    "url": "https://youtu.be/uP7XllsUCn8",
+    "videoId": "uP7XllsUCn8",
+    "published": "2026-12-18T13:23:01Z"
    },
    "recent": [
+    {
+     "title": "마이크론 최대 매출과 반도체 흐름 (semiconductor market news) #shorts",
+     "url": "https://youtu.be/0zCYDuIO970",
+     "published": "2026-12-18T08:48:12Z"
+    },
     {
      "title": "PC에서 피클 연결 카드가 안 보여요? 폰에서 한 번만 연결하면 끝",
      "url": "https://youtu.be/XsshCsgPBQ4",
@@ -145,11 +150,6 @@
      "title": "농식품부 농업 관련 3개 기금 통합 (agricultural fund integration) #shorts",
      "url": "https://youtu.be/WQGyA947IAY",
      "published": "2026-12-16T02:45:39Z"
-    },
-    {
-     "title": "영남대 집회서 한동훈 의원, 날아온 물체에 맞아 | Han Dong-hoon Hit at Rally",
-     "url": "https://youtu.be/21ptFQE30wY",
-     "published": "2026-12-15T10:41:20Z"
     }
    ],
    "stats": {
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 27,
-    "views": 5539
+    "views": 5540
    }
   },
   {
@@ -225,9 +225,9 @@
     }
    ],
    "stats": {
-    "subscribers": 58,
+    "subscribers": 63,
     "videos": 57,
-    "views": 83925
+    "views": 91088
    }
   },
   {
@@ -283,7 +283,7 @@
    "stats": {
     "subscribers": 8,
     "videos": 1,
-    "views": 4
+    "views": 6
    }
   }
  ],
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "74622e0f657dd5cc65c63fe45d04430df82af504",
-    "date": "2026-12-18T00:54:28Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-18 09:54 KST)"
+    "sha": "1038622bf83932264bdf3b8ce0adc2e0e22cf6af",
+    "date": "2026-12-18T09:56:27Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-18 18:56 KST)"
    },
-   "pushedAt": "2026-12-18T00:54:29Z",
+   "pushedAt": "2026-12-18T09:56:28Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-18T09:56:10Z"
+    "updatedAt": "2026-12-18T16:51:45Z"
    },
    "ok": true
   },
@@ -388,8 +388,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-18 08:48 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-18 13:23 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
