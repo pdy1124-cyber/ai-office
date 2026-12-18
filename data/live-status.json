@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-18T00:54:14Z",
- "generatedAtKst": "2026-12-18 09:54 KST",
+ "generatedAt": "2026-12-18T09:56:14Z",
+ "generatedAtKst": "2026-12-18 18:56 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-18T00:54:14Z"
+   "at": "2026-12-18T09:56:14Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-18T00:54:14Z"
+   "at": "2026-12-18T09:56:14Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-18T00:54:14Z"
+   "at": "2026-12-18T09:56:14Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-18T00:54:14Z"
+   "at": "2026-12-18T09:56:14Z"
   }
  },
  "team": [
@@ -118,8 +118,8 @@
    ],
    "stats": {
     "subscribers": 47,
-    "videos": 47,
-    "views": 47080
+    "videos": 46,
+    "views": 49320
    }
   },
   {
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "PC에서 피클 연결 카드가 안 보여요? 폰에서 한 번만 연결하면 끝",
-    "url": "https://youtu.be/XsshCsgPBQ4",
-    "videoId": "XsshCsgPBQ4",
-    "published": "2026-12-16T20:09:32Z"
+    "title": "마이크론 최대 매출과 반도체 흐름 (semiconductor market news) #shorts",
+    "url": "https://youtu.be/0zCYDuIO970",
+    "videoId": "0zCYDuIO970",
+    "published": "2026-12-18T08:48:12Z"
    },
    "recent": [
+    {
+     "title": "PC에서 피클 연결 카드가 안 보여요? 폰에서 한 번만 연결하면 끝",
+     "url": "https://youtu.be/XsshCsgPBQ4",
+     "published": "2026-12-16T20:09:32Z"
+    },
     {
      "title": "농식품부 농업 관련 3개 기금 통합 (agricultural fund integration) #shorts",
      "url": "https://youtu.be/WQGyA947IAY",
@@ -145,17 +150,12 @@
      "title": "영남대 집회서 한동훈 의원, 날아온 물체에 맞아 | Han Dong-hoon Hit at Rally",
      "url": "https://youtu.be/21ptFQE30wY",
      "published": "2026-12-15T10:41:20Z"
-    },
-    {
-     "title": "825조 사상 최대 예산, 국채 없이 어떻게? #shorts",
-     "url": "https://youtu.be/OqvYwGZrg54",
-     "published": "2026-12-14T14:30:45Z"
     }
    ],
    "stats": {
     "subscribers": 67,
-    "videos": 137,
-    "views": 68561
+    "videos": 138,
+    "views": 67612
    }
   },
   {
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 27,
-    "views": 5535
+    "views": 5539
    }
   },
   {
@@ -327,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "8cb9f27600f51da6e20a6c1e32d6bd6a1e7bec89",
-    "date": "2026-12-17T21:20:48Z",
-    "message": "data: 2026-12-18 06:20 KST 자동 수집(오사카)"
+    "sha": "ae9803dc09de43d5b3f1ad4007973ab6795d9542",
+    "date": "2026-12-18T03:21:25Z",
+    "message": "data: 2026-12-18 12:21 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-17T21:21:02Z",
+   "pushedAt": "2026-12-18T03:21:34Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-17T21:21:39Z"
+    "updatedAt": "2026-12-18T03:22:25Z"
    },
    "ok": true
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "898a15ff22d2a8e6b08131f365d8cb4cbe47867d",
-    "date": "2026-12-17T19:26:29Z",
-    "message": "가림샷: 공개 안내·개인정보처리방침 페이지 추가 (Play 스토어 등록용)"
+    "sha": "74622e0f657dd5cc65c63fe45d04430df82af504",
+    "date": "2026-12-18T00:54:28Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-18 09:54 KST)"
    },
-   "pushedAt": "2026-12-17T19:26:30Z",
+   "pushedAt": "2026-12-18T00:54:29Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-18T00:54:11Z"
+    "updatedAt": "2026-12-18T09:56:10Z"
    },
    "ok": true
   },
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-17 15:03 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-18 08:48 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
