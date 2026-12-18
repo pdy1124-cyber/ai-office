@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-18T16:51:47Z",
- "generatedAtKst": "2026-12-19 01:51 KST",
+ "generatedAt": "2026-12-18T21:34:47Z",
+ "generatedAtKst": "2026-12-19 06:34 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-18T16:51:47Z"
+   "at": "2026-12-18T21:34:47Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-18T16:51:47Z"
+   "at": "2026-12-18T21:34:47Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-18T16:51:47Z"
+   "at": "2026-12-18T21:34:47Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-18T16:51:47Z"
+   "at": "2026-12-18T21:34:47Z"
   }
  },
  "team": [
@@ -118,7 +118,7 @@
    ],
    "stats": {
     "subscribers": 47,
-    "videos": 46,
+    "videos": 47,
     "views": 49367
    }
   },
@@ -154,8 +154,8 @@
    ],
    "stats": {
     "subscribers": 67,
-    "videos": 138,
-    "views": 67612
+    "videos": 139,
+    "views": 67647
    }
   },
   {
@@ -327,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "ae9803dc09de43d5b3f1ad4007973ab6795d9542",
-    "date": "2026-12-18T03:21:25Z",
-    "message": "data: 2026-12-18 12:21 KST 자동 수집(오사카)"
+    "sha": "d1d0768625841c1b77c9a7f698fe19db0c3eb1bf",
+    "date": "2026-12-18T21:20:49Z",
+    "message": "data: 2026-12-19 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-18T03:21:34Z",
+   "pushedAt": "2026-12-18T21:20:58Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-18T03:22:25Z"
+    "updatedAt": "2026-12-18T21:21:27Z"
    },
    "ok": true
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "1038622bf83932264bdf3b8ce0adc2e0e22cf6af",
-    "date": "2026-12-18T09:56:27Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-18 18:56 KST)"
+    "sha": "97b94056a22f547805284f0bfe2bd615677ac188",
+    "date": "2026-12-18T16:51:59Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-19 01:51 KST)"
    },
-   "pushedAt": "2026-12-18T09:56:28Z",
+   "pushedAt": "2026-12-18T16:52:00Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-18T16:51:45Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-18T16:52:52Z"
    },
    "ok": true
   },
@@ -388,8 +388,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
