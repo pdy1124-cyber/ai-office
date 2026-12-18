@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-17T19:16:40Z",
- "generatedAtKst": "2026-12-18 04:16 KST",
+ "generatedAt": "2026-12-18T00:54:14Z",
+ "generatedAtKst": "2026-12-18 09:54 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-17T19:16:40Z"
+   "at": "2026-12-18T00:54:14Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-17T19:16:40Z"
+   "at": "2026-12-18T00:54:14Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-17T19:16:40Z"
+   "at": "2026-12-18T00:54:14Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-17T19:16:40Z"
+   "at": "2026-12-18T00:54:14Z"
   }
  },
  "team": [
@@ -101,24 +101,24 @@
    },
    "recent": [
     {
-     "title": "스윙이 자꾸 끊긴다면? KLPGA 김은선 명품 아크 3포인트 #Shorts",
-     "url": "https://youtu.be/Tzi69zCjRqk",
-     "published": "2026-12-16T06:30:04Z"
+     "title": "스윙이 매번 달라진다면? 김도은 프로 스윙 루틴 3포인트 #Shorts",
+     "url": "https://youtu.be/wWz8yAickTU",
+     "published": "2026-12-16T03:45:31Z"
     },
     {
-     "title": "백스윙 톱이 무너진다면? 최민채 프로 스윙 3포인트 #Shorts",
-     "url": "https://youtu.be/WkbPn9lstBk",
-     "published": "2026-12-16T04:30:04Z"
+     "title": "국예인 프로 아이언 샷, 왜 이렇게 깔끔할까? | 스윙 3포인트",
+     "url": "https://youtu.be/z4ZjtHjduVs",
+     "published": "2026-12-15T13:07:03Z"
     },
     {
-     "title": "임팩트에서 상체가 일어난다면? 노주영 프로 어드레스 3포인트 #Shorts",
-     "url": "https://youtu.be/A-_g08DE5Jo",
-     "published": "2026-12-16T03:51:56Z"
+     "title": "템포 3대 1 — 힘 빼고 치는 법 #Shorts",
+     "url": "https://youtu.be/zqzi9edvyLM",
+     "published": "2026-12-14T04:43:31Z"
     }
    ],
    "stats": {
     "subscribers": 47,
-    "videos": 54,
+    "videos": 47,
     "views": 47080
    }
   },
@@ -130,26 +130,26 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "미국 교도소 내부 증언 폭로 스마트폰 사용 의혹 (prison smartphone scandal) #shorts",
-    "url": "https://youtu.be/vlLbCNT0gB0",
-    "videoId": "vlLbCNT0gB0",
-    "published": "2026-12-17T08:51:33Z"
+    "title": "PC에서 피클 연결 카드가 안 보여요? 폰에서 한 번만 연결하면 끝",
+    "url": "https://youtu.be/XsshCsgPBQ4",
+    "videoId": "XsshCsgPBQ4",
+    "published": "2026-12-16T20:09:32Z"
    },
    "recent": [
-    {
-     "title": "조희대 탄핵심판 첫 비공개 평의…29일 변론준비기일 예정",
-     "url": "https://youtu.be/7icueTi6ZEg",
-     "published": "2026-12-17T01:53:03Z"
-    },
-    {
-     "title": "PC에서 피클 연결 카드가 안 보여요? 폰에서 한 번만 연결하면 끝",
-     "url": "https://youtu.be/XsshCsgPBQ4",
-     "published": "2026-12-16T20:09:32Z"
-    },
     {
      "title": "농식품부 농업 관련 3개 기금 통합 (agricultural fund integration) #shorts",
      "url": "https://youtu.be/WQGyA947IAY",
      "published": "2026-12-16T02:45:39Z"
+    },
+    {
+     "title": "영남대 집회서 한동훈 의원, 날아온 물체에 맞아 | Han Dong-hoon Hit at Rally",
+     "url": "https://youtu.be/21ptFQE30wY",
+     "published": "2026-12-15T10:41:20Z"
+    },
+    {
+     "title": "825조 사상 최대 예산, 국채 없이 어떻게? #shorts",
+     "url": "https://youtu.be/OqvYwGZrg54",
+     "published": "2026-12-14T14:30:45Z"
     }
    ],
    "stats": {
@@ -225,7 +225,7 @@
     }
    ],
    "stats": {
-    "subscribers": 57,
+    "subscribers": 58,
     "videos": 57,
     "views": 83925
    }
@@ -294,9 +294,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "미국 금리 4.00~4.25% 인상, 금값 24% 하락 | 12월 셋째 주 카카오페이 뉴스 4건 숫자 정리",
-    "url": "https://pparkdoo.blogspot.com/2026/12/400425-24-12-4.html",
-    "published": "2026-12-17T09:42:50Z"
+    "title": "건강보험 본인부담상한액 초과금 조회·신청 | 2026년 진료는 12월 31일까지, 1분위 90만~10분위 843만 원",
+    "url": "https://pparkdoo.blogspot.com/2026/12/2026-12-31-1-9010-843.html",
+    "published": "2026-12-17T21:51:10Z"
    }
   },
   {
@@ -305,9 +305,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "금리 4.25% 시대 체크리스트 | 12월 셋째 주 돈이 걸린 숫자 4개",
-    "url": "https://pdy1124.tistory.com/135",
-    "published": "2026-12-17T19:12:51Z"
+    "title": "건강보험 본인부담상한액 초과금 2026년 진료분 | 12월 31일이 경계, 90만~843만 원 넘으면 2027년 8월 환급",
+    "url": "https://pdy1124.tistory.com/136",
+    "published": "2026-12-17T21:48:05Z"
    }
   },
   {
@@ -327,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "193d3524f780e2fdcf98eedab2dfcde96811d1c0",
-    "date": "2026-12-17T03:20:46Z",
-    "message": "data: 2026-12-17 12:20 KST 자동 수집(오사카)"
+    "sha": "8cb9f27600f51da6e20a6c1e32d6bd6a1e7bec89",
+    "date": "2026-12-17T21:20:48Z",
+    "message": "data: 2026-12-18 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-17T03:20:55Z",
+   "pushedAt": "2026-12-17T21:21:02Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-17T03:21:18Z"
+    "updatedAt": "2026-12-17T21:21:39Z"
    },
    "ok": true
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "bfeed8d54dc8e28ddc746a19c70b9ab851b0fe69",
-    "date": "2026-12-17T17:16:56Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-18 02:16 KST)"
+    "sha": "898a15ff22d2a8e6b08131f365d8cb4cbe47867d",
+    "date": "2026-12-17T19:26:29Z",
+    "message": "가림샷: 공개 안내·개인정보처리방침 페이지 추가 (Play 스토어 등록용)"
    },
-   "pushedAt": "2026-12-17T17:16:57Z",
+   "pushedAt": "2026-12-17T19:26:30Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-17T17:17:39Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-18T00:54:11Z"
    },
    "ok": true
   },
@@ -361,11 +361,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "b82c6f7646c07ae85485c5eb6a86dc82cf525465",
-    "date": "2026-12-17T09:26:59Z",
-    "message": "covers: 2026-12-18 페이어텐션 주간 경제 뉴스 4건 도표 6장"
+    "sha": "a2818b44e5a25dbdbe8df966a05db171d10a5f63",
+    "date": "2026-12-17T21:47:16Z",
+    "message": "covers: Drive 미러 동기화 2026-12-18 (신규 6건 - 2026-12-17 kakaopay 표지·본문 이미지)"
    },
-   "pushedAt": "2026-12-17T09:27:00Z",
+   "pushedAt": "2026-12-17T21:47:19Z",
    "ok": true
   }
  ],
@@ -445,7 +445,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-17 19:12 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-17 21:51 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
