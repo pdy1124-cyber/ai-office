@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-19T09:31:32Z",
- "generatedAtKst": "2026-12-19 18:31 KST",
+ "generatedAt": "2026-12-19T15:58:34Z",
+ "generatedAtKst": "2026-12-20 00:58 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-19T09:31:32Z"
+   "at": "2026-12-19T15:58:34Z"
   },
   "blog": {
-   "ok": true,
-   "okCount": 3,
+   "ok": false,
+   "okCount": 2,
    "total": 3,
-   "at": "2026-12-19T09:31:32Z"
+   "at": "2026-12-19T15:58:34Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-19T09:31:32Z"
+   "at": "2026-12-19T15:58:34Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-19T09:31:32Z"
+   "at": "2026-12-19T15:58:34Z"
   }
  },
  "team": [
@@ -227,7 +227,7 @@
    "stats": {
     "subscribers": 65,
     "videos": 58,
-    "views": 92833
+    "views": 94218
    }
   },
   {
@@ -283,7 +283,7 @@
    "stats": {
     "subscribers": 8,
     "videos": 1,
-    "views": 6
+    "views": 8
    }
   }
  ],
@@ -303,12 +303,14 @@
    "name": "티스토리",
    "url": "https://pdy1124.tistory.com",
    "feed": "https://pdy1124.tistory.com/rss",
-   "ok": true,
+   "ok": false,
    "latest": {
     "title": "2027년 국민연금 보험료율 10% 인상 | 1월 급여명세서 본인 5%, 월급 300만 원이면 월 7,500원 더",
     "url": "https://pdy1124.tistory.com/137",
     "published": "2026-12-18T21:51:56Z"
-   }
+   },
+   "stale": true,
+   "error": "<urlopen error timed out>"
   },
   {
    "name": "네이버",
@@ -344,16 +346,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "2e1bd53a79151234b78e52276dd0b659d80c0abd",
-    "date": "2026-12-19T00:50:14Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-19 09:50 KST)"
+    "sha": "8181c05a72bfb8b6106c1f58fb3c6f3970a8ec27",
+    "date": "2026-12-19T09:31:44Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-19 18:31 KST)"
    },
-   "pushedAt": "2026-12-19T00:50:15Z",
+   "pushedAt": "2026-12-19T09:31:45Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-19T09:31:30Z"
+    "updatedAt": "2026-12-19T15:58:29Z"
    },
    "ok": true
   },
@@ -445,7 +447,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-18 21:51 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-18 21:46 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
