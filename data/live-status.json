@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-19T15:58:34Z",
- "generatedAtKst": "2026-12-20 00:58 KST",
+ "generatedAt": "2026-12-19T21:32:54Z",
+ "generatedAtKst": "2026-12-20 06:32 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-19T15:58:34Z"
+   "at": "2026-12-19T21:32:54Z"
   },
   "blog": {
-   "ok": false,
-   "okCount": 2,
+   "ok": true,
+   "okCount": 3,
    "total": 3,
-   "at": "2026-12-19T15:58:34Z"
+   "at": "2026-12-19T21:32:54Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-19T15:58:34Z"
+   "at": "2026-12-19T21:32:54Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-19T15:58:34Z"
+   "at": "2026-12-19T21:32:54Z"
   }
  },
  "team": [
@@ -119,7 +119,7 @@
    "stats": {
     "subscribers": 47,
     "videos": 47,
-    "views": 49371
+    "views": 49941
    }
   },
   {
@@ -155,7 +155,7 @@
    "stats": {
     "subscribers": 67,
     "videos": 139,
-    "views": 68155
+    "views": 68171
    }
   },
   {
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 26,
-    "views": 5543
+    "views": 5303
    }
   },
   {
@@ -202,12 +202,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "트리플에스 채연 직캠｜흰 원피스가 먼저 눈에 들어온다 #Shorts",
-    "url": "https://youtu.be/QBix4YL4YRo",
-    "videoId": "QBix4YL4YRo",
-    "published": "2026-12-19T01:28:05Z"
+    "title": "트리플에스 채연 오션월드 직캠｜물빛 무대가 먼저 눈에 들어온다 #Shorts",
+    "url": "https://youtu.be/ROuEGKbsdjw",
+    "videoId": "ROuEGKbsdjw",
+    "published": "2026-12-19T19:37:35Z"
    },
    "recent": [
+    {
+     "title": "트리플에스 채연 직캠｜흰 원피스가 먼저 눈에 들어온다 #Shorts",
+     "url": "https://youtu.be/QBix4YL4YRo",
+     "published": "2026-12-19T01:28:05Z"
+    },
     {
      "title": "에스파 카리나 크리스마스 무대 다른 각도 | 뒤에서 본 같은 무대 (Karina Fancam) #shorts",
      "url": "https://youtu.be/ouLFW6sc_4Q",
@@ -217,16 +222,11 @@
      "title": "에스파 카리나·닝닝 크리스마스 투샷 | 둘이 추면 두 배 (Karina Ningning Christmas) #shorts",
      "url": "https://youtu.be/MmD1Myu9Bfs",
      "published": "2026-12-17T15:02:55Z"
-    },
-    {
-     "title": "에스파 카리나 팬미팅 현장 | 마이크 잡고 웃은 순간 (Karina Fanmeeting) #shorts",
-     "url": "https://youtu.be/O77Xm7CyOjc",
-     "published": "2026-12-17T14:15:17Z"
     }
    ],
    "stats": {
     "subscribers": 65,
-    "videos": 58,
+    "videos": 59,
     "views": 94218
    }
   },
@@ -303,14 +303,12 @@
    "name": "티스토리",
    "url": "https://pdy1124.tistory.com",
    "feed": "https://pdy1124.tistory.com/rss",
-   "ok": false,
+   "ok": true,
    "latest": {
     "title": "2027년 국민연금 보험료율 10% 인상 | 1월 급여명세서 본인 5%, 월급 300만 원이면 월 7,500원 더",
     "url": "https://pdy1124.tistory.com/137",
     "published": "2026-12-18T21:51:56Z"
-   },
-   "stale": true,
-   "error": "<urlopen error timed out>"
+   }
   },
   {
    "name": "네이버",
@@ -329,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "d8c02c8736fb960469c310c4e86186341cbb7494",
-    "date": "2026-12-19T03:20:50Z",
-    "message": "data: 2026-12-19 12:20 KST 자동 수집(오사카)"
+    "sha": "7fe0d256e696d1c21d3cd8fb362d4ec04579cc33",
+    "date": "2026-12-19T21:20:46Z",
+    "message": "data: 2026-12-20 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-19T03:20:59Z",
+   "pushedAt": "2026-12-19T21:20:55Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-19T03:21:41Z"
+    "updatedAt": "2026-12-19T21:21:33Z"
    },
    "ok": true
   },
@@ -346,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "8181c05a72bfb8b6106c1f58fb3c6f3970a8ec27",
-    "date": "2026-12-19T09:31:44Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-19 18:31 KST)"
+    "sha": "c73b32b4c20f3ff2f1c5a21a07f1035e39e676a6",
+    "date": "2026-12-19T15:59:35Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-20 00:59 KST)"
    },
-   "pushedAt": "2026-12-19T09:31:45Z",
+   "pushedAt": "2026-12-19T15:59:36Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-19T15:58:29Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-19T16:00:35Z"
    },
    "ok": true
   },
@@ -423,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-19 01:28 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "사운드랩 최신 2026-12-19 19:37 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -447,7 +445,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-18 21:46 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "티스토리 최신 2026-12-18 21:51 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
