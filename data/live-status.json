@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-19T21:32:54Z",
- "generatedAtKst": "2026-12-20 06:32 KST",
+ "generatedAt": "2026-12-19T23:57:18Z",
+ "generatedAtKst": "2026-12-20 08:57 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-19T21:32:54Z"
+   "at": "2026-12-19T23:57:18Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-19T21:32:54Z"
+   "at": "2026-12-19T23:57:18Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-19T21:32:54Z"
+   "at": "2026-12-19T23:57:18Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-19T21:32:54Z"
+   "at": "2026-12-19T23:57:18Z"
   }
  },
  "team": [
@@ -294,9 +294,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "국민연금 보험료 10% 2027년 1월부터 | 직장인 5%·지역가입자 10% 전액, 월 소득별 계산표",
-    "url": "https://pparkdoo.blogspot.com/2026/12/10-2027-1-5-10.html",
-    "published": "2026-12-18T21:46:23Z"
+    "title": "아동수당 2027년 만 10세 미만 | 2017년생 1~12월 모두, 1월 21일부터 신청 없이 지급",
+    "url": "https://pparkdoo.blogspot.com/2026/12/2027-10-2017-112-1-21.html",
+    "published": "2026-12-19T21:48:25Z"
    }
   },
   {
@@ -305,9 +305,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "2027년 국민연금 보험료율 10% 인상 | 1월 급여명세서 본인 5%, 월급 300만 원이면 월 7,500원 더",
-    "url": "https://pdy1124.tistory.com/137",
-    "published": "2026-12-18T21:51:56Z"
+    "title": "2027년 아동수당 만 10세 미만 확대 | 2017년생 특례&middot;1월 21일 신청 없이 지급, 출생연도별 대상표",
+    "url": "https://pdy1124.tistory.com/138",
+    "published": "2026-12-19T23:33:31Z"
    }
   },
   {
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "c73b32b4c20f3ff2f1c5a21a07f1035e39e676a6",
-    "date": "2026-12-19T15:59:35Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-20 00:59 KST)"
+    "sha": "50bf39ea9545f4b84795c2706ebb8415f606c28d",
+    "date": "2026-12-19T21:33:15Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-20 06:32 KST)"
    },
-   "pushedAt": "2026-12-19T15:59:36Z",
+   "pushedAt": "2026-12-19T21:33:16Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-19T16:00:35Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-19T23:57:16Z"
    },
    "ok": true
   },
@@ -445,7 +445,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-18 21:51 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "티스토리 최신 2026-12-19 23:33 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
