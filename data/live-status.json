@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-20T16:15:55Z",
- "generatedAtKst": "2026-12-21 01:15 KST",
+ "generatedAt": "2026-12-20T21:48:57Z",
+ "generatedAtKst": "2026-12-21 06:48 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-20T16:15:55Z"
+   "at": "2026-12-20T21:48:57Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-20T16:15:55Z"
+   "at": "2026-12-20T21:48:57Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-20T16:15:55Z"
+   "at": "2026-12-20T21:48:57Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-20T16:15:55Z"
+   "at": "2026-12-20T21:48:57Z"
   }
  },
  "team": [
@@ -119,7 +119,7 @@
    "stats": {
     "subscribers": 47,
     "videos": 47,
-    "views": 49980
+    "views": 49995
    }
   },
   {
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "일본 핵잠수함 도입 검토 공식화 (Japan nuclear submarine) #shorts",
-    "url": "https://youtu.be/uP7XllsUCn8",
-    "videoId": "uP7XllsUCn8",
-    "published": "2026-12-18T13:23:01Z"
+    "title": "구글 제미나이 에이전트, 한국도 무료 — 12월 14일부터, 설정 2가지와 제한 정리",
+    "url": "https://youtu.be/39CmIuxljrI",
+    "videoId": "39CmIuxljrI",
+    "published": "2026-12-20T20:05:50Z"
    },
    "recent": [
+    {
+     "title": "일본 핵잠수함 도입 검토 공식화 (Japan nuclear submarine) #shorts",
+     "url": "https://youtu.be/uP7XllsUCn8",
+     "published": "2026-12-18T13:23:01Z"
+    },
     {
      "title": "마이크론 최대 매출과 반도체 흐름 (semiconductor market news) #shorts",
      "url": "https://youtu.be/0zCYDuIO970",
@@ -145,17 +150,12 @@
      "title": "PC에서 피클 연결 카드가 안 보여요? 폰에서 한 번만 연결하면 끝",
      "url": "https://youtu.be/XsshCsgPBQ4",
      "published": "2026-12-16T20:09:32Z"
-    },
-    {
-     "title": "농식품부 농업 관련 3개 기금 통합 (agricultural fund integration) #shorts",
-     "url": "https://youtu.be/WQGyA947IAY",
-     "published": "2026-12-16T02:45:39Z"
     }
    ],
    "stats": {
     "subscribers": 67,
-    "videos": 139,
-    "views": 68175
+    "videos": 140,
+    "views": 68199
    }
   },
   {
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 26,
-    "views": 5303
+    "views": 5309
    }
   },
   {
@@ -202,32 +202,32 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "트리플에스 채연 오션월드 직캠｜물빛 무대가 먼저 눈에 들어온다 #Shorts",
-    "url": "https://youtu.be/ROuEGKbsdjw",
-    "videoId": "ROuEGKbsdjw",
-    "published": "2026-12-19T19:37:35Z"
+    "title": "에스파 카리나·닝닝 크리스마스 토끼 직캠｜레드 원피스 안무 #Shorts",
+    "url": "https://youtu.be/5Z1rt3jz6wo",
+    "videoId": "5Z1rt3jz6wo",
+    "published": "2026-12-20T19:35:26Z"
    },
    "recent": [
     {
-     "title": "트리플에스 채연 직캠｜흰 원피스가 먼저 눈에 들어온다 #Shorts",
-     "url": "https://youtu.be/QBix4YL4YRo",
-     "published": "2026-12-19T01:28:05Z"
+     "title": "에스파 지젤 KISS N TELL 댄스 프랙티스｜캐주얼 안무 직캠 #Shorts",
+     "url": "https://youtu.be/d6Qp-XgIuAA",
+     "published": "2026-12-20T19:35:02Z"
     },
     {
-     "title": "에스파 카리나 크리스마스 무대 다른 각도 | 뒤에서 본 같은 무대 (Karina Fancam) #shorts",
-     "url": "https://youtu.be/ouLFW6sc_4Q",
-     "published": "2026-12-17T15:03:32Z"
+     "title": "에스파 카리나·윈터 산타걸 직캠｜크리스마스 2인 댄스 #Shorts",
+     "url": "https://youtu.be/S-a1_gRzklg",
+     "published": "2026-12-20T19:34:38Z"
     },
     {
-     "title": "에스파 카리나·닝닝 크리스마스 투샷 | 둘이 추면 두 배 (Karina Ningning Christmas) #shorts",
-     "url": "https://youtu.be/MmD1Myu9Bfs",
-     "published": "2026-12-17T15:02:55Z"
+     "title": "트리플에스 채연 오션월드 직캠｜물빛 무대가 먼저 눈에 들어온다 #Shorts",
+     "url": "https://youtu.be/ROuEGKbsdjw",
+     "published": "2026-12-19T19:37:35Z"
     }
    ],
    "stats": {
     "subscribers": 66,
-    "videos": 59,
-    "views": 95198
+    "videos": 62,
+    "views": 96083
    }
   },
   {
@@ -327,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "d540b86864936c3f914f6437f77e00fe8f5ae491",
-    "date": "2026-12-20T03:20:48Z",
-    "message": "data: 2026-12-20 12:20 KST 자동 수집(오사카)"
+    "sha": "36e4690f058813ecf6f4c10125cd2e66da6bc670",
+    "date": "2026-12-20T21:20:47Z",
+    "message": "data: 2026-12-21 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-20T03:20:56Z",
+   "pushedAt": "2026-12-20T21:20:56Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-20T03:21:28Z"
+    "updatedAt": "2026-12-20T21:21:51Z"
    },
    "ok": true
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "3defb0e590509a710253275f9e47e540368418d1",
-    "date": "2026-12-20T09:39:02Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-20 18:39 KST)"
+    "sha": "85d1436c0f7856b164c5347881cb1a9a07c759af",
+    "date": "2026-12-20T16:16:08Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-21 01:16 KST)"
    },
-   "pushedAt": "2026-12-20T09:39:03Z",
+   "pushedAt": "2026-12-20T16:16:08Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-20T16:15:53Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-20T16:16:58Z"
    },
    "ok": true
   },
@@ -388,8 +388,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-19 19:37 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "꿀팁랩 최신 2026-12-20 20:05 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
