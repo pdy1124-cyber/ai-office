@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-20T09:38:52Z",
- "generatedAtKst": "2026-12-20 18:38 KST",
+ "generatedAt": "2026-12-20T16:15:55Z",
+ "generatedAtKst": "2026-12-21 01:15 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-20T09:38:52Z"
+   "at": "2026-12-20T16:15:55Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-20T09:38:52Z"
+   "at": "2026-12-20T16:15:55Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-20T09:38:52Z"
+   "at": "2026-12-20T16:15:55Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-20T09:38:52Z"
+   "at": "2026-12-20T16:15:55Z"
   }
  },
  "team": [
@@ -155,7 +155,7 @@
    "stats": {
     "subscribers": 67,
     "videos": 139,
-    "views": 68171
+    "views": 68175
    }
   },
   {
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "58baf6f5204cfc6a77e50dd8473899e083c8802a",
-    "date": "2026-12-19T23:57:31Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-20 08:57 KST)"
+    "sha": "3defb0e590509a710253275f9e47e540368418d1",
+    "date": "2026-12-20T09:39:02Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-20 18:39 KST)"
    },
-   "pushedAt": "2026-12-19T23:57:32Z",
+   "pushedAt": "2026-12-20T09:39:03Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-20T09:38:49Z"
+    "updatedAt": "2026-12-20T16:15:53Z"
    },
    "ok": true
   },
