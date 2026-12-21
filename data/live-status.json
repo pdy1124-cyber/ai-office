@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-21T20:22:04Z",
- "generatedAtKst": "2026-12-22 05:22 KST",
+ "generatedAt": "2026-12-21T21:40:44Z",
+ "generatedAtKst": "2026-12-22 06:40 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-21T20:22:04Z"
+   "at": "2026-12-21T21:40:44Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-21T20:22:04Z"
+   "at": "2026-12-21T21:40:44Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-21T20:22:04Z"
+   "at": "2026-12-21T21:40:44Z"
   },
   "sns": {
    "ok": false,
-   "okCount": 2,
+   "okCount": 3,
    "total": 4,
-   "at": "2026-12-21T20:22:04Z"
+   "at": "2026-12-21T21:40:44Z"
   }
  },
  "team": [
@@ -94,31 +94,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "KLPGA 양영현 프로 아름다운 스윙 | 필드 한 컷 #미녀골프 #Shorts",
-    "url": "https://youtu.be/_UHmFFbdawg",
-    "videoId": "_UHmFFbdawg",
-    "published": "2026-12-21T19:21:04Z"
+    "title": "173cm KLPGA 이봄 프로 | 장신에서 나오는 아름다운 스윙 #미녀골프 #Shorts",
+    "url": "https://youtu.be/6CUV7dhyYO4",
+    "videoId": "6CUV7dhyYO4",
+    "published": "2026-12-21T20:58:13Z"
    },
    "recent": [
+    {
+     "title": "KLPGA 이상희 프로 환상적인 스윙 | 필드 한 컷 #미녀골프 #Shorts",
+     "url": "https://youtu.be/GXwBUuvstVk",
+     "published": "2026-12-21T20:57:39Z"
+    },
+    {
+     "title": "KLPGA 양영현 프로 아름다운 스윙 | 필드 한 컷 #미녀골프 #Shorts",
+     "url": "https://youtu.be/_UHmFFbdawg",
+     "published": "2026-12-21T19:21:04Z"
+    },
     {
      "title": "슬라이스가 안 멈춘다면? KLPGA 장소진 평평한 왼 손목 3포인트 #Shorts",
      "url": "https://youtu.be/fTqsOPU4nE8",
      "published": "2026-12-17T10:52:24Z"
-    },
-    {
-     "title": "스윙이 매번 달라진다면? 김도은 프로 스윙 루틴 3포인트 #Shorts",
-     "url": "https://youtu.be/wWz8yAickTU",
-     "published": "2026-12-16T03:45:31Z"
-    },
-    {
-     "title": "국예인 프로 아이언 샷, 왜 이렇게 깔끔할까? | 스윙 3포인트",
-     "url": "https://youtu.be/z4ZjtHjduVs",
-     "published": "2026-12-15T13:07:03Z"
     }
    ],
    "stats": {
     "subscribers": 47,
-    "videos": 48,
+    "videos": 50,
     "views": 50023
    }
   },
@@ -166,31 +166,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "해외 약국 영어 3문장 | 두통약·처방전·복용법 (Pharmacy English) #shorts",
-    "url": "https://youtu.be/3iU68PgMehI",
-    "videoId": "3iU68PgMehI",
-    "published": "2026-12-15T21:27:49Z"
+    "title": "사진 부탁 영어 3문장 | 찍어 주시겠어요·버튼 누르기·한 장 더 (Photo Please English) #shorts",
+    "url": "https://youtu.be/VwQum_20mvw",
+    "videoId": "VwQum_20mvw",
+    "published": "2026-12-21T20:51:23Z"
    },
    "recent": [
+    {
+     "title": "버스 타기 영어 3문장 | 정류장·시내 방향·남은 정거장 (Bus English) #shorts",
+     "url": "https://youtu.be/44acrodCp8g",
+     "published": "2026-12-21T20:46:21Z"
+    },
+    {
+     "title": "해외 약국 영어 3문장 | 두통약·처방전·복용법 (Pharmacy English) #shorts",
+     "url": "https://youtu.be/3iU68PgMehI",
+     "published": "2026-12-15T21:27:49Z"
+    },
     {
      "title": "해외 배달·택배 영어 3문장 | 문 앞·초인종 금지·프런트 (Delivery English) #shorts",
      "url": "https://youtu.be/eu3ft4WRnos",
      "published": "2026-12-14T20:15:00Z"
-    },
-    {
-     "title": "해외 미용실 영어 3문장 | 다듬기·앞머리·드라이 (Hair Salon English) #shorts",
-     "url": "https://youtu.be/KZGIvWMcwcI",
-     "published": "2026-12-14T20:00:00Z"
-    },
-    {
-     "title": "편의점 계산대 영어 3문장 | 봉투·카드·영수증 (Convenience Store English) #shorts",
-     "url": "https://youtu.be/os_CpkJqr8o",
-     "published": "2026-12-14T19:55:32Z"
     }
    ],
    "stats": {
     "subscribers": 7,
-    "videos": 26,
+    "videos": 28,
     "views": 5316
    }
   },
@@ -202,31 +202,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "시그니처 지원 워터밤 직캠 | Eternal Time 무대 #Shorts",
-    "url": "https://youtu.be/Hca7baf0PS4",
-    "videoId": "Hca7baf0PS4",
-    "published": "2026-12-21T20:04:53Z"
+    "title": "권은비 Glitch 직캠 | 댄스 퍼포먼스 #Shorts",
+    "url": "https://youtu.be/bKEknU5BIc0",
+    "videoId": "bKEknU5BIc0",
+    "published": "2026-12-21T20:56:03Z"
    },
    "recent": [
     {
-     "title": "권은비 워터밤 직캠 | Crazy in Love 무대 #Shorts",
-     "url": "https://youtu.be/UhUJ8eNT6rk",
-     "published": "2026-12-21T20:04:51Z"
+     "title": "트리플에스 하연 Q&A 직캠 | 260405 콘서트 #Shorts",
+     "url": "https://youtu.be/SP-wKUWCySw",
+     "published": "2026-12-21T20:55:23Z"
     },
     {
-     "title": "에스파 카리나·닝닝 크리스마스 토끼 직캠｜레드 원피스 안무 #Shorts",
-     "url": "https://youtu.be/5Z1rt3jz6wo",
-     "published": "2026-12-20T19:35:26Z"
+     "title": "뉴진스 민지 ATTENTION 직캠 | 성균관대 축제 #Shorts",
+     "url": "https://youtu.be/hNT0wCJ-MJA",
+     "published": "2026-12-21T20:54:50Z"
     },
     {
-     "title": "에스파 지젤 KISS N TELL 댄스 프랙티스｜캐주얼 안무 직캠 #Shorts",
-     "url": "https://youtu.be/d6Qp-XgIuAA",
-     "published": "2026-12-20T19:35:02Z"
+     "title": "르세라핌 홍은채 세로 직캠 | MAMA 댄스 프랙티스 #Shorts",
+     "url": "https://youtu.be/9pJTJRfLpJA",
+     "published": "2026-12-21T20:54:10Z"
     }
    ],
    "stats": {
     "subscribers": 66,
-    "videos": 63,
+    "videos": 68,
     "views": 100051
    }
   },
@@ -294,9 +294,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "아동수당 2027년 만 10세 미만 | 2017년생 1~12월 모두, 1월 21일부터 신청 없이 지급",
-    "url": "https://pparkdoo.blogspot.com/2026/12/2027-10-2017-112-1-21.html",
-    "published": "2026-12-19T21:48:25Z"
+    "title": "OpenAI 스카이다이브 속도 숫자 정리 | 10배, 17배, 26배와 조이라이드 Q&A",
+    "url": "https://pparkdoo.blogspot.com/2026/12/openai-10-17-26-q.html",
+    "published": "2026-12-21T21:00:24Z"
    }
   },
   {
@@ -305,9 +305,9 @@
    "feed": "https://pdy1124.tistory.com/rss",
    "ok": true,
    "latest": {
-    "title": "2027년 아동수당 만 10세 미만 확대 | 2017년생 특례&middot;1월 21일 신청 없이 지급, 출생연도별 대상표",
-    "url": "https://pdy1124.tistory.com/138",
-    "published": "2026-12-19T23:33:31Z"
+    "title": "OpenAI 스카이다이브 안드로이드 조이라이드 | 설치 전 체크리스트 7가지",
+    "url": "https://pdy1124.tistory.com/139",
+    "published": "2026-12-21T21:00:09Z"
    }
   },
   {
@@ -327,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "92104b5e81f72c722de5dc6175e7a7c13fc973ce",
-    "date": "2026-12-21T07:11:03Z",
-    "message": "data: 2026-12-21 16:11 KST 자동 수집(오사카)"
+    "sha": "07d3c2a55fb7f959b1d2ed0c4302e15d4878decd",
+    "date": "2026-12-21T21:20:47Z",
+    "message": "data: 2026-12-22 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-21T07:11:13Z",
+   "pushedAt": "2026-12-21T21:20:56Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-21T07:11:48Z"
+    "updatedAt": "2026-12-21T21:21:53Z"
    },
    "ok": true
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "ff7cb461b869d65a2a1096b1c16ce65f0660655f",
-    "date": "2026-12-21T11:00:17Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-21 20:00 KST)"
+    "sha": "3e912a837da1af010b38eeeb230e784420cc497f",
+    "date": "2026-12-21T20:22:18Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-22 05:22 KST)"
    },
-   "pushedAt": "2026-12-21T11:00:18Z",
+   "pushedAt": "2026-12-21T20:22:19Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-21T20:22:01Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-21T20:23:11Z"
    },
    "ok": true
   },
@@ -361,11 +361,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "32a0d0aa3accd852280bcd5e9dcc59b7daa642ba",
-    "date": "2026-12-21T20:05:55Z",
-    "message": "text: 2026-12-22 티스토리 HTML 붙여넣기용 임시 텍스트"
+    "sha": "2ca7a73b27bcdac060f6d9aa1e719a4181c69712",
+    "date": "2026-12-21T21:04:05Z",
+    "message": "text: 2026-12-22 티스토리 임시 텍스트 삭제(발행 후)"
    },
-   "pushedAt": "2026-12-21T20:05:56Z",
+   "pushedAt": "2026-12-21T21:04:06Z",
    "ok": true
   }
  ],
@@ -375,12 +375,12 @@
    "kind": "tiktok",
    "handle": "@pparkdoo",
    "url": "https://www.tiktok.com/@pparkdoo",
-   "ok": false,
-   "status": "blocked",
-   "error": "프로필 데이터 없음(공개 접근 제한)",
+   "ok": true,
+   "status": "profile_public",
    "followers": 2,
    "posts": 13,
-   "stale": true
+   "hearts": 6,
+   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요"
   },
   {
    "name": "인스타그램",
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-21 20:04 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "골프랩 최신 2026-12-21 20:58 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -445,7 +445,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-19 23:33 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-21 21:00 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
