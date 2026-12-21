@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-21T11:00:02Z",
- "generatedAtKst": "2026-12-21 20:00 KST",
+ "generatedAt": "2026-12-21T20:22:04Z",
+ "generatedAtKst": "2026-12-22 05:22 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-21T11:00:02Z"
+   "at": "2026-12-21T20:22:04Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-21T11:00:02Z"
+   "at": "2026-12-21T20:22:04Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-21T11:00:02Z"
+   "at": "2026-12-21T20:22:04Z"
   },
   "sns": {
    "ok": false,
-   "okCount": 3,
+   "okCount": 2,
    "total": 4,
-   "at": "2026-12-21T11:00:02Z"
+   "at": "2026-12-21T20:22:04Z"
   }
  },
  "team": [
@@ -94,12 +94,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "슬라이스가 안 멈춘다면? KLPGA 장소진 평평한 왼 손목 3포인트 #Shorts",
-    "url": "https://youtu.be/fTqsOPU4nE8",
-    "videoId": "fTqsOPU4nE8",
-    "published": "2026-12-17T10:52:24Z"
+    "title": "KLPGA 양영현 프로 아름다운 스윙 | 필드 한 컷 #미녀골프 #Shorts",
+    "url": "https://youtu.be/_UHmFFbdawg",
+    "videoId": "_UHmFFbdawg",
+    "published": "2026-12-21T19:21:04Z"
    },
    "recent": [
+    {
+     "title": "슬라이스가 안 멈춘다면? KLPGA 장소진 평평한 왼 손목 3포인트 #Shorts",
+     "url": "https://youtu.be/fTqsOPU4nE8",
+     "published": "2026-12-17T10:52:24Z"
+    },
     {
      "title": "스윙이 매번 달라진다면? 김도은 프로 스윙 루틴 3포인트 #Shorts",
      "url": "https://youtu.be/wWz8yAickTU",
@@ -109,17 +114,12 @@
      "title": "국예인 프로 아이언 샷, 왜 이렇게 깔끔할까? | 스윙 3포인트",
      "url": "https://youtu.be/z4ZjtHjduVs",
      "published": "2026-12-15T13:07:03Z"
-    },
-    {
-     "title": "템포 3대 1 — 힘 빼고 치는 법 #Shorts",
-     "url": "https://youtu.be/zqzi9edvyLM",
-     "published": "2026-12-14T04:43:31Z"
     }
    ],
    "stats": {
     "subscribers": 47,
-    "videos": 47,
-    "views": 50014
+    "videos": 48,
+    "views": 50023
    }
   },
   {
@@ -155,7 +155,7 @@
    "stats": {
     "subscribers": 67,
     "videos": 140,
-    "views": 68224
+    "views": 68430
    }
   },
   {
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 26,
-    "views": 5313
+    "views": 5316
    }
   },
   {
@@ -202,32 +202,32 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "에스파 카리나·닝닝 크리스마스 토끼 직캠｜레드 원피스 안무 #Shorts",
-    "url": "https://youtu.be/5Z1rt3jz6wo",
-    "videoId": "5Z1rt3jz6wo",
-    "published": "2026-12-20T19:35:26Z"
+    "title": "시그니처 지원 워터밤 직캠 | Eternal Time 무대 #Shorts",
+    "url": "https://youtu.be/Hca7baf0PS4",
+    "videoId": "Hca7baf0PS4",
+    "published": "2026-12-21T20:04:53Z"
    },
    "recent": [
+    {
+     "title": "권은비 워터밤 직캠 | Crazy in Love 무대 #Shorts",
+     "url": "https://youtu.be/UhUJ8eNT6rk",
+     "published": "2026-12-21T20:04:51Z"
+    },
+    {
+     "title": "에스파 카리나·닝닝 크리스마스 토끼 직캠｜레드 원피스 안무 #Shorts",
+     "url": "https://youtu.be/5Z1rt3jz6wo",
+     "published": "2026-12-20T19:35:26Z"
+    },
     {
      "title": "에스파 지젤 KISS N TELL 댄스 프랙티스｜캐주얼 안무 직캠 #Shorts",
      "url": "https://youtu.be/d6Qp-XgIuAA",
      "published": "2026-12-20T19:35:02Z"
-    },
-    {
-     "title": "에스파 카리나·윈터 산타걸 직캠｜크리스마스 2인 댄스 #Shorts",
-     "url": "https://youtu.be/S-a1_gRzklg",
-     "published": "2026-12-20T19:34:38Z"
-    },
-    {
-     "title": "트리플에스 채연 오션월드 직캠｜물빛 무대가 먼저 눈에 들어온다 #Shorts",
-     "url": "https://youtu.be/ROuEGKbsdjw",
-     "published": "2026-12-19T19:37:35Z"
     }
    ],
    "stats": {
     "subscribers": 66,
-    "videos": 62,
-    "views": 99688
+    "videos": 63,
+    "views": 100051
    }
   },
   {
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "8bef3678298307c00f2d143845b1cdf50d7c49d7",
-    "date": "2026-12-21T00:37:33Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-21 09:37 KST)"
+    "sha": "ff7cb461b869d65a2a1096b1c16ce65f0660655f",
+    "date": "2026-12-21T11:00:17Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-21 20:00 KST)"
    },
-   "pushedAt": "2026-12-21T00:37:34Z",
+   "pushedAt": "2026-12-21T11:00:18Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-21T10:59:59Z"
+    "updatedAt": "2026-12-21T20:22:01Z"
    },
    "ok": true
   },
@@ -361,11 +361,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "a2818b44e5a25dbdbe8df966a05db171d10a5f63",
-    "date": "2026-12-17T21:47:16Z",
-    "message": "covers: Drive 미러 동기화 2026-12-18 (신규 6건 - 2026-12-17 kakaopay 표지·본문 이미지)"
+    "sha": "32a0d0aa3accd852280bcd5e9dcc59b7daa642ba",
+    "date": "2026-12-21T20:05:55Z",
+    "message": "text: 2026-12-22 티스토리 HTML 붙여넣기용 임시 텍스트"
    },
-   "pushedAt": "2026-12-17T21:47:19Z",
+   "pushedAt": "2026-12-21T20:05:56Z",
    "ok": true
   }
  ],
@@ -375,12 +375,12 @@
    "kind": "tiktok",
    "handle": "@pparkdoo",
    "url": "https://www.tiktok.com/@pparkdoo",
-   "ok": true,
-   "status": "profile_public",
+   "ok": false,
+   "status": "blocked",
+   "error": "프로필 데이터 없음(공개 접근 제한)",
    "followers": 2,
    "posts": 13,
-   "hearts": 6,
-   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요"
+   "stale": true
   },
   {
    "name": "인스타그램",
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-20 20:05 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "사운드랩 최신 2026-12-21 20:04 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
