@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-22T10:37:36Z",
- "generatedAtKst": "2026-12-22 19:37 KST",
+ "generatedAt": "2026-12-22T18:05:36Z",
+ "generatedAtKst": "2026-12-23 03:05 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-22T10:37:36Z"
+   "at": "2026-12-22T18:05:36Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-22T10:37:36Z"
+   "at": "2026-12-22T18:05:36Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-22T10:37:36Z"
+   "at": "2026-12-22T18:05:36Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-22T10:37:36Z"
+   "at": "2026-12-22T18:05:36Z"
   }
  },
  "team": [
@@ -155,7 +155,7 @@
    "stats": {
     "subscribers": 67,
     "videos": 140,
-    "views": 68445
+    "views": 68509
    }
   },
   {
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 29,
-    "views": 5318
+    "views": 5830
    }
   },
   {
@@ -227,7 +227,7 @@
    "stats": {
     "subscribers": 68,
     "videos": 72,
-    "views": 100350
+    "views": 108992
    }
   },
   {
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "fa903549cfa325063caf52bbc404150b3d1b87d2",
-    "date": "2026-12-22T02:49:11Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-22 11:49 KST)"
+    "sha": "d3371a3dc6c967393682a7263def495c14cecaf0",
+    "date": "2026-12-22T10:37:47Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-22 19:37 KST)"
    },
-   "pushedAt": "2026-12-22T02:49:12Z",
+   "pushedAt": "2026-12-22T10:37:48Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-22T10:37:34Z"
+    "updatedAt": "2026-12-22T18:05:31Z"
    },
    "ok": true
   },
