@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-22T18:05:36Z",
- "generatedAtKst": "2026-12-23 03:05 KST",
+ "generatedAt": "2026-12-22T21:35:37Z",
+ "generatedAtKst": "2026-12-23 06:35 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-22T18:05:36Z"
+   "at": "2026-12-22T21:35:37Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-22T18:05:36Z"
+   "at": "2026-12-22T21:35:37Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-22T18:05:36Z"
+   "at": "2026-12-22T21:35:37Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-22T18:05:36Z"
+   "at": "2026-12-22T21:35:37Z"
   }
  },
  "team": [
@@ -94,32 +94,32 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "KLPGA 조서영 프로 모델 같은 스윙 | 필드 한 컷 #미녀골프 #Shorts",
-    "url": "https://youtu.be/1D2q5hINvG4",
-    "videoId": "1D2q5hINvG4",
-    "published": "2026-12-22T00:36:04Z"
+    "title": "KLPGA 이선혜 프로 스윙 3컷 | 드라이버·아이언·피니시 #미녀골프 #Shorts",
+    "url": "https://youtu.be/Lkd83jBDaDc",
+    "videoId": "Lkd83jBDaDc",
+    "published": "2026-12-22T20:30:25Z"
    },
    "recent": [
     {
-     "title": "KLPGA 박서연 프로 견고한 스윙 | 현역 투어프로 한 컷 #미녀골프 #Shorts",
-     "url": "https://youtu.be/9DQgksV4BK0",
-     "published": "2026-12-21T21:45:34Z"
+     "title": "KLPGA 이루나 프로 스윙 3컷 | 백스윙·임팩트·피니시 정리 #미녀골프 #Shorts",
+     "url": "https://youtu.be/1RrAle1YBqc",
+     "published": "2026-12-22T20:27:44Z"
     },
     {
-     "title": "173cm KLPGA 이봄 프로 | 장신에서 나오는 아름다운 스윙 #미녀골프 #Shorts",
-     "url": "https://youtu.be/6CUV7dhyYO4",
-     "published": "2026-12-21T20:58:13Z"
+     "title": "KLPGA 손새은 프로 스윙 | 필드 한 컷 #미녀골프 #Shorts",
+     "url": "https://youtu.be/XfjJKhCa6Uk",
+     "published": "2026-12-22T19:12:48Z"
     },
     {
-     "title": "KLPGA 이상희 프로 환상적인 스윙 | 필드 한 컷 #미녀골프 #Shorts",
-     "url": "https://youtu.be/GXwBUuvstVk",
-     "published": "2026-12-21T20:57:39Z"
+     "title": "KLPGA 강소율 프로 매력적인 스윙 | 현역 투어프로 한 컷 #미녀골프 #Shorts",
+     "url": "https://youtu.be/f0TVxztUtGQ",
+     "published": "2026-12-22T19:02:26Z"
     }
    ],
    "stats": {
     "subscribers": 49,
-    "videos": 52,
-    "views": 50417
+    "videos": 56,
+    "views": 51365
    }
   },
   {
@@ -166,12 +166,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "렌터카 반납 영어 3문장 | 반납 위치·주유 가득·영수증 (Rental Car Return English) #shorts",
-    "url": "https://youtu.be/a5lUO0VobJk",
-    "videoId": "a5lUO0VobJk",
-    "published": "2026-12-21T22:29:56Z"
+    "title": "주차할 때 영어 3문장 | 주차장 위치·주차비·무료 확인 (Parking English) #shorts",
+    "url": "https://youtu.be/4OsQkbz5dgQ",
+    "videoId": "4OsQkbz5dgQ",
+    "published": "2026-12-22T21:06:42Z"
    },
    "recent": [
+    {
+     "title": "렌터카 반납 영어 3문장 | 반납 위치·주유 가득·영수증 (Rental Car Return English) #shorts",
+     "url": "https://youtu.be/a5lUO0VobJk",
+     "published": "2026-12-21T22:29:56Z"
+    },
     {
      "title": "사진 부탁 영어 3문장 | 찍어 주시겠어요·버튼 누르기·한 장 더 (Photo Please English) #shorts",
      "url": "https://youtu.be/VwQum_20mvw",
@@ -181,16 +186,11 @@
      "title": "버스 타기 영어 3문장 | 정류장·시내 방향·남은 정거장 (Bus English) #shorts",
      "url": "https://youtu.be/44acrodCp8g",
      "published": "2026-12-21T20:46:21Z"
-    },
-    {
-     "title": "해외 약국 영어 3문장 | 두통약·처방전·복용법 (Pharmacy English) #shorts",
-     "url": "https://youtu.be/3iU68PgMehI",
-     "published": "2026-12-15T21:27:49Z"
     }
    ],
    "stats": {
     "subscribers": 7,
-    "videos": 29,
+    "videos": 30,
     "views": 5830
    }
   },
@@ -327,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "8c4c63236e6c29db47526631a688c515e04fb8a0",
-    "date": "2026-12-22T07:10:50Z",
-    "message": "data: 2026-12-22 16:10 KST 자동 수집(오사카)"
+    "sha": "57b10851544dd439daf6a640d777a4967c069369",
+    "date": "2026-12-22T21:21:14Z",
+    "message": "data: 2026-12-23 06:21 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-22T07:11:00Z",
+   "pushedAt": "2026-12-22T21:21:23Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-22T07:11:51Z"
+    "updatedAt": "2026-12-22T21:22:03Z"
    },
    "ok": true
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "d3371a3dc6c967393682a7263def495c14cecaf0",
-    "date": "2026-12-22T10:37:47Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-22 19:37 KST)"
+    "sha": "08cf19828289b13fdbcd41b41f7a3a8760f507e6",
+    "date": "2026-12-22T18:05:49Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-23 03:05 KST)"
    },
-   "pushedAt": "2026-12-22T10:37:48Z",
+   "pushedAt": "2026-12-22T18:05:50Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-22T18:05:31Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-22T18:06:41Z"
    },
    "ok": true
   },
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "골프랩 최신 2026-12-22 00:36 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "1분회화 최신 2026-12-22 21:06 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
