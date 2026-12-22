@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-21T21:40:44Z",
- "generatedAtKst": "2026-12-22 06:40 KST",
+ "generatedAt": "2026-12-22T02:49:00Z",
+ "generatedAtKst": "2026-12-22 11:49 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-21T21:40:44Z"
+   "at": "2026-12-22T02:49:00Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-21T21:40:44Z"
+   "at": "2026-12-22T02:49:00Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-21T21:40:44Z"
+   "at": "2026-12-22T02:49:00Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-21T21:40:44Z"
+   "at": "2026-12-22T02:49:00Z"
   }
  },
  "team": [
@@ -94,31 +94,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "173cm KLPGA 이봄 프로 | 장신에서 나오는 아름다운 스윙 #미녀골프 #Shorts",
-    "url": "https://youtu.be/6CUV7dhyYO4",
-    "videoId": "6CUV7dhyYO4",
-    "published": "2026-12-21T20:58:13Z"
+    "title": "KLPGA 조서영 프로 모델 같은 스윙 | 필드 한 컷 #미녀골프 #Shorts",
+    "url": "https://youtu.be/1D2q5hINvG4",
+    "videoId": "1D2q5hINvG4",
+    "published": "2026-12-22T00:36:04Z"
    },
    "recent": [
+    {
+     "title": "KLPGA 박서연 프로 견고한 스윙 | 현역 투어프로 한 컷 #미녀골프 #Shorts",
+     "url": "https://youtu.be/9DQgksV4BK0",
+     "published": "2026-12-21T21:45:34Z"
+    },
+    {
+     "title": "173cm KLPGA 이봄 프로 | 장신에서 나오는 아름다운 스윙 #미녀골프 #Shorts",
+     "url": "https://youtu.be/6CUV7dhyYO4",
+     "published": "2026-12-21T20:58:13Z"
+    },
     {
      "title": "KLPGA 이상희 프로 환상적인 스윙 | 필드 한 컷 #미녀골프 #Shorts",
      "url": "https://youtu.be/GXwBUuvstVk",
      "published": "2026-12-21T20:57:39Z"
-    },
-    {
-     "title": "KLPGA 양영현 프로 아름다운 스윙 | 필드 한 컷 #미녀골프 #Shorts",
-     "url": "https://youtu.be/_UHmFFbdawg",
-     "published": "2026-12-21T19:21:04Z"
-    },
-    {
-     "title": "슬라이스가 안 멈춘다면? KLPGA 장소진 평평한 왼 손목 3포인트 #Shorts",
-     "url": "https://youtu.be/fTqsOPU4nE8",
-     "published": "2026-12-17T10:52:24Z"
     }
    ],
    "stats": {
-    "subscribers": 47,
-    "videos": 50,
+    "subscribers": 49,
+    "videos": 52,
     "views": 50023
    }
   },
@@ -166,12 +166,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "사진 부탁 영어 3문장 | 찍어 주시겠어요·버튼 누르기·한 장 더 (Photo Please English) #shorts",
-    "url": "https://youtu.be/VwQum_20mvw",
-    "videoId": "VwQum_20mvw",
-    "published": "2026-12-21T20:51:23Z"
+    "title": "렌터카 반납 영어 3문장 | 반납 위치·주유 가득·영수증 (Rental Car Return English) #shorts",
+    "url": "https://youtu.be/a5lUO0VobJk",
+    "videoId": "a5lUO0VobJk",
+    "published": "2026-12-21T22:29:56Z"
    },
    "recent": [
+    {
+     "title": "사진 부탁 영어 3문장 | 찍어 주시겠어요·버튼 누르기·한 장 더 (Photo Please English) #shorts",
+     "url": "https://youtu.be/VwQum_20mvw",
+     "published": "2026-12-21T20:51:23Z"
+    },
     {
      "title": "버스 타기 영어 3문장 | 정류장·시내 방향·남은 정거장 (Bus English) #shorts",
      "url": "https://youtu.be/44acrodCp8g",
@@ -181,16 +186,11 @@
      "title": "해외 약국 영어 3문장 | 두통약·처방전·복용법 (Pharmacy English) #shorts",
      "url": "https://youtu.be/3iU68PgMehI",
      "published": "2026-12-15T21:27:49Z"
-    },
-    {
-     "title": "해외 배달·택배 영어 3문장 | 문 앞·초인종 금지·프런트 (Delivery English) #shorts",
-     "url": "https://youtu.be/eu3ft4WRnos",
-     "published": "2026-12-14T20:15:00Z"
     }
    ],
    "stats": {
     "subscribers": 7,
-    "videos": 28,
+    "videos": 29,
     "views": 5316
    }
   },
@@ -202,31 +202,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "권은비 Glitch 직캠 | 댄스 퍼포먼스 #Shorts",
-    "url": "https://youtu.be/bKEknU5BIc0",
-    "videoId": "bKEknU5BIc0",
-    "published": "2026-12-21T20:56:03Z"
+    "title": "아이브 리즈 INVU 직캠 | 2026 KGMA 세로 직캠 #Shorts",
+    "url": "https://youtu.be/uN1zTPD4yZs",
+    "videoId": "uN1zTPD4yZs",
+    "published": "2026-12-21T23:55:25Z"
    },
    "recent": [
     {
-     "title": "트리플에스 하연 Q&A 직캠 | 260405 콘서트 #Shorts",
-     "url": "https://youtu.be/SP-wKUWCySw",
-     "published": "2026-12-21T20:55:23Z"
+     "title": "르세라핌 채원·카즈하 NEON 직캠 | 화이트 탑 무대 (Fancam) #Shorts",
+     "url": "https://youtu.be/aVouqkQxJ0Q",
+     "published": "2026-12-21T22:31:24Z"
     },
     {
-     "title": "뉴진스 민지 ATTENTION 직캠 | 성균관대 축제 #Shorts",
-     "url": "https://youtu.be/hNT0wCJ-MJA",
-     "published": "2026-12-21T20:54:50Z"
+     "title": "베이비몬스터 아현 직캠 | 핑크 의상 무대 (Ahyeon Fancam) #Shorts",
+     "url": "https://youtu.be/1sIM6Nor4og",
+     "published": "2026-12-21T22:31:20Z"
     },
     {
-     "title": "르세라핌 홍은채 세로 직캠 | MAMA 댄스 프랙티스 #Shorts",
-     "url": "https://youtu.be/9pJTJRfLpJA",
-     "published": "2026-12-21T20:54:10Z"
+     "title": "에스파 카리나 CLASSIC 직캠 | 블랙 숏팬츠 무대 (Karina Fancam) #Shorts",
+     "url": "https://youtu.be/P-Y8UT4Qkds",
+     "published": "2026-12-21T22:31:18Z"
     }
    ],
    "stats": {
-    "subscribers": 66,
-    "videos": 68,
+    "subscribers": 68,
+    "videos": 72,
     "views": 100051
    }
   },
@@ -327,16 +327,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "07d3c2a55fb7f959b1d2ed0c4302e15d4878decd",
-    "date": "2026-12-21T21:20:47Z",
-    "message": "data: 2026-12-22 06:20 KST 자동 수집(오사카)"
+    "sha": "4bf8f30a45f0cbb310301728133c441d3a42c9c3",
+    "date": "2026-12-22T00:10:55Z",
+    "message": "data: 2026-12-22 09:10 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-21T21:20:56Z",
+   "pushedAt": "2026-12-22T00:11:03Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-21T21:21:53Z"
+    "updatedAt": "2026-12-22T00:11:40Z"
    },
    "ok": true
   },
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "3e912a837da1af010b38eeeb230e784420cc497f",
-    "date": "2026-12-21T20:22:18Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-22 05:22 KST)"
+    "sha": "db51be1976229ba3d834df7599840a69fe5dc30a",
+    "date": "2026-12-21T21:41:40Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-22 06:40 KST)"
    },
-   "pushedAt": "2026-12-21T20:22:19Z",
+   "pushedAt": "2026-12-21T21:41:41Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-21T20:23:11Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-22T02:48:58Z"
    },
    "ok": true
   },
@@ -421,7 +421,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "골프랩 최신 2026-12-21 20:58 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "골프랩 최신 2026-12-22 00:36 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
