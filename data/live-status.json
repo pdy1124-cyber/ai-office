@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-23T10:38:56Z",
- "generatedAtKst": "2026-12-23 19:38 KST",
+ "generatedAt": "2026-12-23T18:01:46Z",
+ "generatedAtKst": "2026-12-24 03:01 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-23T10:38:56Z"
+   "at": "2026-12-23T18:01:46Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-23T10:38:56Z"
+   "at": "2026-12-23T18:01:46Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-23T10:38:56Z"
+   "at": "2026-12-23T18:01:46Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-23T10:38:56Z"
+   "at": "2026-12-23T18:01:46Z"
   }
  },
  "team": [
@@ -119,7 +119,7 @@
    "stats": {
     "subscribers": 49,
     "videos": 56,
-    "views": 51395
+    "views": 51508
    }
   },
   {
@@ -155,7 +155,7 @@
    "stats": {
     "subscribers": 67,
     "videos": 140,
-    "views": 68518
+    "views": 68527
    }
   },
   {
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 30,
-    "views": 5821
+    "views": 6371
    }
   },
   {
@@ -227,7 +227,7 @@
    "stats": {
     "subscribers": 68,
     "videos": 72,
-    "views": 109758
+    "views": 110061
    }
   },
   {
@@ -344,16 +344,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "42e68779bbe37a64d961923501495ade4dd27030",
-    "date": "2026-12-23T05:51:59Z",
-    "message": "docs(parklab): Park Lab 비서 개인정보처리방침 페이지 추가 (com.parklab.voicecontrol)"
+    "sha": "05320590da040d509820d40aab859143bd0ee552",
+    "date": "2026-12-23T10:39:07Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-23 19:39 KST)"
    },
-   "pushedAt": "2026-12-23T05:52:03Z",
+   "pushedAt": "2026-12-23T10:39:08Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-23T10:38:53Z"
+    "updatedAt": "2026-12-23T18:01:44Z"
    },
    "ok": true
   },
@@ -388,8 +388,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
