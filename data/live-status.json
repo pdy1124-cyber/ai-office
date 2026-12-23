@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-23T18:01:46Z",
- "generatedAtKst": "2026-12-24 03:01 KST",
+ "generatedAt": "2026-12-23T21:34:18Z",
+ "generatedAtKst": "2026-12-24 06:34 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-23T18:01:46Z"
+   "at": "2026-12-23T21:32:28Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-23T18:01:46Z"
+   "at": "2026-12-23T21:32:28Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-23T18:01:46Z"
+   "at": "2026-12-23T21:34:18Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-23T18:01:46Z"
+   "at": "2026-12-23T21:32:28Z"
   }
  },
  "team": [
@@ -94,31 +94,31 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "KLPGA 이선혜 프로 스윙 3컷 | 드라이버·아이언·피니시 #미녀골프 #Shorts",
-    "url": "https://youtu.be/Lkd83jBDaDc",
-    "videoId": "Lkd83jBDaDc",
-    "published": "2026-12-22T20:30:25Z"
+    "title": "KLPGA 김채원 프로 스윙 3컷 | 명품 스윙 한눈에 #미녀골프 #Shorts",
+    "url": "https://youtu.be/tvZh7cVk5VM",
+    "videoId": "tvZh7cVk5VM",
+    "published": "2026-12-23T19:30:11Z"
    },
    "recent": [
     {
-     "title": "KLPGA 이루나 프로 스윙 3컷 | 백스윙·임팩트·피니시 정리 #미녀골프 #Shorts",
-     "url": "https://youtu.be/1RrAle1YBqc",
-     "published": "2026-12-22T20:27:44Z"
+     "title": "KLPGA 안소현 프로 스윙 3컷 | 아름다운 스윙 한눈에 #미녀골프 #Shorts",
+     "url": "https://youtu.be/bRvg2sIByZc",
+     "published": "2026-12-23T19:25:50Z"
     },
     {
-     "title": "KLPGA 손새은 프로 스윙 | 필드 한 컷 #미녀골프 #Shorts",
-     "url": "https://youtu.be/XfjJKhCa6Uk",
-     "published": "2026-12-22T19:12:48Z"
+     "title": "KLPGA 곽시랑 프로 경쾌한 임팩트 스윙 | 임팩트 한 컷 #미녀골프 #Shorts",
+     "url": "https://youtu.be/fR1F2irZpyE",
+     "published": "2026-12-23T19:10:41Z"
     },
     {
-     "title": "KLPGA 강소율 프로 매력적인 스윙 | 현역 투어프로 한 컷 #미녀골프 #Shorts",
-     "url": "https://youtu.be/f0TVxztUtGQ",
-     "published": "2026-12-22T19:02:26Z"
+     "title": "KLPGA 이선혜 프로 스윙 3컷 | 드라이버·아이언·피니시 #미녀골프 #Shorts",
+     "url": "https://youtu.be/Lkd83jBDaDc",
+     "published": "2026-12-22T20:30:25Z"
     }
    ],
    "stats": {
     "subscribers": 49,
-    "videos": 56,
+    "videos": 59,
     "views": 51508
    }
   },
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "구글 제미나이 에이전트, 한국도 무료 — 12월 14일부터, 설정 2가지와 제한 정리",
-    "url": "https://youtu.be/39CmIuxljrI",
-    "videoId": "39CmIuxljrI",
-    "published": "2026-12-20T20:05:50Z"
+    "title": "폰 용량 꽉 찼는데 구글 포토는 멀쩡 | 삭제 말고 기기의 여유 공간 확보",
+    "url": "https://youtu.be/pUfgwJepjYM",
+    "videoId": "pUfgwJepjYM",
+    "published": "2026-12-23T19:09:53Z"
    },
    "recent": [
+    {
+     "title": "구글 제미나이 에이전트, 한국도 무료 — 12월 14일부터, 설정 2가지와 제한 정리",
+     "url": "https://youtu.be/39CmIuxljrI",
+     "published": "2026-12-20T20:05:50Z"
+    },
     {
      "title": "일본 핵잠수함 도입 검토 공식화 (Japan nuclear submarine) #shorts",
      "url": "https://youtu.be/uP7XllsUCn8",
@@ -145,16 +150,11 @@
      "title": "마이크론 최대 매출과 반도체 흐름 (semiconductor market news) #shorts",
      "url": "https://youtu.be/0zCYDuIO970",
      "published": "2026-12-18T08:48:12Z"
-    },
-    {
-     "title": "PC에서 피클 연결 카드가 안 보여요? 폰에서 한 번만 연결하면 끝",
-     "url": "https://youtu.be/XsshCsgPBQ4",
-     "published": "2026-12-16T20:09:32Z"
     }
    ],
    "stats": {
     "subscribers": 67,
-    "videos": 140,
+    "videos": 141,
     "views": 68527
    }
   },
@@ -166,12 +166,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "주차할 때 영어 3문장 | 주차장 위치·주차비·무료 확인 (Parking English) #shorts",
-    "url": "https://youtu.be/4OsQkbz5dgQ",
-    "videoId": "4OsQkbz5dgQ",
-    "published": "2026-12-22T21:06:42Z"
+    "title": "와이파이·충전 영어 3문장 | 비밀번호·충전기·콘센트 (Wi-Fi & Charger English) #shorts",
+    "url": "https://youtu.be/hyHKoZemB_Q",
+    "videoId": "hyHKoZemB_Q",
+    "published": "2026-12-23T19:09:06Z"
    },
    "recent": [
+    {
+     "title": "주차할 때 영어 3문장 | 주차장 위치·주차비·무료 확인 (Parking English) #shorts",
+     "url": "https://youtu.be/4OsQkbz5dgQ",
+     "published": "2026-12-22T21:06:42Z"
+    },
     {
      "title": "렌터카 반납 영어 3문장 | 반납 위치·주유 가득·영수증 (Rental Car Return English) #shorts",
      "url": "https://youtu.be/a5lUO0VobJk",
@@ -181,16 +186,11 @@
      "title": "사진 부탁 영어 3문장 | 찍어 주시겠어요·버튼 누르기·한 장 더 (Photo Please English) #shorts",
      "url": "https://youtu.be/VwQum_20mvw",
      "published": "2026-12-21T20:51:23Z"
-    },
-    {
-     "title": "버스 타기 영어 3문장 | 정류장·시내 방향·남은 정거장 (Bus English) #shorts",
-     "url": "https://youtu.be/44acrodCp8g",
-     "published": "2026-12-21T20:46:21Z"
     }
    ],
    "stats": {
     "subscribers": 7,
-    "videos": 30,
+    "videos": 31,
     "views": 6371
    }
   },
@@ -202,31 +202,46 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "아이브 리즈 INVU 직캠 | 2026 KGMA 세로 직캠 #Shorts",
-    "url": "https://youtu.be/uN1zTPD4yZs",
-    "videoId": "uN1zTPD4yZs",
-    "published": "2026-12-21T23:55:25Z"
+    "title": "김유정 2026 MAMA 레드카펫 | 드레스 자태 (KIM YOU JUNG) #Shorts",
+    "url": "https://youtu.be/jmpuBT2Va-w",
+    "videoId": "jmpuBT2Va-w",
+    "published": "2026-12-23T20:34:44Z"
    },
    "recent": [
     {
-     "title": "르세라핌 채원·카즈하 NEON 직캠 | 화이트 탑 무대 (Fancam) #Shorts",
-     "url": "https://youtu.be/aVouqkQxJ0Q",
-     "published": "2026-12-21T22:31:24Z"
+     "title": "르세라핌 카즈하 Irony 직캠 | 타이베이 화이트 룩 (KAZUHA Fancam) #Shorts",
+     "url": "https://youtu.be/_evX78cbHSM",
+     "published": "2026-12-23T20:34:41Z"
     },
     {
-     "title": "베이비몬스터 아현 직캠 | 핑크 의상 무대 (Ahyeon Fancam) #Shorts",
-     "url": "https://youtu.be/1sIM6Nor4og",
-     "published": "2026-12-21T22:31:20Z"
+     "title": "에스파 카리나 Whiplash 직캠 | 고척돔 무대 (aespa KARINA Fancam) #Shorts",
+     "url": "https://youtu.be/Ap8SM8CYCPM",
+     "published": "2026-12-23T20:34:37Z"
     },
     {
-     "title": "에스파 카리나 CLASSIC 직캠 | 블랙 숏팬츠 무대 (Karina Fancam) #Shorts",
-     "url": "https://youtu.be/P-Y8UT4Qkds",
-     "published": "2026-12-21T22:31:18Z"
+     "title": "카리나 Whiplash 직캠 | 말이 필요 없는 16초 #shorts",
+     "url": "https://youtu.be/Tbh7qWPxDYY",
+     "published": "2026-12-23T19:29:47Z"
+    },
+    {
+     "title": "IVE 장원영 직캠 | 블랙 무대 (Jang Wonyoung Fancam) #Shorts",
+     "url": "https://youtu.be/6xJyzM1w0dM",
+     "published": "2026-12-23T19:23:32Z"
+    },
+    {
+     "title": "티아라 지연 러비더비·롤리폴리 직캠 | 그 시절 레전드 무대 #Shorts",
+     "url": "https://youtu.be/CJbwtVaZF5I",
+     "published": "2026-12-23T19:23:32Z"
+    },
+    {
+     "title": "EXID 하니 위아래 직캠 | 2017 레전드 무대 #Shorts",
+     "url": "https://youtu.be/E2nqARVNvKs",
+     "published": "2026-12-23T19:23:18Z"
     }
    ],
    "stats": {
     "subscribers": 68,
-    "videos": 72,
+    "videos": 78,
     "views": 110061
    }
   },
@@ -239,12 +254,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "[Christmas] The Glowing Star Cookie | 빳찌의 크리스마스 별쿠키 🎄 빳찌와 친구들 영어놀이",
-    "url": "https://youtu.be/1-bkpECHS7U",
-    "videoId": "1-bkpECHS7U",
-    "published": "2026-12-12T04:36:30Z"
+    "title": "[Christmas] The Christmas Gift Delivery | 빳찌의 크리스마스 선물 배달 🎁 빳찌와 친구들 영어놀이",
+    "url": "https://youtu.be/gAbCmss4gwQ",
+    "videoId": "gAbCmss4gwQ",
+    "published": "2026-12-23T19:10:47Z"
    },
    "recent": [
+    {
+     "title": "[Christmas] The Glowing Star Cookie | 빳찌의 크리스마스 별쿠키 🎄 빳찌와 친구들 영어놀이",
+     "url": "https://youtu.be/1-bkpECHS7U",
+     "published": "2026-12-12T04:36:30Z"
+    },
     {
      "title": "[EP01] Did You Eat a Snack? | 간식 먹었어? 빳찌와 친구들 영어놀이",
      "url": "https://youtu.be/ZtEzj3PiutI",
@@ -258,7 +278,7 @@
    ],
    "stats": {
     "subscribers": 1,
-    "videos": 3,
+    "videos": 4,
     "views": 11
    }
   },
@@ -294,9 +314,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "OpenAI 스카이다이브 속도 숫자 정리 | 10배, 17배, 26배와 조이라이드 Q&A",
-    "url": "https://pparkdoo.blogspot.com/2026/12/openai-10-17-26-q.html",
-    "published": "2026-12-21T21:00:24Z"
+    "title": "아동수당 2027년 만 10세 미만 | 2017년생 1~12월 모두, 1월 21일부터 신청 없이 지급",
+    "url": "https://pparkdoo.blogspot.com/2026/12/2027-10-2017-112-1-21.html",
+    "published": "2026-12-19T21:48:25Z"
    }
   },
   {
@@ -327,16 +347,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "cf4fa25b0773199f4aa00f83fda5983e5b5261b1",
-    "date": "2026-12-23T07:10:49Z",
-    "message": "data: 2026-12-23 16:10 KST 자동 수집(오사카)"
+    "sha": "d16c2d4979186632df5b8f9abd35ee8f8ddffebb",
+    "date": "2026-12-23T21:21:16Z",
+    "message": "data: 2026-12-24 06:21 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-23T07:10:58Z",
+   "pushedAt": "2026-12-23T21:21:24Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-23T07:11:29Z"
+    "updatedAt": "2026-12-23T21:21:56Z"
    },
    "ok": true
   },
@@ -344,16 +364,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "05320590da040d509820d40aab859143bd0ee552",
-    "date": "2026-12-23T10:39:07Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-23 19:39 KST)"
+    "sha": "28bef0da88ce29548912953970629fcc8475574a",
+    "date": "2026-12-23T18:02:06Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-24 03:02 KST)"
    },
-   "pushedAt": "2026-12-23T10:39:08Z",
+   "pushedAt": "2026-12-23T18:02:07Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-23T18:01:44Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-23T18:03:15Z"
    },
    "ok": true
   },
@@ -361,11 +381,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "2ca7a73b27bcdac060f6d9aa1e719a4181c69712",
-    "date": "2026-12-21T21:04:05Z",
-    "message": "text: 2026-12-22 티스토리 임시 텍스트 삭제(발행 후)"
+    "sha": "f2bd9fefda3c7658bd452aaf99875fda82fd0fd1",
+    "date": "2026-12-23T21:17:30Z",
+    "message": "text: 2026-12-24 구스다운 9종 비교 v3 — F07 공식 상품명 원문 복원 (비교표·네이버 상품 목록 9종)"
    },
-   "pushedAt": "2026-12-21T21:04:06Z",
+   "pushedAt": "2026-12-23T21:17:33Z",
    "ok": true
   }
  ],
@@ -380,7 +400,14 @@
    "followers": 2,
    "posts": 13,
    "hearts": 6,
-   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요"
+   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
+   "latestPostAt": "2026-12-23T19:25:57Z",
+   "latestPost": {
+    "url": "https://www.tiktok.com/@pdy1124/video/7722582837869710600",
+    "account": "@pdy1124",
+    "title": "IVE 장원영 블랙 무대 직캠 🖤 #IVE #장원영 #WONYOUNG #직캠 #fancam",
+    "published": "2026-12-23T19:25:57Z"
+   }
   },
   {
    "name": "인스타그램",
@@ -413,7 +440,13 @@
    "ok": true,
    "status": "profile_public",
    "followers": 1,
-   "note": "공개 프로필만 — 게시물 목록은 로그인 필요"
+   "note": "공개 프로필만 — 게시물 목록은 로그인 필요 · 12-24 04:29 릴 게시",
+   "latestPostAt": "2026-12-23T19:29:00Z",
+   "latestPost": {
+    "url": "https://www.facebook.com/reel/2400651387350646/",
+    "title": "블랙 무대에 오른 장원영. 크롭 재킷과 플리츠 스커트 차림, 8초를 그대로 담았습니다. 🖤 #장원영 #IVE #WONYOUNG #직캠 #fancam #사운드랩",
+    "published": "2026-12-23T19:29:00Z"
+   }
   }
  ],
  "projects": [
@@ -421,7 +454,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "1분회화 최신 2026-12-22 21:06 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "사운드랩 최신 2026-12-23 20:34 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -445,7 +478,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-21 21:00 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "티스토리 최신 2026-12-21 21:00 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
