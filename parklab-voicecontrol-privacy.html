@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park Lab 비서(Park Lab VoiceControl) 개인정보처리방침 · Privacy Policy</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#161b26;--text:#eef1f6;--dim:#a9b2c3;--coral:#ff5c7a;--mint:#2ed6a1;--yellow:#ffd23f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7}
+  main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:18px;margin:34px 0 8px;color:var(--mint)}
+  p,li{color:var(--dim);font-size:14.5px}
+  .meta{color:#6b7484;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid #2a3244;padding:9px 10px;text-align:left;vertical-align:top;color:var(--dim)}
+  th{color:var(--text);background:var(--panel)}
+  code{background:#1f2634;padding:1px 5px;border-radius:5px;font-size:12.5px;color:#dfe6f2}
+  a{color:var(--coral)}
+  .zero{background:#10231c;border:1px solid #1f5c46;border-radius:10px;padding:12px 14px;margin:16px 0;color:#c9f5e4;font-size:14px}
+  .warn{background:#2a2110;border:1px solid #6b5316;border-radius:10px;padding:12px 14px;margin:16px 0;color:#f6e3b4;font-size:14px}
+  .en{border-top:1px solid #2a3244;margin-top:48px;padding-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Park Lab 비서(Park Lab VoiceControl) 개인정보처리방침</h1>
+  <p class="meta">앱 이름: Park Lab 비서 · 패키지: com.parklab.voicecontrol · 버전: 1.2.0 · 시행일: 2026-12-23 · 제공자: Park Lab</p>
+
+  <div class="zero">
+    <strong>한 줄 요약:</strong> Park Lab 비서는 음성·텍스트로 폰을 돕는 개인용 비서 앱입니다.
+    계정·광고·분석 SDK가 <strong>없고</strong>, 광고나 제3자 판매는 <strong>0건</strong>입니다.
+    입력한 텍스트(및 사용자가 켠 경우 현재 화면 정보)는 사용자 본인의 개인 게이트웨이(오사카 Bro 게이트웨이)로만 전송되며,
+    대화 기록·설정·연결 토큰은 <strong>기기 안에만</strong> 저장됩니다.
+  </div>
+
+  <p>Park Lab 비서는 ① 기본 <strong>💬 대화</strong> 모드에서 무료 AI와 텍스트·음성으로 대화하고, ② 사용자가 직접 <strong>📱 폰 제어</strong> 모드로 바꾸고 접근성 서비스를 켰을 때에만 화면을 읽고 버튼을 누르는 등 폰 조작을 대신합니다.</p>
+
+  <h2>1. 수집·이용하는 정보</h2>
+  <p>개발자는 별도 서버를 운영하지 않으며(<code>allowBackup=false</code>), 앱이 수집해 개발자에게 보내는 개인정보는 없습니다. 앱이 처리하는 정보는 다음과 같습니다.</p>
+  <table>
+    <tr><th>구분</th><th>내용</th><th>처리 위치 / 보관</th></tr>
+    <tr>
+      <td>대화 내용</td>
+      <td><strong>💬 대화</strong> 모드에서 사용자가 입력하거나 음성으로 말한 메시지, AI의 답변</td>
+      <td>사용자 본인의 개인 게이트웨이(<code>https://ubuntu-arm-osaka.tail8d9294.ts.net:8444/bro/v1/chat/completions</code>, Tailscale 사설망)로 전송해 답변을 생성. 최근 대화 최대 20개는 기기 <code>SharedPreferences</code>에 저장되며 앱 삭제 시 사라집니다.</td>
+    </tr>
+    <tr>
+      <td>폰 제어 명령·화면 정보<br>(📱 폰 제어 모드 전용)</td>
+      <td>사용자의 명령 텍스트, 현재 화면의 접근성 UI 트리(최대 120개 노드, 비밀번호 칸은 <code>••••</code>로 마스킹). 설정에서 「스크린샷 포함」을 직접 켠 경우 Android 11+ 스크린샷</td>
+      <td>같은 개인 게이트웨이로 보내 다음 동작을 판단하는 데만 사용. 앱이 별도로 저장하거나 제3자에게 제공하지 않습니다.</td>
+    </tr>
+    <tr>
+      <td>음성 입력</td>
+      <td>마이크로 인식된 음성(기본 언어 <code>ko-KR</code>)</td>
+      <td>기기에 설치된 Android 시스템 음성 인식(<code>SpeechRecognizer</code>) 서비스를 통해 텍스트로 변환됩니다. 앱은 오디오 파일을 저장하지 않으며, 인식 결과 텍스트만 입력창에 넣어 전송합니다. 기기 기본 음성 인식 서비스(예: 제조사·Google 음성 서비스)의 처리 방식은 해당 서비스의 개인정보처리방침을 따릅니다.</td>
+    </tr>
+    <tr>
+      <td>설정·연결 토큰</td>
+      <td>게이트웨이 주소·모델, Bearer 토큰, 최대 단계·제한 시간, 모드, 언어 설정</td>
+      <td>기기 내부 <code>SharedPreferences</code>에만 저장. 토큰은 앱·소스에 하드코딩되어 있지 않으며 사용자가 한 번 연결 시트에 입력한 값만 기기에 보관됩니다.</td>
+    </tr>
+  </table>
+
+  <h2>2. 권한</h2>
+  <table>
+    <tr><th>권한</th><th>이유</th></tr>
+    <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>사용자 본인의 개인 게이트웨이(Bro)와 통신해 AI 답변을 받고, 네트워크 연결 상태를 확인하기 위해 사용합니다.</td></tr>
+    <tr><td><code>RECORD_AUDIO</code></td><td>음성 명령·대화 입력을 위해 마이크를 사용합니다. 마이크 버튼을 눌렀을 때만 동작합니다.</td></tr>
+    <tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td><strong>📱 폰 제어</strong> 모드에서만 쓰이는 플로팅 <code>■ 정지</code> 버튼(다른 앱 위에 표시)을 띄우기 위해 사용합니다. <strong>💬 대화</strong> 모드에서는 사용하지 않습니다.</td></tr>
+    <tr><td>접근성 서비스<br>(<code>AccessibilityService</code>)</td><td>사용자가 기기 <em>설정 → 접근성</em>에서 직접 켰을 때에만 동작합니다. <strong>📱 폰 제어</strong> 모드에서 현재 화면의 UI 트리를 읽고, <code>tap</code>·<code>tap_xy</code>·<code>scroll</code>·<code>input_text</code>·<code>key</code>·<code>open_app</code>·<code>wait</code> 동작을 실행합니다. 기본값인 <strong>💬 대화</strong> 모드에서는 접근성 서비스·에이전트 루프·오버레이를 전혀 사용하지 않습니다.</td></tr>
+  </table>
+  <p>연락처·위치·사진·저장소·계정 권한은 요청하지 않습니다.</p>
+
+  <div class="warn">
+    <strong>접근성 서비스 사용 범위:</strong> Park Lab 비서의 접근성 서비스는 사용자가 말하거나 입력한 지시에 따라 폰을 대신 조작하는 <strong>단일 목적</strong>으로만 사용합니다.
+    비밀번호 칸에는 입력하지 않도록 막혀 있고, 결제·삭제 등 민감한 동작은 실행 전에 항상 사용자 확인을 받습니다(30초 무응답·취소·정지 시 취소).
+    화면 내용을 분석·수집하거나 광고·제3자에게 전달하지 않으며, 사용자가 <strong>📱 폰 제어</strong> 모드로 전환하고 접근성 서비스를 직접 켠 동안에만 동작합니다.
+  </div>
+
+  <h2>3. 외부 전송·제3자 제공</h2>
+  <ul>
+    <li>앱은 <strong>광고 SDK·분석 SDK·트래커를 포함하지 않으며</strong>, 광고를 표시하지 않습니다.</li>
+    <li>수집한 정보를 제3자에게 판매·대여·공유하지 않습니다.</li>
+    <li>전송 대상은 사용자 본인이 연결한 <strong>개인 게이트웨이</strong>(Tailscale 사설망의 오사카 서버 <code>ubuntu-arm-osaka.tail8d9294.ts.net:8444</code>) 하나이며, 설정에서 주소를 바꿀 수 있습니다. Tailscale 접속이 아닌 상태에서는 연결되지 않습니다.</li>
+    <li>게이트웨이 서버에는 요청 처리에 필요한 텍스트(대화 메시지, 폰 제어 명령·화면 요약)만 전달되며, 앱이 별도의 사용 기록을 만들어 전송하지는 않습니다.</li>
+  </ul>
+
+  <h2>4. 보관 기간과 삭제</h2>
+  <p>대화 기록·설정·토큰은 기기에만 있고 앱을 삭제하면 모두 사라집니다. 앱 설정에서 게이트웨이 주소·토큰·모드 등을 바꾸거나 지울 수 있습니다.</p>
+
+  <h2>5. 안전장치</h2>
+  <ul>
+    <li>한 번에 한 동작만 실행하며 <code>done</code> 또는 <code>ask_user</code>로 종료합니다.</li>
+    <li>민감 동작은 <code>WAITING_CONFIRM</code> 확인 패널을 띄워 승인 전에는 절대 실행하지 않습니다.</li>
+    <li>제어 세션은 60~600초 자동 종료, 1~60 최대 단계로 제한되며 최상단 플로팅 <code>■ 정지</code>로 즉시 멈출 수 있습니다.</li>
+  </ul>
+
+  <h2>6. 문의</h2>
+  <p>이메일: <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a><br>
+     개발자: Park Lab (대한민국)</p>
+
+  <h2>7. 방침 변경</h2>
+  <p>내용이 바뀌면 이 페이지에 개정일과 함께 게시합니다.</p>
+
+  <div class="en">
+    <h1>Privacy Policy (English)</h1>
+    <p class="meta">Park Lab VoiceControl (Park Lab 비서) · com.parklab.voicecontrol · version 1.2.0 · Effective 2026-12-23 · Park Lab</p>
+    <p>Park Lab VoiceControl is a personal voice/text assistant app for Android. The developer runs no server for it, includes no ads, analytics SDKs or trackers, and sells or shares no data with third parties.</p>
+    <ul>
+      <li><strong>What is processed</strong>: messages you type or dictate in the default <em>💬 Chat</em> mode; your text command plus, only in <em>📱 Phone control</em> mode, the current screen's accessibility UI tree (up to 120 nodes, password fields masked as <code>••••</code>) and — only if you enable it in settings — an Android 11+ screenshot. These are sent solely to your own personal gateway (<code>https://ubuntu-arm-osaka.tail8d9294.ts.net:8444/bro/v1</code> over a private Tailscale network) to generate a reply or decide the next action.</li>
+      <li><strong>Device-only storage</strong>: up to 20 recent chat messages, settings, and the gateway bearer token you entered are stored only in on-device <code>SharedPreferences</code>; backup is disabled (<code>allowBackup=false</code>). Uninstalling the app deletes them. No API keys are hardcoded in the app.</li>
+      <li><strong>Permissions</strong>: <code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> (talk to your gateway), <code>RECORD_AUDIO</code> (voice input via the device's Android <code>SpeechRecognizer</code>), <code>SYSTEM_ALERT_WINDOW</code> (floating <code>■ Stop</code> button, used only in Phone control mode).</li>
+      <li><strong>AccessibilityService</strong>: used for one purpose only — performing phone actions (tap, scroll, text input, key, open app, wait) that you explicitly requested by voice or text, after you enable the service in Android Settings and switch to <em>Phone control</em> mode. It is never used in the default <em>Chat</em> mode, refuses to type into password fields, requires your confirmation for sensitive actions, and does not collect or share screen content for advertising or analytics.</li>
+      <li><strong>Voice input</strong>: audio is handled by the device's configured Android speech recognition service; the app stores no audio files and only uses the recognized text.</li>
+      <li><strong>No ads, no analytics, no third-party sale.</strong></li>
+      <li><strong>Contact</strong>: pdy1124@gmail.com</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
