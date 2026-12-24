@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-23T21:34:18Z",
- "generatedAtKst": "2026-12-24 06:34 KST",
+ "generatedAt": "2026-12-24T01:42:01Z",
+ "generatedAtKst": "2026-12-24 10:42 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-23T21:32:28Z"
+   "at": "2026-12-24T01:42:01Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-23T21:32:28Z"
+   "at": "2026-12-24T01:42:01Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-23T21:34:18Z"
+   "at": "2026-12-24T01:42:01Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-23T21:32:28Z"
+   "at": "2026-12-24T01:42:01Z"
   }
  },
  "team": [
@@ -222,21 +222,6 @@
      "title": "카리나 Whiplash 직캠 | 말이 필요 없는 16초 #shorts",
      "url": "https://youtu.be/Tbh7qWPxDYY",
      "published": "2026-12-23T19:29:47Z"
-    },
-    {
-     "title": "IVE 장원영 직캠 | 블랙 무대 (Jang Wonyoung Fancam) #Shorts",
-     "url": "https://youtu.be/6xJyzM1w0dM",
-     "published": "2026-12-23T19:23:32Z"
-    },
-    {
-     "title": "티아라 지연 러비더비·롤리폴리 직캠 | 그 시절 레전드 무대 #Shorts",
-     "url": "https://youtu.be/CJbwtVaZF5I",
-     "published": "2026-12-23T19:23:32Z"
-    },
-    {
-     "title": "EXID 하니 위아래 직캠 | 2017 레전드 무대 #Shorts",
-     "url": "https://youtu.be/E2nqARVNvKs",
-     "published": "2026-12-23T19:23:18Z"
     }
    ],
    "stats": {
@@ -347,16 +332,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "d16c2d4979186632df5b8f9abd35ee8f8ddffebb",
-    "date": "2026-12-23T21:21:16Z",
-    "message": "data: 2026-12-24 06:21 KST 자동 수집(오사카)"
+    "sha": "57e53e5fbb8729309145d16db7e82ecbe3cb36b5",
+    "date": "2026-12-24T00:10:57Z",
+    "message": "data: 2026-12-24 09:10 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-23T21:21:24Z",
+   "pushedAt": "2026-12-24T00:11:07Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-23T21:21:56Z"
+    "updatedAt": "2026-12-24T00:11:43Z"
    },
    "ok": true
   },
@@ -364,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "28bef0da88ce29548912953970629fcc8475574a",
-    "date": "2026-12-23T18:02:06Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-24 03:02 KST)"
+    "sha": "c54c859ddde39898b0043011fb67b7d732ed52c7",
+    "date": "2026-12-23T21:34:34Z",
+    "message": "chore(ai-office): 라이브 현황판 12-24 새벽 공개분 반영 — 유튜브 13편·틱톡·페북 실측 갱신"
    },
-   "pushedAt": "2026-12-23T18:02:07Z",
+   "pushedAt": "2026-12-23T21:34:35Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-23T18:03:15Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-24T01:41:59Z"
    },
    "ok": true
   },
@@ -400,14 +385,7 @@
    "followers": 2,
    "posts": 13,
    "hearts": 6,
-   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
-   "latestPostAt": "2026-12-23T19:25:57Z",
-   "latestPost": {
-    "url": "https://www.tiktok.com/@pdy1124/video/7722582837869710600",
-    "account": "@pdy1124",
-    "title": "IVE 장원영 블랙 무대 직캠 🖤 #IVE #장원영 #WONYOUNG #직캠 #fancam",
-    "published": "2026-12-23T19:25:57Z"
-   }
+   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요"
   },
   {
    "name": "인스타그램",
@@ -415,8 +393,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
@@ -440,13 +418,7 @@
    "ok": true,
    "status": "profile_public",
    "followers": 1,
-   "note": "공개 프로필만 — 게시물 목록은 로그인 필요 · 12-24 04:29 릴 게시",
-   "latestPostAt": "2026-12-23T19:29:00Z",
-   "latestPost": {
-    "url": "https://www.facebook.com/reel/2400651387350646/",
-    "title": "블랙 무대에 오른 장원영. 크롭 재킷과 플리츠 스커트 차림, 8초를 그대로 담았습니다. 🖤 #장원영 #IVE #WONYOUNG #직캠 #fancam #사운드랩",
-    "published": "2026-12-23T19:29:00Z"
-   }
+   "note": "공개 프로필만 — 게시물 목록은 로그인 필요"
   }
  ],
  "projects": [
