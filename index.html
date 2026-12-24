@@ -3411,8 +3411,8 @@ var DATA = {
         url:"https://blog.naver.com/pparkdoo" }
     ],
     sns: [
-      { name:"틱톡", handle:"@pparkdoo", c:"#ff2d55", ic:"♪",
-        url:"https://www.tiktok.com/@pparkdoo" },
+      { name:"틱톡", handle:"@pdy1124", c:"#ff2d55", ic:"♪",
+        url:"https://www.tiktok.com/@pdy1124" },
       { name:"인스타그램", handle:"@pparkdoo", c:"#e1306c", ic:"◎",
         url:"https://www.instagram.com/pparkdoo/" },
       { name:"페이스북 · 골프", handle:"골프, 기본이 전부다", c:"#1877f2", ic:"f",
@@ -4927,6 +4927,16 @@ function renderLive(st){
     html += '<div class="live-g"><b class="live-gh">'+esc(title)+'</b>'+rows+'</div>';
   }
 
+  if (st.updates && st.updates.items && st.updates.items.length){
+    var upr = "";
+    for (var ui=0;ui<st.updates.items.length;ui++){
+      var u = st.updates.items[ui];
+      var uOk = (u.badge === "확정" || u.badge === "완료");
+      upr += '<div class="sys-row"><div class="sys-top"><b>'+esc(u.group || "업데이트")+'</b><span class="bdg '+(uOk ? "ok" : "wait")+'">'+esc(u.badge || "확정")+'</span></div><em>'+esc(u.text || "")+'</em></div>';
+    }
+    group(st.updates.label || ("오늘의 확정 업데이트 · " + (st.updates.date || "")), upr);
+  }
+
   if (st.team && st.team.length){
     var tr = "";
     for (var i=0;i<st.team.length;i++){
@@ -4986,6 +4996,7 @@ function renderLive(st){
       if (sn.posts != null) bits.push("게시물 " + sn.posts + "편");
       if (sn.hearts != null) bits.push("좋아요 " + sn.hearts);
       if (sn.latestPostAt) bits.push("최근 게시 " + liveKst(sn.latestPostAt));
+      if (sn.latestPost && sn.latestPost.title) bits.push("내용: " + String(sn.latestPost.title).slice(0, 56) + (String(sn.latestPost.title).length > 56 ? "…" : ""));
       if (sn.stale) bits.push("직전 값 유지");
       if (sn.note) bits.push(sn.note);
       if (sn.error) bits.push(sn.error);

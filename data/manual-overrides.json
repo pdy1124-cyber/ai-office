@@ -1,0 +1,52 @@
+{
+ "_readme": "손으로 보강한 값 — _tools/auto_update.py 가 data/live-status.json 을 다시 만들 때 이 파일의 필드·섹션을 덮어쓰지 않고 병합한다. sns: 이름별 필드, projects: key별 필드, updates: 오늘의 확정 업데이트 섹션.",
+ "version": 1,
+ "updatedAt": "2026-12-24 13:10 KST",
+ "sns": {
+  "틱톡": {
+   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
+   "latestPostAt": "2026-12-23T19:25:57Z",
+   "latestPost": {
+    "url": "https://www.tiktok.com/@pdy1124/video/7722582837869710600",
+    "account": "@pdy1124",
+    "title": "IVE 장원영 블랙 무대 직캠 🖤 #IVE #장원영 #WONYOUNG #직캠 #fancam",
+    "published": "2026-12-23T19:25:57Z"
+   }
+  },
+  "페이스북 · 꿀팁": {
+   "note": "공개 프로필만 — 게시물 목록은 로그인 필요 · 12-24 04:29 릴 게시",
+   "latestPostAt": "2026-12-23T19:29:00Z",
+   "latestPost": {
+    "url": "https://www.facebook.com/reel/2400651387350646/",
+    "title": "블랙 무대에 오른 장원영. 크롭 재킷과 플리츠 스커트 차림, 8초를 그대로 담았습니다. 🖤 #장원영 #IVE #WONYOUNG #직캠 #fancam #사운드랩",
+    "published": "2026-12-23T19:29:00Z"
+   }
+  }
+ },
+ "updates": {
+  "date": "2026-12-24",
+  "label": "오늘의 확정 업데이트 · 12-24",
+  "items": [
+   {
+    "group": "키움 단타",
+    "badge": "확정",
+    "text": "제주항공(089590) 09:00 25주×9,650원 매수 → 09:30 D1 자동 청산(25주×9,400원, 세전 -6,250원) · 보유 0종목"
+   },
+   {
+    "group": "Park Lab",
+    "badge": "확정",
+    "text": "씬샷 v1.3.4 (vc 18) 오사카 Store 게시 완료(09:52) · 짐체크 v1.0.0 제작 착수(찌니)"
+   },
+   {
+    "group": "블로그 · 애드센스",
+    "badge": "진행",
+    "text": "pparkdoo.blogspot.com 재심사 요청 중(05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기)"
+   },
+   {
+    "group": "무료 AI 인프라",
+    "badge": "진행",
+    "text": "Inferaft (deepseek-v4.1-flash) 무료 키 발급 완료($0.00 · 하루 5M 토큰) — bro-gateway 등록 진행 중"
+   }
+  ]
+ }
+}

@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-24T03:42:34Z",
- "generatedAtKst": "2026-12-24 12:42 KST",
+ "generatedAt": "2026-12-24T04:01:39Z",
+ "generatedAtKst": "2026-12-24 13:01 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-24T03:42:34Z"
+   "at": "2026-12-24T04:01:39Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-24T03:42:34Z"
+   "at": "2026-12-24T04:01:39Z"
   },
   "github": {
-   "ok": true,
-   "okCount": 3,
+   "ok": false,
+   "okCount": 0,
    "total": 3,
-   "at": "2026-12-24T03:42:34Z"
+   "at": "2026-12-24T04:01:39Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-24T03:42:34Z"
+   "at": "2026-12-24T04:01:39Z"
   }
  },
  "team": [
@@ -192,7 +192,9 @@
     "subscribers": 7,
     "videos": 31,
     "views": 6371
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "사운드랩",
@@ -343,7 +345,9 @@
     "conclusion": "success",
     "updatedAt": "2026-12-24T03:21:34Z"
    },
-   "ok": true
+   "ok": false,
+   "stale": true,
+   "error": "HTTP Error 403: rate limit exceeded"
   },
   {
    "repo": "ai-office",
@@ -360,7 +364,9 @@
     "conclusion": "success",
     "updatedAt": "2026-12-24T01:43:09Z"
    },
-   "ok": true
+   "ok": false,
+   "stale": true,
+   "error": "HTTP Error 403: rate limit exceeded"
   },
   {
    "repo": "blogspot-images",
@@ -371,21 +377,30 @@
     "message": "text: 2026-12-24 구스다운 9종 비교 v3 — F07 공식 상품명 원문 복원 (비교표·네이버 상품 목록 9종)"
    },
    "pushedAt": "2026-12-23T21:17:33Z",
-   "ok": true
+   "ok": false,
+   "stale": true,
+   "error": "HTTP Error 403: rate limit exceeded"
   }
  ],
  "sns": [
   {
    "name": "틱톡",
    "kind": "tiktok",
-   "handle": "@pparkdoo",
-   "url": "https://www.tiktok.com/@pparkdoo",
+   "handle": "@pdy1124",
+   "url": "https://www.tiktok.com/@pdy1124",
    "ok": true,
    "status": "profile_public",
-   "followers": 2,
-   "posts": 13,
-   "hearts": 6,
-   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요"
+   "followers": 7,
+   "posts": 64,
+   "hearts": 148,
+   "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
+   "latestPostAt": "2026-12-23T19:25:57Z",
+   "latestPost": {
+    "url": "https://www.tiktok.com/@pdy1124/video/7722582837869710600",
+    "account": "@pdy1124",
+    "title": "IVE 장원영 블랙 무대 직캠 🖤 #IVE #장원영 #WONYOUNG #직캠 #fancam",
+    "published": "2026-12-23T19:25:57Z"
+   }
   },
   {
    "name": "인스타그램",
@@ -418,7 +433,13 @@
    "ok": true,
    "status": "profile_public",
    "followers": 1,
-   "note": "공개 프로필만 — 게시물 목록은 로그인 필요"
+   "note": "공개 프로필만 — 게시물 목록은 로그인 필요 · 12-24 04:29 릴 게시",
+   "latestPostAt": "2026-12-23T19:29:00Z",
+   "latestPost": {
+    "url": "https://www.facebook.com/reel/2400651387350646/",
+    "title": "블랙 무대에 오른 장원영. 크롭 재킷과 플리츠 스커트 차림, 8초를 그대로 담았습니다. 🖤 #장원영 #IVE #WONYOUNG #직캠 #fancam #사운드랩",
+    "published": "2026-12-23T19:29:00Z"
+   }
   }
  ],
  "projects": [
@@ -438,7 +459,7 @@
    "key": "apps",
    "name": "Park Lab 앱 · AdMob",
    "state": "가동",
-   "note": "씬샷 AI 카메라 v1.2.0(삽화·색감 UI) & 3-in-1 아케이드 v1.0.2(무스트레스 광고) Play Console 내부 테스트 · Google AdMob(pub-6270704752377155) 12/12 승인 완료"
+   "note": "씬샷 AI 카메라 v1.3.4 (vc 18) 오사카 Store 게시 완료(12-24 09:52) · 3-in-1 아케이드 v1.0.2 · 짐체크 v1.0.0 제작 착수(찌니) · Google AdMob(pub-6270704752377155) 12/12 승인 완료"
   },
   {
    "key": "slack",
@@ -450,7 +471,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-21 21:00 · 애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "티스토리 최신 2026-12-21 21:00 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
@@ -477,10 +498,43 @@
    "note": "세계 랜드마크 야경 10편 + 자연경관·휴양지·이집트 맞춤 노래 롱폼 기획 확정"
   },
   {
+   "key": "infra",
+   "name": "무료 AI 인프라",
+   "state": "진행",
+   "note": "Inferaft (deepseek-v4.1-flash) 무료 키 발급 완료($0.00 · 하루 5M 토큰) — 오사카 bro-gateway 등록 진행 중"
+  },
+  {
    "key": "auto",
    "name": "무인 자동 갱신",
    "state": "가동",
-   "note": "_tools/auto_update.py + GitHub Actions — 매일 06:30·12:30·20:30 KST"
+   "note": "_tools/auto_update.py + GitHub Actions — 매일 06:30·12:30·20:30 KST · 수동 보정은 data/manual-overrides.json 에서 병합 보존"
   }
- ]
+ ],
+ "updates": {
+  "date": "2026-12-24",
+  "label": "오늘의 확정 업데이트 · 12-24",
+  "items": [
+   {
+    "group": "키움 단타",
+    "badge": "확정",
+    "text": "제주항공(089590) 09:00 25주×9,650원 매수 → 09:30 D1 자동 청산(25주×9,400원, 세전 -6,250원) · 보유 0종목"
+   },
+   {
+    "group": "Park Lab",
+    "badge": "확정",
+    "text": "씬샷 v1.3.4 (vc 18) 오사카 Store 게시 완료(09:52) · 짐체크 v1.0.0 제작 착수(찌니)"
+   },
+   {
+    "group": "블로그 · 애드센스",
+    "badge": "진행",
+    "text": "pparkdoo.blogspot.com 재심사 요청 중(05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기)"
+   },
+   {
+    "group": "무료 AI 인프라",
+    "badge": "진행",
+    "text": "Inferaft (deepseek-v4.1-flash) 무료 키 발급 완료($0.00 · 하루 5M 토큰) — bro-gateway 등록 진행 중"
+   }
+  ]
+ },
+ "manualUpdatedAt": "2026-12-24 13:10 KST"
 }

@@ -11,10 +11,15 @@
   data/live-status.json — index.html 의 '자동 갱신 현황' 카드가 페이지 로드 때 읽는다.
   실패한 소스는 직전 값(기존 JSON)을 그대로 두고 ok=false / stale=true 로 표시한다.
 
+수동 보정
+  data/manual-overrides.json — 손으로 보강한 필드·섹션(SNS latestPost, 오늘의 확정 업데이트 등).
+  자동 갱신이 매번 새로 읽어도 이 파일의 값은 덮어쓰지 않고 병합해 보존한다.
+
 실행
   python3 _tools/auto_update.py
   (GitHub Actions: .github/workflows/auto-update.yml — 매일 06:30·12:30·20:30 KST)
 """
+import copy
 import json
 import os
 import re
@@ -27,6 +32,7 @@ from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "live-status.json")
+OVERRIDES = os.path.join(ROOT, "data", "manual-overrides.json")
 KST = timezone(timedelta(hours=9))
 UA = "ai-office-live/1.0 (+https://pdy1124-cyber.github.io/ai-office/)"
 # 채널 about·공개 목록 HTML은 브라우저 UA로만 정상 응답한다(2026-12-13 실측).
@@ -77,8 +83,8 @@ OWNER = "pdy1124-cyber"
 # 로그인이 필요한 플랫폼은 로그인 시도를 하지 않는다 — 공개 응답이 막히면
 # status 를 'blocked…' 로 명시해 내려보내고 크래시하지 않는다.
 SNS = [
-    {"name": "틱톡", "kind": "tiktok", "handle": "@pparkdoo",
-     "url": "https://www.tiktok.com/@pparkdoo"},
+    {"name": "틱톡", "kind": "tiktok", "handle": "@pdy1124",
+     "url": "https://www.tiktok.com/@pdy1124"},
     {"name": "인스타그램", "kind": "instagram", "handle": "@pparkdoo",
      "url": "https://www.instagram.com/pparkdoo/"},
     {"name": "페이스북 · 골프", "kind": "facebook", "pageId": "61596027586016",
@@ -111,11 +117,11 @@ PROJECTS = [
     {"key": "kdp", "name": "Amazon KDP 출판", "state": "가동",
      "note": "1권 AI 워크플로우(전자·종이 Live) · 2권 워드서치(종이 Live) · 3권 『Say It Two Ways』 종이책($11.99) & 전자책($4.99) 12/12 제출(In review) · 매주 일 09:10 자동 출간"},
     {"key": "apps", "name": "Park Lab 앱 · AdMob", "state": "가동",
-     "note": "씬샷 AI 카메라 v1.2.0(삽화·색감 UI) & 3-in-1 아케이드 v1.0.2(무스트레스 광고) Play Console 내부 테스트 · Google AdMob(pub-6270704752377155) 12/12 승인 완료"},
+     "note": "씬샷 AI 카메라 v1.3.4 (vc 18) 오사카 Store 게시 완료(12-24 09:52) · 3-in-1 아케이드 v1.0.2 · 짐체크 v1.0.0 제작 착수(찌니) · Google AdMob(pub-6270704752377155) 12/12 승인 완료"},
     {"key": "slack", "name": "Slack 팀 워크스페이스", "state": "가동",
      "note": "pdy1124.slack.com — 팀 소통 일원화 (#유튜브-작업 / #시스템-알림)"},
     {"key": "blog", "name": "블로그 3곳", "state": "진행",
-     "note": "애드센스 12/2 접수 심사 대기 · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"},
+     "note": "pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"},
     {"key": "life-radar", "name": "life-radar", "state": "가동",
      "note": "매일 06:20·12:20 KST 오사카 자동 수집(12/12 12:20 최신 live) — 금감원 finlife·한국은행 ecos 실연동(OPINET_KEY만 미등록)"},
     {"key": "egypt", "name": "이집트 통역 웹앱 egypt/", "state": "가동",
@@ -124,13 +130,15 @@ PROJECTS = [
      "note": "안신애·박결·유현주 파일럿 3편 — Wikimedia Commons CC BY 검증 소스 · 25명 풀"},
     {"key": "travel", "name": "여행 테마 롱폼", "state": "진행",
      "note": "세계 랜드마크 야경 10편 + 자연경관·휴양지·이집트 맞춤 노래 롱폼 기획 확정"},
+    {"key": "infra", "name": "무료 AI 인프라", "state": "진행",
+     "note": "Inferaft (deepseek-v4.1-flash) 무료 키 발급 완료($0.00 · 하루 5M 토큰) — 오사카 bro-gateway 등록 진행 중"},
     {"key": "auto", "name": "무인 자동 갱신", "state": "가동",
-     "note": "_tools/auto_update.py + GitHub Actions — 매일 06:30·12:30·20:30 KST"},
+     "note": "_tools/auto_update.py + GitHub Actions — 매일 06:30·12:30·20:30 KST · 수동 보정은 data/manual-overrides.json 에서 병합 보존"},
 ]
 
 
 # ── HTTP ───────────────────────────────────────────────────────────────────
-def fetch(url, headers=None, tries=2, ua=None):
+def fetch(url, headers=None, tries=2, ua=None, delay=2):
     last = None
     hdr = {"User-Agent": ua or UA, "Accept": "*/*"}
     if headers:
@@ -143,7 +151,7 @@ def fetch(url, headers=None, tries=2, ua=None):
         except Exception as e:                                  # noqa: BLE001
             last = e
             if i + 1 < tries:
-                time.sleep(2)
+                time.sleep(delay)
     raise last
 
 
@@ -347,7 +355,9 @@ def pull_youtube():
     for ch in YT:
         item = dict(ch)
         try:
-            xml = fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + ch["cid"])
+            # YouTube RSS 는 간헐적 503 을 돌려준다 — 짧게 재시도해 불필요한 폴백을 줄인다.
+            xml = fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + ch["cid"],
+                        tries=4, delay=3)
             entries = re.findall(r"<entry>(.*?)</entry>", xml, re.S)
             if not entries:
                 raise ValueError("RSS entry 0건")
@@ -389,7 +399,7 @@ def pull_blogs():
     for b in BLOGS:
         item = dict(b)
         try:
-            xml = fetch(b["feed"])
+            xml = fetch(b["feed"], tries=3, delay=2)
             items = re.findall(r"<item>(.*?)</item>", xml, re.S)
             if not items:
                 raise ValueError("RSS item 0건")
@@ -485,6 +495,76 @@ def merge(old_list, new_list, key):
     return merged
 
 
+# ── 수동 보정 병합(덮어쓰기 방지) ───────────────────────────────────────────
+def load_overrides():
+    """data/manual-overrides.json — 손으로 보강한 필드·섹션. 없거나 깨지면 빈 값."""
+    if not os.path.exists(OVERRIDES):
+        return {}
+    try:
+        with open(OVERRIDES, encoding="utf-8") as f:
+            ov = json.load(f)
+        return ov if isinstance(ov, dict) else {}
+    except Exception as e:                                      # noqa: BLE001
+        print("수동 보정 파일을 읽지 못했습니다 — %s (%s)" % (OVERRIDES, e))
+        return {}
+
+
+def deep_merge(dst, src):
+    """src 의 값을 dst 에 덮어 병합(중첩 dict 는 키를 합친다)."""
+    for k, v in src.items():
+        if isinstance(v, dict) and isinstance(dst.get(k), dict):
+            deep_merge(dst[k], v)
+        else:
+            dst[k] = copy.deepcopy(v)
+    return dst
+
+
+def apply_overrides(data, ov):
+    """수동 보정(SNS·프로젝트 필드, updates 섹션)을 자동 실측값 위에 병합한다.
+
+    실측이 성공해도, 실패해 직전 값을 붙여도 수동 보정이 항상 이긴다.
+    구조: {"sns": {이름: {필드...}}, "projects": {key: {필드...}},
+           "updates": {"date": "...", "label": "...", "items": [...]}}
+    """
+    if not ov:
+        return data
+    for name, fields in (ov.get("sns") or {}).items():
+        for item in data.get("sns") or []:
+            if item.get("name") == name and isinstance(fields, dict):
+                deep_merge(item, fields)
+    for key, fields in (ov.get("projects") or {}).items():
+        for item in data.get("projects") or []:
+            if item.get("key") == key and isinstance(fields, dict):
+                deep_merge(item, fields)
+    if isinstance(ov.get("updates"), dict) and ov["updates"].get("items"):
+        data["updates"] = copy.deepcopy(ov["updates"])
+    if ov.get("updatedAt"):
+        data["manualUpdatedAt"] = ov["updatedAt"]
+    return data
+
+
+def keep_rss_on_fallback(old_yt, new_yt):
+    """YouTube RSS 가 503 등으로 폴백할 때, 직전 RSS 실측이 있으면 그 값을 유지한다.
+
+    채널 HTML 폴백은 공개일을 날짜만 읽으므로(dateOnly) 정상 RSS 값을 거친 값으로
+    덮어쓰지 않는다. 드라뮤비처럼 원래 RSS entry 가 0건이라 늘 폴백인 채널은
+    직전 값도 폴백이므로 그대로 새 폴백을 쓴다.
+    """
+    prev = {x.get("name"): x for x in (old_yt or [])}
+    out = []
+    for y in new_yt:
+        if y.get("ok") and y.get("source") == "channel-html+oembed":
+            p = prev.get(y.get("name")) or {}
+            if p.get("ok") and p.get("source") == "rss" and p.get("latest"):
+                keep = dict(p)
+                keep["stale"] = True
+                keep["note"] = "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+                out.append(keep)
+                continue
+        out.append(y)
+    return out
+
+
 def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     old = {}
@@ -501,6 +581,7 @@ def main():
     gh = pull_github()
     sns = pull_sns()
 
+    yt = keep_rss_on_fallback(old.get("youtube"), yt)
     yt = merge(old.get("youtube"), yt, "name")
     bl = merge(old.get("blogs"), bl, "name")
     gh = merge(old.get("github"), gh, "repo")
@@ -561,6 +642,7 @@ def main():
         "sns": sns,
         "projects": projects,
     }
+    data = apply_overrides(data, load_overrides())
 
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
     if os.path.exists(OUT):

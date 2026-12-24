@@ -9,6 +9,13 @@
 - GitHub Pages — `main` 브랜치 `/ (root)` 에서 그대로 서빙 (빌드 없음, Actions minutes 미사용)
 - 자동 갱신 — `_tools/auto_update.py` → `data/live-status.json` (매일 06:30·12:30·20:30 KST 무인 실행 + `workflow_dispatch`용 `.github/workflows/auto-update.yml` 준비분 별도 보관)
 
+## 2026-12-24 — 틱톡 `@pdy1124` 통일 · 수동 보강 덮어쓰기 방지 · 오늘의 확정 업데이트
+
+- **틱톡 핸들 통일** — 실제 운영 중인 **`@pdy1124`**(공개 프로필 HTTP 200 · 팔로워 7 · 게시물 64 · 좋아요 148)로 `_tools/auto_update.py` · `data/live-status.json` · `index.html` · `links.html` 의 틱톡 핸들·URL을 통일했습니다. 인스타그램·스레드·블로그의 `@pparkdoo` 는 해당 계정의 실제 핸들이라 그대로 둡니다.
+- **수동 보강 덮어쓰기 방지** — `data/manual-overrides.json` 신설. `auto_update.py` 가 `live-status.json` 을 다시 만들 때 이 파일의 `sns`(이름별 필드) · `projects`(key별 필드) · `updates` 섹션을 실측값 위에 병합해 보존합니다. 12-24 06:34 수동 보강분(SNS `latestPost`/`latestPostAt`/`note`)이 10:42·12:42 자동 갱신에 덮여 사라졌던 문제를 막습니다.
+- **YouTube RSS 503 보호** — RSS 가 간헐적 503 일 때 짧게 재시도하고, 그래도 채널 HTML 폴백(날짜만 읽음)으로 떨어지면 직전 RSS 실측이 있는 채널은 그 값을 유지(`stale: true`)합니다.
+- **오늘(12-24) 확정 업데이트** — `live-status.json` 의 `updates` 섹션(오늘의 확정 업데이트 · 12-24)으로 키움 단타(제주항공 089590 09:00 25주×9,650원 매수 → 09:30 D1 자동 청산 25주×9,400원 · 세전 -6,250원 · 보유 0종목), Park Lab(씬샷 v1.3.4 (vc 18) 오사카 Store 게시 완료 09:52 · 짐체크 v1.0.0 착수), 블로그·애드센스(블로그스팟 재심사 요청 중 05:25 · 구글 포토 v5·구스다운 9종 v3 PASS), 무료 AI 인프라(Inferaft `deepseek-v4.1-flash` 무료 키 발급 완료 · 하루 5M 토큰 · bro-gateway 등록 진행 중)를 표시합니다. 프로젝트 카드(apps · blog · infra)도 함께 갱신했습니다.
+
 ## v7.2.3 — 정본 오기 · 예고편 링크 · SNS 연동 · 실측표 동적 전환 (2026-12-13 00:40)
 
 12-13 00:05 전체 점검(`full_audit_20261213.md`)과 써니(@pppppdy1124) 현황판 실측 처방을 반영한 판입니다. 자세한 판은 [CHANGES-v7.2.3.md](CHANGES-v7.2.3.md).
