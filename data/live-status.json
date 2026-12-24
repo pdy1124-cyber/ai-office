@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-24T11:35:36Z",
- "generatedAtKst": "2026-12-24 20:35 KST",
+ "generatedAt": "2026-12-24T17:51:55Z",
+ "generatedAtKst": "2026-12-25 02:51 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-24T11:35:36Z"
+   "at": "2026-12-24T17:51:55Z"
   },
   "blog": {
-   "ok": true,
-   "okCount": 3,
+   "ok": false,
+   "okCount": 2,
    "total": 3,
-   "at": "2026-12-24T11:35:36Z"
+   "at": "2026-12-24T17:51:55Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-24T11:35:36Z"
+   "at": "2026-12-24T17:51:55Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-24T11:35:36Z"
+   "at": "2026-12-24T17:51:55Z"
   }
  },
  "team": [
@@ -308,12 +308,14 @@
    "name": "티스토리",
    "url": "https://pdy1124.tistory.com",
    "feed": "https://pdy1124.tistory.com/rss",
-   "ok": true,
+   "ok": false,
    "latest": {
     "title": "OpenAI 스카이다이브 안드로이드 조이라이드 | 설치 전 체크리스트 7가지",
     "url": "https://pdy1124.tistory.com/139",
     "published": "2026-12-21T21:00:09Z"
-   }
+   },
+   "stale": true,
+   "error": "<urlopen error timed out>"
   },
   {
    "name": "네이버",
@@ -349,16 +351,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "7520814e3f7444c62bfa8700d9d96b4879d4b5c1",
-    "date": "2026-12-24T10:47:18Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-24 19:47 KST)"
+    "sha": "21afeacdb37d07e760b5482a118549a16a89445e",
+    "date": "2026-12-24T11:36:05Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-24 20:35 KST)"
    },
-   "pushedAt": "2026-12-24T10:47:19Z",
+   "pushedAt": "2026-12-24T11:36:07Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-24T10:48:15Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-24T17:51:52Z"
    },
    "ok": true
   },
@@ -384,7 +386,7 @@
    "status": "profile_public",
    "followers": 8,
    "posts": 64,
-   "hearts": 152,
+   "hearts": 153,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
@@ -400,8 +402,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
@@ -463,7 +465,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-21 21:00 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-19 21:48 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
