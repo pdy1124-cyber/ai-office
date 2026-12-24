@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-24T01:42:01Z",
- "generatedAtKst": "2026-12-24 10:42 KST",
+ "generatedAt": "2026-12-24T03:42:34Z",
+ "generatedAtKst": "2026-12-24 12:42 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-24T01:42:01Z"
+   "at": "2026-12-24T03:42:34Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-24T01:42:01Z"
+   "at": "2026-12-24T03:42:34Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-24T01:42:01Z"
+   "at": "2026-12-24T03:42:34Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-24T01:42:01Z"
+   "at": "2026-12-24T03:42:34Z"
   }
  },
  "team": [
@@ -225,7 +225,7 @@
     }
    ],
    "stats": {
-    "subscribers": 68,
+    "subscribers": 69,
     "videos": 78,
     "views": 110061
    }
@@ -332,16 +332,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "57e53e5fbb8729309145d16db7e82ecbe3cb36b5",
-    "date": "2026-12-24T00:10:57Z",
-    "message": "data: 2026-12-24 09:10 KST 자동 수집(오사카)"
+    "sha": "e1d671604d0a20a2dcd012098556157f97f9cdbd",
+    "date": "2026-12-24T03:20:50Z",
+    "message": "data: 2026-12-24 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-24T00:11:07Z",
+   "pushedAt": "2026-12-24T03:21:00Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-24T00:11:43Z"
+    "updatedAt": "2026-12-24T03:21:34Z"
    },
    "ok": true
   },
@@ -349,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "c54c859ddde39898b0043011fb67b7d732ed52c7",
-    "date": "2026-12-23T21:34:34Z",
-    "message": "chore(ai-office): 라이브 현황판 12-24 새벽 공개분 반영 — 유튜브 13편·틱톡·페북 실측 갱신"
+    "sha": "8d099fa0d78504b31b5c42b4e8a6bb15ccfeee33",
+    "date": "2026-12-24T01:42:13Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-24 10:42 KST)"
    },
-   "pushedAt": "2026-12-23T21:34:35Z",
+   "pushedAt": "2026-12-24T01:42:15Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-24T01:41:59Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-24T01:43:09Z"
    },
    "ok": true
   },
