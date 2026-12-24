@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-24T04:03:31Z",
- "generatedAtKst": "2026-12-24 13:03 KST",
+ "generatedAt": "2026-12-24T10:47:06Z",
+ "generatedAtKst": "2026-12-24 19:47 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-24T04:03:31Z"
+   "at": "2026-12-24T10:47:06Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-24T04:03:31Z"
+   "at": "2026-12-24T10:47:06Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-24T04:03:31Z"
+   "at": "2026-12-24T10:47:06Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-24T04:03:31Z"
+   "at": "2026-12-24T10:47:06Z"
   }
  },
  "team": [
@@ -94,35 +94,33 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "KLPGA 김채원 프로 스윙 3컷 | 명품 스윙 한눈에 #미녀골프 #Shorts",
-    "url": "https://youtu.be/tvZh7cVk5VM",
-    "videoId": "tvZh7cVk5VM",
-    "published": "2026-12-23T19:30:11Z"
+    "title": "KLPGA 프로 6인 스윙 비교 | 백스윙·임팩트·피니시",
+    "url": "https://youtu.be/1TunBO0c61A",
+    "videoId": "1TunBO0c61A",
+    "published": "2026-12-24T09:03:44Z"
    },
    "recent": [
+    {
+     "title": "KLPGA 이시온 프로 스윙 3컷 | 감각적인 스윙 한눈에 #미녀골프 #Shorts",
+     "url": "https://youtu.be/b_2dg5g7RuI",
+     "published": "2026-12-24T04:14:53Z"
+    },
+    {
+     "title": "KLPGA 김채원 프로 스윙 3컷 | 명품 스윙 한눈에 #미녀골프 #Shorts",
+     "url": "https://youtu.be/tvZh7cVk5VM",
+     "published": "2026-12-23T19:30:11Z"
+    },
     {
      "title": "KLPGA 안소현 프로 스윙 3컷 | 아름다운 스윙 한눈에 #미녀골프 #Shorts",
      "url": "https://youtu.be/bRvg2sIByZc",
      "published": "2026-12-23T19:25:50Z"
-    },
-    {
-     "title": "KLPGA 곽시랑 프로 경쾌한 임팩트 스윙 | 임팩트 한 컷 #미녀골프 #Shorts",
-     "url": "https://youtu.be/fR1F2irZpyE",
-     "published": "2026-12-23T19:10:41Z"
-    },
-    {
-     "title": "KLPGA 이선혜 프로 스윙 3컷 | 드라이버·아이언·피니시 #미녀골프 #Shorts",
-     "url": "https://youtu.be/Lkd83jBDaDc",
-     "published": "2026-12-22T20:30:25Z"
     }
    ],
    "stats": {
     "subscribers": 49,
-    "videos": 59,
-    "views": 51508
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "videos": 61,
+    "views": 51977
+   }
   },
   {
    "name": "꿀팁랩",
@@ -157,7 +155,7 @@
    "stats": {
     "subscribers": 67,
     "videos": 141,
-    "views": 68527
+    "views": 68771
    }
   },
   {
@@ -193,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 31,
-    "views": 6371
+    "views": 6465
    }
   },
   {
@@ -204,12 +202,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "김유정 2026 MAMA 레드카펫 | 드레스 자태 (KIM YOU JUNG) #Shorts",
-    "url": "https://youtu.be/jmpuBT2Va-w",
-    "videoId": "jmpuBT2Va-w",
-    "published": "2026-12-23T20:34:44Z"
+    "title": "신세경 크리스마스 케이크 비하인드 | 촬영장 메이킹 컷 (Shin Se Kyung) #Shorts",
+    "url": "https://youtu.be/55alSQdIbBs",
+    "videoId": "55alSQdIbBs",
+    "published": "2026-12-24T09:45:18Z"
    },
    "recent": [
+    {
+     "title": "김유정 2026 MAMA 레드카펫 | 드레스 자태 (KIM YOU JUNG) #Shorts",
+     "url": "https://youtu.be/jmpuBT2Va-w",
+     "published": "2026-12-23T20:34:44Z"
+    },
     {
      "title": "르세라핌 카즈하 Irony 직캠 | 타이베이 화이트 룩 (KAZUHA Fancam) #Shorts",
      "url": "https://youtu.be/_evX78cbHSM",
@@ -219,20 +222,13 @@
      "title": "에스파 카리나 Whiplash 직캠 | 고척돔 무대 (aespa KARINA Fancam) #Shorts",
      "url": "https://youtu.be/Ap8SM8CYCPM",
      "published": "2026-12-23T20:34:37Z"
-    },
-    {
-     "title": "카리나 Whiplash 직캠 | 말이 필요 없는 16초 #shorts",
-     "url": "https://youtu.be/Tbh7qWPxDYY",
-     "published": "2026-12-23T19:29:47Z"
     }
    ],
    "stats": {
     "subscribers": 69,
-    "videos": 78,
-    "views": 110061
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "videos": 80,
+    "views": 110262
+   }
   },
   {
    "name": "빳찌와 친구들",
@@ -269,9 +265,7 @@
     "subscribers": 1,
     "videos": 4,
     "views": 11
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   }
   },
   {
    "name": "드라뮤비",
@@ -295,9 +289,7 @@
     "subscribers": 8,
     "videos": 1,
     "views": 9
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   }
   }
  ],
  "blogs": [
@@ -340,16 +332,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "e1d671604d0a20a2dcd012098556157f97f9cdbd",
-    "date": "2026-12-24T03:20:50Z",
-    "message": "data: 2026-12-24 12:20 KST 자동 수집(오사카)"
+    "sha": "2933704c961acac0cb876e59da03465b34ef5f1b",
+    "date": "2026-12-24T07:11:17Z",
+    "message": "data: 2026-12-24 16:11 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-24T03:21:00Z",
+   "pushedAt": "2026-12-24T07:11:27Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-24T03:21:34Z"
+    "updatedAt": "2026-12-24T07:12:02Z"
    },
    "ok": true
   },
@@ -357,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "2f5eefc7e19331df46e1cbc3b45ebe8ced1be463",
-    "date": "2026-12-24T04:03:13Z",
-    "message": "chore(ai-office): 12-24 현황판 정리 — 틱톡 @pdy1124 통일 · 수동 보강 덮어쓰기 방지 · 오늘의 확정 업데이트 반영"
+    "sha": "15147c28cdc5b229207a99430e1b110aeb4e891b",
+    "date": "2026-12-24T04:05:06Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-24 13:05 KST)"
    },
-   "pushedAt": "2026-12-24T04:03:14Z",
+   "pushedAt": "2026-12-24T04:05:07Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-24T04:03:27Z"
+    "updatedAt": "2026-12-24T10:47:04Z"
    },
    "ok": true
   },
@@ -392,7 +384,7 @@
    "status": "profile_public",
    "followers": 7,
    "posts": 64,
-   "hearts": 148,
+   "hearts": 151,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
@@ -408,8 +400,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
@@ -447,7 +439,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-23 20:34 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "사운드랩 최신 2026-12-24 09:45 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
