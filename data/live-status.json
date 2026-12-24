@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-24T04:01:39Z",
- "generatedAtKst": "2026-12-24 13:01 KST",
+ "generatedAt": "2026-12-24T04:03:31Z",
+ "generatedAtKst": "2026-12-24 13:03 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-24T04:01:39Z"
+   "at": "2026-12-24T04:03:31Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-24T04:01:39Z"
+   "at": "2026-12-24T04:03:31Z"
   },
   "github": {
-   "ok": false,
-   "okCount": 0,
+   "ok": true,
+   "okCount": 3,
    "total": 3,
-   "at": "2026-12-24T04:01:39Z"
+   "at": "2026-12-24T04:03:31Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-24T04:01:39Z"
+   "at": "2026-12-24T04:03:31Z"
   }
  },
  "team": [
@@ -120,7 +120,9 @@
     "subscribers": 49,
     "videos": 59,
     "views": 51508
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "꿀팁랩",
@@ -192,9 +194,7 @@
     "subscribers": 7,
     "videos": 31,
     "views": 6371
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   }
   },
   {
    "name": "사운드랩",
@@ -230,7 +230,9 @@
     "subscribers": 69,
     "videos": 78,
     "views": 110061
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "빳찌와 친구들",
@@ -267,7 +269,9 @@
     "subscribers": 1,
     "videos": 4,
     "views": 11
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "드라뮤비",
@@ -291,7 +295,9 @@
     "subscribers": 8,
     "videos": 1,
     "views": 9
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   }
  ],
  "blogs": [
@@ -345,28 +351,24 @@
     "conclusion": "success",
     "updatedAt": "2026-12-24T03:21:34Z"
    },
-   "ok": false,
-   "stale": true,
-   "error": "HTTP Error 403: rate limit exceeded"
+   "ok": true
   },
   {
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "8d099fa0d78504b31b5c42b4e8a6bb15ccfeee33",
-    "date": "2026-12-24T01:42:13Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-24 10:42 KST)"
+    "sha": "2f5eefc7e19331df46e1cbc3b45ebe8ced1be463",
+    "date": "2026-12-24T04:03:13Z",
+    "message": "chore(ai-office): 12-24 현황판 정리 — 틱톡 @pdy1124 통일 · 수동 보강 덮어쓰기 방지 · 오늘의 확정 업데이트 반영"
    },
-   "pushedAt": "2026-12-24T01:42:15Z",
+   "pushedAt": "2026-12-24T04:03:14Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-24T01:43:09Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-24T04:03:27Z"
    },
-   "ok": false,
-   "stale": true,
-   "error": "HTTP Error 403: rate limit exceeded"
+   "ok": true
   },
   {
    "repo": "blogspot-images",
@@ -377,9 +379,7 @@
     "message": "text: 2026-12-24 구스다운 9종 비교 v3 — F07 공식 상품명 원문 복원 (비교표·네이버 상품 목록 9종)"
    },
    "pushedAt": "2026-12-23T21:17:33Z",
-   "ok": false,
-   "stale": true,
-   "error": "HTTP Error 403: rate limit exceeded"
+   "ok": true
   }
  ],
  "sns": [
@@ -408,8 +408,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
