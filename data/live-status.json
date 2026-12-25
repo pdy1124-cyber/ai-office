@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-25T19:14:04Z",
- "generatedAtKst": "2026-12-26 04:14 KST",
+ "generatedAt": "2026-12-25T21:39:27Z",
+ "generatedAtKst": "2026-12-26 06:39 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-25T19:14:04Z"
+   "at": "2026-12-25T21:39:27Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-25T19:14:04Z"
+   "at": "2026-12-25T21:39:27Z"
   },
   "github": {
-   "ok": true,
-   "okCount": 3,
+   "ok": false,
+   "okCount": 0,
    "total": 3,
-   "at": "2026-12-25T19:14:04Z"
+   "at": "2026-12-25T21:39:27Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-25T19:14:04Z"
+   "at": "2026-12-25T21:39:27Z"
   }
  },
  "team": [
@@ -343,7 +343,9 @@
     "conclusion": "success",
     "updatedAt": "2026-12-25T07:11:35Z"
    },
-   "ok": true
+   "ok": false,
+   "stale": true,
+   "error": "HTTP Error 403: rate limit exceeded"
   },
   {
    "repo": "ai-office",
@@ -360,7 +362,9 @@
     "conclusion": "success",
     "updatedAt": "2026-12-25T17:54:01Z"
    },
-   "ok": true
+   "ok": false,
+   "stale": true,
+   "error": "HTTP Error 403: rate limit exceeded"
   },
   {
    "repo": "blogspot-images",
@@ -371,7 +375,9 @@
     "message": "covers: 2026-12-25 의료비 세액공제 2026 표지·카드 3장 + 티스토리 붙여넣기 HTML"
    },
    "pushedAt": "2026-12-24T19:45:53Z",
-   "ok": true
+   "ok": false,
+   "stale": true,
+   "error": "HTTP Error 403: rate limit exceeded"
   }
  ],
  "sns": [
