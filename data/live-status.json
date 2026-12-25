@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-25T10:56:15Z",
- "generatedAtKst": "2026-12-25 19:56 KST",
+ "generatedAt": "2026-12-25T17:52:54Z",
+ "generatedAtKst": "2026-12-26 02:52 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-25T10:56:15Z"
+   "at": "2026-12-25T17:52:54Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-25T10:56:15Z"
+   "at": "2026-12-25T17:52:54Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-25T10:56:15Z"
+   "at": "2026-12-25T17:52:54Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-25T10:56:15Z"
+   "at": "2026-12-25T17:52:54Z"
   }
  },
  "team": [
@@ -94,12 +94,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "KLPGA 프로 6인 스윙 비교 | 백스윙·임팩트·피니시",
-    "url": "https://youtu.be/1TunBO0c61A",
-    "videoId": "1TunBO0c61A",
-    "published": "2026-12-24T09:03:44Z"
+    "title": "KLPGA 유현주 프로 예술 같은 스윙 | 임팩트 한 컷 #미녀골프 #Shorts",
+    "url": "https://youtu.be/kzAoZXnAMxM",
+    "videoId": "kzAoZXnAMxM",
+    "published": "2026-12-25T15:01:01Z"
    },
    "recent": [
+    {
+     "title": "KLPGA 프로 6인 스윙 비교 | 백스윙·임팩트·피니시",
+     "url": "https://youtu.be/1TunBO0c61A",
+     "published": "2026-12-24T09:03:44Z"
+    },
     {
      "title": "KLPGA 이시온 프로 스윙 3컷 | 감각적인 스윙 한눈에 #미녀골프 #Shorts",
      "url": "https://youtu.be/b_2dg5g7RuI",
@@ -109,17 +114,12 @@
      "title": "KLPGA 김채원 프로 스윙 3컷 | 명품 스윙 한눈에 #미녀골프 #Shorts",
      "url": "https://youtu.be/tvZh7cVk5VM",
      "published": "2026-12-23T19:30:11Z"
-    },
-    {
-     "title": "KLPGA 안소현 프로 스윙 3컷 | 아름다운 스윙 한눈에 #미녀골프 #Shorts",
-     "url": "https://youtu.be/bRvg2sIByZc",
-     "published": "2026-12-23T19:25:50Z"
     }
    ],
    "stats": {
     "subscribers": 49,
-    "videos": 61,
-    "views": 52637
+    "videos": 62,
+    "views": 52765
    }
   },
   {
@@ -130,32 +130,32 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "폰 용량 꽉 찼는데 구글 포토는 멀쩡 | 삭제 말고 기기의 여유 공간 확보",
-    "url": "https://youtu.be/pUfgwJepjYM",
-    "videoId": "pUfgwJepjYM",
-    "published": "2026-12-23T19:09:53Z"
+    "title": "농식품부 2031년까지 지능형 농기계 6천대 보급 (smart agricultural machines) #shorts",
+    "url": "https://youtu.be/mbMvOpbHCdI",
+    "videoId": "mbMvOpbHCdI",
+    "published": "2026-12-25T15:40:43Z"
    },
    "recent": [
     {
-     "title": "구글 제미나이 에이전트, 한국도 무료 — 12월 14일부터, 설정 2가지와 제한 정리",
-     "url": "https://youtu.be/39CmIuxljrI",
-     "published": "2026-12-20T20:05:50Z"
+     "title": "은행연합회 대출모집인 정보 유출 (loan broker data breach) #shorts",
+     "url": "https://youtu.be/XwgH8JPvzyM",
+     "published": "2026-12-25T15:36:51Z"
     },
     {
-     "title": "일본 핵잠수함 도입 검토 공식화 (Japan nuclear submarine) #shorts",
-     "url": "https://youtu.be/uP7XllsUCn8",
-     "published": "2026-12-18T13:23:01Z"
+     "title": "국민연금 국내주식 비중 상한 24.8% 조정 (pension stock cap) #shorts",
+     "url": "https://youtu.be/eZ3N4ULIoXI",
+     "published": "2026-12-25T15:32:32Z"
     },
     {
-     "title": "마이크론 최대 매출과 반도체 흐름 (semiconductor market news) #shorts",
-     "url": "https://youtu.be/0zCYDuIO970",
-     "published": "2026-12-18T08:48:12Z"
+     "title": "폰 용량 꽉 찼는데 구글 포토는 멀쩡 | 삭제 말고 기기의 여유 공간 확보",
+     "url": "https://youtu.be/pUfgwJepjYM",
+     "published": "2026-12-23T19:09:53Z"
     }
    ],
    "stats": {
     "subscribers": 67,
-    "videos": 141,
-    "views": 68804
+    "videos": 144,
+    "views": 68819
    }
   },
   {
@@ -202,12 +202,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "신세경 크리스마스 케이크 비하인드 | 촬영장 메이킹 컷 (Shin Se Kyung) #Shorts",
-    "url": "https://youtu.be/55alSQdIbBs",
-    "videoId": "55alSQdIbBs",
-    "published": "2026-12-24T09:45:18Z"
+    "title": "아일릿 원희 It's Me 직캠 | 숭실대학교 축제 #Shorts",
+    "url": "https://youtu.be/aiY3ztbesZ8",
+    "videoId": "aiY3ztbesZ8",
+    "published": "2026-12-25T17:20:18Z"
    },
    "recent": [
+    {
+     "title": "신세경 크리스마스 케이크 비하인드 | 촬영장 메이킹 컷 (Shin Se Kyung) #Shorts",
+     "url": "https://youtu.be/55alSQdIbBs",
+     "published": "2026-12-24T09:45:18Z"
+    },
     {
      "title": "김유정 2026 MAMA 레드카펫 | 드레스 자태 (KIM YOU JUNG) #Shorts",
      "url": "https://youtu.be/jmpuBT2Va-w",
@@ -217,17 +222,12 @@
      "title": "르세라핌 카즈하 Irony 직캠 | 타이베이 화이트 룩 (KAZUHA Fancam) #Shorts",
      "url": "https://youtu.be/_evX78cbHSM",
      "published": "2026-12-23T20:34:41Z"
-    },
-    {
-     "title": "에스파 카리나 Whiplash 직캠 | 고척돔 무대 (aespa KARINA Fancam) #Shorts",
-     "url": "https://youtu.be/Ap8SM8CYCPM",
-     "published": "2026-12-23T20:34:37Z"
     }
    ],
    "stats": {
     "subscribers": 69,
-    "videos": 80,
-    "views": 110781
+    "videos": 81,
+    "views": 110914
    }
   },
   {
@@ -288,7 +288,7 @@
    "stats": {
     "subscribers": 8,
     "videos": 1,
-    "views": 9
+    "views": 12
    }
   }
  ],
@@ -349,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "7f7c851b461a9ecf5e306c7bac261e8e6ceafcb4",
-    "date": "2026-12-25T01:33:33Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-25 10:33 KST)"
+    "sha": "a4473020536ba0ed24bf5d17256323352a26827b",
+    "date": "2026-12-25T10:56:28Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-25 19:56 KST)"
    },
-   "pushedAt": "2026-12-25T01:33:34Z",
+   "pushedAt": "2026-12-25T10:56:28Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-25T10:56:12Z"
+    "updatedAt": "2026-12-25T17:52:52Z"
    },
    "ok": true
   },
@@ -400,8 +400,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
@@ -439,7 +439,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-24 09:45 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "사운드랩 최신 2026-12-25 17:20 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
