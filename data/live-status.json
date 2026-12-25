@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-25T17:52:54Z",
- "generatedAtKst": "2026-12-26 02:52 KST",
+ "generatedAt": "2026-12-25T19:14:04Z",
+ "generatedAtKst": "2026-12-26 04:14 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-25T17:52:54Z"
+   "at": "2026-12-25T19:14:04Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-25T17:52:54Z"
+   "at": "2026-12-25T19:14:04Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-25T17:52:54Z"
+   "at": "2026-12-25T19:14:04Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-25T17:52:54Z"
+   "at": "2026-12-25T19:14:04Z"
   }
  },
  "team": [
@@ -202,12 +202,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "아일릿 원희 It's Me 직캠 | 숭실대학교 축제 #Shorts",
-    "url": "https://youtu.be/aiY3ztbesZ8",
-    "videoId": "aiY3ztbesZ8",
-    "published": "2026-12-25T17:20:18Z"
+    "title": "에스파 카리나 블랙 홀터넥 직캠 | 뒤에서 본 무대의 정석 #Shorts",
+    "url": "https://youtu.be/0FqUAdXjxb8",
+    "videoId": "0FqUAdXjxb8",
+    "published": "2026-12-25T18:25:59Z"
    },
    "recent": [
+    {
+     "title": "아일릿 원희 It's Me 직캠 | 숭실대학교 축제 #Shorts",
+     "url": "https://youtu.be/aiY3ztbesZ8",
+     "published": "2026-12-25T17:20:18Z"
+    },
     {
      "title": "신세경 크리스마스 케이크 비하인드 | 촬영장 메이킹 컷 (Shin Se Kyung) #Shorts",
      "url": "https://youtu.be/55alSQdIbBs",
@@ -217,16 +222,11 @@
      "title": "김유정 2026 MAMA 레드카펫 | 드레스 자태 (KIM YOU JUNG) #Shorts",
      "url": "https://youtu.be/jmpuBT2Va-w",
      "published": "2026-12-23T20:34:44Z"
-    },
-    {
-     "title": "르세라핌 카즈하 Irony 직캠 | 타이베이 화이트 룩 (KAZUHA Fancam) #Shorts",
-     "url": "https://youtu.be/_evX78cbHSM",
-     "published": "2026-12-23T20:34:41Z"
     }
    ],
    "stats": {
     "subscribers": 69,
-    "videos": 81,
+    "videos": 82,
     "views": 110914
    }
   },
@@ -349,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "a4473020536ba0ed24bf5d17256323352a26827b",
-    "date": "2026-12-25T10:56:28Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-25 19:56 KST)"
+    "sha": "51d29eded64a32189c57b67431b346a25714047d",
+    "date": "2026-12-25T17:53:06Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-26 02:53 KST)"
    },
-   "pushedAt": "2026-12-25T10:56:28Z",
+   "pushedAt": "2026-12-25T17:53:07Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-25T17:52:52Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-25T17:54:01Z"
    },
    "ok": true
   },
@@ -400,8 +400,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
@@ -439,7 +439,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-25 17:20 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "사운드랩 최신 2026-12-25 18:25 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
