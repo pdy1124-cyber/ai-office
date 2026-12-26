@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-26T16:55:51Z",
- "generatedAtKst": "2026-12-27 01:55 KST",
+ "generatedAt": "2026-12-26T21:43:01Z",
+ "generatedAtKst": "2026-12-27 06:43 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-26T16:55:51Z"
+   "at": "2026-12-26T21:43:01Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-26T16:55:51Z"
+   "at": "2026-12-26T21:43:01Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-26T16:55:51Z"
+   "at": "2026-12-26T21:43:01Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-26T16:55:51Z"
+   "at": "2026-12-26T21:43:01Z"
   }
  },
  "team": [
@@ -155,7 +155,7 @@
    "stats": {
     "subscribers": 67,
     "videos": 144,
-    "views": 70111
+    "views": 70270
    }
   },
   {
@@ -191,7 +191,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 31,
-    "views": 6467
+    "views": 6468
    }
   },
   {
@@ -227,7 +227,7 @@
    "stats": {
     "subscribers": 69,
     "videos": 82,
-    "views": 111107
+    "views": 111328
    }
   },
   {
@@ -332,16 +332,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "b3cf2a47a5b3146d77e11cc2a8727340e0d0a7c2",
-    "date": "2026-12-26T03:21:16Z",
-    "message": "data: 2026-12-26 12:21 KST 자동 수집(오사카)"
+    "sha": "931a1968d19967a35b1ecbc9a78ae6bb648294ed",
+    "date": "2026-12-26T21:20:48Z",
+    "message": "data: 2026-12-27 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-26T03:21:24Z",
+   "pushedAt": "2026-12-26T21:20:57Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-26T03:21:56Z"
+    "updatedAt": "2026-12-26T21:21:33Z"
    },
    "ok": true
   },
@@ -349,16 +349,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "b7c2fd0da7f4f7d6ddebef01e58704224bbb4364",
-    "date": "2026-12-26T11:41:11Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-26 20:41 KST)"
+    "sha": "14bb71e02924c40804d62dc8fdcbeda553db1c8f",
+    "date": "2026-12-26T20:53:05Z",
+    "message": "feat(oauth): add dramovie-uploader homepage, privacy policy, and terms pages"
    },
-   "pushedAt": "2026-12-26T11:41:12Z",
+   "pushedAt": "2026-12-26T20:53:06Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-26T16:55:49Z"
+    "updatedAt": "2026-12-26T21:42:59Z"
    },
    "ok": true
   },
@@ -366,11 +366,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "d16d2f412a756969d6281ff185f9f502395c1cfa",
-    "date": "2026-12-24T19:45:52Z",
-    "message": "covers: 2026-12-25 의료비 세액공제 2026 표지·카드 3장 + 티스토리 붙여넣기 HTML"
+    "sha": "da9c072e362f8c8629769d29f43162d0a8daa735",
+    "date": "2026-12-26T19:31:20Z",
+    "message": "covers: 2026-12-27 구글 포토 v5 블로그스팟 이미지 3장 (12-26 사전 PASS 재사용)"
    },
-   "pushedAt": "2026-12-24T19:45:53Z",
+   "pushedAt": "2026-12-26T19:31:21Z",
    "ok": true
   }
  ],
