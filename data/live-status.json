@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-25T21:39:27Z",
- "generatedAtKst": "2026-12-26 06:39 KST",
+ "generatedAt": "2026-12-26T01:28:52Z",
+ "generatedAtKst": "2026-12-26 10:28 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-25T21:39:27Z"
+   "at": "2026-12-26T01:28:52Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-25T21:39:27Z"
+   "at": "2026-12-26T01:28:52Z"
   },
   "github": {
-   "ok": false,
-   "okCount": 0,
+   "ok": true,
+   "okCount": 3,
    "total": 3,
-   "at": "2026-12-25T21:39:27Z"
+   "at": "2026-12-26T01:28:52Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-25T21:39:27Z"
+   "at": "2026-12-26T01:28:52Z"
   }
  },
  "team": [
@@ -332,39 +332,35 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "1e3c2e5c42ee253bad4ea3771e197b8ca70bcf23",
-    "date": "2026-12-25T07:10:48Z",
-    "message": "data: 2026-12-25 16:10 KST 자동 수집(오사카)"
+    "sha": "1f3b9f87a21644c27949c1a0b4585e3f750a194c",
+    "date": "2026-12-25T21:20:48Z",
+    "message": "data: 2026-12-26 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-25T07:10:58Z",
+   "pushedAt": "2026-12-25T21:20:57Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-25T07:11:35Z"
+    "updatedAt": "2026-12-25T21:21:31Z"
    },
-   "ok": false,
-   "stale": true,
-   "error": "HTTP Error 403: rate limit exceeded"
+   "ok": true
   },
   {
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "51d29eded64a32189c57b67431b346a25714047d",
-    "date": "2026-12-25T17:53:06Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-26 02:53 KST)"
+    "sha": "44dc72553648214cb23243d7cbe8a9774e5ec546",
+    "date": "2026-12-25T21:40:15Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-26 06:39 KST)"
    },
-   "pushedAt": "2026-12-25T17:53:07Z",
+   "pushedAt": "2026-12-25T21:40:16Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-25T17:54:01Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-26T01:28:49Z"
    },
-   "ok": false,
-   "stale": true,
-   "error": "HTTP Error 403: rate limit exceeded"
+   "ok": true
   },
   {
    "repo": "blogspot-images",
@@ -375,9 +371,7 @@
     "message": "covers: 2026-12-25 의료비 세액공제 2026 표지·카드 3장 + 티스토리 붙여넣기 HTML"
    },
    "pushedAt": "2026-12-24T19:45:53Z",
-   "ok": false,
-   "stale": true,
-   "error": "HTTP Error 403: rate limit exceeded"
+   "ok": true
   }
  ],
  "sns": [
@@ -406,8 +400,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
