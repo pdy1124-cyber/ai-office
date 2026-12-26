@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dramovie-uploader — Overview</title>
+<meta name="description" content="dramovie-uploader is a private, single-owner tool that automates uploading the owner's own videos to YouTube using the YouTube Data API v3.">
+<style>
+  :root{--bg:#ffffff;--panel:#f5f7fb;--text:#1a2233;--dim:#4a5568;--line:#dbe2ee;--accent:#1a56db}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;line-height:1.7}
+  main{max-width:760px;margin:0 auto;padding:44px 20px 80px}
+  h1{font-size:28px;margin:0 0 4px}
+  h2{font-size:19px;margin:32px 0 8px;color:var(--accent)}
+  p,li{color:var(--dim);font-size:15px}
+  .meta{color:#6b7484;font-size:13px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:18px 0}
+  nav{margin:18px 0 0;font-size:14px}
+  nav a{margin-right:16px}
+  a{color:var(--accent)}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:#6b7484}
+</style>
+</head>
+<body>
+<main>
+  <h1>dramovie-uploader</h1>
+  <p class="meta">Application home page · Operator: Park Lab · Contact: <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a></p>
+
+  <div class="box">
+    <strong>In one sentence:</strong> dramovie-uploader is a private, single-owner upload automation tool that sends the owner's own finished videos to the owner's own YouTube channel through the YouTube Data API v3.
+  </div>
+
+  <h2>What the application does</h2>
+  <p>dramovie-uploader is an internal content-operations tool built and operated by Park Lab, a one-person content studio. It takes video files that the owner has already produced and uploads them to YouTube channels owned and controlled by the same Google Account that authorizes the application. Along with each upload, it sets standard video metadata such as title, description, tags, category, visibility, and thumbnail, and it checks the upload status afterwards.</p>
+
+  <h2>Who uses it</h2>
+  <p>The application is used only by its owner (Park Lab). It is not a public service: there is no sign-up, no user accounts, no advertising, and no analytics. No one other than the owner authorizes the application or accesses its data.</p>
+
+  <h2>How it uses Google data</h2>
+  <p>dramovie-uploader connects to YouTube only after the owner grants access through Google's standard OAuth 2.0 consent screen. The access granted is limited to the permissions needed to upload videos and manage the owner's own uploads on the owner's own channel. Google user data is never sold, shared with third parties, or used for advertising. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+
+  <h2>Service scope</h2>
+  <p>The tool is provided as-is for the owner's internal use under the <a href="terms.html">Terms of Service</a>, and it is used in compliance with the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service">YouTube API Services Terms of Service</a>.</p>
+
+  <nav>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="mailto:pdy1124@gmail.com">Contact</a>
+  </nav>
+
+  <footer>
+    © 2026 Park Lab · dramovie-uploader · <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a>
+  </footer>
+</main>
+</body>
+</html>

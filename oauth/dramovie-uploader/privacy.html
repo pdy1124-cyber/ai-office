@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dramovie-uploader — Privacy Policy</title>
+<meta name="description" content="Privacy Policy for dramovie-uploader: how the tool accesses, uses, stores, and protects YouTube data.">
+<style>
+  :root{--bg:#ffffff;--panel:#f5f7fb;--text:#1a2233;--dim:#4a5568;--line:#dbe2ee;--accent:#1a56db}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;line-height:1.7}
+  main{max-width:760px;margin:0 auto;padding:44px 20px 80px}
+  h1{font-size:27px;margin:0 0 4px}
+  h2{font-size:19px;margin:32px 0 8px;color:var(--accent)}
+  p,li{color:var(--dim);font-size:15px}
+  .meta{color:#6b7484;font-size:13px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;color:var(--dim)}
+  th{color:var(--text);background:var(--panel)}
+  code{background:#eef2f9;padding:1px 5px;border-radius:5px;font-size:13px;color:#22304a}
+  nav{margin:18px 0 0;font-size:14px}
+  nav a{margin-right:16px}
+  a{color:var(--accent)}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:#6b7484}
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy for dramovie-uploader</h1>
+  <p class="meta">Effective date: December 27, 2026 · Operator: Park Lab · Contact: <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a></p>
+
+  <div class="box">
+    <strong>Summary:</strong> dramovie-uploader is a private tool used only by its owner to upload the owner's own videos to the owner's own YouTube channel. It does not collect personal information from any other person, does not sell or share Google user data, and does not use Google user data for advertising or any purpose other than uploading and managing the owner's own videos.
+  </div>
+
+  <h2>1. Scope and who we are</h2>
+  <p>This Privacy Policy explains how dramovie-uploader (the "Application"), an internal upload-automation tool operated by Park Lab (the "Operator", "we", "us"), accesses, uses, stores, and protects information when the owner authorizes the Application through their Google Account. The Application is not offered to the public, has no user accounts, and is used solely by the Operator on the Operator's own equipment.</p>
+
+  <h2>2. Information the Application accesses through Google APIs</h2>
+  <p>The Application uses YouTube Data API v3 (a Google API Service) after the Operator grants access on Google's OAuth 2.0 consent screen. The permissions requested are limited to what is needed to upload videos and manage the Operator's own uploads:</p>
+  <table>
+    <tr><th>Permission (OAuth scope)</th><th>What it allows</th><th>How the Application uses it</th></tr>
+    <tr>
+      <td><code>youtube.upload</code></td>
+      <td>Upload videos to YouTube.</td>
+      <td>Uploads video files produced by the Operator, together with their title, description, tags, category, visibility, and thumbnail, to a YouTube channel owned by the same Google Account that authorized the Application.</td>
+    </tr>
+    <tr>
+      <td><code>youtube.force-ssl</code></td>
+      <td>View and manage the authorized account's YouTube data (such as channel information, videos, and comments).</td>
+      <td>Reads the authorized channel's basic information (channel ID, title, uploads playlist) to confirm the upload target, uploads thumbnails and sets video metadata, and checks the processing and privacy status of videos the Operator uploaded.</td>
+    </tr>
+  </table>
+  <p>The Application does not request access to Gmail, Google Drive, Google Contacts, Google Calendar, or any other Google service, and it does not access any YouTube channel that the authorizing Google Account does not own.</p>
+
+  <h2>3. How the information is used</h2>
+  <p>Information obtained through Google APIs is used solely to:</p>
+  <ul>
+    <li>upload the Operator's own video files and metadata to the Operator's own YouTube channel;</li>
+    <li>confirm the identity of the target channel and check the status of uploads; and</li>
+    <li>keep the OAuth credential valid so scheduled uploads can run without re-prompting.</li>
+  </ul>
+  <p>Google user data is not used for advertising, is not used to determine creditworthiness or for lending purposes, is not sold, and is not shared with any third party.</p>
+
+  <h2>4. Storage and retention</h2>
+  <ul>
+    <li><strong>OAuth tokens:</strong> the access token and refresh token issued by Google are stored only on the Operator's own private server, in a restricted-permission file readable only by the Operator's account. Tokens are kept until the Operator revokes access or deletes the file.</li>
+    <li><strong>Video files and metadata:</strong> video files and their metadata are processed locally on the Operator's own equipment and transmitted directly to YouTube. They are not uploaded to any other server or to any third party.</li>
+    <li><strong>No server-side database:</strong> the Application does not maintain a database of Google user data, and it uses no analytics, tracking, or advertising services.</li>
+  </ul>
+
+  <h2>5. Sharing and disclosure</h2>
+  <p>We do not sell, rent, trade, or otherwise transfer Google user data to any third party. Google user data is transmitted only to Google's YouTube API endpoints for the purposes described above, and is disclosed to others only when required by applicable law.</p>
+
+  <h2>6. Google API Services User Data Policy — Limited Use</h2>
+  <p>dramovie-uploader's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Specifically, Google user data is not used for any purpose other than providing or improving the upload functionality described in this policy, is not transferred to third parties except as necessary to provide that functionality or as required by law, is not used for advertising, and is not read by humans except with the Operator's explicit consent or as required by law.</p>
+
+  <h2>7. Data deletion and revoking access</h2>
+  <p>The Operator can revoke the Application's access to Google data at any time from the Google Account's "Third-party apps &amp; services" page (<a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>). Revoking access immediately invalidates the stored tokens; the Operator can also delete the token file from their server, which permanently removes all Google data held by the Application. To request deletion or for any privacy question, contact <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a>.</p>
+
+  <h2>8. Security</h2>
+  <p>Access to the Operator's server and to the stored tokens is restricted to the Operator. The Application communicates with Google APIs only over HTTPS, and token files are protected with owner-only file permissions. Because the Application is used by a single owner on the owner's own equipment, no other person's data is stored.</p>
+
+  <h2>9. Children</h2>
+  <p>The Application is not directed to children and is not used by children. It does not knowingly collect information from children.</p>
+
+  <h2>10. Changes to this policy</h2>
+  <p>We may update this Privacy Policy from time to time. Any change will be posted on this page with a revised effective date.</p>
+
+  <h2>11. Contact</h2>
+  <p>Questions about this Privacy Policy or the Application's handling of Google user data: <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a> (Park Lab).</p>
+
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+
+  <footer>
+    © 2026 Park Lab · dramovie-uploader · <a href="mailto:pdy1124@gmail.com">pdy1124@gmail.com</a>
+  </footer>
+</main>
+</body>
+</html>
