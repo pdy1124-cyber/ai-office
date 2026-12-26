@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-26T03:42:39Z",
- "generatedAtKst": "2026-12-26 12:42 KST",
+ "generatedAt": "2026-12-26T10:28:12Z",
+ "generatedAtKst": "2026-12-26 19:28 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-26T03:42:39Z"
+   "at": "2026-12-26T10:28:12Z"
   },
   "blog": {
    "ok": false,
    "okCount": 2,
    "total": 3,
-   "at": "2026-12-26T03:42:39Z"
+   "at": "2026-12-26T10:28:12Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-26T03:42:39Z"
+   "at": "2026-12-26T10:28:12Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-26T03:42:39Z"
+   "at": "2026-12-26T10:28:12Z"
   }
  },
  "team": [
@@ -119,10 +119,8 @@
    "stats": {
     "subscribers": 49,
     "videos": 62,
-    "views": 52765
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "views": 52824
+   }
   },
   {
    "name": "꿀팁랩",
@@ -194,9 +192,7 @@
     "subscribers": 7,
     "videos": 31,
     "views": 6467
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   }
   },
   {
    "name": "사운드랩",
@@ -231,10 +227,8 @@
    "stats": {
     "subscribers": 69,
     "videos": 82,
-    "views": 110914
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "views": 111107
+   }
   },
   {
    "name": "빳찌와 친구들",
@@ -271,9 +265,7 @@
     "subscribers": 1,
     "videos": 4,
     "views": 14
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   }
   },
   {
    "name": "드라뮤비",
@@ -296,10 +288,8 @@
    "stats": {
     "subscribers": 8,
     "videos": 1,
-    "views": 12
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "views": 11
+   }
   }
  ],
  "blogs": [
@@ -361,16 +351,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "3bbd52a655c26f2c4796dc8e644c6b2b093a1d73",
-    "date": "2026-12-26T01:29:04Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-26 10:29 KST)"
+    "sha": "3f907ec950be98242015dd8ca46589fec416c921",
+    "date": "2026-12-26T03:45:16Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-26 12:45 KST)"
    },
-   "pushedAt": "2026-12-26T01:29:05Z",
+   "pushedAt": "2026-12-26T03:45:17Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-26T03:42:33Z"
+    "updatedAt": "2026-12-26T10:28:10Z"
    },
    "ok": true
   },
@@ -396,7 +386,7 @@
    "status": "profile_public",
    "followers": 8,
    "posts": 64,
-   "hearts": 156,
+   "hearts": 158,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
@@ -412,8 +402,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
