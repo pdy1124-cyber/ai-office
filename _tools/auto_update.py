@@ -115,7 +115,7 @@ PROJECTS = [
     {"key": "yt", "name": "유튜브 6채널", "state": "가동",
      "note": "구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"},
     {"key": "kdp", "name": "Amazon KDP 출판", "state": "가동",
-     "note": "1권 AI 워크플로우(전자·종이 Live) · 2권 워드서치(종이 Live) · 3권 『Say It Two Ways』 종이책($11.99) & 전자책($4.99) 12/12 제출(In review) · 매주 일 09:10 자동 출간"},
+     "note": "1권 AI 워크플로우(전자·종이 Live) · 2권 워드서치(종이 Live) · 3권 『Say It Two Ways』(전자·종이 Live) · 4권 『Say It Two Ways: At the Market』(전자·종이 Live, 12/20) · 5권 『Say It Two Ways: At School』(전자·종이 Live, 12/26) · 매주 일 09:10 자동 출간"},
     {"key": "apps", "name": "Park Lab 앱 · AdMob", "state": "가동",
      "note": "씬샷 AI 카메라 v1.3.4 (vc 18) 오사카 Store 게시 완료(12-24 09:52) · 3-in-1 아케이드 v1.0.2 · 짐체크 v1.0.0 제작 착수(찌니) · Google AdMob(pub-6270704752377155) 12/12 승인 완료"},
     {"key": "slack", "name": "Slack 팀 워크스페이스", "state": "가동",
