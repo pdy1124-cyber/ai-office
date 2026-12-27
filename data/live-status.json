@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-27T17:27:48Z",
- "generatedAtKst": "2026-12-28 02:27 KST",
+ "generatedAt": "2026-12-27T21:39:04Z",
+ "generatedAtKst": "2026-12-28 06:39 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-27T17:27:48Z"
+   "at": "2026-12-27T21:39:04Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-27T17:27:48Z"
+   "at": "2026-12-27T21:39:04Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-27T17:27:48Z"
+   "at": "2026-12-27T21:39:04Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-27T17:27:48Z"
+   "at": "2026-12-27T21:39:04Z"
   }
  },
  "team": [
@@ -130,12 +130,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "농식품부 2031년까지 지능형 농기계 6천대 보급 (smart agricultural machines) #shorts",
-    "url": "https://youtu.be/mbMvOpbHCdI",
-    "videoId": "mbMvOpbHCdI",
-    "published": "2026-12-25T15:40:43Z"
+    "title": "성공한 부자 5000명이 절대 안 한 3가지 | 꿈보다 먼저 챙긴 것 (rich habits) #shorts",
+    "url": "https://youtu.be/hNVW0QPyjqg",
+    "videoId": "hNVW0QPyjqg",
+    "published": "2026-12-27T19:40:04Z"
    },
    "recent": [
+    {
+     "title": "농식품부 2031년까지 지능형 농기계 6천대 보급 (smart agricultural machines) #shorts",
+     "url": "https://youtu.be/mbMvOpbHCdI",
+     "published": "2026-12-25T15:40:43Z"
+    },
     {
      "title": "은행연합회 대출모집인 정보 유출 (loan broker data breach) #shorts",
      "url": "https://youtu.be/XwgH8JPvzyM",
@@ -145,16 +150,11 @@
      "title": "국민연금 국내주식 비중 상한 24.8% 조정 (pension stock cap) #shorts",
      "url": "https://youtu.be/eZ3N4ULIoXI",
      "published": "2026-12-25T15:32:32Z"
-    },
-    {
-     "title": "폰 용량 꽉 찼는데 구글 포토는 멀쩡 | 삭제 말고 기기의 여유 공간 확보",
-     "url": "https://youtu.be/pUfgwJepjYM",
-     "published": "2026-12-23T19:09:53Z"
     }
    ],
    "stats": {
-    "subscribers": 68,
-    "videos": 144,
+    "subscribers": 69,
+    "videos": 145,
     "views": 70355
    }
   },
@@ -202,12 +202,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "에스파 카리나 연애의 조건 챌린지 | 마이크 잡고 빛나는 순간 #Shorts",
-    "url": "https://youtu.be/lkLGZv5kwBg",
-    "videoId": "lkLGZv5kwBg",
-    "published": "2026-12-27T00:47:02Z"
+    "title": "워터밤 무대 직캠 | 초록 글리터 룩 12초 (Waterboom Fancam) #Shorts",
+    "url": "https://youtu.be/v4r37vsnPrs",
+    "videoId": "v4r37vsnPrs",
+    "published": "2026-12-27T19:44:52Z"
    },
    "recent": [
+    {
+     "title": "에스파 카리나 연애의 조건 챌린지 | 마이크 잡고 빛나는 순간 #Shorts",
+     "url": "https://youtu.be/lkLGZv5kwBg",
+     "published": "2026-12-27T00:47:02Z"
+    },
     {
      "title": "에스파 카리나 블랙 홀터넥 직캠 | 뒤에서 본 무대의 정석 #Shorts",
      "url": "https://youtu.be/0FqUAdXjxb8",
@@ -217,17 +222,12 @@
      "title": "아일릿 원희 It's Me 직캠 | 숭실대학교 축제 #Shorts",
      "url": "https://youtu.be/aiY3ztbesZ8",
      "published": "2026-12-25T17:20:18Z"
-    },
-    {
-     "title": "신세경 크리스마스 케이크 비하인드 | 촬영장 메이킹 컷 (Shin Se Kyung) #Shorts",
-     "url": "https://youtu.be/55alSQdIbBs",
-     "published": "2026-12-24T09:45:18Z"
     }
    ],
    "stats": {
     "subscribers": 69,
-    "videos": 83,
-    "views": 111531
+    "videos": 84,
+    "views": 111707
    }
   },
   {
@@ -279,15 +279,21 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
-    "url": "https://youtu.be/KJ2nh9RzPaE",
-    "videoId": "KJ2nh9RzPaE",
-    "published": "2026-12-11T19:15:27Z"
+    "title": "강철의 맹세 - EP.01 무너진 성, 아버지의 검 [시네마틱 다크 판타지]",
+    "url": "https://youtu.be/CbfLVKDce4U",
+    "videoId": "CbfLVKDce4U",
+    "published": "2026-12-27T21:28:13Z"
    },
-   "recent": [],
+   "recent": [
+    {
+     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
+     "url": "https://youtu.be/KJ2nh9RzPaE",
+     "published": "2026-12-11T19:15:27Z"
+    }
+   ],
    "stats": {
     "subscribers": 8,
-    "videos": 1,
+    "videos": 2,
     "views": 13
    }
   }
@@ -299,9 +305,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "아동수당 2027년 만 10세 미만 | 2017년생 1~12월 모두, 1월 21일부터 신청 없이 지급",
-    "url": "https://pparkdoo.blogspot.com/2026/12/2027-10-2017-112-1-21.html",
-    "published": "2026-12-19T21:48:25Z"
+    "title": "구글 포토 15GB와 휴대폰 용량 차이 | 기기 여유 공간 확보 Q&A 7",
+    "url": "https://pparkdoo.blogspot.com/2026/12/15gb-q-7.html",
+    "published": "2026-12-27T21:00:22Z"
    }
   },
   {
@@ -332,16 +338,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "065939060e7cc6a267de7f39e7c1dd1f525ba91a",
-    "date": "2026-12-27T03:20:47Z",
-    "message": "data: 2026-12-27 12:20 KST 자동 수집(오사카)"
+    "sha": "c39ea534ca48f00abe24405bf6379d48ece9c507",
+    "date": "2026-12-27T21:20:47Z",
+    "message": "data: 2026-12-28 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-27T03:20:56Z",
+   "pushedAt": "2026-12-27T21:20:56Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-27T03:21:27Z"
+    "updatedAt": "2026-12-27T21:21:25Z"
    },
    "ok": true
   },
@@ -349,16 +355,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "a649d8847a973a19af96ebfdd15e95474cb86784",
-    "date": "2026-12-27T10:38:25Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-27 19:38 KST)"
+    "sha": "daf9723577bc735a00af9f1b5ba2d3e047c2a7c8",
+    "date": "2026-12-27T17:28:01Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-28 02:28 KST)"
    },
-   "pushedAt": "2026-12-27T10:38:26Z",
+   "pushedAt": "2026-12-27T17:28:02Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-27T17:27:45Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-27T17:28:50Z"
    },
    "ok": true
   },
@@ -400,8 +406,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
@@ -439,7 +445,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-27 00:47 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "드라뮤비 최신 2026-12-27 21:28 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -463,7 +469,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-21 21:00 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-27 21:00 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
