@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-27T07:25:59Z",
- "generatedAtKst": "2026-12-27 16:25 KST",
+ "generatedAt": "2026-12-27T07:30:37Z",
+ "generatedAtKst": "2026-12-27 16:30 KST",
  "sources": {
   "youtube": {
-   "ok": false,
-   "okCount": 0,
+   "ok": true,
+   "okCount": 6,
    "total": 6,
-   "at": "2026-12-27T07:25:59Z"
+   "at": "2026-12-27T07:30:37Z"
   },
   "blog": {
-   "ok": false,
-   "okCount": 2,
+   "ok": true,
+   "okCount": 3,
    "total": 3,
-   "at": "2026-12-27T07:25:59Z"
+   "at": "2026-12-27T07:30:37Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-27T07:25:59Z"
+   "at": "2026-12-27T07:30:37Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-27T07:25:59Z"
+   "at": "2026-12-27T07:30:37Z"
   }
  },
  "team": [
@@ -91,155 +91,398 @@
    "handle": "@골프랩_GolfLab",
    "cid": "UCqiyKQ2dq3A1pp5wRg6fdhQ",
    "url": "https://www.youtube.com/@골프랩_GolfLab",
-   "ok": false,
-   "source": "rss",
+   "ok": true,
+   "source": "channel-html+oembed",
+   "note": "RSS entry 0건 — 채널 공개 목록(HTML)+watch/oEmbed 폴백",
    "latest": {
+    "videoId": "kzAoZXnAMxM",
     "title": "KLPGA 유현주 프로 예술 같은 스윙 | 임팩트 한 컷 #미녀골프 #Shorts",
     "url": "https://youtu.be/kzAoZXnAMxM",
-    "videoId": "kzAoZXnAMxM",
-    "published": "2026-12-25T15:01:01Z"
+    "views": 8,
+    "published": "2026-12-25T00:00:00Z",
+    "dateOnly": true
    },
    "recent": [
     {
+     "videoId": "1TunBO0c61A",
      "title": "KLPGA 프로 6인 스윙 비교 | 백스윙·임팩트·피니시",
      "url": "https://youtu.be/1TunBO0c61A",
-     "published": "2026-12-24T09:03:44Z"
+     "views": 87,
+     "published": "2026-12-24T00:00:00Z",
+     "dateOnly": true
     },
     {
+     "videoId": "b_2dg5g7RuI",
      "title": "KLPGA 이시온 프로 스윙 3컷 | 감각적인 스윙 한눈에 #미녀골프 #Shorts",
      "url": "https://youtu.be/b_2dg5g7RuI",
-     "published": "2026-12-24T04:14:53Z"
+     "views": 130,
+     "published": "2026-12-23T00:00:00Z",
+     "dateOnly": true
     },
     {
+     "videoId": "tvZh7cVk5VM",
      "title": "KLPGA 김채원 프로 스윙 3컷 | 명품 스윙 한눈에 #미녀골프 #Shorts",
      "url": "https://youtu.be/tvZh7cVk5VM",
-     "published": "2026-12-23T19:30:11Z"
+     "views": 8,
+     "published": "2026-12-23T00:00:00Z",
+     "dateOnly": true
+    }
+   ],
+   "checked": [
+    {
+     "videoId": "1TunBO0c61A",
+     "title": "KLPGA 프로 6인 스윙 비교 | 백스윙·임팩트·피니시",
+     "url": "https://youtu.be/1TunBO0c61A",
+     "views": 87,
+     "published": "2026-12-24T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "epw0ONnXUB0",
+     "title": "골프웨어 몰락 TOP7, 공시로 확인했습니다 | 파리게이츠·잭니클라우스·맥케이슨이 사라진 이유 (Golf Wear Brands Collapse)",
+     "url": "https://youtu.be/epw0ONnXUB0",
+     "views": 120,
+     "published": "2026-11-19T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "kzAoZXnAMxM",
+     "title": "KLPGA 유현주 프로 예술 같은 스윙 | 임팩트 한 컷 #미녀골프 #Shorts",
+     "url": "https://youtu.be/kzAoZXnAMxM",
+     "views": 8,
+     "published": "2026-12-25T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "b_2dg5g7RuI",
+     "title": "KLPGA 이시온 프로 스윙 3컷 | 감각적인 스윙 한눈에 #미녀골프 #Shorts",
+     "url": "https://youtu.be/b_2dg5g7RuI",
+     "views": 130,
+     "published": "2026-12-23T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "tvZh7cVk5VM",
+     "title": "KLPGA 김채원 프로 스윙 3컷 | 명품 스윙 한눈에 #미녀골프 #Shorts",
+     "url": "https://youtu.be/tvZh7cVk5VM",
+     "views": 8,
+     "published": "2026-12-23T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "bRvg2sIByZc",
+     "title": "KLPGA 안소현 프로 스윙 3컷 | 아름다운 스윙 한눈에 #미녀골프 #Shorts",
+     "url": "https://youtu.be/bRvg2sIByZc",
+     "views": 50,
+     "published": "2026-12-23T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
     }
    ],
    "stats": {
     "subscribers": 49,
     "videos": 62,
-    "views": 52904
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
-   "error": "HTTP Error 503: Service Unavailable"
+    "views": 52934
+   }
   },
   {
    "name": "꿀팁랩",
    "handle": "@꿀팁랩_TipsLab",
    "cid": "UCC9TLbY1o-oGzKlRxUcRKuQ",
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
-   "ok": false,
-   "source": "rss",
+   "ok": true,
+   "source": "channel-html+oembed",
+   "note": "RSS entry 0건 — 채널 공개 목록(HTML)+watch/oEmbed 폴백",
    "latest": {
-    "title": "농식품부 2031년까지 지능형 농기계 6천대 보급 (smart agricultural machines) #shorts",
-    "url": "https://youtu.be/mbMvOpbHCdI",
-    "videoId": "mbMvOpbHCdI",
-    "published": "2026-12-25T15:40:43Z"
+    "videoId": "XwgH8JPvzyM",
+    "title": "은행연합회 대출모집인 정보 유출 (loan broker data breach) #shorts",
+    "url": "https://youtu.be/XwgH8JPvzyM",
+    "views": 127,
+    "published": "2026-12-25T00:00:00Z",
+    "dateOnly": true
    },
    "recent": [
     {
-     "title": "은행연합회 대출모집인 정보 유출 (loan broker data breach) #shorts",
-     "url": "https://youtu.be/XwgH8JPvzyM",
-     "published": "2026-12-25T15:36:51Z"
-    },
-    {
+     "videoId": "eZ3N4ULIoXI",
      "title": "국민연금 국내주식 비중 상한 24.8% 조정 (pension stock cap) #shorts",
      "url": "https://youtu.be/eZ3N4ULIoXI",
-     "published": "2026-12-25T15:32:32Z"
+     "views": 858,
+     "published": "2026-12-25T00:00:00Z",
+     "dateOnly": true
     },
     {
+     "videoId": "pUfgwJepjYM",
      "title": "폰 용량 꽉 찼는데 구글 포토는 멀쩡 | 삭제 말고 기기의 여유 공간 확보",
      "url": "https://youtu.be/pUfgwJepjYM",
-     "published": "2026-12-23T19:09:53Z"
+     "views": 264,
+     "published": "2026-12-23T00:00:00Z",
+     "dateOnly": true
+    },
+    {
+     "videoId": "dYFGH8jJFbg",
+     "title": "피클 실전 활용법 총정리 | 묻기·맡기기·걸어 두기·대신 전화 4단계",
+     "url": "https://youtu.be/dYFGH8jJFbg",
+     "views": 8,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true
+    }
+   ],
+   "checked": [
+    {
+     "videoId": "dYFGH8jJFbg",
+     "title": "피클 실전 활용법 총정리 | 묻기·맡기기·걸어 두기·대신 전화 4단계",
+     "url": "https://youtu.be/dYFGH8jJFbg",
+     "views": 8,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "oFJ0px8KueE",
+     "title": "슬리핑 퀸즈 게임 방법 3분 완벽 정리 | 가족 카드게임 룰 설명",
+     "url": "https://youtu.be/oFJ0px8KueE",
+     "views": 22,
+     "published": "2026-12-05T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "XwgH8JPvzyM",
+     "title": "은행연합회 대출모집인 정보 유출 (loan broker data breach) #shorts",
+     "url": "https://youtu.be/XwgH8JPvzyM",
+     "views": 127,
+     "published": "2026-12-25T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "eZ3N4ULIoXI",
+     "title": "국민연금 국내주식 비중 상한 24.8% 조정 (pension stock cap) #shorts",
+     "url": "https://youtu.be/eZ3N4ULIoXI",
+     "views": 858,
+     "published": "2026-12-25T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "pUfgwJepjYM",
+     "title": "폰 용량 꽉 찼는데 구글 포토는 멀쩡 | 삭제 말고 기기의 여유 공간 확보",
+     "url": "https://youtu.be/pUfgwJepjYM",
+     "views": 264,
+     "published": "2026-12-23T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
     }
    ],
    "stats": {
-    "subscribers": 67,
+    "subscribers": 68,
     "videos": 144,
-    "views": 70270
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
-   "error": "HTTP Error 503: Service Unavailable"
+    "views": 70331
+   }
   },
   {
    "name": "1분회화",
    "handle": "@1분사전_1minDict",
    "cid": "UCCp0KdJ5ctszBv4ehth61CQ",
    "url": "https://www.youtube.com/@1분사전_1minDict",
-   "ok": false,
-   "source": "rss",
+   "ok": true,
+   "source": "channel-html+oembed",
+   "note": "RSS entry 0건 — 채널 공개 목록(HTML)+watch/oEmbed 폴백",
    "latest": {
-    "title": "와이파이·충전 영어 3문장 | 비밀번호·충전기·콘센트 (Wi-Fi & Charger English) #shorts",
-    "url": "https://youtu.be/hyHKoZemB_Q",
     "videoId": "hyHKoZemB_Q",
-    "published": "2026-12-23T19:09:06Z"
+    "title": "와이파이·충전 영어 3문장 | 비밀번호·충전기·콘센트 (Wi-Fi \\u0026 Charger English) #shorts",
+    "url": "https://youtu.be/hyHKoZemB_Q",
+    "views": 92,
+    "published": "2026-12-23T00:00:00Z",
+    "dateOnly": true
    },
    "recent": [
     {
+     "videoId": "4OsQkbz5dgQ",
      "title": "주차할 때 영어 3문장 | 주차장 위치·주차비·무료 확인 (Parking English) #shorts",
      "url": "https://youtu.be/4OsQkbz5dgQ",
-     "published": "2026-12-22T21:06:42Z"
+     "views": 540,
+     "published": "2026-12-22T00:00:00Z",
+     "dateOnly": true
     },
     {
+     "videoId": "a5lUO0VobJk",
      "title": "렌터카 반납 영어 3문장 | 반납 위치·주유 가득·영수증 (Rental Car Return English) #shorts",
      "url": "https://youtu.be/a5lUO0VobJk",
-     "published": "2026-12-21T22:29:56Z"
+     "views": 6,
+     "published": "2026-12-21T00:00:00Z",
+     "dateOnly": true
     },
     {
+     "videoId": "VwQum_20mvw",
      "title": "사진 부탁 영어 3문장 | 찍어 주시겠어요·버튼 누르기·한 장 더 (Photo Please English) #shorts",
      "url": "https://youtu.be/VwQum_20mvw",
-     "published": "2026-12-21T20:51:23Z"
+     "views": 4,
+     "published": "2026-12-21T00:00:00Z",
+     "dateOnly": true
+    }
+   ],
+   "checked": [
+    {
+     "videoId": "hyHKoZemB_Q",
+     "title": "와이파이·충전 영어 3문장 | 비밀번호·충전기·콘센트 (Wi-Fi \\u0026 Charger English) #shorts",
+     "url": "https://youtu.be/hyHKoZemB_Q",
+     "views": 92,
+     "published": "2026-12-23T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "4OsQkbz5dgQ",
+     "title": "주차할 때 영어 3문장 | 주차장 위치·주차비·무료 확인 (Parking English) #shorts",
+     "url": "https://youtu.be/4OsQkbz5dgQ",
+     "views": 540,
+     "published": "2026-12-22T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "a5lUO0VobJk",
+     "title": "렌터카 반납 영어 3문장 | 반납 위치·주유 가득·영수증 (Rental Car Return English) #shorts",
+     "url": "https://youtu.be/a5lUO0VobJk",
+     "views": 6,
+     "published": "2026-12-21T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "VwQum_20mvw",
+     "title": "사진 부탁 영어 3문장 | 찍어 주시겠어요·버튼 누르기·한 장 더 (Photo Please English) #shorts",
+     "url": "https://youtu.be/VwQum_20mvw",
+     "views": 4,
+     "published": "2026-12-21T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "3iU68PgMehI",
+     "title": "해외 약국 영어 3문장 | 두통약·처방전·복용법 (Pharmacy English) #shorts",
+     "url": "https://youtu.be/3iU68PgMehI",
+     "views": 9,
+     "published": "2026-12-15T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
     }
    ],
    "stats": {
     "subscribers": 7,
     "videos": 31,
-    "views": 6468
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
-   "error": "HTTP Error 503: Service Unavailable"
+    "views": 6470
+   }
   },
   {
    "name": "사운드랩",
    "handle": "@사운드랩_SoundLab",
    "cid": "UCJ2jrQVaTTwOwbkm47oR6JQ",
    "url": "https://www.youtube.com/@사운드랩_SoundLab",
-   "ok": false,
-   "source": "rss",
+   "ok": true,
+   "source": "channel-html+oembed",
+   "note": "RSS entry 0건 — 채널 공개 목록(HTML)+watch/oEmbed 폴백",
    "latest": {
-    "title": "에스파 카리나 연애의 조건 챌린지 | 마이크 잡고 빛나는 순간 #Shorts",
-    "url": "https://youtu.be/lkLGZv5kwBg",
-    "videoId": "lkLGZv5kwBg",
-    "published": "2026-12-27T00:47:02Z"
+    "videoId": "pzS970yEoqM",
+    "title": "브람스 자장가 오르골 1시간 | 아기 수면·공부·힐링 음악 (Brahms' Lullaby Music Box)",
+    "url": "https://youtu.be/pzS970yEoqM",
+    "views": 6,
+    "published": "2026-12-15T00:00:00Z",
+    "dateOnly": true
    },
    "recent": [
     {
-     "title": "에스파 카리나 블랙 홀터넥 직캠 | 뒤에서 본 무대의 정석 #Shorts",
-     "url": "https://youtu.be/0FqUAdXjxb8",
-     "published": "2026-12-25T18:25:59Z"
+     "videoId": "m8kLbCSSpCM",
+     "title": "🎄 캐럴 발라드 Vol.5 | 연말연시 새벽, 로파이 피아노 겨울 발라드 5곡 (연속 재생)",
+     "url": "https://youtu.be/m8kLbCSSpCM",
+     "views": 3,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true
     },
     {
-     "title": "아일릿 원희 It's Me 직캠 | 숭실대학교 축제 #Shorts",
-     "url": "https://youtu.be/aiY3ztbesZ8",
-     "published": "2026-12-25T17:20:18Z"
+     "videoId": "U2rwa6Ws3kk",
+     "title": "🎄 캐럴 발라드 Vol.4 | 고요한 밤, 오르골·스트링 연주곡 \\u0026 허밍 5곡 (연속 재생)",
+     "url": "https://youtu.be/U2rwa6Ws3kk",
+     "views": 2,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true
     },
     {
-     "title": "신세경 크리스마스 케이크 비하인드 | 촬영장 메이킹 컷 (Shin Se Kyung) #Shorts",
-     "url": "https://youtu.be/55alSQdIbBs",
-     "published": "2026-12-24T09:45:18Z"
+     "videoId": "ZAR5nmubHOU",
+     "title": "🎄 캐럴 발라드 Vol.3 | 하얀 겨울 거리, 재즈 \\u0026 소울 캐럴 5곡 (연속 재생)",
+     "url": "https://youtu.be/ZAR5nmubHOU",
+     "views": 0,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true
+    }
+   ],
+   "checked": [
+    {
+     "videoId": "pzS970yEoqM",
+     "title": "브람스 자장가 오르골 1시간 | 아기 수면·공부·힐링 음악 (Brahms' Lullaby Music Box)",
+     "url": "https://youtu.be/pzS970yEoqM",
+     "views": 6,
+     "published": "2026-12-15T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "m8kLbCSSpCM",
+     "title": "🎄 캐럴 발라드 Vol.5 | 연말연시 새벽, 로파이 피아노 겨울 발라드 5곡 (연속 재생)",
+     "url": "https://youtu.be/m8kLbCSSpCM",
+     "views": 3,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "U2rwa6Ws3kk",
+     "title": "🎄 캐럴 발라드 Vol.4 | 고요한 밤, 오르골·스트링 연주곡 \\u0026 허밍 5곡 (연속 재생)",
+     "url": "https://youtu.be/U2rwa6Ws3kk",
+     "views": 2,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "ZAR5nmubHOU",
+     "title": "🎄 캐럴 발라드 Vol.3 | 하얀 겨울 거리, 재즈 \\u0026 소울 캐럴 5곡 (연속 재생)",
+     "url": "https://youtu.be/ZAR5nmubHOU",
+     "views": 0,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "3mgXfMoZBv0",
+     "title": "🎄 캐럴 발라드 Vol.2 | 벽난로 앞 겨울밤 · 감성 피아노 남성 보컬 5곡 (연속 재생)",
+     "url": "https://youtu.be/3mgXfMoZBv0",
+     "views": 0,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "4aIlj7AORSA",
+     "title": "🎄 캐럴 발라드 Vol.1 | 눈 내리는 크리스마스 이브 · 어쿠스틱 여성 보컬 5곡 (연속 재생)",
+     "url": "https://youtu.be/4aIlj7AORSA",
+     "views": 4,
+     "published": "2026-12-13T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
     }
    ],
    "stats": {
     "subscribers": 69,
     "videos": 83,
     "views": 111531
-   },
-   "stale": true,
-   "error": "HTTP Error 503: Service Unavailable"
+   }
   },
   {
    "name": "빳찌와 친구들",
@@ -247,39 +490,86 @@
    "cid": "UCw1QES0qp71Flg7QdFhdqnQ",
    "url": "https://www.youtube.com/@빠지와친구들_ElliePals",
    "pending_note": "EP01 Johny Johny 리메이크 최종 렌더 중 — 공개 전",
-   "ok": false,
-   "source": "rss",
+   "ok": true,
+   "source": "channel-html+oembed",
+   "note": "RSS entry 0건 — 채널 공개 목록(HTML)+watch/oEmbed 폴백",
    "latest": {
+    "videoId": "gAbCmss4gwQ",
     "title": "[Christmas] The Christmas Gift Delivery | 빳찌의 크리스마스 선물 배달 🎁 빳찌와 친구들 영어놀이",
     "url": "https://youtu.be/gAbCmss4gwQ",
-    "videoId": "gAbCmss4gwQ",
-    "published": "2026-12-23T19:10:47Z"
+    "views": 3,
+    "published": "2026-12-23T00:00:00Z",
+    "dateOnly": true
    },
    "recent": [
     {
+     "videoId": "1-bkpECHS7U",
      "title": "[Christmas] The Glowing Star Cookie | 빳찌의 크리스마스 별쿠키 🎄 빳찌와 친구들 영어놀이",
      "url": "https://youtu.be/1-bkpECHS7U",
-     "published": "2026-12-12T04:36:30Z"
+     "views": 11,
+     "published": "2026-12-11T00:00:00Z",
+     "dateOnly": true
     },
     {
+     "videoId": "ZtEzj3PiutI",
      "title": "[EP01] Did You Eat a Snack? | 간식 먹었어? 빳찌와 친구들 영어놀이",
      "url": "https://youtu.be/ZtEzj3PiutI",
-     "published": "2026-12-11T19:08:03Z"
+     "views": 0,
+     "published": "2026-12-11T00:00:00Z",
+     "dateOnly": true
     },
     {
+     "videoId": "DT3NFVPI6Gs",
      "title": "[Phonics /s/] Ssss! Sun, Sock, Snack | 쓰쓰쓰! 빳찌와 친구들 파닉스",
      "url": "https://youtu.be/DT3NFVPI6Gs",
-     "published": "2026-12-11T19:08:02Z"
+     "views": 0,
+     "published": "2026-12-11T00:00:00Z",
+     "dateOnly": true
+    }
+   ],
+   "checked": [
+    {
+     "videoId": "gAbCmss4gwQ",
+     "title": "[Christmas] The Christmas Gift Delivery | 빳찌의 크리스마스 선물 배달 🎁 빳찌와 친구들 영어놀이",
+     "url": "https://youtu.be/gAbCmss4gwQ",
+     "views": 3,
+     "published": "2026-12-23T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "1-bkpECHS7U",
+     "title": "[Christmas] The Glowing Star Cookie | 빳찌의 크리스마스 별쿠키 🎄 빳찌와 친구들 영어놀이",
+     "url": "https://youtu.be/1-bkpECHS7U",
+     "views": 11,
+     "published": "2026-12-11T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "ZtEzj3PiutI",
+     "title": "[EP01] Did You Eat a Snack? | 간식 먹었어? 빳찌와 친구들 영어놀이",
+     "url": "https://youtu.be/ZtEzj3PiutI",
+     "views": 0,
+     "published": "2026-12-11T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "DT3NFVPI6Gs",
+     "title": "[Phonics /s/] Ssss! Sun, Sock, Snack | 쓰쓰쓰! 빳찌와 친구들 파닉스",
+     "url": "https://youtu.be/DT3NFVPI6Gs",
+     "views": 0,
+     "published": "2026-12-11T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
     }
    ],
    "stats": {
     "subscribers": 1,
     "videos": 4,
     "views": 14
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
-   "error": "HTTP Error 503: Service Unavailable"
+   }
   },
   {
    "name": "드라뮤비",
@@ -290,23 +580,43 @@
     "KJ2nh9RzPaE",
     "TwVLmWOF2cQ"
    ],
-   "ok": false,
-   "source": "rss",
+   "ok": true,
+   "source": "channel-html+oembed",
+   "note": "RSS entry 0건 — 채널 공개 목록(HTML)+watch/oEmbed 폴백",
    "latest": {
+    "videoId": "KJ2nh9RzPaE",
     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
     "url": "https://youtu.be/KJ2nh9RzPaE",
-    "videoId": "KJ2nh9RzPaE",
-    "published": "2026-12-11T19:15:27Z"
+    "views": 12,
+    "published": "2026-12-11T00:00:00Z",
+    "dateOnly": true
    },
    "recent": [],
+   "checked": [
+    {
+     "videoId": "KJ2nh9RzPaE",
+     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
+     "url": "https://youtu.be/KJ2nh9RzPaE",
+     "views": 12,
+     "published": "2026-12-11T00:00:00Z",
+     "dateOnly": true,
+     "listed": true
+    },
+    {
+     "videoId": "TwVLmWOF2cQ",
+     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
+     "url": "https://youtu.be/TwVLmWOF2cQ",
+     "views": 1,
+     "published": "2026-12-09T00:00:00Z",
+     "dateOnly": true,
+     "listed": false
+    }
+   ],
    "stats": {
     "subscribers": 8,
     "videos": 1,
-    "views": 11
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
-   "error": "HTTP Error 503: Service Unavailable"
+    "views": 12
+   }
   }
  ],
  "blogs": [
@@ -325,14 +635,12 @@
    "name": "티스토리",
    "url": "https://pdy1124.tistory.com",
    "feed": "https://pdy1124.tistory.com/rss",
-   "ok": false,
+   "ok": true,
    "latest": {
     "title": "OpenAI 스카이다이브 안드로이드 조이라이드 | 설치 전 체크리스트 7가지",
     "url": "https://pdy1124.tistory.com/139",
     "published": "2026-12-21T21:00:09Z"
-   },
-   "stale": true,
-   "error": "<urlopen error timed out>"
+   }
   },
   {
    "name": "네이버",
@@ -368,16 +676,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "9ea2b837b1016c2cc53364bd86e402b11f7bf09f",
-    "date": "2026-12-27T07:25:27Z",
-    "message": "chore(ai-office): 제주항공(089590) 노출 정리 — manual-overrides 항목 삭제 · README 일반화 (A안)"
+    "sha": "bc3c74aebd31bd88bfd9ef42dff01a7af4ac134e",
+    "date": "2026-12-27T07:28:42Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-27 16:28 KST)"
    },
-   "pushedAt": "2026-12-27T07:25:28Z",
+   "pushedAt": "2026-12-27T07:28:42Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-27T07:25:53Z"
+    "updatedAt": "2026-12-27T07:30:35Z"
    },
    "ok": true
   },
@@ -458,7 +766,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "골프랩 최신 2026-12-25 00:00 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -482,7 +790,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-19 21:48 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "티스토리 최신 2026-12-21 21:00 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
