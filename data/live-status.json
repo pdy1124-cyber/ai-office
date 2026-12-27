@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-27T00:58:54Z",
- "generatedAtKst": "2026-12-27 09:58 KST",
+ "generatedAt": "2026-12-27T06:26:26Z",
+ "generatedAtKst": "2026-12-27 15:26 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-27T00:58:54Z"
+   "at": "2026-12-27T06:26:26Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-27T00:58:54Z"
+   "at": "2026-12-27T06:26:26Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-27T00:58:54Z"
+   "at": "2026-12-27T06:26:26Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-27T00:58:54Z"
+   "at": "2026-12-27T06:26:26Z"
   }
  },
  "team": [
@@ -120,7 +120,9 @@
     "subscribers": 49,
     "videos": 62,
     "views": 52904
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "꿀팁랩",
@@ -156,7 +158,9 @@
     "subscribers": 67,
     "videos": 144,
     "views": 70270
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "1분회화",
@@ -192,7 +196,9 @@
     "subscribers": 7,
     "videos": 31,
     "views": 6468
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "사운드랩",
@@ -227,7 +233,7 @@
    "stats": {
     "subscribers": 69,
     "videos": 83,
-    "views": 111328
+    "views": 111531
    }
   },
   {
@@ -265,7 +271,9 @@
     "subscribers": 1,
     "videos": 4,
     "views": 14
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "드라뮤비",
@@ -289,7 +297,9 @@
     "subscribers": 8,
     "videos": 1,
     "views": 11
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   }
  ],
  "blogs": [
@@ -332,16 +342,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "931a1968d19967a35b1ecbc9a78ae6bb648294ed",
-    "date": "2026-12-26T21:20:48Z",
-    "message": "data: 2026-12-27 06:20 KST 자동 수집(오사카)"
+    "sha": "065939060e7cc6a267de7f39e7c1dd1f525ba91a",
+    "date": "2026-12-27T03:20:47Z",
+    "message": "data: 2026-12-27 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-26T21:20:57Z",
+   "pushedAt": "2026-12-27T03:20:56Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-26T21:21:33Z"
+    "updatedAt": "2026-12-27T03:21:27Z"
    },
    "ok": true
   },
@@ -349,16 +359,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "68166101de2b4bf98248c576902b49242ef656d4",
-    "date": "2026-12-27T00:39:04Z",
-    "message": "chore(ai-office): KDP 현황 갱신 — Book 3 『At School』 전자·종이 Live 반영(12/26)"
+    "sha": "09ba1a4e68155a812c384e1d1a65b9b5350d62b5",
+    "date": "2026-12-27T00:59:07Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-27 09:59 KST)"
    },
-   "pushedAt": "2026-12-27T00:39:05Z",
+   "pushedAt": "2026-12-27T00:59:08Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-27T00:58:50Z"
+    "updatedAt": "2026-12-27T06:26:24Z"
    },
    "ok": true
   },
@@ -384,7 +394,7 @@
    "status": "profile_public",
    "followers": 8,
    "posts": 64,
-   "hearts": 159,
+   "hearts": 160,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
