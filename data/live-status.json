@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-27T06:26:26Z",
- "generatedAtKst": "2026-12-27 15:26 KST",
+ "generatedAt": "2026-12-27T07:25:59Z",
+ "generatedAtKst": "2026-12-27 16:25 KST",
  "sources": {
   "youtube": {
-   "ok": true,
-   "okCount": 6,
+   "ok": false,
+   "okCount": 0,
    "total": 6,
-   "at": "2026-12-27T06:26:26Z"
+   "at": "2026-12-27T07:25:59Z"
   },
   "blog": {
-   "ok": true,
-   "okCount": 3,
+   "ok": false,
+   "okCount": 2,
    "total": 3,
-   "at": "2026-12-27T06:26:26Z"
+   "at": "2026-12-27T07:25:59Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-27T06:26:26Z"
+   "at": "2026-12-27T07:25:59Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-27T06:26:26Z"
+   "at": "2026-12-27T07:25:59Z"
   }
  },
  "team": [
@@ -91,7 +91,7 @@
    "handle": "@골프랩_GolfLab",
    "cid": "UCqiyKQ2dq3A1pp5wRg6fdhQ",
    "url": "https://www.youtube.com/@골프랩_GolfLab",
-   "ok": true,
+   "ok": false,
    "source": "rss",
    "latest": {
     "title": "KLPGA 유현주 프로 예술 같은 스윙 | 임팩트 한 컷 #미녀골프 #Shorts",
@@ -122,14 +122,15 @@
     "views": 52904
    },
    "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "꿀팁랩",
    "handle": "@꿀팁랩_TipsLab",
    "cid": "UCC9TLbY1o-oGzKlRxUcRKuQ",
    "url": "https://www.youtube.com/@꿀팁랩_TipsLab",
-   "ok": true,
+   "ok": false,
    "source": "rss",
    "latest": {
     "title": "농식품부 2031년까지 지능형 농기계 6천대 보급 (smart agricultural machines) #shorts",
@@ -160,14 +161,15 @@
     "views": 70270
    },
    "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "1분회화",
    "handle": "@1분사전_1minDict",
    "cid": "UCCp0KdJ5ctszBv4ehth61CQ",
    "url": "https://www.youtube.com/@1분사전_1minDict",
-   "ok": true,
+   "ok": false,
    "source": "rss",
    "latest": {
     "title": "와이파이·충전 영어 3문장 | 비밀번호·충전기·콘센트 (Wi-Fi & Charger English) #shorts",
@@ -198,14 +200,15 @@
     "views": 6468
    },
    "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "사운드랩",
    "handle": "@사운드랩_SoundLab",
    "cid": "UCJ2jrQVaTTwOwbkm47oR6JQ",
    "url": "https://www.youtube.com/@사운드랩_SoundLab",
-   "ok": true,
+   "ok": false,
    "source": "rss",
    "latest": {
     "title": "에스파 카리나 연애의 조건 챌린지 | 마이크 잡고 빛나는 순간 #Shorts",
@@ -234,7 +237,9 @@
     "subscribers": 69,
     "videos": 83,
     "views": 111531
-   }
+   },
+   "stale": true,
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "빳찌와 친구들",
@@ -242,7 +247,7 @@
    "cid": "UCw1QES0qp71Flg7QdFhdqnQ",
    "url": "https://www.youtube.com/@빠지와친구들_ElliePals",
    "pending_note": "EP01 Johny Johny 리메이크 최종 렌더 중 — 공개 전",
-   "ok": true,
+   "ok": false,
    "source": "rss",
    "latest": {
     "title": "[Christmas] The Christmas Gift Delivery | 빳찌의 크리스마스 선물 배달 🎁 빳찌와 친구들 영어놀이",
@@ -273,7 +278,8 @@
     "views": 14
    },
    "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "드라뮤비",
@@ -284,7 +290,7 @@
     "KJ2nh9RzPaE",
     "TwVLmWOF2cQ"
    ],
-   "ok": true,
+   "ok": false,
    "source": "rss",
    "latest": {
     "title": "「강철의 맹세」 예고편 | STEEL OATH — 무너진 왕국, 아버지의 검",
@@ -299,7 +305,8 @@
     "views": 11
    },
    "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지",
+   "error": "HTTP Error 503: Service Unavailable"
   }
  ],
  "blogs": [
@@ -318,12 +325,14 @@
    "name": "티스토리",
    "url": "https://pdy1124.tistory.com",
    "feed": "https://pdy1124.tistory.com/rss",
-   "ok": true,
+   "ok": false,
    "latest": {
     "title": "OpenAI 스카이다이브 안드로이드 조이라이드 | 설치 전 체크리스트 7가지",
     "url": "https://pdy1124.tistory.com/139",
     "published": "2026-12-21T21:00:09Z"
-   }
+   },
+   "stale": true,
+   "error": "<urlopen error timed out>"
   },
   {
    "name": "네이버",
@@ -359,16 +368,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "09ba1a4e68155a812c384e1d1a65b9b5350d62b5",
-    "date": "2026-12-27T00:59:07Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-27 09:59 KST)"
+    "sha": "9ea2b837b1016c2cc53364bd86e402b11f7bf09f",
+    "date": "2026-12-27T07:25:27Z",
+    "message": "chore(ai-office): 제주항공(089590) 노출 정리 — manual-overrides 항목 삭제 · README 일반화 (A안)"
    },
-   "pushedAt": "2026-12-27T00:59:08Z",
+   "pushedAt": "2026-12-27T07:25:28Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-27T06:26:24Z"
+    "updatedAt": "2026-12-27T07:25:53Z"
    },
    "ok": true
   },
@@ -449,7 +458,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2026-12-27 00:47 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
@@ -473,7 +482,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "티스토리 최신 2026-12-21 21:00 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-19 21:48 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
@@ -517,11 +526,6 @@
   "label": "오늘의 확정 업데이트 · 12-24",
   "items": [
    {
-    "group": "키움 단타",
-    "badge": "확정",
-    "text": "제주항공(089590) 09:00 25주×9,650원 매수 → 09:30 D1 자동 청산(25주×9,400원, 세전 -6,250원) · 보유 0종목"
-   },
-   {
     "group": "Park Lab",
     "badge": "확정",
     "text": "씬샷 v1.3.4 (vc 18) 오사카 Store 게시 완료(09:52) · 짐체크 v1.0.0 제작 착수(찌니)"
@@ -538,5 +542,5 @@
    }
   ]
  },
- "manualUpdatedAt": "2026-12-24 13:10 KST"
+ "manualUpdatedAt": "2026-12-27 16:30 KST"
 }
