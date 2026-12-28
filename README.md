@@ -9,6 +9,13 @@
 - GitHub Pages — `main` 브랜치 `/ (root)` 에서 그대로 서빙 (빌드 없음, Actions minutes 미사용)
 - 자동 갱신 — `_tools/auto_update.py` → `data/live-status.json` (매일 06:30·12:30·20:30 KST 무인 실행 + `workflow_dispatch`용 `.github/workflows/auto-update.yml` 준비분 별도 보관)
 
+## 2026-12-29 — 오늘의 확정 업데이트 갱신 · 팀 9계정 반영 · 자동 갱신 push 충돌 방어
+
+- **자동 갱신 push 재시도** — `.github/workflows/auto-update.yml` 에서 push가 거부(`fetch first`)되면 원격을 `rebase -X theirs`로 합친 뒤 최대 3회 재시도합니다. 12-29 06:37 run `52390818645` 가 동시 push 충돌로 실패한 데 대진 방어입니다.
+- **오늘(12-29) 확정 업데이트 7건** — `data/manual-overrides.json` 의 `updates` 섹션을 `오늘의 확정 업데이트 · 12-29` 으로 갱신했습니다(12-24 분은 `updatesArchive`에 보존). ① 피클 9계정 이름 정리(`@ppppdy1124` 쎄컨 · `@pppppdy1124` 써니) ② Substack 4채널 개설·1호 4편 전체공개(`parklabautomation` · `golf` · `semiconductor` · `market`) ③ Gumroad·PayPal 실계좌 연동 완료(소액입금 확인 대기 · 계좌 정보 비공개) ④ 블로그스팟 12/29 공휴일 글 발행 · 티스토리 세션 복구 완료 · 네이버 제휴 전용(+토스쇼핑) 확정 ⑤ 희아(`@yh0`)·덕이(`@dug2`) 오사카 서버 원격 접근 개통 · 공기계(S20·A21s) 한국 IP 출구·자동 QA 팜·배터리 보호 가드 가동 · 산타 예인 응답 안전 필터(`yein-hardlock`) 적용 완료 ⑥ 미리캔버스 기여자 수익화(찌니 배정) · Park Lab 웹게임 제작 프롬프트 10종 완료 ⑦ 주식 계좌 D+2 결제 완료 상태(금액·손익·종목·전략 비공개).
+- **팀 구조 9계정** — `_tools/auto_update.py` TEAM 에 아자(`@pppppppdy1124`) · 희아(`@yh0`) · 덕이(`@dug2`)를 넣어 피클 9계정 명단을 맞췄습니다.
+- **프로젝트 카드** — `Substack 4채널` · `결제 · 정산 (Gumroad · PayPal)` · `공기계 QA 팜 · 보안` · `신규 기획 (웹게임 · 미리캔버스)` 4개와 `블로그 3곳` 최신 노트를 반영했습니다.
+
 ## 2026-12-24 — 틱톡 `@pdy1124` 통일 · 수동 보강 덮어쓰기 방지 · 오늘의 확정 업데이트
 
 - **틱톡 핸들 통일** — 실제 운영 중인 **`@pdy1124`**(공개 프로필 HTTP 200 · 팔로워 7 · 게시물 64 · 좋아요 148)로 `_tools/auto_update.py` · `data/live-status.json` · `index.html` · `links.html` 의 틱톡 핸들·URL을 통일했습니다. 인스타그램·스레드·블로그의 `@pparkdoo` 는 해당 계정의 실제 핸들이라 그대로 둡니다.
