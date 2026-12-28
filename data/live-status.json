@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-28T01:29:04Z",
- "generatedAtKst": "2026-12-28 10:29 KST",
+ "generatedAt": "2026-12-28T03:49:50Z",
+ "generatedAtKst": "2026-12-28 12:49 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-28T01:29:04Z"
+   "at": "2026-12-28T03:49:50Z"
   },
   "blog": {
-   "ok": false,
-   "okCount": 2,
+   "ok": true,
+   "okCount": 3,
    "total": 3,
-   "at": "2026-12-28T01:29:04Z"
+   "at": "2026-12-28T03:49:50Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-28T01:29:04Z"
+   "at": "2026-12-28T03:49:50Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-28T01:29:04Z"
+   "at": "2026-12-28T03:49:50Z"
   }
  },
  "team": [
@@ -314,14 +314,12 @@
    "name": "티스토리",
    "url": "https://pdy1124.tistory.com",
    "feed": "https://pdy1124.tistory.com/rss",
-   "ok": false,
+   "ok": true,
    "latest": {
     "title": "OpenAI 스카이다이브 안드로이드 조이라이드 | 설치 전 체크리스트 7가지",
     "url": "https://pdy1124.tistory.com/139",
     "published": "2026-12-21T21:00:09Z"
-   },
-   "stale": true,
-   "error": "<urlopen error timed out>"
+   }
   },
   {
    "name": "네이버",
@@ -340,16 +338,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "0f173e77c32b309527126ea74892ebd4f0822041",
-    "date": "2026-12-28T00:11:26Z",
-    "message": "data: 2026-12-28 09:11 KST 자동 수집(오사카)"
+    "sha": "14c6a55aa845bd109fb57d60513584dc6b9a59f3",
+    "date": "2026-12-28T03:20:49Z",
+    "message": "data: 2026-12-28 12:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-28T00:11:36Z",
+   "pushedAt": "2026-12-28T03:20:58Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-28T00:12:23Z"
+    "updatedAt": "2026-12-28T03:21:35Z"
    },
    "ok": true
   },
@@ -357,16 +355,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "f44b965671ba35504545ba26d8eec7bb33b5edf8",
-    "date": "2026-12-27T21:40:10Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-28 06:40 KST)"
+    "sha": "4910a5a86ca679be4379778ed332c3a507275ceb",
+    "date": "2026-12-28T01:30:34Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-28 10:30 KST)"
    },
-   "pushedAt": "2026-12-27T21:40:11Z",
+   "pushedAt": "2026-12-28T01:30:34Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-28T01:28:57Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-28T01:31:40Z"
    },
    "ok": true
   },
@@ -408,8 +406,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
