@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-28T12:05:15Z",
- "generatedAtKst": "2026-12-28 21:05 KST",
+ "generatedAt": "2026-12-28T21:36:25Z",
+ "generatedAtKst": "2026-12-29 06:36 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-28T12:05:15Z"
+   "at": "2026-12-28T21:36:25Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-28T12:05:15Z"
+   "at": "2026-12-28T21:36:25Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-28T12:05:15Z"
+   "at": "2026-12-28T21:36:25Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-28T12:05:15Z"
+   "at": "2026-12-28T21:36:25Z"
   }
  },
  "team": [
@@ -119,7 +119,7 @@
    "stats": {
     "subscribers": 49,
     "videos": 62,
-    "views": 53058
+    "views": 53084
    }
   },
   {
@@ -155,7 +155,7 @@
    "stats": {
     "subscribers": 69,
     "videos": 145,
-    "views": 70719
+    "views": 70859
    }
   },
   {
@@ -225,9 +225,9 @@
     }
    ],
    "stats": {
-    "subscribers": 69,
+    "subscribers": 70,
     "videos": 85,
-    "views": 111910
+    "views": 112019
    }
   },
   {
@@ -294,7 +294,7 @@
    "stats": {
     "subscribers": 8,
     "videos": 2,
-    "views": 13
+    "views": 23
    }
   }
  ],
@@ -305,9 +305,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "세관신고 웹 해킹: 86만 명은 확정 숫자가 아닙니다",
-    "url": "https://pparkdoo.blogspot.com/2026/12/86.html",
-    "published": "2026-12-28T09:19:31Z"
+    "title": "2027년 공휴일·대체공휴일 총정리 | 설 연휴 2월 6~9일, 3일 이상 연휴 10번",
+    "url": "https://pparkdoo.blogspot.com/2026/12/2027-2-69-3-10.html",
+    "published": "2026-12-28T21:00:25Z"
    }
   },
   {
@@ -338,16 +338,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "e1ff4ec1095b18d815a63352ade1cc480a8277b9",
-    "date": "2026-12-28T07:10:51Z",
-    "message": "data: 2026-12-28 16:10 KST 자동 수집(오사카)"
+    "sha": "99f4837d86e709e531b8711b352f3fdccd1e5e52",
+    "date": "2026-12-28T21:20:57Z",
+    "message": "data: 2026-12-29 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-28T07:11:00Z",
+   "pushedAt": "2026-12-28T21:21:06Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-28T07:11:35Z"
+    "updatedAt": "2026-12-28T21:21:45Z"
    },
    "ok": true
   },
@@ -355,16 +355,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "b40d0795990c4cbd1d941d5ac2243613885123fe",
-    "date": "2026-12-28T03:50:53Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-28 12:49 KST)"
+    "sha": "f95397aa90bbdfa444104ebca702f1b77fb8b48d",
+    "date": "2026-12-28T12:05:28Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-28 21:05 KST)"
    },
-   "pushedAt": "2026-12-28T03:50:54Z",
+   "pushedAt": "2026-12-28T12:05:29Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-28T12:05:12Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-28T12:06:21Z"
    },
    "ok": true
   },
@@ -372,11 +372,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "da9c072e362f8c8629769d29f43162d0a8daa735",
-    "date": "2026-12-26T19:31:20Z",
-    "message": "covers: 2026-12-27 구글 포토 v5 블로그스팟 이미지 3장 (12-26 사전 PASS 재사용)"
+    "sha": "9d354cb714be379ab6db296dbbecf2f6ee3bc49d",
+    "date": "2026-12-28T19:32:00Z",
+    "message": "covers: 2026-12-29 2027 공휴일·대체공휴일 블로그스팟 이미지 3장"
    },
-   "pushedAt": "2026-12-26T19:31:21Z",
+   "pushedAt": "2026-12-28T19:32:01Z",
    "ok": true
   }
  ],
@@ -469,7 +469,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-28 09:19 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
+   "note": "블로그스팟 최신 2026-12-28 21:00 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 구글 포토 v5·구스다운 9종 v3 PASS(카카오 세션 대기) · GSC 색인/리디렉션 정비 · 티스토리 제목 구분자 '|' 확정"
   },
   {
    "key": "life-radar",
