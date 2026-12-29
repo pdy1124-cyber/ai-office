@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-29T11:27:56Z",
- "generatedAtKst": "2026-12-29 20:27 KST",
+ "generatedAt": "2026-12-29T18:58:44Z",
+ "generatedAtKst": "2026-12-30 03:58 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-29T11:27:56Z"
+   "at": "2026-12-29T18:58:44Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-29T11:27:56Z"
+   "at": "2026-12-29T18:58:44Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-29T11:27:56Z"
+   "at": "2026-12-29T18:58:44Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-29T11:27:56Z"
+   "at": "2026-12-29T18:58:44Z"
   }
  },
  "team": [
@@ -132,9 +132,9 @@
     }
    ],
    "stats": {
-    "subscribers": 49,
+    "subscribers": 50,
     "videos": 62,
-    "views": 53116
+    "views": 53144
    }
   },
   {
@@ -170,7 +170,7 @@
    "stats": {
     "subscribers": 69,
     "videos": 146,
-    "views": 71012
+    "views": 71057
    }
   },
   {
@@ -206,7 +206,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 31,
-    "views": 6486
+    "views": 6487
    }
   },
   {
@@ -242,7 +242,7 @@
    "stats": {
     "subscribers": 70,
     "videos": 85,
-    "views": 113243
+    "views": 113358
    }
   },
   {
@@ -309,7 +309,7 @@
    "stats": {
     "subscribers": 8,
     "videos": 2,
-    "views": 44
+    "views": 47
    }
   }
  ],
@@ -370,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "01c24acc38bf1a8201bd2d51d6196cd156a0fff0",
-    "date": "2026-12-29T03:55:29Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-29 12:55 KST)"
+    "sha": "e9ab41a385c9286dc03bd07dec42ba5199025bb8",
+    "date": "2026-12-29T11:28:09Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-29 20:28 KST)"
    },
-   "pushedAt": "2026-12-29T03:55:30Z",
+   "pushedAt": "2026-12-29T11:28:10Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2026-12-29T11:27:53Z"
+    "updatedAt": "2026-12-29T18:58:40Z"
    },
    "ok": true
   },
@@ -421,8 +421,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
