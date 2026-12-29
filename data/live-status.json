@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-29T03:37:05Z",
- "generatedAtKst": "2026-12-29 12:37 KST",
+ "generatedAt": "2026-12-29T03:53:59Z",
+ "generatedAtKst": "2026-12-29 12:53 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-29T03:37:05Z"
+   "at": "2026-12-29T03:53:59Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-29T03:37:05Z"
+   "at": "2026-12-29T03:53:59Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-29T03:37:05Z"
+   "at": "2026-12-29T03:53:59Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-29T03:37:05Z"
+   "at": "2026-12-29T03:53:59Z"
   }
  },
  "team": [
@@ -135,7 +135,9 @@
     "subscribers": 49,
     "videos": 62,
     "views": 53084
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "꿀팁랩",
@@ -209,7 +211,9 @@
     "subscribers": 7,
     "videos": 31,
     "views": 6483
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "사운드랩",
@@ -245,7 +249,9 @@
     "subscribers": 70,
     "videos": 85,
     "views": 112019
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "빳찌와 친구들",
@@ -282,7 +288,9 @@
     "subscribers": 1,
     "videos": 4,
     "views": 14
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "드라뮤비",
@@ -374,16 +382,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "1d97c2152478e46f5fafb1bdc79416dc60031c9a",
-    "date": "2026-12-28T22:47:50Z",
-    "message": "chore(ai-office): 12-29 누락 7건 반영 · 팀 9계정 · updates 갱신"
+    "sha": "ca0bf9d53845a59b63e49649c5fb4e4ce1935e60",
+    "date": "2026-12-29T03:38:28Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-29 12:37 KST)"
    },
-   "pushedAt": "2026-12-28T22:47:52Z",
+   "pushedAt": "2026-12-29T03:38:29Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-28T22:48:46Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-29T03:53:57Z"
    },
    "ok": true
   },
