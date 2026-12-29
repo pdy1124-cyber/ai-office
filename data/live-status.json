@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-29T18:58:44Z",
- "generatedAtKst": "2026-12-30 03:58 KST",
+ "generatedAt": "2026-12-29T21:33:07Z",
+ "generatedAtKst": "2026-12-30 06:33 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-29T18:58:44Z"
+   "at": "2026-12-29T21:33:07Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-29T18:58:44Z"
+   "at": "2026-12-29T21:33:07Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-29T18:58:44Z"
+   "at": "2026-12-29T21:33:07Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-29T18:58:44Z"
+   "at": "2026-12-29T21:33:07Z"
   }
  },
  "team": [
@@ -320,9 +320,9 @@
    "feed": "https://pparkdoo.blogspot.com/feeds/posts/default?alt=rss&max-results=10",
    "ok": true,
    "latest": {
-    "title": "2027년 공휴일·대체공휴일 총정리 | 설 연휴 2월 6~9일, 3일 이상 연휴 10번",
-    "url": "https://pparkdoo.blogspot.com/2026/12/2027-2-69-3-10.html",
-    "published": "2026-12-28T21:00:25Z"
+    "title": "연말정산 의료비 세액공제 2026 | 총급여 3% 넘으면 15%, 한도 700만원·난임 30% Q&A",
+    "url": "https://pparkdoo.blogspot.com/2026/12/2026-3-15-700-30-q.html",
+    "published": "2026-12-29T21:00:28Z"
    }
   },
   {
@@ -342,9 +342,9 @@
    "feed": "https://rss.blog.naver.com/pparkdoo.xml",
    "ok": true,
    "latest": {
-    "title": "관세청 세관신고 웹 해킹, 어떤 정보가 나갔나",
-    "url": "https://blog.naver.com/pparkdoo/224534182331?fromRss=true&trackingCode=rss",
-    "published": "2026-12-28T09:16:11Z"
+    "title": "병원에 너무 자주 가면 진료비 90%? 2027년부터 달라지는 건강보험과 수술비",
+    "url": "https://blog.naver.com/pparkdoo/224536116993?fromRss=true&trackingCode=rss",
+    "published": "2026-12-29T19:43:35Z"
    }
   }
  ],
@@ -353,16 +353,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "85a7861d1e60b90bd7c040e74e90911d601631b0",
-    "date": "2026-12-29T07:11:08Z",
-    "message": "data: 2026-12-29 16:11 KST 자동 수집(오사카)"
+    "sha": "9aa82cbf8b15b46d8510751fbba35331a342468d",
+    "date": "2026-12-29T21:21:12Z",
+    "message": "data: 2026-12-30 06:21 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-29T07:11:18Z",
+   "pushedAt": "2026-12-29T21:21:22Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-29T07:12:11Z"
+    "updatedAt": "2026-12-29T21:22:07Z"
    },
    "ok": true
   },
@@ -370,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "e9ab41a385c9286dc03bd07dec42ba5199025bb8",
-    "date": "2026-12-29T11:28:09Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-29 20:28 KST)"
+    "sha": "1f9f25f59f730a464ff164b759e1f04843ab01e9",
+    "date": "2026-12-29T18:58:57Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-30 03:58 KST)"
    },
-   "pushedAt": "2026-12-29T11:28:10Z",
+   "pushedAt": "2026-12-29T18:58:58Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-29T18:58:40Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-29T18:59:47Z"
    },
    "ok": true
   },
@@ -387,11 +387,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "9d354cb714be379ab6db296dbbecf2f6ee3bc49d",
-    "date": "2026-12-28T19:32:00Z",
-    "message": "covers: 2026-12-29 2027 공휴일·대체공휴일 블로그스팟 이미지 3장"
+    "sha": "9d7b875b1685bb290f74b6e42480b712f426584d",
+    "date": "2026-12-29T19:31:18Z",
+    "message": "covers: 2026-12-29 네이버 발행용 표지·요약 이미지 6장"
    },
-   "pushedAt": "2026-12-28T19:32:01Z",
+   "pushedAt": "2026-12-29T19:31:19Z",
    "ok": true
   }
  ],
@@ -484,7 +484,7 @@
    "key": "blog",
    "name": "블로그 3곳",
    "state": "진행",
-   "note": "블로그스팟 최신 2026-12-28 21:00 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 블로그스팟 12/29 06:00 공휴일 글 발행 · 티스토리 세션 복구 완료(새 글 작성 활성) · 네이버 제휴 전용(+토스쇼핑) 확정"
+   "note": "블로그스팟 최신 2026-12-29 21:00 · pparkdoo.blogspot.com 애드센스 재심사 요청 중(12-24 05:25) · 블로그스팟 12/29 06:00 공휴일 글 발행 · 티스토리 세션 복구 완료(새 글 작성 활성) · 네이버 제휴 전용(+토스쇼핑) 확정"
   },
   {
    "key": "life-radar",
