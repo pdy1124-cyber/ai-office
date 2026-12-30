@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-30T02:03:31Z",
- "generatedAtKst": "2026-12-30 11:03 KST",
+ "generatedAt": "2026-12-30T03:32:22Z",
+ "generatedAtKst": "2026-12-30 12:32 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-30T02:03:31Z"
+   "at": "2026-12-30T03:32:22Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-30T02:03:31Z"
+   "at": "2026-12-30T03:32:22Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-30T02:03:31Z"
+   "at": "2026-12-30T03:32:22Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-30T02:03:31Z"
+   "at": "2026-12-30T03:32:22Z"
   }
  },
  "team": [
@@ -135,7 +135,9 @@
     "subscribers": 50,
     "videos": 62,
     "views": 53144
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "꿀팁랩",
@@ -171,7 +173,9 @@
     "subscribers": 69,
     "videos": 146,
     "views": 71057
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "1분회화",
@@ -207,7 +211,9 @@
     "subscribers": 7,
     "videos": 31,
     "views": 6487
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "사운드랩",
@@ -243,7 +249,9 @@
     "subscribers": 70,
     "videos": 85,
     "views": 113358
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "빳찌와 친구들",
@@ -280,7 +288,9 @@
     "subscribers": 1,
     "videos": 4,
     "views": 14
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   },
   {
    "name": "드라뮤비",
@@ -310,7 +320,9 @@
     "subscribers": 8,
     "videos": 2,
     "views": 47
-   }
+   },
+   "stale": true,
+   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
   }
  ],
  "blogs": [
@@ -353,16 +365,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "ce2ed52135e9f72c8029c9deaf13a2be62d19272",
-    "date": "2026-12-30T00:13:24Z",
-    "message": "data: 2026-12-30 09:13 KST 자동 수집(오사카)"
+    "sha": "39efaccdce089d6656eecefa444e878e9779d1d0",
+    "date": "2026-12-30T03:21:16Z",
+    "message": "data: 2026-12-30 12:21 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-30T00:13:33Z",
+   "pushedAt": "2026-12-30T03:21:25Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-30T00:14:21Z"
+    "updatedAt": "2026-12-30T03:22:15Z"
    },
    "ok": true
   },
@@ -370,16 +382,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "abee6435daff0ee0f4bd5bab3b795f5a02fc7c26",
-    "date": "2026-12-29T21:33:42Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-30 06:33 KST)"
+    "sha": "5dba9abbe25b2a93be4ed87186dabb561ad51493",
+    "date": "2026-12-30T02:03:46Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-30 11:03 KST)"
    },
-   "pushedAt": "2026-12-29T21:33:43Z",
+   "pushedAt": "2026-12-30T02:03:47Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-30T02:03:28Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-30T02:04:34Z"
    },
    "ok": true
   },
