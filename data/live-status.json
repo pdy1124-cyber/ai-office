@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-30T18:37:14Z",
- "generatedAtKst": "2026-12-31 03:37 KST",
+ "generatedAt": "2026-12-30T21:37:29Z",
+ "generatedAtKst": "2026-12-31 06:37 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-30T18:37:14Z"
+   "at": "2026-12-30T21:37:29Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-30T18:37:14Z"
+   "at": "2026-12-30T21:37:29Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-30T18:37:14Z"
+   "at": "2026-12-30T21:37:29Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-30T18:37:14Z"
+   "at": "2026-12-30T21:37:29Z"
   }
  },
  "team": [
@@ -353,16 +353,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "5f4e472795146907d87c5bdd940f367ab96ce922",
-    "date": "2026-12-30T07:10:59Z",
-    "message": "data: 2026-12-30 16:10 KST 자동 수집(오사카)"
+    "sha": "0a2172a79530b3e37326148d6dafaf6f4ab7e1bb",
+    "date": "2026-12-30T21:20:49Z",
+    "message": "data: 2026-12-31 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-30T07:11:08Z",
+   "pushedAt": "2026-12-30T21:20:58Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-30T07:11:39Z"
+    "updatedAt": "2026-12-30T21:21:28Z"
    },
    "ok": true
   },
@@ -370,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "b88b3b49e159cabb0d10c4621abc96d32f3478f0",
-    "date": "2026-12-30T11:33:07Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-30 20:32 KST)"
+    "sha": "30e790633eb2db45c8241bca447d154aa853e4f7",
+    "date": "2026-12-30T18:37:27Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-31 03:37 KST)"
    },
-   "pushedAt": "2026-12-30T11:33:08Z",
+   "pushedAt": "2026-12-30T18:37:28Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-30T18:37:12Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-30T18:38:22Z"
    },
    "ok": true
   },
@@ -405,7 +405,7 @@
    "status": "profile_public",
    "followers": 12,
    "posts": 65,
-   "hearts": 187,
+   "hearts": 188,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
