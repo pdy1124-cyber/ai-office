@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-30T03:32:22Z",
- "generatedAtKst": "2026-12-30 12:32 KST",
+ "generatedAt": "2026-12-30T11:04:15Z",
+ "generatedAtKst": "2026-12-30 20:04 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-30T03:32:22Z"
+   "at": "2026-12-30T11:04:15Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-30T03:32:22Z"
+   "at": "2026-12-30T11:04:15Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-30T03:32:22Z"
+   "at": "2026-12-30T11:04:15Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-30T03:32:22Z"
+   "at": "2026-12-30T11:04:15Z"
   }
  },
  "team": [
@@ -134,10 +134,8 @@
    "stats": {
     "subscribers": 50,
     "videos": 62,
-    "views": 53144
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "views": 53187
+   }
   },
   {
    "name": "꿀팁랩",
@@ -172,10 +170,8 @@
    "stats": {
     "subscribers": 69,
     "videos": 146,
-    "views": 71057
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "views": 71074
+   }
   },
   {
    "name": "1분회화",
@@ -210,10 +206,8 @@
    "stats": {
     "subscribers": 7,
     "videos": 31,
-    "views": 6487
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "views": 6490
+   }
   },
   {
    "name": "사운드랩",
@@ -223,12 +217,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "아이브 장원영 직캠｜WOW 화이트 무대 #Shorts",
-    "url": "https://youtu.be/RFc6tmYxBFs",
-    "videoId": "RFc6tmYxBFs",
-    "published": "2026-12-28T11:08:33Z"
+    "title": "우수한 직캠 | 우리카드 우리WON 화이트 산타 (Woo Suhan Fancam) #Shorts",
+    "url": "https://youtu.be/lj3eAdlv3CA",
+    "videoId": "lj3eAdlv3CA",
+    "published": "2026-12-30T04:36:23Z"
    },
    "recent": [
+    {
+     "title": "아이브 장원영 직캠｜WOW 화이트 무대 #Shorts",
+     "url": "https://youtu.be/RFc6tmYxBFs",
+     "published": "2026-12-28T11:08:33Z"
+    },
     {
      "title": "워터밤 무대 직캠 | 초록 글리터 룩 12초 (Waterboom Fancam) #Shorts",
      "url": "https://youtu.be/v4r37vsnPrs",
@@ -238,20 +237,13 @@
      "title": "에스파 카리나 연애의 조건 챌린지 | 마이크 잡고 빛나는 순간 #Shorts",
      "url": "https://youtu.be/lkLGZv5kwBg",
      "published": "2026-12-27T00:47:02Z"
-    },
-    {
-     "title": "에스파 카리나 블랙 홀터넥 직캠 | 뒤에서 본 무대의 정석 #Shorts",
-     "url": "https://youtu.be/0FqUAdXjxb8",
-     "published": "2026-12-25T18:25:59Z"
     }
    ],
    "stats": {
     "subscribers": 70,
-    "videos": 85,
-    "views": 113358
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "videos": 86,
+    "views": 113469
+   }
   },
   {
    "name": "빳찌와 친구들",
@@ -288,9 +280,7 @@
     "subscribers": 1,
     "videos": 4,
     "views": 14
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+   }
   },
   {
    "name": "드라뮤비",
@@ -319,10 +309,8 @@
    "stats": {
     "subscribers": 8,
     "videos": 2,
-    "views": 47
-   },
-   "stale": true,
-   "note": "YouTube RSS 503/오류 — 직전 RSS 실측 유지"
+    "views": 61
+   }
   }
  ],
  "blogs": [
@@ -365,16 +353,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "39efaccdce089d6656eecefa444e878e9779d1d0",
-    "date": "2026-12-30T03:21:16Z",
-    "message": "data: 2026-12-30 12:21 KST 자동 수집(오사카)"
+    "sha": "5f4e472795146907d87c5bdd940f367ab96ce922",
+    "date": "2026-12-30T07:10:59Z",
+    "message": "data: 2026-12-30 16:10 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-30T03:21:25Z",
+   "pushedAt": "2026-12-30T07:11:08Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-30T03:22:15Z"
+    "updatedAt": "2026-12-30T07:11:39Z"
    },
    "ok": true
   },
@@ -382,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "5dba9abbe25b2a93be4ed87186dabb561ad51493",
-    "date": "2026-12-30T02:03:46Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-30 11:03 KST)"
+    "sha": "bbbf2b9d6e7b2a836bd8a4313523e2c8440ec87c",
+    "date": "2026-12-30T03:36:43Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-30 12:32 KST)"
    },
-   "pushedAt": "2026-12-30T02:03:47Z",
+   "pushedAt": "2026-12-30T03:36:44Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-30T02:04:34Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-30T11:04:12Z"
    },
    "ok": true
   },
@@ -415,9 +403,9 @@
    "url": "https://www.tiktok.com/@pdy1124",
    "ok": true,
    "status": "profile_public",
-   "followers": 9,
-   "posts": 64,
-   "hearts": 160,
+   "followers": 10,
+   "posts": 65,
+   "hearts": 182,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
@@ -472,7 +460,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "꿀팁랩 최신 2026-12-29 03:30 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "사운드랩 최신 2026-12-30 04:36 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
