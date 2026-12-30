@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-30T11:32:32Z",
- "generatedAtKst": "2026-12-30 20:32 KST",
+ "generatedAt": "2026-12-30T18:37:14Z",
+ "generatedAtKst": "2026-12-31 03:37 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-30T11:32:32Z"
+   "at": "2026-12-30T18:37:14Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-30T11:32:32Z"
+   "at": "2026-12-30T18:37:14Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-30T11:32:32Z"
+   "at": "2026-12-30T18:37:14Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-30T11:32:32Z"
+   "at": "2026-12-30T18:37:14Z"
   }
  },
  "team": [
@@ -134,7 +134,7 @@
    "stats": {
     "subscribers": 50,
     "videos": 62,
-    "views": 53187
+    "views": 53209
    }
   },
   {
@@ -170,7 +170,7 @@
    "stats": {
     "subscribers": 69,
     "videos": 146,
-    "views": 71074
+    "views": 71088
    }
   },
   {
@@ -242,7 +242,7 @@
    "stats": {
     "subscribers": 70,
     "videos": 86,
-    "views": 113469
+    "views": 113651
    }
   },
   {
@@ -370,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "e5a6c5bb0b246ef8190995074a89e1c419874a4e",
-    "date": "2026-12-30T11:04:30Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-30 20:04 KST)"
+    "sha": "b88b3b49e159cabb0d10c4621abc96d32f3478f0",
+    "date": "2026-12-30T11:33:07Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-30 20:32 KST)"
    },
-   "pushedAt": "2026-12-30T11:04:31Z",
+   "pushedAt": "2026-12-30T11:33:08Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-30T11:05:40Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-30T18:37:12Z"
    },
    "ok": true
   },
@@ -403,9 +403,9 @@
    "url": "https://www.tiktok.com/@pdy1124",
    "ok": true,
    "status": "profile_public",
-   "followers": 10,
+   "followers": 12,
    "posts": 65,
-   "hearts": 182,
+   "hearts": 187,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
