@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-29T21:33:07Z",
- "generatedAtKst": "2026-12-30 06:33 KST",
+ "generatedAt": "2026-12-30T02:03:31Z",
+ "generatedAtKst": "2026-12-30 11:03 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-29T21:33:07Z"
+   "at": "2026-12-30T02:03:31Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-29T21:33:07Z"
+   "at": "2026-12-30T02:03:31Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-29T21:33:07Z"
+   "at": "2026-12-30T02:03:31Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-29T21:33:07Z"
+   "at": "2026-12-30T02:03:31Z"
   }
  },
  "team": [
@@ -353,16 +353,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "9aa82cbf8b15b46d8510751fbba35331a342468d",
-    "date": "2026-12-29T21:21:12Z",
-    "message": "data: 2026-12-30 06:21 KST 자동 수집(오사카)"
+    "sha": "ce2ed52135e9f72c8029c9deaf13a2be62d19272",
+    "date": "2026-12-30T00:13:24Z",
+    "message": "data: 2026-12-30 09:13 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-29T21:21:22Z",
+   "pushedAt": "2026-12-30T00:13:33Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-29T21:22:07Z"
+    "updatedAt": "2026-12-30T00:14:21Z"
    },
    "ok": true
   },
@@ -370,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "1f9f25f59f730a464ff164b759e1f04843ab01e9",
-    "date": "2026-12-29T18:58:57Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-30 03:58 KST)"
+    "sha": "abee6435daff0ee0f4bd5bab3b795f5a02fc7c26",
+    "date": "2026-12-29T21:33:42Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-30 06:33 KST)"
    },
-   "pushedAt": "2026-12-29T18:58:58Z",
+   "pushedAt": "2026-12-29T21:33:43Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-29T18:59:47Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-30T02:03:28Z"
    },
    "ok": true
   },
@@ -421,8 +421,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
