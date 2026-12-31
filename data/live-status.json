@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-31T11:38:00Z",
- "generatedAtKst": "2026-12-31 20:38 KST",
+ "generatedAt": "2026-12-31T18:55:15Z",
+ "generatedAtKst": "2027-01-01 03:55 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-31T11:38:00Z"
+   "at": "2026-12-31T18:55:15Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-31T11:38:00Z"
+   "at": "2026-12-31T18:55:15Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-31T11:38:00Z"
+   "at": "2026-12-31T18:55:15Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-31T11:38:00Z"
+   "at": "2026-12-31T18:55:15Z"
   }
  },
  "team": [
@@ -134,7 +134,7 @@
    "stats": {
     "subscribers": 50,
     "videos": 62,
-    "views": 53232
+    "views": 53248
    }
   },
   {
@@ -170,7 +170,7 @@
    "stats": {
     "subscribers": 69,
     "videos": 146,
-    "views": 71102
+    "views": 71112
    }
   },
   {
@@ -206,7 +206,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 31,
-    "views": 6490
+    "views": 6493
    }
   },
   {
@@ -309,7 +309,7 @@
    "stats": {
     "subscribers": 8,
     "videos": 2,
-    "views": 63
+    "views": 64
    }
   }
  ],
@@ -370,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "0c783b949e2061cae0104f790dd7698959c98aab",
-    "date": "2026-12-31T11:25:07Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-31 20:25 KST)"
+    "sha": "5ba46074c44274183235521c51528e8dee45c67e",
+    "date": "2026-12-31T11:38:21Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-31 20:38 KST)"
    },
-   "pushedAt": "2026-12-31T11:25:08Z",
+   "pushedAt": "2026-12-31T11:38:25Z",
    "workflow": {
-    "name": "pages build and deployment",
-    "status": "completed",
-    "conclusion": "success",
-    "updatedAt": "2026-12-31T11:25:55Z"
+    "name": "auto-update",
+    "status": "in_progress",
+    "conclusion": null,
+    "updatedAt": "2026-12-31T18:55:11Z"
    },
    "ok": true
   },
@@ -387,11 +387,11 @@
    "repo": "blogspot-images",
    "url": "https://github.com/pdy1124-cyber/blogspot-images",
    "commit": {
-    "sha": "9d7b875b1685bb290f74b6e42480b712f426584d",
-    "date": "2026-12-29T19:31:18Z",
-    "message": "covers: 2026-12-29 네이버 발행용 표지·요약 이미지 6장"
+    "sha": "0f13b12750202cec48d5604c8b302cae01fe077c",
+    "date": "2026-12-31T12:46:41Z",
+    "message": "docs: 인포그래픽 문구 규칙에서 「30초 요약」 표현 제거 — 2026-12-31 애드센스 대응 공통 원고 규칙 반영"
    },
-   "pushedAt": "2026-12-29T19:31:19Z",
+   "pushedAt": "2026-12-31T12:46:43Z",
    "ok": true
   }
  ],
@@ -403,9 +403,9 @@
    "url": "https://www.tiktok.com/@pdy1124",
    "ok": true,
    "status": "profile_public",
-   "followers": 14,
+   "followers": 16,
    "posts": 65,
-   "hearts": 258,
+   "hearts": 276,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
