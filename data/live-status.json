@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-31T11:24:56Z",
- "generatedAtKst": "2026-12-31 20:24 KST",
+ "generatedAt": "2026-12-31T11:38:00Z",
+ "generatedAtKst": "2026-12-31 20:38 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-31T11:24:56Z"
+   "at": "2026-12-31T11:38:00Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-31T11:24:56Z"
+   "at": "2026-12-31T11:38:00Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-31T11:24:56Z"
+   "at": "2026-12-31T11:38:00Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-31T11:24:56Z"
+   "at": "2026-12-31T11:38:00Z"
   }
  },
  "team": [
@@ -370,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "f50c6dfc9ad9aab14cbcb8aa25383f3a64101c89",
-    "date": "2026-12-31T03:40:25Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-31 12:38 KST)"
+    "sha": "0c783b949e2061cae0104f790dd7698959c98aab",
+    "date": "2026-12-31T11:25:07Z",
+    "message": "chore: ai-office 자동 갱신 (2026-12-31 20:25 KST)"
    },
-   "pushedAt": "2026-12-31T03:40:26Z",
+   "pushedAt": "2026-12-31T11:25:08Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-31T11:24:54Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-31T11:25:55Z"
    },
    "ok": true
   },
@@ -405,7 +405,7 @@
    "status": "profile_public",
    "followers": 14,
    "posts": 65,
-   "hearts": 257,
+   "hearts": 258,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
