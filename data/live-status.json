@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2026-12-31T18:55:15Z",
- "generatedAtKst": "2027-01-01 03:55 KST",
+ "generatedAt": "2026-12-31T21:37:39Z",
+ "generatedAtKst": "2027-01-01 06:37 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2026-12-31T18:55:15Z"
+   "at": "2026-12-31T21:37:39Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-31T18:55:15Z"
+   "at": "2026-12-31T21:37:39Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2026-12-31T18:55:15Z"
+   "at": "2026-12-31T21:37:39Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2026-12-31T18:55:15Z"
+   "at": "2026-12-31T21:37:39Z"
   }
  },
  "team": [
@@ -242,7 +242,7 @@
    "stats": {
     "subscribers": 70,
     "videos": 86,
-    "views": 113831
+    "views": 113931
    }
   },
   {
@@ -353,16 +353,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "b867c69e6c151ad8b57c45fdcdb42d1bf6c8c17c",
-    "date": "2026-12-31T07:10:50Z",
-    "message": "data: 2026-12-31 16:10 KST 자동 수집(오사카)"
+    "sha": "9571dd72e2e7d297bc46c70d3e3f411e322ca6d5",
+    "date": "2026-12-31T21:20:49Z",
+    "message": "data: 2027-01-01 06:20 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2026-12-31T07:10:59Z",
+   "pushedAt": "2026-12-31T21:20:58Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2026-12-31T07:11:29Z"
+    "updatedAt": "2026-12-31T21:21:33Z"
    },
    "ok": true
   },
@@ -370,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "5ba46074c44274183235521c51528e8dee45c67e",
-    "date": "2026-12-31T11:38:21Z",
-    "message": "chore: ai-office 자동 갱신 (2026-12-31 20:38 KST)"
+    "sha": "05df59113f9b8cd8d290cf5ea5c1f12480da5464",
+    "date": "2026-12-31T18:55:25Z",
+    "message": "chore: ai-office 자동 갱신 (2027-01-01 03:55 KST)"
    },
-   "pushedAt": "2026-12-31T11:38:25Z",
+   "pushedAt": "2026-12-31T18:55:26Z",
    "workflow": {
-    "name": "auto-update",
-    "status": "in_progress",
-    "conclusion": null,
-    "updatedAt": "2026-12-31T18:55:11Z"
+    "name": "pages build and deployment",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-31T18:56:10Z"
    },
    "ok": true
   },
@@ -405,7 +405,7 @@
    "status": "profile_public",
    "followers": 16,
    "posts": 65,
-   "hearts": 276,
+   "hearts": 277,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
@@ -421,8 +421,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked",
-   "error": "HTTP Error 429: Too Many Requests"
+   "status": "blocked_login",
+   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
   },
   {
    "name": "페이스북 · 골프",
