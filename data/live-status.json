@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2027-01-01T18:57:24Z",
- "generatedAtKst": "2027-01-02 03:57 KST",
+ "generatedAt": "2027-01-01T21:32:39Z",
+ "generatedAtKst": "2027-01-02 06:32 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2027-01-01T18:57:24Z"
+   "at": "2027-01-01T21:32:39Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2027-01-01T18:57:24Z"
+   "at": "2027-01-01T21:32:39Z"
   },
   "github": {
-   "ok": true,
-   "okCount": 3,
+   "ok": false,
+   "okCount": 0,
    "total": 3,
-   "at": "2027-01-01T18:57:24Z"
+   "at": "2027-01-01T21:32:39Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2027-01-01T18:57:24Z"
+   "at": "2027-01-01T21:32:39Z"
   }
  },
  "team": [
@@ -217,12 +217,17 @@
    "ok": true,
    "source": "rss",
    "latest": {
-    "title": "카리나 절대 이길 수 없다는 유일한 상대 | 뱀상 카리나 #Shorts",
-    "url": "https://youtu.be/tlOHx5QOD1k",
-    "videoId": "tlOHx5QOD1k",
-    "published": "2027-01-01T00:26:38Z"
+    "title": "카리나 모든 걸 다 내놨다 | 실버룩 직캠 (Karina Fancam) #Shorts",
+    "url": "https://youtu.be/twYzmD1TcGM",
+    "videoId": "twYzmD1TcGM",
+    "published": "2027-01-01T19:58:33Z"
    },
    "recent": [
+    {
+     "title": "카리나 절대 이길 수 없다는 유일한 상대 | 뱀상 카리나 #Shorts",
+     "url": "https://youtu.be/tlOHx5QOD1k",
+     "published": "2027-01-01T00:26:38Z"
+    },
     {
      "title": "우수한 직캠 | 우리카드 우리WON 화이트 산타 (Woo Suhan Fancam) #Shorts",
      "url": "https://youtu.be/lj3eAdlv3CA",
@@ -232,16 +237,11 @@
      "title": "아이브 장원영 직캠｜WOW 화이트 무대 #Shorts",
      "url": "https://youtu.be/RFc6tmYxBFs",
      "published": "2026-12-28T11:08:33Z"
-    },
-    {
-     "title": "워터밤 무대 직캠 | 초록 글리터 룩 12초 (Waterboom Fancam) #Shorts",
-     "url": "https://youtu.be/v4r37vsnPrs",
-     "published": "2026-12-27T19:44:52Z"
     }
    ],
    "stats": {
-    "subscribers": 71,
-    "videos": 86,
+    "subscribers": 70,
+    "videos": 88,
     "views": 114098
    }
   },
@@ -364,7 +364,9 @@
     "conclusion": "success",
     "updatedAt": "2027-01-01T07:12:11Z"
    },
-   "ok": true
+   "ok": false,
+   "stale": true,
+   "error": "HTTP Error 403: rate limit exceeded"
   },
   {
    "repo": "ai-office",
@@ -381,7 +383,9 @@
     "conclusion": null,
     "updatedAt": "2027-01-01T18:57:21Z"
    },
-   "ok": true
+   "ok": false,
+   "stale": true,
+   "error": "HTTP Error 403: rate limit exceeded"
   },
   {
    "repo": "blogspot-images",
@@ -392,7 +396,9 @@
     "message": "docs: 인포그래픽 문구 규칙에서 「30초 요약」 표현 제거 — 2026-12-31 애드센스 대응 공통 원고 규칙 반영"
    },
    "pushedAt": "2026-12-31T12:46:43Z",
-   "ok": true
+   "ok": false,
+   "stale": true,
+   "error": "HTTP Error 403: rate limit exceeded"
   }
  ],
  "sns": [
@@ -405,7 +411,7 @@
    "status": "profile_public",
    "followers": 19,
    "posts": 66,
-   "hearts": 381,
+   "hearts": 384,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
@@ -460,7 +466,7 @@
    "key": "yt",
    "name": "유튜브 6채널",
    "state": "가동",
-   "note": "사운드랩 최신 2027-01-01 00:26 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
+   "note": "사운드랩 최신 2027-01-01 19:58 · 구독자 1,000명 올인 · 제미나이 TTS 단일(오사카 41키·일 1,640회) · 10단계 순차 검수 체인 · 인스타/스레드 4컷 카드뉴스 도입 · 12/12 별쿠키 v3 공개·청문회 5편·선물 배달 v1 검수"
   },
   {
    "key": "kdp",
