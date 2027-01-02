@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2027-01-01T21:32:39Z",
- "generatedAtKst": "2027-01-02 06:32 KST",
+ "generatedAt": "2027-01-02T02:07:55Z",
+ "generatedAtKst": "2027-01-02 11:07 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2027-01-01T21:32:39Z"
+   "at": "2027-01-02T02:07:55Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2027-01-01T21:32:39Z"
+   "at": "2027-01-02T02:07:55Z"
   },
   "github": {
-   "ok": false,
-   "okCount": 0,
+   "ok": true,
+   "okCount": 3,
    "total": 3,
-   "at": "2027-01-01T21:32:39Z"
+   "at": "2027-01-02T02:07:55Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2027-01-01T21:32:39Z"
+   "at": "2027-01-02T02:07:55Z"
   }
  },
  "team": [
@@ -353,39 +353,35 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "01e09b4b0fd6c5a15684ce6d41c6e96bd3bb5332",
-    "date": "2027-01-01T07:11:28Z",
-    "message": "data: 2027-01-01 16:11 KST 자동 수집(오사카)"
+    "sha": "d80b073055422b87f78bdbbdc9927d0da7c03371",
+    "date": "2027-01-01T21:21:27Z",
+    "message": "data: 2027-01-02 06:21 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2027-01-01T07:11:37Z",
+   "pushedAt": "2027-01-01T21:21:35Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2027-01-01T07:12:11Z"
+    "updatedAt": "2027-01-01T21:22:04Z"
    },
-   "ok": false,
-   "stale": true,
-   "error": "HTTP Error 403: rate limit exceeded"
+   "ok": true
   },
   {
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "6229bf5eacfa94d00b153a81857e7c83d795b93e",
-    "date": "2027-01-01T11:37:53Z",
-    "message": "chore: ai-office 자동 갱신 (2027-01-01 20:37 KST)"
+    "sha": "a1b994ba43ed7d919023120cb68403086d853523",
+    "date": "2027-01-01T21:32:53Z",
+    "message": "chore: auto-update dashboard (2027-01-02 06:30 KST)"
    },
-   "pushedAt": "2027-01-01T11:37:54Z",
+   "pushedAt": "2027-01-01T21:32:55Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2027-01-01T18:57:21Z"
+    "updatedAt": "2027-01-02T02:07:52Z"
    },
-   "ok": false,
-   "stale": true,
-   "error": "HTTP Error 403: rate limit exceeded"
+   "ok": true
   },
   {
    "repo": "blogspot-images",
@@ -396,9 +392,7 @@
     "message": "docs: 인포그래픽 문구 규칙에서 「30초 요약」 표현 제거 — 2026-12-31 애드센스 대응 공통 원고 규칙 반영"
    },
    "pushedAt": "2026-12-31T12:46:43Z",
-   "ok": false,
-   "stale": true,
-   "error": "HTTP Error 403: rate limit exceeded"
+   "ok": true
   }
  ],
  "sns": [
@@ -411,7 +405,7 @@
    "status": "profile_public",
    "followers": 19,
    "posts": 66,
-   "hearts": 384,
+   "hearts": 403,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
@@ -427,8 +421,8 @@
    "handle": "@pparkdoo",
    "url": "https://www.instagram.com/pparkdoo/",
    "ok": false,
-   "status": "blocked_login",
-   "note": "공개 접근 시 로그인 벽 — 비밀번호 입력은 시도하지 않음"
+   "status": "blocked",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "페이스북 · 골프",
