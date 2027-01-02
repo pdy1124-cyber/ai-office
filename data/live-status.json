@@ -1,31 +1,31 @@
 {
  "version": "v3.9.30",
- "generatedAt": "2027-01-02T02:07:55Z",
- "generatedAtKst": "2027-01-02 11:07 KST",
+ "generatedAt": "2027-01-02T10:41:19Z",
+ "generatedAtKst": "2027-01-02 19:41 KST",
  "sources": {
   "youtube": {
    "ok": true,
    "okCount": 6,
    "total": 6,
-   "at": "2027-01-02T02:07:55Z"
+   "at": "2027-01-02T10:41:19Z"
   },
   "blog": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2027-01-02T02:07:55Z"
+   "at": "2027-01-02T10:41:19Z"
   },
   "github": {
    "ok": true,
    "okCount": 3,
    "total": 3,
-   "at": "2027-01-02T02:07:55Z"
+   "at": "2027-01-02T10:41:19Z"
   },
   "sns": {
    "ok": false,
    "okCount": 3,
    "total": 4,
-   "at": "2027-01-02T02:07:55Z"
+   "at": "2027-01-02T10:41:19Z"
   }
  },
  "team": [
@@ -134,7 +134,7 @@
    "stats": {
     "subscribers": 50,
     "videos": 62,
-    "views": 53293
+    "views": 53307
    }
   },
   {
@@ -170,7 +170,7 @@
    "stats": {
     "subscribers": 69,
     "videos": 146,
-    "views": 71117
+    "views": 71123
    }
   },
   {
@@ -206,7 +206,7 @@
    "stats": {
     "subscribers": 7,
     "videos": 31,
-    "views": 6494
+    "views": 6498
    }
   },
   {
@@ -242,7 +242,7 @@
    "stats": {
     "subscribers": 70,
     "videos": 88,
-    "views": 114098
+    "views": 114191
    }
   },
   {
@@ -309,7 +309,7 @@
    "stats": {
     "subscribers": 8,
     "videos": 2,
-    "views": 64
+    "views": 68
    }
   }
  ],
@@ -353,16 +353,16 @@
    "repo": "life-radar",
    "url": "https://github.com/pdy1124-cyber/life-radar",
    "commit": {
-    "sha": "d80b073055422b87f78bdbbdc9927d0da7c03371",
-    "date": "2027-01-01T21:21:27Z",
-    "message": "data: 2027-01-02 06:21 KST 자동 수집(오사카)"
+    "sha": "924c07796febd4bfb1f6cd1f49494b2eb47dedcc",
+    "date": "2027-01-02T03:21:27Z",
+    "message": "data: 2027-01-02 12:21 KST 자동 수집(오사카)"
    },
-   "pushedAt": "2027-01-01T21:21:35Z",
+   "pushedAt": "2027-01-02T03:21:36Z",
    "workflow": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "updatedAt": "2027-01-01T21:22:04Z"
+    "updatedAt": "2027-01-02T03:22:00Z"
    },
    "ok": true
   },
@@ -370,16 +370,16 @@
    "repo": "ai-office",
    "url": "https://github.com/pdy1124-cyber/ai-office",
    "commit": {
-    "sha": "a1b994ba43ed7d919023120cb68403086d853523",
-    "date": "2027-01-01T21:32:53Z",
-    "message": "chore: auto-update dashboard (2027-01-02 06:30 KST)"
+    "sha": "4738e1bee6d4e4f7972b6c2f9f707397ff2681e7",
+    "date": "2027-01-02T02:08:05Z",
+    "message": "chore: ai-office 자동 갱신 (2027-01-02 11:08 KST)"
    },
-   "pushedAt": "2027-01-01T21:32:55Z",
+   "pushedAt": "2027-01-02T02:08:06Z",
    "workflow": {
     "name": "auto-update",
     "status": "in_progress",
     "conclusion": null,
-    "updatedAt": "2027-01-02T02:07:52Z"
+    "updatedAt": "2027-01-02T10:41:16Z"
    },
    "ok": true
   },
@@ -403,9 +403,9 @@
    "url": "https://www.tiktok.com/@pdy1124",
    "ok": true,
    "status": "profile_public",
-   "followers": 19,
+   "followers": 21,
    "posts": 66,
-   "hearts": 403,
+   "hearts": 425,
    "note": "공개 프로필만 — 최근 게시 목록은 로그인 필요 · 12-24 04:25 @pdy1124 게시",
    "latestPostAt": "2026-12-23T19:25:57Z",
    "latestPost": {
